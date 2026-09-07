@@ -81,3 +81,18 @@
 - [ ] 技术指标达成记录（对照评分表逐项打勾）
 - [ ] 答辩材料（演示流程 + 关键创新点：可编辑谱面工具链、逐行实时渲染）
 - [ ] 每个功能点到评分表/交付物对应项（防过度工程的核对依据）
+
+## 8. Git/GitHub 版本控制（仓库事实与纪律，勿臆造）
+
+- **远端仓库（私有，3 人协作用）**：`https://github.com/riverzjc1/FPGA_mission1.git`
+  - 账号名 `riveragain` / 邮箱 `zjc200610829@qq.com`（git user.name/email 已全局配置）
+  - 认证：Git Credential Manager 已保存凭据，**push/pull 无需再登录**（若换机器需重新授权）
+  - 分支：**`main` 为唯一主干**，本地已 `-u origin main` 建立上游跟踪；日常改动直接 commit 到 main（3 人小团队不搞复杂分支流；如需并行可临时开 feature 分支）
+- **本仓库根目录即 git 工作区根**（`E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛`）
+- **提交范围纪律（严格遵守）**：只提交项目核心资产——
+  - 允许：`AGENTS.md`、主方案/队友/交接等方案文档、`projects/<工程名>/` 下的 RTL 源码与脚本、仿真 testbench、工程 TCL
+  - **禁止提交**：`仅仅是个人练习所用/`（私人作业）、`选题擂台赛_2026-09-06/`（内部评审档案）、`git的FPGA的插件库/`（第三方开源参考）、`FPGA比赛的资料合集，以及思考整理/` 下除方案文档外的赛道 PDF/笔记（属资料库，另存网盘）、`.dsh/` 与 `.dsh-vision-router/`（本机工具目录）、任何 zip/大文件（已由 `.gitignore` 排除）
+  - 若需新增"允许清单外"的文件，先问用户
+- **提交规范**：commit 信息用中文、说明"做了什么"；改动后由 Agent 执行 `git add`+`commit`+`push`（用户确认后），也可让用户说"提交一下"触发
+- **换行警告**：Windows 下 `LF will be replaced by CRLF` 是无害提示，忽略
+- **仿真/综合路径纪律（与 Git 无关但重要）**：ModelSim/TD 不支持中文路径，仿真须在纯英文目录（如 `E:\FPGA_Lessons\...`）；仓库内 `projects/lessons/` 仅存源码归档，不在其中仿真
