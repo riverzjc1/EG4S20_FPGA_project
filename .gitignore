@@ -1,0 +1,19 @@
+# DSH 工具目录（本机环境，勿上传）
+.dsh/
+.dsh-vision-router/
+
+# 第三方开源参考（非本项目资产）
+git的FPGA的插件库/
+
+# 压缩包/大文件（按需解压后另存网盘）
+*.zip
+*.rar
+*.7z
+
+# EDA/仿真临时产物
+work/
+*.vcd
+*.wlf
+*.log
+*.bak
+build/
