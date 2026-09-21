@@ -1,1 +1,9 @@
 
+# Local EDA/simulation outputs. Source RTL, testbenches and run scripts remain tracked.
+projects/**/work/
+projects/**/transcript
+projects/**/artifacts/
+projects/**/modelsim.ini
+projects/**/*.wlf
+projects/**/*.log
+projects/**/build/

@@ -1,0 +1,89 @@
+// Four-lane, ROM-chart timing and judgement core for the MVP simulation slice.
+module rhythm_game_core #(
+    parameter integer CLK_HZ = 50_000_000
+) (
+    input  wire        clk,
+    input  wire        rst_n,
+    // Debounced, one-clock key press events. Bit 0..3 map to lanes 0..3.
+    input  wire [3:0]  key_rise,
+    output reg  [15:0] game_time_ms,
+    output reg  [7:0]  perfect_count,
+    output reg  [7:0]  good_count,
+    output reg  [7:0]  miss_count,
+    output reg  [7:0]  combo,
+    output reg  [7:0]  max_combo
+);
+    localparam integer MS_DIV = (CLK_HZ < 1000) ? 1 : (CLK_HZ / 1000);
+
+    reg [31:0] ms_divider;
+    reg [3:0]  note_done;
+
+    function [15:0] abs_diff;
+        input [15:0] a;
+        input [15:0] b;
+        begin
+            abs_diff = (a >= b) ? (a - b) : (b - a);
+        end
+    endfunction
+
+    task register_hit;
+        input [15:0] note_time;
+        input        lane_pressed;
+        input [1:0]  note_index;
+        reg [15:0] delta;
+        begin
+            if (lane_pressed && !note_done[note_index]) begin
+                delta = abs_diff(game_time_ms, note_time);
+                if (delta <= 16'd75) begin
+                    note_done[note_index] <= 1'b1;
+                    if (delta <= 16'd25)
+                        perfect_count <= perfect_count + 1'b1;
+                    else
+                        good_count <= good_count + 1'b1;
+                    combo <= combo + 1'b1;
+                    if ((combo + 1'b1) > max_combo)
+                        max_combo <= combo + 1'b1;
+                end
+            end
+        end
+    endtask
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            ms_divider    <= 0;
+            game_time_ms  <= 0;
+            perfect_count <= 0;
+            good_count    <= 0;
+            miss_count    <= 0;
+            combo         <= 0;
+            max_combo     <= 0;
+            note_done     <= 0;
+        end else begin
+            if (ms_divider == MS_DIV - 1) begin
+                ms_divider   <= 0;
+                game_time_ms <= game_time_ms + 1'b1;
+            end else begin
+                ms_divider <= ms_divider + 1'b1;
+            end
+
+            register_hit(16'd1000, key_rise[0], 2'd0);
+            register_hit(16'd1500, key_rise[1], 2'd1);
+            register_hit(16'd2000, key_rise[2], 2'd2);
+            register_hit(16'd2500, key_rise[3], 2'd3);
+
+            // An unhit note becomes a MISS strictly after its GOOD window.
+            if (!note_done[0] && (game_time_ms > 16'd1075)) begin
+                note_done[0] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
+            end
+            if (!note_done[1] && (game_time_ms > 16'd1575)) begin
+                note_done[1] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
+            end
+            if (!note_done[2] && (game_time_ms > 16'd2075)) begin
+                note_done[2] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
+            end
+            if (!note_done[3] && (game_time_ms > 16'd2575)) begin
+                note_done[3] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
+            end
+        end
+    end
+endmodule
