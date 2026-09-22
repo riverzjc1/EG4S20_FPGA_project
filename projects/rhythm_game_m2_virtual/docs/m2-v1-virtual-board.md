@@ -39,6 +39,22 @@ OSD，输入仍然来自 `m2v_framebuffer`。它只在入场卡片、标题卡�
 音频模块的上游，而非自建 HDMI 音频物理层。testbench 将该流收集为标准 16-bit
 stereo WAV，以便确认采样率、数据格式和基本声音内容。
 
+## M2-V4：已完成的游戏域到像素域快照 CDC
+
+`m2v_ui_snapshot` 使用像素域请求 toggle、游戏域应答 toggle 与稳定数据保持寄存器，
+在帧边界将 `ui_state`、曲目、时间、P/G/M 和连击作为同一份快照传给像素域。它避免把
+M1/M2 游戏寄存器直接跨时钟连到渲染器；下一步顶层只需把请求脉冲绑定到视频帧起始。
+
+## M2-V5：已完成的虚拟功能顶层
+
+`m2v_virtual_top` 已把 M2 UI 控制器、M1 判定核心、PCM 音序、双帧缓存、CDC 快照和
+OSD 合成器连接起来。其接口边界是 `pixel_x/y → pixel_rgb` 与 `sample_valid + PCM`；
+后续官方顶层在这些边界外连接真实 TF/SDRAM、视频时序和 HDMI 音频 IP。
+
+`rhythm_game_core` 和 `m2v_pcm_sequence` 新增 `enable`：只有 `PLAY` 计时并输出音频，
+`PAUSE` 冻结两者，`SELECT` 重置下一局的 M1 状态。默认参数仍为 50 MHz；生命周期
+testbench 使用加速参数，48 kHz 精确时序由 M2-V3 独立回归。
+
 ## 接口与验收
 
 | 模块 | 接口 | 作用 |

@@ -19,7 +19,7 @@ module tb_m2v_pcm_sequence;
     always #10 clk = ~clk; // 50 MHz
 
     m2v_pcm_sequence #(.NOTE_HOLD_SAMPLES(60)) dut (
-        .clk(clk), .rst_n(rst_n), .sample_valid(sample_valid),
+        .clk(clk), .rst_n(rst_n), .enable(1'b1), .sample_valid(sample_valid),
         .sample_left(sample_left), .sample_right(sample_right)
     );
 

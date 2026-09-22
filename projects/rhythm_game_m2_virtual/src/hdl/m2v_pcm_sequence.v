@@ -9,6 +9,7 @@ module m2v_pcm_sequence #(
 ) (
     input  wire clk,
     input  wire rst_n,
+    input  wire enable,
     output reg  sample_valid,
     output reg signed [23:0] sample_left,
     output reg signed [23:0] sample_right
@@ -40,7 +41,7 @@ module m2v_pcm_sequence #(
             phase_acc         <= 0;
             note_index        <= 0;
             note_sample_count <= 0;
-        end else begin
+        end else if (enable) begin
             sample_valid <= 1'b0;
             if (next_sample_acc >= CLK_FREQ_HZ) begin
                 sample_acc   <= next_sample_acc - CLK_FREQ_HZ;

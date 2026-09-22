@@ -4,6 +4,7 @@ module rhythm_game_core #(
 ) (
     input  wire        clk,
     input  wire        rst_n,
+    input  wire        enable,
     // Debounced, one-clock key press events. Bit 0..3 map to lanes 0..3.
     input  wire [3:0]  key_rise,
     output reg  [15:0] game_time_ms,
@@ -58,7 +59,7 @@ module rhythm_game_core #(
             combo         <= 0;
             max_combo     <= 0;
             note_done     <= 0;
-        end else begin
+        end else if (enable) begin
             if (ms_divider == MS_DIV - 1) begin
                 ms_divider   <= 0;
                 game_time_ms <= game_time_ms + 1'b1;

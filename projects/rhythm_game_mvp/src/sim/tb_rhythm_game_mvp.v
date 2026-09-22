@@ -18,7 +18,7 @@ module tb_rhythm_game_mvp;
     always #1 clk = ~clk;
 
     rhythm_game_core #(.CLK_HZ(1000)) u_game (
-        .clk(clk), .rst_n(rst_n), .key_rise(key_rise), .game_time_ms(game_time_ms),
+        .clk(clk), .rst_n(rst_n), .enable(1'b1), .key_rise(key_rise), .game_time_ms(game_time_ms),
         .perfect_count(perfect_count), .good_count(good_count), .miss_count(miss_count),
         .combo(combo), .max_combo(max_combo)
     );
