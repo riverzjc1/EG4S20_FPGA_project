@@ -1,0 +1,70 @@
+{
+  "version": "v007",
+  "units": "mm",
+  "coordinate_origin": "PCB center",
+  "view": "TOP; +X right, +Y up",
+  "board_size_mm": [
+    94,
+    28
+  ],
+  "outline_vertices_mm": [
+    [
+      -47,
+      -14
+    ],
+    [
+      47,
+      -14
+    ],
+    [
+      47,
+      14
+    ],
+    [
+      -47,
+      14
+    ]
+  ],
+  "npth": [
+    {
+      "name": "MH1",
+      "x_mm": -43,
+      "y_mm": -10,
+      "diameter_mm": 2.8,
+      "plated": false
+    },
+    {
+      "name": "MH2",
+      "x_mm": -43,
+      "y_mm": 10,
+      "diameter_mm": 2.8,
+      "plated": false
+    },
+    {
+      "name": "MH3",
+      "x_mm": 43,
+      "y_mm": -10,
+      "diameter_mm": 2.8,
+      "plated": false
+    },
+    {
+      "name": "MH4",
+      "x_mm": 43,
+      "y_mm": 10,
+      "diameter_mm": 2.8,
+      "plated": false
+    }
+  ],
+  "mounting_hole_pitch_mm": [
+    86,
+    20
+  ],
+  "hole_wall_to_board_edge_mm": 2.6,
+  "board_thickness_mm": 1.6,
+  "board_thickness_status": "INFERRED from existing mechanical design; fabrication target, not measured",
+  "remove_old_mounting_holes": true,
+  "retain_all_electrical_component_positions": true,
+  "retain_schematic_and_copper": true,
+  "native_project_modified": false,
+  "manufacturing_release": false
+}

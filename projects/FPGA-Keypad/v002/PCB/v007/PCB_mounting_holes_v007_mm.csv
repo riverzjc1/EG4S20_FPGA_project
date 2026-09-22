@@ -1,0 +1,5 @@
+﻿name,x_mm,y_mm,diameter_mm,plated
+MH1,-43,-10,2.8,False
+MH2,-43,10,2.8,False
+MH3,43,-10,2.8,False
+MH4,43,10,2.8,False

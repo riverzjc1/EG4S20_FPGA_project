@@ -1,0 +1,398 @@
+{
+  "version": "v009",
+  "units": "mm",
+  "pcb_mm": [
+    94,
+    28,
+    1.6
+  ],
+  "pcb_holes_xy": [
+    [
+      -43.0,
+      -10.0
+    ],
+    [
+      -43.0,
+      10.0
+    ],
+    [
+      43.0,
+      -10.0
+    ],
+    [
+      43.0,
+      10.0
+    ]
+  ],
+  "key_pitch_mm": 19.05,
+  "case_outline_mm": [
+    100,
+    48
+  ],
+  "case_shell_z_mm": [
+    -4,
+    17.5
+  ],
+  "outside_corner_radius_mm": 4,
+  "window_mm": [
+    16.6,
+    16.6
+  ],
+  "window_basis": "CONFIRMED 15.6mm housing + design clearance .5mm per side; cover is not an MX clip plate",
+  "top_above_pcb_mm": 4.4,
+  "keycap_type": "CONFIRMED by user: DSA MX 1U; seller approximate base 18mm square",
+  "switch": "CONFIRMED CPG1511F01S04; local manufacturer PDF pages 1,10,11",
+  "switch_max_travel_mm": 3.9,
+  "standard_plate_top_above_pcb_mm": 5.0,
+  "keycap_travel_clearance": {
+    "status": "INFERRED conditional PASS",
+    "assumption": "standard compatible cap skirt at or above PCB+5mm at full travel; exact skirt bottom unmeasured",
+    "nominal_base_mm": 18,
+    "checked_base_mm": 18.5,
+    "checked_adjacent_gap_mm": 0.55,
+    "cover_vertical_clearance_mm": 0.6,
+    "checks": [
+      {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      },
+      {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      },
+      {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      },
+      {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    ]
+  },
+  "keycap_removal": "Remove keycaps before lifting top cover; do not pull soldered switches.",
+  "parts": {
+    "tray": {
+      "vertices": 1620,
+      "triangles": 3248,
+      "nonmanifold_edges": 0,
+      "connected_bodies": 1,
+      "positive_volume_mm3": 28140.77019946654,
+      "bbox_mm": [
+        100.0,
+        48.0,
+        18.5
+      ],
+      "solid_valid": true,
+      "step_reopened": true,
+      "stl_reopened": true,
+      "three_mf_reopened": true,
+      "units": "mm"
+    },
+    "carrier": {
+      "vertices": 1312,
+      "triangles": 2644,
+      "nonmanifold_edges": 0,
+      "connected_bodies": 1,
+      "positive_volume_mm3": 3656.4689585827796,
+      "bbox_mm": [
+        94.0,
+        45.0,
+        7.0
+      ],
+      "solid_valid": true,
+      "step_reopened": true,
+      "stl_reopened": true,
+      "three_mf_reopened": true,
+      "units": "mm"
+    },
+    "cover": {
+      "vertices": 4572,
+      "triangles": 9164,
+      "nonmanifold_edges": 0,
+      "connected_bodies": 1,
+      "positive_volume_mm3": 10881.92099518406,
+      "bbox_mm": [
+        99.99999815225601,
+        47.99999815225601,
+        4.5000000000000036
+      ],
+      "solid_valid": true,
+      "step_reopened": true,
+      "stl_reopened": true,
+      "three_mf_reopened": true,
+      "units": "mm"
+    }
+  },
+  "assembly_collisions": [
+    {
+      "pair": [
+        "tray",
+        "carrier"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "pair": [
+        "tray",
+        "cover"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "pair": [
+        "carrier",
+        "cover"
+      ],
+      "intersection_mm3": 0.0
+    }
+  ],
+  "component_checks": [
+    {
+      "name": "R1",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "R2",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "R3",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "R4",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "R5",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "R6",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "R7",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "R8",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "CN1_mated",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW1_peg",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW1_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW1_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW2_peg",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW2_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW2_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW3_peg",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW3_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW3_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW4_peg",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW4_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    },
+    {
+      "name": "SW4_pin",
+      "intersections_mm3": {
+        "tray": 0.0,
+        "carrier": 0.0,
+        "cover": 0.0
+      }
+    }
+  ],
+  "hardware": [
+    {
+      "role": "PCB",
+      "xy": [
+        -43.0,
+        -10.0
+      ],
+      "size": "M2x8",
+      "nominal_engagement_mm": 1.6,
+      "tip_protrusion_mm": 0.8
+    },
+    {
+      "role": "PCB",
+      "xy": [
+        -43.0,
+        10.0
+      ],
+      "size": "M2x8",
+      "nominal_engagement_mm": 1.6,
+      "tip_protrusion_mm": 0.8
+    },
+    {
+      "role": "PCB",
+      "xy": [
+        43.0,
+        -10.0
+      ],
+      "size": "M2x8",
+      "nominal_engagement_mm": 1.6,
+      "tip_protrusion_mm": 0.8
+    },
+    {
+      "role": "PCB",
+      "xy": [
+        43.0,
+        10.0
+      ],
+      "size": "M2x8",
+      "nominal_engagement_mm": 1.6,
+      "tip_protrusion_mm": 0.8
+    },
+    {
+      "role": "case",
+      "xy": [
+        -43.0,
+        19.0
+      ],
+      "size": "M2x20",
+      "nominal_engagement_mm": 1.6,
+      "tip_protrusion_mm": 0.4,
+      "nut_recess_below_contact_plane_mm": 1.9
+    },
+    {
+      "role": "case",
+      "xy": [
+        43.0,
+        -19.0
+      ],
+      "size": "M2x20",
+      "nominal_engagement_mm": 1.6,
+      "tip_protrusion_mm": 0.4,
+      "nut_recess_below_contact_plane_mm": 1.9
+    }
+  ],
+  "pcb_insertion_path": "PASS sampled 0.1..25mm vertical lift; known components and PCB hardware included",
+  "top_removal_path": "PASS with keycaps removed; not validated with keycaps fitted",
+  "tool_access": "7mm nut access counterbores; checked 6.8mm cylindrical tool envelope; actual tool UNKNOWN",
+  "manufacturing_release": false,
+  "physical_test": "UNKNOWN",
+  "strength_test": "UNKNOWN",
+  "pcb_release": "v007 native EDA/DRC/Gerber still pending; mechanical PCB contract unchanged",
+  "source_hashes": {
+    "E:\\AI_codex_workspace\\AI_CAD\\Projects\\FPGA-Keypad\\working\\v008\\build_enclosure.py": "d180015ad41b96ae976b03ea2bea92c75fcbe83e8c9c115437c19b2ade5bf5ee"
+  }
+}

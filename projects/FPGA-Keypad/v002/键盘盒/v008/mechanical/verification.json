@@ -1,0 +1,285 @@
+{
+  "version": "v008",
+  "units": "mm",
+  "pcb_mm": [
+    94,
+    28,
+    1.6
+  ],
+  "pcb_holes_mm": [
+    [
+      -43.0,
+      -10.0
+    ],
+    [
+      -43.0,
+      10.0
+    ],
+    [
+      43.0,
+      -10.0
+    ],
+    [
+      43.0,
+      10.0
+    ]
+  ],
+  "pcb_holes_diameter_mm": 2.8,
+  "shell_main_xy_mm": [
+    100,
+    36
+  ],
+  "shell_with_ears_xy_mm": [
+    100,
+    54
+  ],
+  "assembled_shell_z_mm": [
+    -4.8,
+    11.5
+  ],
+  "printable_parts": {
+    "body": {
+      "vertices": 1312,
+      "triangles": 2648,
+      "nonmanifold_edges": 0,
+      "connected_bodies": 1,
+      "positive_volume_mm3": 13379.17109279312,
+      "bbox_mm": [
+        100.0,
+        54.0,
+        11.500000000000004
+      ],
+      "solid_valid": true,
+      "step_reopened": true,
+      "stl_reopened": true,
+      "three_mf_reopened": true,
+      "units": "mm"
+    },
+    "lid": {
+      "vertices": 880,
+      "triangles": 1764,
+      "nonmanifold_edges": 0,
+      "connected_bodies": 1,
+      "positive_volume_mm3": 18874.50492150912,
+      "bbox_mm": [
+        100.0,
+        54.0,
+        6.300000190734863
+      ],
+      "solid_valid": true,
+      "step_reopened": true,
+      "stl_reopened": true,
+      "three_mf_reopened": true,
+      "units": "mm"
+    }
+  },
+  "hardware": [
+    {
+      "joint": "PCB",
+      "xy_mm": [
+        -43.0,
+        -10.0
+      ],
+      "engagement_mm": 1.6,
+      "protrusion_mm": 0.8,
+      "screw_to_lid_vertical_gap_mm": 3.6
+    },
+    {
+      "joint": "PCB",
+      "xy_mm": [
+        -43.0,
+        10.0
+      ],
+      "engagement_mm": 1.6,
+      "protrusion_mm": 0.8,
+      "screw_to_lid_vertical_gap_mm": 3.6
+    },
+    {
+      "joint": "PCB",
+      "xy_mm": [
+        43.0,
+        -10.0
+      ],
+      "engagement_mm": 1.6,
+      "protrusion_mm": 0.8,
+      "screw_to_lid_vertical_gap_mm": 3.6
+    },
+    {
+      "joint": "PCB",
+      "xy_mm": [
+        43.0,
+        10.0
+      ],
+      "engagement_mm": 1.6,
+      "protrusion_mm": 0.8,
+      "screw_to_lid_vertical_gap_mm": 3.6
+    },
+    {
+      "joint": "lid",
+      "xy_mm": [
+        -34.0,
+        22.0
+      ],
+      "engagement_mm": 1.6,
+      "protrusion_mm": 1.1,
+      "head_above_bottom_mm": 0.5
+    },
+    {
+      "joint": "lid",
+      "xy_mm": [
+        34.0,
+        -22.0
+      ],
+      "engagement_mm": 1.6,
+      "protrusion_mm": 1.1,
+      "head_above_bottom_mm": 0.5
+    }
+  ],
+  "component_checks": [
+    {
+      "component": "R1",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "R2",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "R3",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "R4",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "R5",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "R6",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "R7",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "R8",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "CN1_mated",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW1_peg",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW1_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW1_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW2_peg",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW2_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW2_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW3_peg",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW3_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW3_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW4_peg",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW4_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    },
+    {
+      "component": "SW4_pin",
+      "body_intersection_mm3": 0.0,
+      "lid_intersection_mm3": 0.0,
+      "source": "v003 project envelope, not measured purchased hardware"
+    }
+  ],
+  "cover_to_body_intersection_mm3": 0,
+  "cover_rim_side_clearance_mm": 0.8,
+  "cover_rim_height_mm": 1.5,
+  "plug_insertion_path_intersection_mm3": 0,
+  "front_port_mm": {
+    "width": 20,
+    "z_min": 3,
+    "z_max": 11.5
+  },
+  "fcstd_reopened": true,
+  "mounting_hardware_total": "6 x M2x8 + 6 x ordinary M2 nuts (4 PCB joints, 2 cover joints)",
+  "print_orientation": "Body inverted; local supports required only below the two external ears. Cover flat bottom on bed.",
+  "physical_fit": "UNKNOWN; design dimensions verified, production and purchased parts not measured",
+  "strength": "UNKNOWN; no FEA/load test/torque rating claimed",
+  "pcb_release": "Unchanged v007 mechanical contract; native EDA revision/DRC/Gerber still pending",
+  "final_manufacturing_release": false,
+  "source_sha256": {
+    "E:\\AI_codex_workspace\\AI_CAD\\Projects\\FPGA-Keypad\\working\\v007\\mechanical\\Open_Frame_v007.step": "9c64b4690cf777fff252f625813cb41f774d2157999754ecbf4ebd1757c3c72f"
+  }
+}

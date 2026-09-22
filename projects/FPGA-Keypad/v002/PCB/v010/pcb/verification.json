@@ -1,0 +1,130 @@
+{
+  "version": "v010",
+  "native_drc": {
+    "before_verbose": [],
+    "after_verbose": [],
+    "after_boolean": true,
+    "after_save_boolean": true,
+    "ui_enabled": false
+  },
+  "pcb_mm": [
+    94,
+    28
+  ],
+  "npth_mm": [
+    [
+      -43.0,
+      -10.000000000000002
+    ],
+    [
+      -43.0,
+      10.0
+    ],
+    [
+      43.0,
+      -10.000000000000002
+    ],
+    [
+      43.0,
+      10.0
+    ]
+  ],
+  "npth_diameter_mm": 2.8,
+  "key_pitch_mm": 19.05,
+  "electrical_unchanged": {
+    "PCB_PrimitiveComponent.getAll": true,
+    "PCB_PrimitiveVia.getAll": true,
+    "PCB_PrimitiveAttribute.getAll": true,
+    "copper": true,
+    "electricalPads": true
+  },
+  "independent_connectivity": {
+    "3V3": {
+      "pads": 6,
+      "connected_groups": 1
+    },
+    "GND": {
+      "pads": 6,
+      "connected_groups": 1
+    },
+    "KEY1": {
+      "pads": 3,
+      "connected_groups": 1
+    },
+    "KEY2": {
+      "pads": 3,
+      "connected_groups": 1
+    },
+    "KEY3": {
+      "pads": 3,
+      "connected_groups": 1
+    },
+    "KEY4": {
+      "pads": 3,
+      "connected_groups": 1
+    },
+    "LOCAL_KEY1": {
+      "pads": 3,
+      "connected_groups": 1
+    },
+    "LOCAL_KEY2": {
+      "pads": 3,
+      "connected_groups": 1
+    },
+    "LOCAL_KEY3": {
+      "pads": 3,
+      "connected_groups": 1
+    },
+    "LOCAL_KEY4": {
+      "pads": 3,
+      "connected_groups": 1
+    }
+  },
+  "copper_hole_clearance": [
+    {
+      "hole": "MH1",
+      "copper_clearance_mm": 6.0895896680010875
+    },
+    {
+      "hole": "MH2",
+      "copper_clearance_mm": 3.968254390174071
+    },
+    {
+      "hole": "MH3",
+      "copper_clearance_mm": 7.051773360058355
+    },
+    {
+      "hole": "MH4",
+      "copper_clearance_mm": 3.968254390174071
+    }
+  ],
+  "connectivity_limit": "Tracks, through vias and pads; circles inscribed in rectangular pads. Native DRC supplements this check.",
+  "gerber": {
+    "zip_crc": "PASS",
+    "units": "mm",
+    "board_bbox_mm": [
+      -2.000001,
+      -2.999999,
+      91.999999,
+      25.000001
+    ],
+    "files": [
+      "Gerber_TopLayer.GTL",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_DocumentLayer.GDL",
+      "Drill_PTH_Through.DRL",
+      "Drill_NPTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "PCB下单必读.txt"
+    ],
+    "sha256": "f3fa681ffef6959280e5f81dbcba96504309991e41aaa076559b0446e9bb4bd1"
+  },
+  "saved_to_existing_copy": true,
+  "physical_assembly_tested": false
+}
