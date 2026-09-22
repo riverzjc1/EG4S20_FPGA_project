@@ -26,6 +26,10 @@
 & .\projects\rhythm_game_m2_virtual\scripts\run_s4_validation.ps1 -Cases system
 ```
 
+**`audit_s4_results.ps1` 退出码语义**：`0` = 归档证据完好**且**当前工作树与已验收版本一致；`2` = 归档证据完好、但当前源码已偏离 —— **旧证据仍然有效，当前源码尚未验收**（开发中途出现 2 属正常，须统一重跑回归并通过后才能重新验收）；`1` = 真实失败（证据被篡改、用例缺失，或必需 PASS 标记缺失）。
+
+核验退出码请用 `-File` 或会话内直接调用；**不要用 `powershell -Command "& '...'"`** —— 它不会忠实传递 `exit N`，会把 2 映射成 1。
+
 核查 `projects/rhythm_game_m2_virtual/tests/s4-evidence/` 下的23份历史测试日志、原始运行源码清单、当前源码快照和 `audit-manifest.json`；同一脚本还核查 `s4-fifo-bram-evidence/` 下的修复后 S2/S3/S4 和 TD 报告。最终整机必须出现 `PASS: S4 system SPI sectors=`，中途的单张BMP写入PASS不代表整机完成。三个负例应在指定像素/包校验断言失败，不能以任意编译错误冒充预期失败。
 
 ## 已完成的结果
