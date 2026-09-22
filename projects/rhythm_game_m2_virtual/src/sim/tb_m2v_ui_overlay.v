@@ -40,7 +40,7 @@ module tb_m2v_ui_overlay;
     m2v_ui_compositor u_compositor (
         .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),
         .ui_state(ui_state), .selected_song(selected_song), .ui_time_ms(ui_time_ms),
-        .perfect_count(perfect_count), .good_count(good_count), .miss_count(miss_count), .combo(combo),
+        .perfect_count(perfect_count), .good_count(good_count), .miss_count(miss_count), .combo(combo), .note_active(4'hf), .judge_type(2'd0), .judge_lane(2'd0), .judge_flash_ms(8'd0), .spectrum(32'd0),
         .pixel_rgb(pixel_rgb)
     );
 

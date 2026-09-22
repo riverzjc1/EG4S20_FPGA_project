@@ -1,0 +1,75 @@
+# do run_media_validation.do
+# E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 17:00:11 on Sep 22,2026
+# vlog "+incdir+E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD" E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD/bmp_read.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD/color_bar.v ../hdl/m2v_pcm_sequence.v 
+# -- Compiling module bmp_read
+# -- Compiling module color_bar
+# -- Compiling module m2v_pcm_sequence
+# 
+# Top level modules:
+# 	bmp_read
+# 	color_bar
+# 	m2v_pcm_sequence
+# End time: 17:00:11 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 17:00:11 on Sep 22,2026
+# vlog -sv tb_m2v_media_path.sv 
+# -- Compiling module tb_m2v_media_path
+# -- Compiling module tb_m2v_720_timing
+# 
+# Top level modules:
+# 	tb_m2v_media_path
+# 	tb_m2v_720_timing
+# End time: 17:00:12 on Sep 22,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 17:00:12 on Sep 22,2026
+# vlog E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD/spi_master.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD/sd_card_cmd.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD/sd_card_sec_read_write.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex4_tf/src/user_source/hdl_source/SD/sd_card_top.v 
+# -- Compiling module spi_master
+# -- Compiling module sd_card_cmd
+# -- Compiling module sd_card_sec_read_write
+# -- Compiling module sd_card_top
+# 
+# Top level modules:
+# 	sd_card_top
+# End time: 17:00:12 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 17:00:12 on Sep 22,2026
+# vlog -sv tb_m2v_sd_spi.sv 
+# -- Compiling module tb_m2v_sd_spi
+# 
+# Top level modules:
+# 	tb_m2v_sd_spi
+# End time: 17:00:12 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -l E:\FPGA_Sim\media_validation_20260922_170010\rhythm_game_m2_virtual\src\sim\sd_spi.log -do "run_media_validation.do" 
+# Start time: 17:00:12 on Sep 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# 
+# //  ModelSim SE-64 10.4 Dec  3 2014 
+# //
+# //  Copyright 1991-2014 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+# //  WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION OR ITS
+# //  LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+# //  THIS DOCUMENT CONTAINS TRADE SECRETS AND COMMERCIAL OR FINANCIAL
+# //  INFORMATION THAT ARE PRIVILEGED, CONFIDENTIAL, AND EXEMPT FROM
+# //  DISCLOSURE UNDER THE FREEDOM OF INFORMATION ACT, 5 U.S.C. SECTION 552.
+# //  FURTHERMORE, THIS INFORMATION IS PROHIBITED FROM DISCLOSURE UNDER
+# //  THE TRADE SECRETS ACT, 18 U.S.C. SECTION 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_m2v_sd_spi(fast)
+# Loading work.sd_card_top(fast)
+# PASS: SPI CMD17 sector=7 bytes=512
+# PASS: SPI CMD17 sector=8 bytes=512
+# PASS: official SD SPI initialization retry, delayed token, two sectors
+# ** Note: $finish    : tb_m2v_sd_spi.sv(101)
+#    Time: 877020 ns  Iteration: 1  Instance: /tb_m2v_sd_spi
+# End time: 17:00:14 on Sep 22,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0

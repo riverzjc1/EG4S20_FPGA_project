@@ -9,6 +9,10 @@ module rhythm_renderer #(
     input  wire [9:0]  pixel_y,
     input  wire [15:0] game_time_ms,
     input  wire [7:0]  combo,
+    input  wire [3:0]  note_active,
+    input  wire [1:0]  judge_type,
+    input  wire [1:0]  judge_lane,
+    input  wire [7:0]  judge_flash_ms,
     output reg  [7:0]  red,
     output reg  [7:0]  green,
     output reg  [7:0]  blue
@@ -16,6 +20,7 @@ module rhythm_renderer #(
     integer note_y0, note_y1, note_y2, note_y3;
     integer visible0, visible1, visible2, visible3;
     integer lane;
+    integer signed_time_ms;
 
     function integer lane_at;
         input [9:0] x;
@@ -29,10 +34,11 @@ module rhythm_renderer #(
     endfunction
 
     always @(*) begin
-        note_y0 = JUDGE_Y - ((1000 - game_time_ms) * JUDGE_Y) / APPROACH_MS;
-        note_y1 = JUDGE_Y - ((1500 - game_time_ms) * JUDGE_Y) / APPROACH_MS;
-        note_y2 = JUDGE_Y - ((2000 - game_time_ms) * JUDGE_Y) / APPROACH_MS;
-        note_y3 = JUDGE_Y - ((2500 - game_time_ms) * JUDGE_Y) / APPROACH_MS;
+        signed_time_ms = game_time_ms;
+        note_y0 = JUDGE_Y - ((1000 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
+        note_y1 = JUDGE_Y - ((1500 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
+        note_y2 = JUDGE_Y - ((2000 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
+        note_y3 = JUDGE_Y - ((2500 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
         visible0 = (game_time_ms <= 1100);
         visible1 = (game_time_ms >= 300)  && (game_time_ms <= 1600);
         visible2 = (game_time_ms >= 800)  && (game_time_ms <= 2100);
@@ -61,17 +67,30 @@ module rhythm_renderer #(
             red = 8'h7A; green = 8'hE5; blue = 8'hFF;
         end
 
-        if (visible0 && (lane == 0) && (pixel_y >= note_y0) && (pixel_y < note_y0 + 12)) begin
+        if (visible0 && note_active[0] && (lane == 0) && (pixel_y >= note_y0) && (pixel_y < note_y0 + 12)) begin
             red = 8'hFF; green = 8'h64; blue = 8'h8A;
         end
-        if (visible1 && (lane == 1) && (pixel_y >= note_y1) && (pixel_y < note_y1 + 12)) begin
+        if (visible1 && note_active[1] && (lane == 1) && (pixel_y >= note_y1) && (pixel_y < note_y1 + 12)) begin
             red = 8'hFF; green = 8'hB7; blue = 8'h4D;
         end
-        if (visible2 && (lane == 2) && (pixel_y >= note_y2) && (pixel_y < note_y2 + 12)) begin
+        if (visible2 && note_active[2] && (lane == 2) && (pixel_y >= note_y2) && (pixel_y < note_y2 + 12)) begin
             red = 8'h5C; green = 8'hE1; blue = 8'hE6;
         end
-        if (visible3 && (lane == 3) && (pixel_y >= note_y3) && (pixel_y < note_y3 + 12)) begin
+        if (visible3 && note_active[3] && (lane == 3) && (pixel_y >= note_y3) && (pixel_y < note_y3 + 12)) begin
             red = 8'hAA; green = 8'h8C; blue = 8'hFF;
+        end
+
+        // The event is held by the game core for a short, deterministic time
+        // so the pixel domain can paint it in its next frame snapshot.
+        if ((judge_flash_ms != 0) && (lane == judge_lane) &&
+            (pixel_y >= JUDGE_Y - 10) && (pixel_y < JUDGE_Y + 8)) begin
+            if (judge_type == 2'd1) begin
+                red = 8'h6E; green = 8'hF5; blue = 8'hFF;
+            end else if (judge_type == 2'd2) begin
+                red = 8'hFF; green = 8'hD0; blue = 8'h55;
+            end else if (judge_type == 2'd3) begin
+                red = 8'hFF; green = 8'h72; blue = 8'h8B;
+            end
         end
     end
 endmodule

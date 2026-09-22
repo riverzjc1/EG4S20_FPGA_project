@@ -5,11 +5,14 @@ module m2v_pcm_sequence #(
     parameter integer CLK_FREQ_HZ      = 50_000_000,
     parameter integer SAMPLE_RATE_HZ   = 48_000,
     parameter integer NOTE_HOLD_SAMPLES = 24_000,
+    parameter integer CONTINUOUS = 0,
     parameter signed [23:0] AMP        = 24'sd2_000_000
 ) (
     input  wire clk,
     input  wire rst_n,
     input  wire enable,
+    input  wire restart,
+    output wire sample_tick,
     output reg  sample_valid,
     output reg signed [23:0] sample_left,
     output reg signed [23:0] sample_right
@@ -19,6 +22,7 @@ module m2v_pcm_sequence #(
     reg [2:0]  note_index;
     reg [31:0] note_sample_count;
     wire [31:0] next_sample_acc = sample_acc + SAMPLE_RATE_HZ;
+    assign sample_tick = enable && !restart && (next_sample_acc >= CLK_FREQ_HZ);
 
     function [31:0] phase_inc;
         input [2:0] index;
@@ -41,31 +45,36 @@ module m2v_pcm_sequence #(
             phase_acc         <= 0;
             note_index        <= 0;
             note_sample_count <= 0;
-        end else if (enable) begin
+        end else if (enable || CONTINUOUS) begin
             sample_valid <= 1'b0;
             if (next_sample_acc >= CLK_FREQ_HZ) begin
                 sample_acc   <= next_sample_acc - CLK_FREQ_HZ;
                 sample_valid <= 1'b1;
-                phase_acc    <= phase_acc + phase_inc(note_index);
-                if (phase_acc[31]) begin
+                if(enable && !restart) phase_acc <= phase_acc + phase_inc(note_index);
+                if(!enable || restart) begin
+                    sample_left<=0;sample_right<=0;
+                end else if (phase_acc[31]) begin
                     sample_left  <= AMP;
                     sample_right <= AMP;
                 end else begin
                     sample_left  <= -AMP;
                     sample_right <= -AMP;
                 end
-                if (note_sample_count == NOTE_HOLD_SAMPLES - 1) begin
+                if(enable && !restart && note_sample_count == NOTE_HOLD_SAMPLES - 1) begin
                     note_sample_count <= 0;
                     if (note_index == 3'd3)
                         note_index <= 0;
                     else
                         note_index <= note_index + 1'b1;
-                end else begin
+                end else if(enable && !restart) begin
                     note_sample_count <= note_sample_count + 1'b1;
                 end
             end else begin
                 sample_acc <= next_sample_acc;
             end
+            if(restart) begin phase_acc<=0;note_index<=0;note_sample_count<=0;end
+        end else begin
+            sample_valid <= 1'b0;
         end
     end
 endmodule

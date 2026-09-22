@@ -49,9 +49,12 @@ module tb_m2v_virtual_top;
     endtask
     task request_frame_snapshot;
         begin
-            @(negedge pix_clk); pix_frame_start=1;
-            @(negedge pix_clk); pix_frame_start=0;
-            repeat (10) @(posedge pix_clk);
+            repeat (3) begin
+                repeat (12) @(negedge pix_clk);
+                pix_frame_start=1;
+                @(negedge pix_clk); pix_frame_start=0;
+            end
+            @(negedge pix_clk);
         end
     endtask
 

@@ -1,0 +1,85 @@
+param(
+    [string]$RunRoot=('E:\FPGA_Sim\s4_' + (Get-Date -Format 'yyyyMMdd_HHmmss')),
+    [string]$ModelSim='E:\modeltech64_10.4\win64\vsim.exe',
+    [string]$OfficialHdl='E:\FPGA_Sim\hx4s20_official_2026\lab_ex5_i2s\src\user_source\hdl_source',
+    [string]$EgLibrary='E:\Anlogic\TD_6.2.1_Engineer_6.2.168.116\sim_release\eg4',
+    [string]$SdramModel='E:\FPGA_Sim\vendor_reference\APUG011_v1_2\source_code\model\IS42s32200.v',
+    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')]
+    [string[]]$Cases=@('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')
+)
+$ErrorActionPreference='Stop'
+$RunRoot=[IO.Path]::GetFullPath($RunRoot)
+foreach($path in @($RunRoot,$ModelSim,$OfficialHdl,$EgLibrary,$SdramModel)){
+    if($path -match '[^\x00-\x7F]' -or $path.Contains(' ')){throw 'Use ASCII paths without spaces.'}
+}
+if(Test-Path -LiteralPath $RunRoot){throw 'Choose a new run directory.'}
+foreach($path in @($ModelSim,$OfficialHdl,$EgLibrary,$SdramModel)){if(!(Test-Path -LiteralPath $path)){throw "Missing dependency: $path"}}
+$project=Split-Path $PSScriptRoot -Parent
+$projects=Split-Path $project -Parent
+New-Item -ItemType Directory -Path $RunRoot | Out-Null
+$oldEnv=@{}
+foreach($name in @('S4_OFFICIAL_HDL','S4_EG_LIBRARY','S4_SDRAM_MODEL','S4_TEST_TOP','S4_EXTRA_ARGS')){$oldEnv[$name]=[Environment]::GetEnvironmentVariable($name)}
+$env:S4_OFFICIAL_HDL=$OfficialHdl.Replace('\','/')
+$env:S4_EG_LIBRARY=$EgLibrary.Replace('\','/')
+$env:S4_SDRAM_MODEL=$SdramModel.Replace('\','/')
+$results=[ordered]@{Scope='S4 RTL simulation only';RunRoot=$RunRoot;Cases=@{};HardwareTiming='OPEN';Synthesis='NOT_RUN'}
+try{
+foreach($case in $Cases){
+    $root=Join-Path $RunRoot $case
+    $sim=Join-Path $root 'td_project'
+    $inc=Join-Path $root 'user_source\hdl_source\include'
+    New-Item -ItemType Directory -Path $sim,$inc | Out-Null
+    Copy-Item -LiteralPath (Join-Path $project 'assets') -Destination $root -Recurse
+    $sources=@()
+    foreach($name in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')){
+        $source=Join-Path $OfficialHdl ('include\'+$name);Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
+    }
+    $source=Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'
+    Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
+    foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){
+        $source=Join-Path $projects "rhythm_game_mvp\src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
+    }
+    $source=Join-Path $projects 'audio_visualizer_prototype\src\hdl\pcm_spectrum_4band.v'
+    Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_system_top')){
+        $source=Join-Path $project "src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
+    }
+    $top=if($case -in @('sof_negative','pixel_negative','packet_negative')){'hdmi'}else{$case}
+    foreach($name in @('m2v_hdmi_sink.sv','m2v_hdmi_serial_check.sv','m2v_sd_card_model.sv',"tb_m2v_s4_$top.sv",'run_m2v_s4.do')){
+        $source=Join-Path $project ('src\sim\'+$name);Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
+    }
+    foreach($name in @('eg_phy_glbl','eg_logic_io','eg_logic_bram','eg_phy_bram','eg_logic_ramfifo')){$sources+=Join-Path $EgLibrary ($name+'.v')}
+    foreach($name in @('hdmi1.4b_transmitter_core\hdmi_1_4b_transmitter_core_wrapper.enc.v','hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.v','SD\color_bar.v','SD\video_define.v','SD\bmp_read.v','SD\spi_master.v','SD\sd_card_cmd.v','SD\sd_card_sec_read_write.v','SD\sd_card_top.v','IP\afifo_16_32_256.v','IP\afifo_32_16_256.v')){$sources+=Join-Path $OfficialHdl $name}
+    $sources+=$SdramModel
+    $sources+=Get-ChildItem -LiteralPath (Join-Path $project 'assets') -File | Select-Object -ExpandProperty FullName
+    $sources | ForEach-Object{Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $root 'sources-sha256.csv') -NoTypeInformation
+    $env:S4_TEST_TOP="tb_m2v_s4_$top"
+    $env:S4_EXTRA_ARGS=switch($case){'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} default{''}}
+    Push-Location $sim
+    try{
+        Write-Output "RUN S4 $case : $sim"
+        & $ModelSim -c -l simulation.log -do run_m2v_s4.do | Out-Null
+        $exitCode=$LASTEXITCODE
+        $log=Get-Content -LiteralPath 'simulation.log' -Raw
+        Select-String -LiteralPath 'simulation.log' -Pattern 'PASS:|INFO:|\*\* Fatal|\*\* Error' | ForEach-Object{$_.Line}
+        $negative=$case -in @('sof_negative','pixel_negative','packet_negative')
+        if($negative){
+            $reason=if($case -eq 'packet_negative'){'S4_PAYLOAD_ECC:'}else{'S4_VIDEO_DATA:'}
+            if($log -notmatch ('\*\* Fatal: '+$reason) -or $log -match '\*\* Error:'){throw "Wrong negative-test failure: $sim"}
+            $results.Cases[$case]='EXPECTED_FAILURE_DETECTED'
+        }else{
+            $unexpected=@($log -split "`r?`n" | Where-Object{$_ -match '\*\* Warning:' -and $_ -notmatch 'eg_logic_ramfifo\.v\(159\)|afifo_(16_32|32_16)_256\.v\(231\)|\((vlog|vopt)-2121\)|Warning: nofile\(130\): in protected region'})
+            $finishMarker=switch($case){
+                'hdmi'{'PASS: S4 HDMI sink pixels='}
+                'lifecycle'{'PASS: S4 lifecycle INTRO/TITLE/SELECT/PLAY/PAUSE/RESULT/restart'}
+                'pcm_cdc'{'PASS: S4 stereo CDC 251 samples'}
+                'system'{'PASS: S4 system SPI sectors='}
+            }
+            if($exitCode -ne 0 -or !$log.Contains($finishMarker) -or $log -match '\*\* (Fatal|Error)|ERROR:|violation' -or $unexpected.Count){throw "S4 failed: $sim"}
+            $results.Cases[$case]='PASS'
+        }
+    }finally{Pop-Location}
+    $results | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $RunRoot 'summary.json') -Encoding utf8
+}
+}finally{foreach($name in $oldEnv.Keys){[Environment]::SetEnvironmentVariable($name,$oldEnv[$name])}}
+Write-Output "S4 requested cases complete: $RunRoot\summary.json"

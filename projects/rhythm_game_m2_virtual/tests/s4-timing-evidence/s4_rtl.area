@@ -1,0 +1,96 @@
+standard
+***Report Model: m2v_sta_top Device: EG4S20BG256***
+
+IO Statistics
+#IO                        83
+  #input                   46
+  #output                  36
+  #inout                    1
+
+Gate Statistics
+#Basic gates            21042
+  #and                   1371
+  #nand                     0
+  #or                     431
+  #nor                      0
+  #xor                    110
+  #xnor                     0
+  #buf                      0
+  #not                   1312
+  #bufif1                  33
+  #MX21                  1928
+  #FADD                     0
+  #DFF                  15857
+  #LATCH                    0
+#MACRO_ADD               1165
+#MACRO_EQ                  96
+#MACRO_MULT                11
+#MACRO_MUX               2623
+#MACRO_OTHERS               9
+
+Report Hierarchy Area:
++-------------------------------------------------------------------------------------------------------------------------+
+|Instance                                      |Module                                            |gates  |seq    |macros |
++-------------------------------------------------------------------------------------------------------------------------+
+|top                                           |m2v_sta_top                                       |5185   |15857  |1281   |
+|  core                                        |m2v_system_top                                    |5055   |15857  |1279   |
+|    audio_cdc                                 |m2v_pcm_cdc                                       |8      |20     |0      |
+|    controller                                |sdr_as_ram                                        |98     |519    |6      |
+|      u1_init_ref                             |sdr_init_ref                                      |19     |81     |1      |
+|      u2_wrrd                                 |sdr_wrrd                                          |78     |438    |5      |
+|    decoder                                   |bmp_read                                          |175    |299    |13     |
+|    framebuffer                               |m2v_sdram_framebuffer                             |833    |12722  |39     |
+|      u_read_fifo                             |rfifo_32_32_512                                   |550    |12406  |6      |
+|        ram_inst                              |ram_infer_rfifo_32_32_512                         |512    |12312  |0      |
+|        rd_to_wr_cross_inst                   |fifo_cross_domain_addr_process_al_rfifo_32_32_512 |16     |36     |0      |
+|        wr_to_rd_cross_inst                   |fifo_cross_domain_addr_process_al_rfifo_32_32_512 |16     |36     |0      |
+|      u_write_fifo                            |wfifo_32_32_512                                   |38     |94     |7      |
+|        ram_inst                              |ram_infer_wfifo_32_32_512                         |0      |0      |1      |
+|        rd_to_wr_cross_inst                   |fifo_cross_domain_addr_process_al_wfifo_32_32_512 |16     |36     |0      |
+|        wr_to_rd_cross_inst                   |fifo_cross_domain_addr_process_al_wfifo_32_32_512 |16     |36     |0      |
+|    hdmi                                      |m2v_hdmi_output                                   |411    |1332   |159    |
+|      acr                                     |audio_arc_calculate                               |3      |47     |4      |
+|      axis                                    |m2v_video_axis                                    |32     |27     |0      |
+|      phy                                     |hdmi_phy_wrapper                                  |2      |47     |4      |
+|        u0_lane_lvds_8_1                      |lane_lvds_10_1                                    |2      |18     |1      |
+|        u1_lane_lvds_8_1                      |lane_lvds_10_1                                    |0      |12     |1      |
+|        u2_lane_lvds_8_1                      |lane_lvds_10_1                                    |0      |12     |1      |
+|        u3_lane_lvds_8_1                      |lane_lvds_10_1                                    |0      |5      |1      |
+|      tx                                      |hdmi_1_4b_transmitter_core_wrapper                |374    |1211   |151    |
+|        u0_reset_sync                         |hdmi_1_4b_tx_reset_sync                           |0      |2      |0      |
+|        u_hdmi_edid_wrapper                   |hdmi_edid_wrapper                                 |1      |0      |0      |
+|          u_iic_master_wrapper                |iic_master_wrapper                                |1      |0      |0      |
+|        u_hdmi_tx_controller_wrapper          |hdmi_tx_controller_wrapper                        |372    |1209   |151    |
+|          u0_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |95     |161    |41     |
+|          u1_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |49     |109    |38     |
+|          u2_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |52     |109    |38     |
+|          u_hdmi_data_distribution            |hdmi_data_distribution                            |0      |43     |0      |
+|          u_hdmi_island_data_assemble         |hdmi_island_data_assemble                         |4      |418    |2      |
+|          u_hdmi_island_data_gen              |hdmi_island_data_gen                              |144    |289    |7      |
+|            U_audio_sample_packet_2_channel   |audio_sample_packet_2_channel                     |10     |87     |5      |
+|              u_w96_d1024_fifo                |w96_d1024_fifo                                    |0      |0      |1      |
+|              u_BCH_32_24_encode              |BCH_32_24_encode                                  |0      |1      |0      |
+|              u_BCH_64_56_encode              |BCH_64_56_encode                                  |0      |5      |0      |
+|            u_audio_clock_regeneration_packet |audio_clock_regeneration_packet                   |10     |63     |0      |
+|              u_BCH_64_56_encode              |BCH_64_56_encode                                  |0      |8      |0      |
+|          u_hdmi_video_data_assemble          |hdmi_video_data_assemble                          |0      |40     |0      |
+|          u_hdmi_video_source                 |hdmi_video_source                                 |20     |38     |24     |
+|          u_video_axi_stream_receiver         |video_axi_stream_receiver                         |8      |2      |1      |
+|            u_w24_d1024_fifo                  |w24_d1024_fifo                                    |0      |0      |1      |
+|    scene                                     |m2v_game_scene                                    |3092   |713    |1037   |
+|      u_compositor                            |m2v_ui_compositor                                 |2650   |0      |959    |
+|        u_game_renderer                       |rhythm_renderer                                   |936    |0      |188    |
+|        u_ui_renderer                         |rhythm_m2_ui_renderer                             |1556   |0      |757    |
+|      u_game                                  |rhythm_game_core                                  |83     |64     |32     |
+|      u_lifecycle                             |rhythm_m2_ui_controller                           |24     |53     |4      |
+|      u_pcm                                   |m2v_pcm_sequence                                  |28     |89     |7      |
+|      u_snapshot                              |m2v_ui_snapshot                                   |11     |185    |0      |
+|      u_spectrum                              |pcm_spectrum_4band                                |289    |314    |30     |
+|    sd                                        |sd_card_top                                       |408    |181    |13     |
+|      sd_card_cmd_m0                          |sd_card_cmd                                       |276    |48     |8      |
+|      sd_card_sec_read_write_m0               |sd_card_sec_read_write                            |121    |89     |0      |
+|      spi_master_m0                           |spi_master                                        |11     |44     |5      |
+|    timing                                    |color_bar                                         |8      |28     |9      |
+|  sys_pll_m0                                  |sys_pll                                           |0      |0      |1      |
+|  video_pll_m0                                |video_pll                                         |0      |0      |1      |
++-------------------------------------------------------------------------------------------------------------------------+

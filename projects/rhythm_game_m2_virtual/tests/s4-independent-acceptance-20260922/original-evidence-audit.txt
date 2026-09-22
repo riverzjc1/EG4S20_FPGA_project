@@ -1,0 +1,25 @@
+VERIFIED hdmi
+VERIFIED lifecycle
+VERIFIED media-framebuffer
+VERIFIED media-m1_snapshot_integration
+VERIFIED media-media_path
+VERIFIED media-official_audio
+VERIFIED media-pcm_sequence
+VERIFIED media-sd_spi
+VERIFIED media-timing720
+VERIFIED media-ui_overlay
+VERIFIED media-ui_snapshot
+VERIFIED media-virtual_top
+VERIFIED packet_negative
+VERIFIED pcm_cdc
+VERIFIED pixel_negative
+VERIFIED s3-audio_clock
+VERIFIED s3-render
+VERIFIED s3-scene
+VERIFIED s3-sdram-osd
+VERIFIED s3-snapshot_stress
+VERIFIED s3-spectrum
+VERIFIED sof_negative
+VERIFIED system
+PASS: S4 evidence audit cases=23 files=34 sources=62
+This verifies recorded logs and hashes; use run_all_simulations.ps1 -Suite System to replay simulation.

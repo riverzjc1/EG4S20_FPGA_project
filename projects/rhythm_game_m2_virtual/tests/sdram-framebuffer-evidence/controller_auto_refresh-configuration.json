@@ -1,0 +1,12 @@
+{
+  "SdramPhaseNs": 6,
+  "CorrectedRefreshMacro": true,
+  "Overstall": false,
+  "RunRoot": "E:\\FPGA_Sim\\sdram_framebuffer_20260922_160825",
+  "ManualRefresh": false,
+  "ClockMHz": {
+    "Memory": 125,
+    "Write": 50,
+    "Pixel": 25
+  }
+}

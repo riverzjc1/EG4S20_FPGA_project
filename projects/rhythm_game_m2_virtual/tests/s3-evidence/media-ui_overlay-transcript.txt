@@ -1,0 +1,63 @@
+# do run_m2v_ui_overlay.do
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:29:01 on Sep 22,2026
+# vlog ../hdl/m2v_framebuffer.v 
+# -- Compiling module m2v_framebuffer
+# 
+# Top level modules:
+# 	m2v_framebuffer
+# End time: 16:29:01 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:29:01 on Sep 22,2026
+# vlog ../../../rhythm_game_mvp/src/hdl/rhythm_renderer.v ../../../rhythm_game_mvp/src/hdl/rhythm_m2_ui_renderer.v 
+# -- Compiling module rhythm_renderer
+# -- Compiling module rhythm_m2_ui_renderer
+# 
+# Top level modules:
+# 	rhythm_renderer
+# 	rhythm_m2_ui_renderer
+# End time: 16:29:01 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:29:01 on Sep 22,2026
+# vlog ../hdl/m2v_ui_compositor.v 
+# -- Compiling module m2v_ui_compositor
+# 
+# Top level modules:
+# 	m2v_ui_compositor
+# End time: 16:29:02 on Sep 22,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:29:02 on Sep 22,2026
+# vlog tb_m2v_ui_overlay.v 
+# -- Compiling module tb_m2v_ui_overlay
+# 
+# Top level modules:
+# 	tb_m2v_ui_overlay
+# End time: 16:29:02 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -l E:\FPGA_Sim\media_validation_20260922_162826\rhythm_game_m2_virtual\src\sim\ui_overlay.log -do "run_m2v_ui_overlay.do" 
+# Start time: 16:29:02 on Sep 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# 
+# //  ModelSim SE-64 10.4 Dec  3 2014 
+# //
+# //  Copyright 1991-2014 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+# //  WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION OR ITS
+# //  LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+# //  THIS DOCUMENT CONTAINS TRADE SECRETS AND COMMERCIAL OR FINANCIAL
+# //  INFORMATION THAT ARE PRIVILEGED, CONFIDENTIAL, AND EXEMPT FROM
+# //  DISCLOSURE UNDER THE FREEDOM OF INFORMATION ACT, 5 U.S.C. SECTION 552.
+# //  FURTHERMORE, THIS INFORMATION IS PROHIBITED FROM DISCLOSURE UNDER
+# //  THE TRADE SECRETS ACT, 18 U.S.C. SECTION 1905.
+# //
+# Loading work.tb_m2v_ui_overlay(fast)
+# PASS: M2-V2 virtual SDRAM BMP background with M2 title/select/play/pause/result OSD
+# ** Note: $finish    : tb_m2v_ui_overlay.v(130)
+#    Time: 1536006 ns  Iteration: 0  Instance: /tb_m2v_ui_overlay
+# End time: 16:29:07 on Sep 22,2026, Elapsed time: 0:00:05
+# Errors: 0, Warnings: 0

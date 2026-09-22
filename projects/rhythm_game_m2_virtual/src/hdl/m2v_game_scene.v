@@ -1,0 +1,98 @@
+// Play/pause slice; background and coordinates must be aligned in pix_clk.
+module m2v_game_scene #(
+    parameter integer GAME_CLK_HZ=50_000_000,
+    parameter integer LIFECYCLE=0,
+    parameter integer INTRO_MS=500
+) (
+    input wire rst_n, game_clk, pix_clk, enable,
+    input wire [3:0] key_rise,
+    input wire cmd_start,cmd_next,cmd_pause,
+    input wire pix_frame_start,
+    input wire [9:0] pixel_x, pixel_y,
+    input wire [23:0] background_rgb,
+    output wire [23:0] pixel_rgb,
+    output wire pcm_valid,
+    output wire signed [23:0] pcm_left, pcm_right,
+    output wire [15:0] game_time_ms,
+    output wire [2:0] game_ui_state,
+    output wire selected_song
+);
+    reg [1:0] game_release;
+    reg [1:0] session_release;
+    always @(posedge game_clk or negedge rst_n)
+        if (!rst_n) game_release <= 0;
+        else game_release <= {game_release[0],1'b1};
+    wire global_reset_n=game_release[1];
+    wire [2:0] lifecycle_state;
+    wire [15:0] menu_time;
+    wire lifecycle_song;
+    rhythm_m2_ui_controller #(.CLK_HZ(GAME_CLK_HZ),.INTRO_MS(INTRO_MS)) u_lifecycle (
+        .clk(game_clk),.rst_n(global_reset_n),.cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),
+        .game_finished(game_time_ms>=2600),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
+    );
+    assign game_ui_state=LIFECYCLE ? lifecycle_state : (enable ? 3'd3:3'd4);
+    assign selected_song=LIFECYCLE ? lifecycle_song:1'b0;
+    wire session_live=!LIFECYCLE || (lifecycle_state>=3);
+    wire session_reset_n=global_reset_n && session_live;
+    always @(posedge game_clk or negedge session_reset_n)
+        if(!session_reset_n)session_release<=0;
+        else session_release<={session_release[0],1'b1};
+    wire game_reset_n=LIFECYCLE ? session_release[1] : global_reset_n;
+    wire play_enable=LIFECYCLE ? (lifecycle_state==3 && game_reset_n) : enable;
+    wire sample_tick;
+    reg [5:0] sample_in_ms;
+    wire tick_ms=sample_tick && sample_in_ms==47;
+    always @(posedge game_clk or negedge game_reset_n)
+        if (!game_reset_n) sample_in_ms <= 0;
+        else if (sample_tick) sample_in_ms <= tick_ms ? 0 : sample_in_ms+1'b1;
+    m2v_pcm_sequence #(.CLK_FREQ_HZ(GAME_CLK_HZ),.CONTINUOUS(LIFECYCLE)) u_pcm (
+        .clk(game_clk), .rst_n(global_reset_n), .enable(play_enable), .restart(!game_reset_n),
+        .sample_tick(sample_tick), .sample_valid(pcm_valid),
+        .sample_left(pcm_left), .sample_right(pcm_right)
+    );
+    wire [7:0] perfect_count, good_count, miss_count, combo, max_combo, judge_flash_ms;
+    wire [3:0] note_active;
+    wire [1:0] judge_type, judge_lane;
+    rhythm_game_core #(.CLK_HZ(GAME_CLK_HZ), .EXTERNAL_TICK(1)) u_game (
+        .clk(game_clk), .rst_n(game_reset_n), .enable(play_enable), .tick_ms(tick_ms),
+        .key_rise(key_rise), .game_time_ms(game_time_ms),
+        .perfect_count(perfect_count), .good_count(good_count), .miss_count(miss_count),
+        .combo(combo), .max_combo(max_combo), .note_active(note_active),
+        .judge_type(judge_type), .judge_lane(judge_lane), .judge_flash_ms(judge_flash_ms)
+    );
+    wire [31:0] spectrum;
+    wire spectrum_valid;
+    pcm_spectrum_4band u_spectrum (
+        .clk(game_clk), .rst_n(game_reset_n), .pcm_sample(pcm_left[23:8]),
+        .sample_valid(pcm_valid && (!LIFECYCLE || play_enable)), .level_0(spectrum[7:0]), .level_1(spectrum[15:8]),
+        .level_2(spectrum[23:16]), .level_3(spectrum[31:24]), .frame_valid(spectrum_valid)
+    );
+    wire [2:0] pix_ui_state;
+    wire pix_selected_song, pix_update;
+    wire [15:0] pix_time_ms;
+    wire [7:0] pix_perfect, pix_good, pix_miss, pix_combo, pix_flash;
+    wire [3:0] pix_note_active;
+    wire [1:0] pix_judge_type, pix_judge_lane;
+    wire [31:0] pix_spectrum;
+    m2v_ui_snapshot u_snapshot (
+        .src_clk(game_clk), .src_rst_n(rst_n), .src_ui_state(game_ui_state),
+        .src_selected_song(selected_song), .src_time_ms(LIFECYCLE && game_ui_state<3 ? menu_time:game_time_ms),
+        .src_perfect_count(perfect_count), .src_good_count(good_count),
+        .src_miss_count(miss_count), .src_combo(combo), .src_note_active(note_active),
+        .src_judge_type(judge_type), .src_judge_lane(judge_lane),
+        .src_judge_flash_ms(judge_flash_ms), .src_spectrum(spectrum),
+        .pix_clk(pix_clk), .pix_rst_n(rst_n), .pix_snapshot_request(pix_frame_start),
+        .pix_snapshot_update(pix_update), .pix_ui_state(pix_ui_state),
+        .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms),
+        .pix_perfect_count(pix_perfect), .pix_good_count(pix_good), .pix_miss_count(pix_miss),
+        .pix_combo(pix_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
+        .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
+    );
+    m2v_ui_compositor u_compositor (
+        .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),
+        .ui_state(pix_ui_state), .selected_song(pix_selected_song), .ui_time_ms(pix_time_ms),
+        .perfect_count(pix_perfect), .good_count(pix_good), .miss_count(pix_miss), .combo(pix_combo),
+        .note_active(pix_note_active), .judge_type(pix_judge_type), .judge_lane(pix_judge_lane),
+        .judge_flash_ms(pix_flash), .spectrum(pix_spectrum), .pixel_rgb(pixel_rgb)
+    );
+endmodule

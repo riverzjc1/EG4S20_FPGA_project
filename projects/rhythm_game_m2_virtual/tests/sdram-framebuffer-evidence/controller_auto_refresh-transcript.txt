@@ -1,0 +1,154 @@
+# do run_m2v_sdram_framebuffer.do
+# ../user_source/hdl_source/include
+# E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:08:28 on Sep 22,2026
+# vlog -permissive "+incdir+../user_source/hdl_source/include" ../user_source/hdl_source/include/sdr_init_ref.enc.v ../user_source/hdl_source/include/sdr_wrrd.enc.v ../user_source/hdl_source/include/sdr_as_ram.enc.v 
+# -- Compiling module sdr_init_ref
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vlog-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# -- Compiling module sdr_as_ram
+# 
+# Top level modules:
+# 	sdr_as_ram
+# End time: 16:08:30 on Sep 22,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 1
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:08:30 on Sep 22,2026
+# vlog E:/FPGA_Sim/vendor_reference/APUG011_v1_2/source_code/model/IS42s32200.v 
+# -- Compiling module IS42s32200
+# 
+# Top level modules:
+# 	IS42s32200
+# End time: 16:08:30 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:08:30 on Sep 22,2026
+# vlog "+incdir+E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD" E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/bmp_read.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/color_bar.v 
+# -- Compiling module bmp_read
+# -- Compiling module color_bar
+# 
+# Top level modules:
+# 	bmp_read
+# 	color_bar
+# End time: 16:08:30 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:08:31 on Sep 22,2026
+# vlog E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v 
+# -- Compiling module wfifo_32_32_512
+# -- Compiling module fifo_cross_domain_addr_process_al_wfifo_32_32_512
+# -- Compiling module ram_infer_wfifo_32_32_512
+# -- Compiling module rfifo_32_32_512
+# -- Compiling module fifo_cross_domain_addr_process_al_rfifo_32_32_512
+# -- Compiling module ram_infer_rfifo_32_32_512
+# 
+# Top level modules:
+# 	wfifo_32_32_512
+# 	rfifo_32_32_512
+# End time: 16:08:31 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:08:31 on Sep 22,2026
+# vlog m2v_sdram_framebuffer.v 
+# -- Compiling module m2v_sdram_framebuffer
+# 
+# Top level modules:
+# 	m2v_sdram_framebuffer
+# End time: 16:08:31 on Sep 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 16:08:31 on Sep 22,2026
+# vlog -sv tb_m2v_sdram_framebuffer.sv 
+# -- Compiling module tb_m2v_sdram_framebuffer
+# 
+# Top level modules:
+# 	tb_m2v_sdram_framebuffer
+# End time: 16:08:32 on Sep 22,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# 1
+# 0
+# vsim -c -l framebuffer.log -do "run_m2v_sdram_framebuffer.do" 
+# Start time: 16:08:32 on Sep 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v(231): (vopt-2685) [TFMPC] - Too few port connections for 'ram_inst'.  Expected 16, found 14.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'dib'.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'doa'.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v(231): (vopt-2685) [TFMPC] - Too few port connections for 'ram_inst'.  Expected 16, found 14.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'dib'.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'doa'.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(83): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# //  ModelSim SE-64 10.4 Dec  3 2014 
+# //
+# //  Copyright 1991-2014 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+# //  WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION OR ITS
+# //  LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+# //  THIS DOCUMENT CONTAINS TRADE SECRETS AND COMMERCIAL OR FINANCIAL
+# //  INFORMATION THAT ARE PRIVILEGED, CONFIDENTIAL, AND EXEMPT FROM
+# //  DISCLOSURE UNDER THE FREEDOM OF INFORMATION ACT, 5 U.S.C. SECTION 552.
+# //  FURTHERMORE, THIS INFORMATION IS PROHIBITED FROM DISCLOSURE UNDER
+# //  THE TRADE SECRETS ACT, 18 U.S.C. SECTION 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_m2v_sdram_framebuffer(fast)
+# Loading work.bmp_read(fast)
+# Loading work.color_bar(fast)
+# Loading work.m2v_sdram_framebuffer(fast)
+# Loading work.sdr_as_ram(fast)
+# Loading work.IS42s32200(fast)
+# INFO: REFRESH_GAP=8.0 ns previous=13864114.0 ns now=13864122.0 ns
+# TRACE: 13863874.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863882.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863890.0 ns CMD=100 WR_RD_REF_BUSY=1001
+# TRACE: 13863898.0 ns CMD=011 WR_RD_REF_BUSY=1001
+# TRACE: 13863906.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863914.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863922.0 ns CMD=100 WR_RD_REF_BUSY=1001
+# TRACE: 13863930.0 ns CMD=011 WR_RD_REF_BUSY=1001
+# TRACE: 13863938.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863946.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863954.0 ns CMD=100 WR_RD_REF_BUSY=1001
+# TRACE: 13863962.0 ns CMD=011 WR_RD_REF_BUSY=1001
+# TRACE: 13863970.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863978.0 ns CMD=111 WR_RD_REF_BUSY=1001
+# TRACE: 13863986.0 ns CMD=100 WR_RD_REF_BUSY=1001
+# TRACE: 13863994.0 ns CMD=011 WR_RD_REF_BUSY=0001
+# TRACE: 13864002.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864010.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864018.0 ns CMD=100 WR_RD_REF_BUSY=0001
+# TRACE: 13864026.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864034.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864042.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864050.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864058.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864066.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864074.0 ns CMD=111 WR_RD_REF_BUSY=0001
+# TRACE: 13864082.0 ns CMD=111 WR_RD_REF_BUSY=0011
+# TRACE: 13864090.0 ns CMD=111 WR_RD_REF_BUSY=0011
+# TRACE: 13864098.0 ns CMD=111 WR_RD_REF_BUSY=0011
+# TRACE: 13864106.0 ns CMD=111 WR_RD_REF_BUSY=0011
+# TRACE: 13864114.0 ns CMD=001 WR_RD_REF_BUSY=0011
+# TRACE: 13864122.0 ns CMD=001 WR_RD_REF_BUSY=0011
+# ** Fatal: REFRESH_GAP: consecutive refreshes violate model tRC=70 ns
+#    Time: 13864122 ns  Scope: tb_m2v_sdram_framebuffer File: tb_m2v_sdram_framebuffer.sv Line: 214
+# ** Note: $finish    : tb_m2v_sdram_framebuffer.sv(214)
+#    Time: 13864122 ns  Iteration: 1  Instance: /tb_m2v_sdram_framebuffer
+# End time: 16:08:49 on Sep 22,2026, Elapsed time: 0:00:17
+# Errors: 1, Warnings: 10

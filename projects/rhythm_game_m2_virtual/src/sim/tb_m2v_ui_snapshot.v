@@ -26,19 +26,21 @@ module tb_m2v_ui_snapshot;
         .src_clk(src_clk), .src_rst_n(src_rst_n), .src_ui_state(src_ui_state),
         .src_selected_song(src_selected_song), .src_time_ms(src_time_ms),
         .src_perfect_count(src_perfect_count), .src_good_count(src_good_count),
-        .src_miss_count(src_miss_count), .src_combo(src_combo),
+        .src_miss_count(src_miss_count), .src_combo(src_combo), .src_note_active(4'b1010), .src_judge_type(2'd2), .src_judge_lane(2'd1), .src_judge_flash_ms(8'd180), .src_spectrum(32'h12345678),
         .pix_clk(pix_clk), .pix_rst_n(pix_rst_n), .pix_snapshot_request(pix_snapshot_request),
         .pix_snapshot_update(pix_snapshot_update), .pix_ui_state(pix_ui_state),
         .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms),
         .pix_perfect_count(pix_perfect_count), .pix_good_count(pix_good_count),
-        .pix_miss_count(pix_miss_count), .pix_combo(pix_combo)
+        .pix_miss_count(pix_miss_count), .pix_combo(pix_combo), .pix_note_active(), .pix_judge_type(), .pix_judge_lane(), .pix_judge_flash_ms(), .pix_spectrum()
     );
 
     task request_snapshot;
         begin
-            @(negedge pix_clk); pix_snapshot_request = 1'b1;
-            @(negedge pix_clk); pix_snapshot_request = 1'b0;
-            wait (pix_snapshot_update == 1'b1);
+            repeat (3) begin
+                repeat (12) @(negedge pix_clk);
+                pix_snapshot_request=1;
+                @(negedge pix_clk); pix_snapshot_request=0;
+            end
             @(negedge pix_clk);
         end
     endtask

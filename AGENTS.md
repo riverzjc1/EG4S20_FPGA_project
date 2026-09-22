@@ -4,7 +4,11 @@
 > 目标：**MVP-first、防过度工程化、贴合评分表**的 FPGA 研发工作流。任何 Agent 在本仓库干活都必须先读本文件。
 > 本仓库**主方案**为「四键下落式音游平台（可编辑谱面）」；原「通用可编辑仪器平台」已降级为**备用方向**（相关赛程档案在 `选题擂台赛_2026-09-06/`）。
 
+> **2026-09-22 状态索引**：先看 `docs/交接提示词_给下一个AI.md`、`docs/项目总览_当前口径.md`。S1–S4功能仿真已完成：S4真实SPI→BMP→官方SDRAM控制器/参考模型→游戏OSD→官方HDMI核/串行输出，45个背景帧、20275177个HDMI像素和53219个音频样本核对通过。证据见 `projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-system.md`；快速核收 `projects/rhythm_game_m2_virtual/scripts/audit_s4_results.ps1`；重跑统一入口 `projects/official_example_validation/scripts/run_all_simulations.ps1 -Suite System`。生产WNS=-6.699 ns仍开放；未综合新顶层、下载或板测，UART/MIDI等完整作品功能另行验收。下文纪律有效；旧“TF后置/不做帧缓存”口径已过期，不自动提交Git。
+
 ## 1. 项目事实（只准按此，禁止臆造）
+
+> **同日后续验收更新**：新对话已独立重跑 S4 七项通过；用户确认板卡尚未到手。S4 TD 诊断封装已综合但布局失败（18349 LUT、5758/4900 MSlice），综合 WNS=-29.340 ns，未形成 routed STA 或板级产物。读 FIFO BRAM 映射和音符坐标算术长路径须修复；原 S4 RTL/仿真证据未改动。详见 `projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md`。上文“未综合新顶层”指此前状态，当前仍未完成可下载板级实现。
 
 - 赛事：全国大学生嵌入式芯片与系统设计竞赛 2026 · FPGA 创新设计赛道 · 安路科技；**选题编号未锁定：选题一「HDMI 多媒体系统」为主，选题五「自主命题」为备选**
 - 作品（主方案）：**四键下落式音游平台（可编辑谱面）** —— FPGA 逐行实时合成渲染四轨下落音游 + PC 端 MIDI 导入/可视化编谱上位机 + UART/TF 谱面载入

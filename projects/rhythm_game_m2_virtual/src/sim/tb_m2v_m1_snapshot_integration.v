@@ -9,6 +9,10 @@ module tb_m2v_m1_snapshot_integration;
     reg [3:0] key_rise = 0;
     reg pix_snapshot_request = 0;
     wire [15:0] game_time_ms;
+    wire [3:0] note_active, pix_note_active;
+    wire [1:0] judge_type, judge_lane, pix_judge_type, pix_judge_lane;
+    wire [7:0] judge_flash_ms, pix_judge_flash_ms;
+    wire [31:0] pix_spectrum;
     wire [7:0] perfect_count, good_count, miss_count, combo, max_combo;
     wire [2:0] src_ui_state = (game_time_ms >= 16'd2600) ? UI_RESULT : UI_PLAY;
     wire pix_snapshot_update;
@@ -21,19 +25,19 @@ module tb_m2v_m1_snapshot_integration;
     always #20 pix_clk = ~pix_clk;
 
     rhythm_game_core #(.CLK_HZ(1000)) u_game (
-        .clk(game_clk), .rst_n(rst_n), .enable(1'b1), .key_rise(key_rise), .game_time_ms(game_time_ms),
+        .clk(game_clk), .rst_n(rst_n), .enable(1'b1), .tick_ms(1'b0), .key_rise(key_rise), .game_time_ms(game_time_ms),
         .perfect_count(perfect_count), .good_count(good_count), .miss_count(miss_count),
-        .combo(combo), .max_combo(max_combo)
+        .combo(combo), .max_combo(max_combo), .note_active(note_active), .judge_type(judge_type), .judge_lane(judge_lane), .judge_flash_ms(judge_flash_ms)
     );
 
     m2v_ui_snapshot u_snapshot (
         .src_clk(game_clk), .src_rst_n(rst_n), .src_ui_state(src_ui_state), .src_selected_song(1'b0),
         .src_time_ms(game_time_ms), .src_perfect_count(perfect_count), .src_good_count(good_count),
-        .src_miss_count(miss_count), .src_combo(combo), .pix_clk(pix_clk), .pix_rst_n(rst_n),
+        .src_miss_count(miss_count), .src_combo(combo), .src_note_active(note_active), .src_judge_type(judge_type), .src_judge_lane(judge_lane), .src_judge_flash_ms(judge_flash_ms), .src_spectrum(32'd0), .pix_clk(pix_clk), .pix_rst_n(rst_n),
         .pix_snapshot_request(pix_snapshot_request), .pix_snapshot_update(pix_snapshot_update),
         .pix_ui_state(pix_ui_state), .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms),
         .pix_perfect_count(pix_perfect_count), .pix_good_count(pix_good_count),
-        .pix_miss_count(pix_miss_count), .pix_combo(pix_combo)
+        .pix_miss_count(pix_miss_count), .pix_combo(pix_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type), .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_judge_flash_ms), .pix_spectrum(pix_spectrum)
     );
 
     task pulse_key;
@@ -46,9 +50,11 @@ module tb_m2v_m1_snapshot_integration;
 
     task request_snapshot;
         begin
-            @(negedge pix_clk); pix_snapshot_request = 1'b1;
-            @(negedge pix_clk); pix_snapshot_request = 1'b0;
-            wait (pix_snapshot_update == 1'b1);
+            repeat (3) begin
+                repeat (12) @(negedge pix_clk);
+                pix_snapshot_request=1;
+                @(negedge pix_clk); pix_snapshot_request=0;
+            end
             @(negedge pix_clk);
         end
     endtask

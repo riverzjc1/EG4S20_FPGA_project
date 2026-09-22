@@ -7,3 +7,9 @@ projects/**/modelsim.ini
 projects/**/*.wlf
 projects/**/*.log
 projects/**/build/
+
+# 例外：测试报告正文引用的证据日志属于交付物，不是构建噪声。
+# 例：projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md 引用
+#     tests/s4-timing-evidence/td-console.log 为"完整 TD 日志"。
+!projects/**/tests/**/*.log
+!projects/**/tests/**/*.log.*

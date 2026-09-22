@@ -2,7 +2,9 @@ if {[file exists work]} {vdel -lib work -all}
 vlib work
 vlog ../../../rhythm_game_mvp/src/hdl/rhythm_game_core.v
 vlog ../../../rhythm_game_mvp/src/hdl/rhythm_m2_ui_controller.v
-vlog ../../../rhythm_game_mvp/src/hdl/rhythm_m2_ui_renderer.v
+vlog ../../../rhythm_game_mvp/src/hdl/rhythm_renderer.v ../../../rhythm_game_mvp/src/hdl/rhythm_m2_ui_renderer.v
 vlog ../hdl/m2v_frame_switcher.v ../hdl/m2v_framebuffer.v ../hdl/m2v_pcm_sequence.v ../hdl/m2v_ui_snapshot.v ../hdl/m2v_ui_compositor.v ../hdl/m2v_virtual_top.v
 vlog tb_m2v_virtual_top.v
-vsim -c work.tb_m2v_virtual_top -do "run -all; quit -f"
+vsim work.tb_m2v_virtual_top
+run -all
+quit -f
