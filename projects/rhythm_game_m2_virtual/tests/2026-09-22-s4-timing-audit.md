@@ -42,6 +42,14 @@ TD 报 `SYN-5042 Failed to infer ... core/framebuffer/u_read_fifo/... as BRAM`�
 
 该对照确认此配置在当前 TD/IP 组合下触发了 BRAM 推断问题。**不能直接把参数改回 0 当成修复**：S4 的像素数据/有效信号对齐依赖原 show-ahead 语义。正式修复应采用可映射 BRAM 的读取模式及匹配的预取/有效流水线，再回归 S2/S3/S4。
 
+### 修复验收更新（2026-09-23）
+
+已将功能 RTL 改为 IP 默认 `SHOW_AHEAD_EN=0` 的同步读模式，并移除背景像素路径中原 show-ahead 专用的额外数据寄存。`pixel_valid` 保持原 `DE` 节拍；最后一个有效字不再以更新后的 FIFO `empty` 作数据门控。S2 真实 SDRAM 帧缓存和 S3 真实 SDRAM+OSD 回归通过。
+
+新的 TD 运行目录 `E:\FPGA_Sim\s4_timing_fifo_bram_20260922_234924` 的综合报告为 9520 LUT、3595 个寄存器、18 个 BRAM9K；`u_read_fifo` 为 57 LUT、94 个寄存器、2 BRAM。已通过 placement 和 routing，原 MSlice 容量阻断消失。最终 routed STA 为 setup WNS −20.854 ns、TNS −782.043 ns、hold WNS +0.004 ns；最差路径仍是第二项所述的像素域 `visible_bundle` 至 HDMI AXIS 数据寄存器。详见 [读 FIFO 修复记录](2026-09-22-s4-read-fifo-bram-fix.md)。
+
+修复后的 `td-gate.area`、`td-routed.area`、`td-routed.timing`、`td-flow.status` 和运行源码清单已另存于 [s4-fifo-bram-evidence](s4-fifo-bram-evidence/evidence-sha256.csv)；下文 `s4-timing-evidence/` 继续记录修复前的失败基线，未被覆盖。
+
 ### 2. 像素域组合路径过长
 
 综合最差路径从 `core/scene/u_snapshot/visible_bundle_reg[80]` 到 `core/hdmi/axis/data_reg[2]`，预算 40 ns，数据延迟 69.224 ns、61 层逻辑（含 40 ADDER、1 MULT18）。报告路径经过 `rhythm_renderer.v:41` 的第四音符纵坐标计算，即乘法、带符号除法与绘制判定串联。

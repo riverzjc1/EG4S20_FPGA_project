@@ -8,6 +8,7 @@
    [S2真实帧缓存实测](../projects/rhythm_game_m2_virtual/tests/2026-09-22-sdram-framebuffer.md)：更进一步的完整BMP/SDRAM/扫描集成、受限停顿、帧边界切换与刷新修正。
    [S3游戏/音频/OSD实测](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s3-game-audio.md)：音符消除、帧边界一致快照、48 kHz时基、四段频谱与真实缓存叠加。
    [S4整机仿真实测与核收](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-system.md)：真实SPI载图、统一生命周期、完整HDMI音视频与串行收端；最新成果入口。
+   [S4读 FIFO BRAM 修复与新证据](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-read-fifo-bram-fix.md)：修复后 S2/S3/S4 回归、TD 资源与 routed 时序；`audit_s4_results.ps1` 同时核查旧日志和新归档。
 4. [2026-09-22 全项目审查与整理](项目资产审查与整理_2026-09-22.md)：GitHub、Notion、本地盘点、清理清单与恢复。
 5. [早一轮技术交接](交接报告_2026-09-22_无板卡验证与下一步.md)：保留当时详细实验结果，后续状态以总览和仿真路线为准。
 6. [备份索引](备份索引_2026-09-22.md)：整理前源码 ZIP。

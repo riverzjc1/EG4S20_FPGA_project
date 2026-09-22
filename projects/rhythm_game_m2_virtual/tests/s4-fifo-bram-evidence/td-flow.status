@@ -1,0 +1,24 @@
+Location         : E:\FPGA_Sim\s4_timing_fifo_bram_20260922_234924\td_project
+Running with     : Tang Dynasty v6.2.168116
+                   Copyright (c) 2012-2025 Anlogic Inc.
+Top Model        : m2v_sta_top
+Device           : EG4S20BG256
+Speed            : NA
+
+Timing Mode      : final
+Setup            : WNS -20854ps  TNS  -782043ps  NUM_FEPS    96
+Hold             : WNS     4ps  TNS        0ps  NUM_FEPS     0
+
+Flow Statistics  :
+---------------------------------------------------------------------------------------------------
+     command     |  #calls  |  wall time   |  cpu time(s)  |  used memory(mb)  |  peak memory(mb)  
+---------------------------------------------------------------------------------------------------
+      route      |    2     |  4m40s(64%)  |   299(64%)    |       1005        |       1006        
+      place      |    2     |  1m25s(19%)  |   101(21%)    |        999        |        999        
+  optimize_gate  |    1     |   39s(8%)    |    34(7%)     |        548        |        548        
+  optimize_rtl   |    1     |   32s(7%)    |    29(6%)     |        490        |        530        
+  import_device  |    1     |    0s(0%)    |     0(0%)     |        83         |        83         
+    read_sdc     |    1     |    0s(0%)    |     0(0%)     |        402        |        402        
+---------------------------------------------------------------------------------------------------
+      total      |    8     |    7m16s     |      463      |       1005        |       1006        
+---------------------------------------------------------------------------------------------------

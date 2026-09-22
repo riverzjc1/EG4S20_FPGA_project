@@ -8,7 +8,7 @@
 
 ## 1. 项目事实（只准按此，禁止臆造）
 
-> **同日后续验收更新**：新对话已独立重跑 S4 七项通过；用户确认板卡尚未到手。S4 TD 诊断封装已综合但布局失败（18349 LUT、5758/4900 MSlice），综合 WNS=-29.340 ns，未形成 routed STA 或板级产物。读 FIFO BRAM 映射和音符坐标算术长路径须修复；原 S4 RTL/仿真证据未改动。详见 `projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md`。上文“未综合新顶层”指此前状态，当前仍未完成可下载板级实现。
+> **同日后续验收更新**：新对话已独立重跑 S4 七项通过；用户确认板卡尚未到手。读 FIFO 已改为官样默认同步读 BRAM 模式，并通过 S2/S3 与 S4 整机真实 SPI 回归；TD routed 实现为 9520 LUT、3595 寄存器、18 BRAM9K，原 5758/4900 MSlice 容量失败已消失。最终 setup WNS=-20.854 ns，最差仍为音符坐标算术像素路径；未形成可下载/板级产物。详见 `projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-read-fifo-bram-fix.md` 和 `projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md`。上文“未综合新顶层”指此前状态，当前仍未完成可下载板级实现。
 
 - 赛事：全国大学生嵌入式芯片与系统设计竞赛 2026 · FPGA 创新设计赛道 · 安路科技；**选题编号未锁定：选题一「HDMI 多媒体系统」为主，选题五「自主命题」为备选**
 - 作品（主方案）：**四键下落式音游平台（可编辑谱面）** —— FPGA 逐行实时合成渲染四轨下落音游 + PC 端 MIDI 导入/可视化编谱上位机 + UART/TF 谱面载入

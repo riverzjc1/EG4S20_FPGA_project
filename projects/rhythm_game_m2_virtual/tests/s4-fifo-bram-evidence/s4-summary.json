@@ -1,0 +1,9 @@
+{
+  "Scope": "S4 RTL simulation only",
+  "RunRoot": "E:\\FPGA_Sim\\fifo_bram_s4_20260922_235845",
+  "Cases": {
+    "system": "PASS"
+  },
+  "HardwareTiming": "OPEN",
+  "Synthesis": "NOT_RUN"
+}

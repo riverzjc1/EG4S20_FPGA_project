@@ -93,9 +93,9 @@ module m2v_sdram_framebuffer #(parameter MANAGE_REFRESH=1) (
     wire [31:0] rf_data;
     reg [2:0] state, next_state;
     wire receiving=(state==READ || state==READ_DRAIN);
-    // Override the official read FIFO's default to show-ahead so the pixel
-    // register and its valid strobe have one explicit, matched pipeline stage.
-    rfifo_32_32_512 #(.SHOW_AHEAD_EN(1'b1)) u_read_fifo (
+    // Keep the vendor FIFO in its default synchronous-read mode. TD maps
+    // this form to BRAM; show-ahead mode expands the RAM into registers.
+    rfifo_32_32_512 #(.SHOW_AHEAD_EN(1'b0)) u_read_fifo (
         .rst(~rst_n), .clkw(mem_clk), .clkr(pix_clk),
         .we(rd_valid && receiving), .di(rd_data),
         .re(pix_de && display_valid), .dout(rf_data),
@@ -116,7 +116,8 @@ module m2v_sdram_framebuffer #(parameter MANAGE_REFRESH=1) (
             frame_toggle_pix<=0; switch_toggle_pix<=0;
             frame_ack_sync<=0; frame_ack_seen<=0;
             display_valid<=0; display_bank<=0;
-            pixel_rgb<=0; pixel_valid<=0; read_underflow<=0;
+            pixel_valid<=0;
+            read_underflow<=0;
         end else begin
             if (pix_frame_start) frame_toggle_pix<=~frame_toggle_pix;
             if (manual_next || (auto_enable && auto_tick))
@@ -128,11 +129,18 @@ module m2v_sdram_framebuffer #(parameter MANAGE_REFRESH=1) (
                 if (pix_de) read_underflow<=1; // commit arrived outside blanking
             end
             pixel_valid<=pix_de && display_valid;
-            pixel_rgb<=0;
-            if (pix_de && display_valid) begin
-                if (rf_empty) read_underflow<=1;
-                else pixel_rgb<=rf_data[31:8];
-            end
+            if (pix_de && display_valid && rf_empty) read_underflow<=1;
+        end
+    end
+
+    // The default vendor FIFO is a synchronous-read BRAM: rf_data changes
+    // immediately after the same pix_clk edge that accepts its read enable.
+    // Do not add the old show-ahead register stage here, or the raster is
+    // shifted by one pixel. The BRAM output itself is registered by the IP.
+    always @(*) begin
+        pixel_rgb=24'd0;
+        if (pixel_valid) begin
+            pixel_rgb=rf_data[31:8];
         end
     end
 

@@ -2,6 +2,8 @@
 
 > **后续核验更新**：新对话已独立重跑 S4 全部七项，包括整机长测（18分18秒、最终计数一致），见 [独立核验](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-independent-acceptance.md)。用户随后授权电脑端硬件时序验收，并明确板卡尚未到手。TD 诊断封装综合成功但布局容量失败：18349 LUT，5758/4900 MSlice；综合 WNS=-29.340 ns，无 routed STA。读 FIFO 参数单变量对照确认 BRAM 推断问题，未将改变延迟的对照合入功能源码。详见 [时序核验](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md)。以下保留最初交接；“未综合新顶层”应按此更新区分诊断封装与板级顶层。
 
+> **2026-09-23 再更新**：读 FIFO 已正式改为同步读 BRAM 模式，S2/S3/S4 整机回归通过；TD 完成布局布线，综合 9520 LUT、3595 寄存器、18 BRAM9K，routed setup WNS=-20.854 ns，像素算术路径仍未收敛。[修复报告及新证据](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-read-fifo-bram-fix.md) 已入库；下文原交接是历史口径，不能覆盖此更新。
+
 用户要求完成S4仿真，之后自行新开对话核收。当前停在验收点；请先独立核查证据，不自动继续综合、下载、板测或扩功能。未执行Git提交/推送，保留工作区全部既有改动。
 
 ## 阅读顺序
@@ -24,7 +26,7 @@
 & .\projects\rhythm_game_m2_virtual\scripts\run_s4_validation.ps1 -Cases system
 ```
 
-核查 `projects/rhythm_game_m2_virtual/tests/s4-evidence/` 下的23份测试日志、原始运行源码清单、当前源码快照和 `audit-manifest.json`。最终整机必须出现 `PASS: S4 system SPI sectors=`，中途的单张BMP写入PASS不代表整机完成。三个负例应在指定像素/包校验断言失败，不能以任意编译错误冒充预期失败。
+核查 `projects/rhythm_game_m2_virtual/tests/s4-evidence/` 下的23份历史测试日志、原始运行源码清单、当前源码快照和 `audit-manifest.json`；同一脚本还核查 `s4-fifo-bram-evidence/` 下的修复后 S2/S3/S4 和 TD 报告。最终整机必须出现 `PASS: S4 system SPI sectors=`，中途的单张BMP写入PASS不代表整机完成。三个负例应在指定像素/包校验断言失败，不能以任意编译错误冒充预期失败。
 
 ## 已完成的结果
 
