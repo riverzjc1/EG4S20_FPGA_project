@@ -1,0 +1,1092 @@
+Created by          : Tang Dynasty v6.2.168116
+                    : Copyright (c) 2012-2025 Anlogic Inc.
+Generated           : Wed Sep 23 16:43:11 2026
+
+Top Model           : m2v_board_selftest_top
+Device              : EG4S20BG256
+Speed               : NA
+STA coverage        : 93.48%
+Constraint File     : E:/FPGA_Sim/board_selftest_20260923_01/td_project/hx4s20c_selftest.sdc;
+Confidence          : Routed
+Check Corner        : Both (Slow and Fast)
+CRPR Enabled        : Yes
+Report Scheme       : 10 end point(s) per path group, 1 path(s) per end point
+
+
+Check Status
+-------------
+
+Corner   | Max      Min     
+------------------------------------
+Slow     | yes      yes     
+Fast     | yes      yes     
+
+
+Timing Status
+--------------------
+	SWNS: 15.292ns, STNS: 0.000ns
+	HWNS: 0.381ns, HTNS: 0.000ns
+	Period Check WNS: 0.000ns
+
+
+Clock Summary
+--------------------
+
+       Clock-Id:       C-Freq       Fanout   Clock-Name
+--------------------------------------------------------------------------------
+           clk0:       50.000           15   clk
+--------------------------------------------------------------------------------
+
+       Name            Type         Rise(ns)   Fall(ns)          C-Period(ns)     C-Freq(MHz)          R-Period(ns)     R-Freq(MHz)         SWNS(ns)   STNS(ns)         HWNS(ns)   HTNS(ns)         Skew(ns)           Fanout        Max-Level        CC-From    CC-To
+       clk0           local            0.000     10.000                20.000          50.000                 4.708         212.404           15.292      0.000            0.381      0.000            0.066               15                4             no       no
+
+Notes
+----------
+C-Period  :  constraint period
+C-Freq    :  constraint freq
+R-Period  :  report min period
+R-Freq    :  report fmax
+CC-From   :  has path(s) from cross-domain clock
+CC-To     :  has path(s) to cross-domain clock
+
+
+*   Clock R-Period data only takes intra-clock timing. SWNS/STNS/HWNS/HTNS take both intra-clock and inter-clock timing.
+*   If there is mismatch between R-Period and SWNS, check inter-clock timing of this clock as capture clock.
+*   SWNS/STNS/HWNS/HTNS of timing exception (SMCP/SMD) only counted in global Timing Status, not counted in Clock Summary.
+
+Intra clock domain timing
+--------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     clk -> clk
+Type           :     Self
+From Clock     :     clk
+To Clock       :     clk
+Min Period     :     4.708ns
+Fmax           :     212.404MHz
+
+Statistics:
+Max            : SWNS     15.292ns, STNS      0.000ns,         0 Viol Endpoints,        28 Total Endpoints,       134 Paths Analyzed
+Min            : HWNS      0.381ns, HTNS      0.000ns,         0 Viol Endpoints,        28 Total Endpoints,       134 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 15.292ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[17]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 4.428ns (cell 1.723ns (38%), net 2.705ns (62%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             1.050          7.836          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[17]_syn_4.d[0]
+LUT2 (reg)          x020y018z0          0.314    r     8.150       4  net: count[18],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.150               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[17]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.292               
+
+Slack               : 15.536ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[20]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 4.184ns (cell 1.723ns (41%), net 2.461ns (59%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.806          7.592          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[20]_syn_4.d[0]
+LUT2 (reg)          x021y018z1          0.314    r     7.906       4  net: count[21],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.906               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[20]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.536               
+
+Slack               : 15.536ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[20]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 4.184ns (cell 1.723ns (41%), net 2.461ns (59%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.806          7.592          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[20]_syn_4.d[1]
+LUT2 (reg)          x021y018z1          0.314    r     7.906       4  net: count[20],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.906               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[20]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.536               
+
+Slack               : 15.563ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[9]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 4.157ns (cell 1.723ns (41%), net 2.434ns (59%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.779          7.565          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[9]_syn_4.d[0]
+LUT2 (reg)          x020y017z0          0.314    r     7.879       4  net: count[6],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.879               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[9]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.563               
+
+Slack               : 15.654ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[19]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 4.066ns (cell 1.780ns (43%), net 2.286ns (57%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.631          7.417          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.d[1]
+LUT2 (reg)          x020y018z2          0.371    r     7.788       4  net: count[19],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.788               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[19]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.654               
+
+Slack               : 15.786ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : digit_reg[1]_syn_7.a[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 3.934ns (cell 1.935ns (49%), net 1.999ns (51%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT4=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.344          7.130          net: count_b_n,  NOFILE(0)
+                                                                      pin: digit_reg[1]_syn_7.a[0]
+LUT4 (reg)          x020y015z1          0.526    f     7.656       4  net: digit[2],  m2v_board_selftest_top.v(12)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.656               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[1]_syn_7.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.786               
+
+Slack               : 15.786ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : digit_reg[1]_syn_7.a[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 3.934ns (cell 1.935ns (49%), net 1.999ns (51%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT4=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.344          7.130          net: count_b_n,  NOFILE(0)
+                                                                      pin: digit_reg[1]_syn_7.a[1]
+LUT4 (reg)          x020y015z1          0.526    f     7.656       4  net: digit[1],  m2v_board_selftest_top.v(12)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.656               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[1]_syn_7.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.786               
+
+Slack               : 15.834ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[22]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 3.886ns (cell 1.723ns (44%), net 2.163ns (56%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.508          7.294          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[22]_syn_4.d[0]
+LUT2 (reg)          x021y019z0          0.314    r     7.608       4  net: count[24],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.608               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[22]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.834               
+
+Slack               : 15.834ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[22]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 3.886ns (cell 1.723ns (44%), net 2.163ns (56%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.508          7.294          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[22]_syn_4.d[1]
+LUT2 (reg)          x021y019z0          0.314    r     7.608       4  net: count[22],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.608               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[22]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.834               
+
+Slack               : 15.979ns
+Begin Point         : count_reg[13]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[11]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk rising@20.000ns - clk rising@0.000ns }
+Data Path Delay     : 3.741ns (cell 1.723ns (46%), net 2.018ns (54%))
+Clock Skew          : 0.064ns
+Logic Level         : 4 ( LUT5=2  LUT2=2 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.660          1.660          pin: clk_syn_2.di
+net (fo=15)                             2.062          3.722          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y018z0          0.146    r     3.868          pin: count_reg[13]_syn_4.q[0]
+net (fo=2)                              0.602          4.470          net: count[14],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[17]_syn_4.a[1]
+LUT2                x020y018z0          0.408    f     4.878       1  pin: count_reg[17]_syn_4.f[1]
+net (fo=1)                              0.459          5.337          net: count_b[12]_syn_2,  NOFILE(0)
+                                                                      pin: count_reg[19]_syn_4.a[0]
+LUT5                x020y018z2          0.424    f     5.761       2  pin: count_reg[19]_syn_4.f[0]
+net (fo=1)                              0.594          6.355          net: count_b[12]_syn_4,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.b[0]
+LUT5                x020y017z2          0.431    f     6.786       3  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.363          7.149          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[11]_syn_4.d[0]
+LUT2 (reg)          x021y017z1          0.314    r     7.463       4  net: count[12],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                7.463               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.493          1.493          pin: clk_syn_2.di
+net (fo=15)                             1.853          3.346          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[11]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.979               
+
+
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 0.381ns
+Begin Point         : digit_reg[1]_syn_7.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : digit_reg[1]_syn_7.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.442ns (cell 0.325ns (73%), net 0.117ns (27%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( LUT4=1 )
+Max Fanout          : 14
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[1]_syn_7.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x020y015z1          0.109    f     3.049          pin: digit_reg[1]_syn_7.q[0]
+net (fo=14)                             0.117          3.166          net: digit[2],  m2v_board_selftest_top.v(12)
+                                                                      pin: digit_reg[1]_syn_7.d[1]
+LUT4 (reg)          x020y015z1          0.216    f     3.382       1  net: digit[1],  m2v_board_selftest_top.v(12)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.382               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[1]_syn_7.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.381               
+
+Slack               : 0.603ns
+Begin Point         : digit_reg[1]_syn_7.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : digit_reg[1]_syn_7.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.664ns (cell 0.325ns (48%), net 0.339ns (52%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( LUT4=1 )
+Max Fanout          : 14
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[1]_syn_7.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x020y015z1          0.109    f     3.049          pin: digit_reg[1]_syn_7.q[0]
+net (fo=14)                             0.339          3.388          net: digit[2],  m2v_board_selftest_top.v(12)
+                                                                      pin: digit_reg[1]_syn_7.d[0]
+LUT4 (reg)          x020y015z1          0.216    f     3.604       1  net: digit[2],  m2v_board_selftest_top.v(12)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.604               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[1]_syn_7.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.603               
+
+Slack               : 0.628ns
+Begin Point         : digit_reg[0]_syn_7.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : digit_reg[0]_syn_7.c[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.689ns (cell 0.350ns (50%), net 0.339ns (50%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( LUT2=1 )
+Max Fanout          : 14
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[0]_syn_7.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x020y016z0          0.109    f     3.049          pin: digit_reg[0]_syn_7.q[0]
+net (fo=14)                             0.339          3.388          net: digit[0],  m2v_board_selftest_top.v(12)
+                                                                      pin: digit_reg[0]_syn_7.c[0]
+LUT2 (reg)          x020y016z0          0.241    f     3.629       1  net: digit[0],  m2v_board_selftest_top.v(12)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.629               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: digit_reg[0]_syn_7.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.628               
+
+Slack               : 0.656ns
+Begin Point         : count_reg[0]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[0]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 0.717ns (cell 0.378ns (52%), net 0.339ns (48%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( LUT1=1 )
+Max Fanout          : 3
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[0]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x020y016z2          0.109    f     3.049          pin: count_reg[0]_syn_4.q[1]
+net (fo=3)                              0.339          3.388          net: count[0],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[0]_syn_4.d[1]
+LUT1 (reg)          x020y016z2          0.269    f     3.657       1  net: count[0],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.657               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[0]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.656               
+
+Slack               : 0.839ns
+Begin Point         : count_reg[22]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[16]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 1.045ns (cell 0.594ns (56%), net 0.451ns (44%))
+Clock Skew          : 0.045ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[22]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x021y019z0          0.109    f     3.049          pin: count_reg[22]_syn_4.q[0]
+net (fo=2)                              0.331          3.380          net: count[24],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[16]_syn_4.e[0]
+LUT5                x020y017z2          0.216    f     3.596       1  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.120          3.716          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[16]_syn_4.d[1]
+LUT2 (reg)          x020y017z2          0.269    f     3.985       2  net: count[16],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.985               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[16]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.839               
+
+Slack               : 0.901ns
+Begin Point         : count_reg[22]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[11]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 1.107ns (cell 0.541ns (48%), net 0.566ns (52%))
+Clock Skew          : 0.045ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[22]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x021y019z0          0.109    f     3.049          pin: count_reg[22]_syn_4.q[0]
+net (fo=2)                              0.331          3.380          net: count[24],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[16]_syn_4.e[0]
+LUT5                x020y017z2          0.216    f     3.596       1  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.235          3.831          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[11]_syn_4.d[0]
+LUT2 (reg)          x021y017z1          0.216    f     4.047       2  net: count[12],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.047               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[11]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.901               
+
+Slack               : 0.901ns
+Begin Point         : count_reg[22]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[11]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 1.107ns (cell 0.541ns (48%), net 0.566ns (52%))
+Clock Skew          : 0.045ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[22]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x021y019z0          0.109    f     3.049          pin: count_reg[22]_syn_4.q[0]
+net (fo=2)                              0.331          3.380          net: count[24],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[16]_syn_4.e[0]
+LUT5                x020y017z2          0.216    f     3.596       1  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.235          3.831          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[11]_syn_4.d[1]
+LUT2 (reg)          x021y017z1          0.216    f     4.047       2  net: count[11],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.047               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[11]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.901               
+
+Slack               : 1.035ns
+Begin Point         : count_reg[22]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[13]_syn_4.d[0] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 1.241ns (cell 0.541ns (43%), net 0.700ns (57%))
+Clock Skew          : 0.045ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[22]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x021y019z0          0.109    f     3.049          pin: count_reg[22]_syn_4.q[0]
+net (fo=2)                              0.331          3.380          net: count[24],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[16]_syn_4.e[0]
+LUT5                x020y017z2          0.216    f     3.596       1  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.369          3.965          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[13]_syn_4.d[0]
+LUT2 (reg)          x022y018z0          0.216    f     4.181       2  net: count[14],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.181               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.035               
+
+Slack               : 1.035ns
+Begin Point         : count_reg[22]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[13]_syn_4.d[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 1.241ns (cell 0.541ns (43%), net 0.700ns (57%))
+Clock Skew          : 0.045ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[22]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x021y019z0          0.109    f     3.049          pin: count_reg[22]_syn_4.q[0]
+net (fo=2)                              0.331          3.380          net: count[24],  m2v_board_selftest_top.v(11)
+                                                                      pin: count_reg[16]_syn_4.e[0]
+LUT5                x020y017z2          0.216    f     3.596       1  pin: count_reg[16]_syn_4.f[0]
+net (fo=15)                             0.369          3.965          net: count_b_n,  NOFILE(0)
+                                                                      pin: count_reg[13]_syn_4.d[1]
+LUT2 (reg)          x022y018z0          0.216    f     4.181       2  net: count[13],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.181               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[13]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.035               
+
+Slack               : 1.051ns
+Begin Point         : count_reg[10]_syn_4.clk (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : count_reg[9]_syn_4.mi[1] (rising edge triggered by clock clk  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk rising@0.000ns - clk rising@0.000ns }
+Data Path Delay     : 1.257ns (cell 0.717ns (57%), net 0.540ns (43%))
+Clock Skew          : 0.045ns
+Logic Level         : 1 ( ADDER=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.184          1.184          pin: clk_syn_2.di
+net (fo=15)                             1.756          2.940          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[10]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x022y017z0          0.109    f     3.049          pin: count_reg[10]_syn_4.q[1]
+net (fo=2)                              0.216          3.265          net: count[10],  m2v_board_selftest_top.v(11)
+                                                                      pin: add1_syn_154.b[1]
+ADDER               x021y017z2          0.513    r     3.778       1  pin: add1_syn_154.f[1]
+net (fo=1)                              0.324          4.102          net: count_b1[9],  NOFILE(0)
+                                                                      pin: count_reg[9]_syn_4.mi[1]
+reg                 x020y017z0          0.095    f     4.197          net: count[9],  m2v_board_selftest_top.v(11)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.197               
+
+source latency                          0.000          0.000               
+port                R7                  0.000          0.000          pin: clk
+hierarchy                               0.000          0.000          pin: clk_syn_2.ipad
+PAD                 x020y071            1.302          1.302          pin: clk_syn_2.di
+net (fo=15)                             1.930          3.232          net: clk_dup_1,  m2v_board_selftest_top.v(6)
+                                                                      pin: count_reg[9]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.051               
+
+
+Inter clock domain timing
+--------------------------------------------------
+
+IP timing
+--------------------------------------------------

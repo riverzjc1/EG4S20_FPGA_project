@@ -10,6 +10,8 @@
    [S4整机仿真实测与核收](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-system.md)：真实SPI载图、统一生命周期、完整HDMI音视频与串行收端；属于旧版全链路证据。
    [S4读 FIFO BRAM 修复与新证据](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-read-fifo-bram-fix.md)：修复后 S2/S3/S4 回归、TD 资源与 routed 时序；`audit_s4_results.ps1` 同时核查旧日志和新归档。
    [A2 音符坐标时序修复与当前证据](../projects/rhythm_game_m2_virtual/tests/2026-09-23-s4-a2-renderer-timing.md)：差分、S2/S3/S4 生命周期回归与 TD routed；当前版本的整机长测未完成。
+   [板级首下载自检](../projects/rhythm_game_m2_virtual/tests/2026-09-23-board-selftest.md)：已归档时序通过的数码管测试位流，板到后先验证供电、下载器、晶振与引脚。
+   [板级媒体冒烟准备](../projects/rhythm_game_m2_virtual/tests/2026-09-23-board-smoke-prep.md)：TF 测试镜像、官样引脚与诊断位流；SDRAM 组时序仍失败，不作最终交付。
 4. [2026-09-22 全项目审查与整理](项目资产审查与整理_2026-09-22.md)：GitHub、Notion、本地盘点、清理清单与恢复。
 5. [早一轮技术交接](交接报告_2026-09-22_无板卡验证与下一步.md)：保留当时详细实验结果，后续状态以总览和仿真路线为准。
 6. [备份索引](备份索引_2026-09-22.md)：整理前源码 ZIP。

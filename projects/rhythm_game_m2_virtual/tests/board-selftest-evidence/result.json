@@ -1,0 +1,8 @@
+{
+  "purpose": "HX4S20C first-download seven-segment selftest, no SDRAM/TF/HDMI",
+  "simulation": "PASS",
+  "routedSetupWnsNs": 15.292,
+  "routedHoldWnsNs": 0.381,
+  "bitstream": "E:\\FPGA_Sim\\board_selftest_20260923_01\\td_project\\board_selftest_TIMING_PASS.bit",
+  "bitstreamSha256": "B4DC85B51DF6342303688E9B33EB98C00C24BE4EBB4F97D2032BDA6BF853473F"
+}
