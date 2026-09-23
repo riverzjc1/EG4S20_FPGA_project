@@ -1,14 +1,15 @@
 # FPGA 项目文档入口
 
-当前入口按以下顺序阅读：
+先看[仿真与实现证据索引（2026-09-23）](仿真与实现证据索引_2026-09-23.md)，区分当前 A2 验收、旧版 S4 整机长测及仍开放的时序项。其余入口按以下顺序阅读：
 
 1. [项目总览与已有资产](项目总览_当前口径.md)：当前方向、能力边界、目录与证据。
 2. [仿真推进路线](仿真推进路线_2026-09-22.md)：当前任务顺序、统一运行命令、完成与待办。
 3. [SDRAM 控制器实测](../projects/official_example_validation/tests/2026-09-22-sdram-controller-validation.md)：本次新增的读写/刷新测试、失败对照与时序诊断。
    [S2真实帧缓存实测](../projects/rhythm_game_m2_virtual/tests/2026-09-22-sdram-framebuffer.md)：更进一步的完整BMP/SDRAM/扫描集成、受限停顿、帧边界切换与刷新修正。
    [S3游戏/音频/OSD实测](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s3-game-audio.md)：音符消除、帧边界一致快照、48 kHz时基、四段频谱与真实缓存叠加。
-   [S4整机仿真实测与核收](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-system.md)：真实SPI载图、统一生命周期、完整HDMI音视频与串行收端；最新成果入口。
+   [S4整机仿真实测与核收](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-system.md)：真实SPI载图、统一生命周期、完整HDMI音视频与串行收端；属于旧版全链路证据。
    [S4读 FIFO BRAM 修复与新证据](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-read-fifo-bram-fix.md)：修复后 S2/S3/S4 回归、TD 资源与 routed 时序；`audit_s4_results.ps1` 同时核查旧日志和新归档。
+   [A2 音符坐标时序修复与当前证据](../projects/rhythm_game_m2_virtual/tests/2026-09-23-s4-a2-renderer-timing.md)：差分、S2/S3/S4 生命周期回归与 TD routed；当前版本的整机长测未完成。
 4. [2026-09-22 全项目审查与整理](项目资产审查与整理_2026-09-22.md)：GitHub、Notion、本地盘点、清理清单与恢复。
 5. [早一轮技术交接](交接报告_2026-09-22_无板卡验证与下一步.md)：保留当时详细实验结果，后续状态以总览和仿真路线为准。
 6. [备份索引](备份索引_2026-09-22.md)：整理前源码 ZIP。
@@ -16,7 +17,7 @@
 
 > **`audit_s4_results.ps1` 退出码语义**（三处文档口径一致）：
 > `0` = 归档证据完好**且**当前工作树与已验收版本一致；
-> `2` = 归档证据完好、但当前源码已偏离 —— **旧证据仍然有效，当前源码尚未验收**；开发中途出现 2 属正常，须统一重跑回归并通过后才能重新验收；
+> `2` = 归档证据完好、但当前源码已偏离 —— **旧证据仍然有效，不能单凭它验收当前源码**；先查证据索引中的新版本核收结果；
 > `1` = 真实失败（证据被篡改、用例缺失，或必需 PASS 标记缺失）。
 > 核验退出码请用 `-File` 或会话内直接调用（`& .\projects\rhythm_game_m2_virtual\scripts\audit_s4_results.ps1`）；
 > **不要用 `powershell -Command "& '...'"`** —— 它不会忠实传递 `exit N`，会把 2 映射成 1。

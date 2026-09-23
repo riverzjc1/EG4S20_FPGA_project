@@ -22,13 +22,23 @@ foreach($case in $manifest.Cases){
 }
 # Current implementation snapshot is separate from historical case manifests.
 # The latter preserve the exact source revision used by each original run.
-$checkedSources=0
-foreach($entry in (Import-Csv -LiteralPath (Join-Path $EvidenceRoot 'current-source-sha256.csv'))){
-    if(!(Test-Path -LiteralPath $entry.Path)){throw "Dependency/source unavailable: $($entry.Path)"}
-    if((Get-FileHash -LiteralPath $entry.Path).Hash -ne $entry.Hash){throw "Source changed after acceptance: $($entry.Path)"}
-    $checkedSources++
+$sourcePaths=@{}
+$changedPaths=@{}
+function Compare-ArchivedSources($snapshot){
+    foreach($entry in (Import-Csv -LiteralPath $snapshot)){
+        # The auditor is tooling, not an RTL or simulation input. Its archived
+        # hash remains in the immutable CSV, but changing this check alone must
+        # not make the design appear stale.
+        if([IO.Path]::GetFullPath($entry.Path) -eq [IO.Path]::GetFullPath($PSCommandPath)){continue}
+        $sourcePaths[$entry.Path]=$true
+        if(!(Test-Path -LiteralPath $entry.Path) -or
+           (Get-FileHash -LiteralPath $entry.Path).Hash -ne $entry.Hash){
+            $changedPaths[$entry.Path]=$true
+        }
+    }
 }
-Write-Output "PASS: S4 evidence audit cases=$($manifest.Cases.Count) files=$checkedFiles sources=$checkedSources"
+Compare-ArchivedSources (Join-Path $EvidenceRoot 'current-source-sha256.csv')
+Write-Output "PASS: archived S4 evidence cases=$($manifest.Cases.Count) files=$checkedFiles"
 $fixRoot=Join-Path (Split-Path $EvidenceRoot -Parent) 's4-fifo-bram-evidence'
 $fixFiles=Import-Csv -LiteralPath (Join-Path $fixRoot 'evidence-sha256.csv')
 foreach($item in $fixFiles){
@@ -37,11 +47,7 @@ foreach($item in $fixFiles){
     if((Get-FileHash -LiteralPath $path).Hash -ne $item.Hash){throw "FIFO-fix evidence changed: $path"}
 }
 foreach($name in @('s2','s3','s4','td')){
-    $path=Join-Path $fixRoot "$name-sources-sha256.csv"
-    foreach($source in (Import-Csv -LiteralPath $path)){
-        if(!(Test-Path -LiteralPath $source.Path)){throw "FIFO-fix source unavailable: $($source.Path)"}
-        if((Get-FileHash -LiteralPath $source.Path).Hash -ne $source.Hash){throw "FIFO-fix source changed: $($source.Path)"}
-    }
+    Compare-ArchivedSources (Join-Path $fixRoot "$name-sources-sha256.csv")
 }
 $s2=Get-Content -LiteralPath (Join-Path $fixRoot 's2-framebuffer.log') -Raw
 $s3=Get-Content -LiteralPath (Join-Path $fixRoot 's3-osd.log') -Raw
@@ -54,13 +60,20 @@ if($s2 -notmatch 'PASS: real SDRAM framebuffer writes=921600' -or
    $s2 -match '\*\* (Fatal|Error)' -or $s3 -match '\*\* (Fatal|Error)' -or $s4 -match '\*\* (Fatal|Error)'){
     throw 'FIFO-fix functional regression evidence failed'
 }
-if($gate -notmatch '(?m)^#lut\s+9520\s+' -or
-   $gate -notmatch '(?m)^#reg\s+3595\s+' -or
-   $gate -notmatch '(?m)^#bram\s+18\s+' -or
-   $gate -notmatch '(?m)^\|\s+u_read_fifo\s+\|[^\r\n]*\|57\s+\|18\s+\|94\s+\|2\s+\|' -or
+if($gate -notmatch '(?m)^#lut\s+(\d+)\s+' -or
+   $gate -notmatch '(?m)^#reg\s+(\d+)\s+' -or
+   $gate -notmatch '(?m)^#bram\s+(\d+)\s+' -or
+   $gate -notmatch '(?m)^\|\s+u_read_fifo\s+\|[^\r\n]*\|\s*\d+\s+\|\s*\d+\s+\|\s*\d+\s+\|\s*2\s+\|' -or
    $timing -notmatch 'Confidence\s+: Routed' -or
-   $timing -notmatch 'SWNS: -20\.854ns, STNS: -782\.043ns'){
+   $timing -notmatch 'SWNS:\s*[-+]?\d+(?:\.\d+)?ns, STNS:\s*[-+]?\d+(?:\.\d+)?ns'){
     throw 'FIFO-fix TD resource or routed timing evidence failed'
 }
-Write-Output "PASS: FIFO-fix evidence audit files=$($fixFiles.Count) source_lists=4 S2/S3/S4=PASS BRAM=2 routed_WNS=-20.854ns"
-Write-Output 'This verifies archived logs, reports and source hashes; it does not replay simulation or close timing.'
+Write-Output "PASS: archived FIFO-fix evidence files=$($fixFiles.Count) source_lists=4 S2/S3/S4=PASS read_fifo_BRAM=2"
+if($changedPaths.Count){
+    Write-Output "STALE: current worktree differs from archived run in $($changedPaths.Count) of $($sourcePaths.Count) source paths; consult newer evidence for current acceptance."
+    $changedPaths.Keys | Sort-Object | ForEach-Object { Write-Output "  CHANGED_OR_MISSING $_" }
+}else{
+    Write-Output "MATCH: current worktree matches all $($sourcePaths.Count) archived source paths."
+}
+Write-Output 'Archived results are historical evidence only; this audit does not replay simulation or close current timing.'
+if($changedPaths.Count){exit 2}

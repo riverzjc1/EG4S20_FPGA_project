@@ -20,7 +20,38 @@ module rhythm_renderer #(
     integer note_y0, note_y1, note_y2, note_y3;
     integer visible0, visible1, visible2, visible3;
     integer lane;
-    integer signed_time_ms;
+
+    // The four visible windows limit |hit_time - game_time| to 1200 ms.
+    // For 0 <= n <= 1200*198, floor(n/1200) is exactly
+    // (n*894785)>>30.  The reciprocal's maximum error is less than
+    // 1/1200, so this removes the per-pixel signed divider without moving
+    // a note by even one row. Other parameter values keep the original math.
+    function integer note_row;
+        input [15:0] time_ms;
+        input [15:0] hit_ms;
+        input visible;
+        reg [10:0] distance_ms;
+        reg [17:0] numerator;
+        reg [37:0] product;
+        reg [7:0] offset_y;
+        begin
+            if ((JUDGE_Y == 198) && (APPROACH_MS == 1200)) begin
+                if (!visible) note_row = 0;
+                else begin
+                    distance_ms = (time_ms <= hit_ms) ?
+                        (hit_ms - time_ms) : (time_ms - hit_ms);
+                    numerator = distance_ms * 8'd198;
+                    product = numerator * 20'd894785;
+                    offset_y = product[37:30];
+                    note_row = (time_ms <= hit_ms) ?
+                        (198 - offset_y) : (198 + offset_y);
+                end
+            end else begin
+                note_row = JUDGE_Y -
+                    (($signed({1'b0,hit_ms}) - $signed({1'b0,time_ms})) * JUDGE_Y) / APPROACH_MS;
+            end
+        end
+    endfunction
 
     function integer lane_at;
         input [9:0] x;
@@ -34,15 +65,14 @@ module rhythm_renderer #(
     endfunction
 
     always @(*) begin
-        signed_time_ms = game_time_ms;
-        note_y0 = JUDGE_Y - ((1000 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
-        note_y1 = JUDGE_Y - ((1500 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
-        note_y2 = JUDGE_Y - ((2000 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
-        note_y3 = JUDGE_Y - ((2500 - signed_time_ms) * JUDGE_Y) / APPROACH_MS;
         visible0 = (game_time_ms <= 1100);
         visible1 = (game_time_ms >= 300)  && (game_time_ms <= 1600);
         visible2 = (game_time_ms >= 800)  && (game_time_ms <= 2100);
         visible3 = (game_time_ms >= 1300) && (game_time_ms <= 2600);
+        note_y0 = note_row(game_time_ms, 16'd1000, visible0);
+        note_y1 = note_row(game_time_ms, 16'd1500, visible1);
+        note_y2 = note_row(game_time_ms, 16'd2000, visible2);
+        note_y3 = note_row(game_time_ms, 16'd2500, visible3);
         lane = lane_at(pixel_x);
 
         // Background, HUD stripe, then neutral track surface.

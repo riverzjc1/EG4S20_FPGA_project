@@ -33,6 +33,8 @@ Add-Source (Join-Path $project 'src/sta/m2v_sta_top.v') 'm2v_sta_top.v'
 Copy-Item -LiteralPath (Join-Path $project 'src/sta/internal_timing.sdc') -Destination $work
 $inputs.Add((Join-Path $project 'src/sta/internal_timing.sdc'))
 $inputs.Add($PSCommandPath)
+$ramCheck=Join-Path $PSScriptRoot 'check_ram_inference.ps1'
+$inputs.Add($ramCheck)
 $inputs | ForEach-Object {Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv (Join-Path $RunRoot 'sources-sha256.csv') -NoTypeInformation
 $order=0
 $entries=($files | ForEach-Object {
@@ -127,6 +129,8 @@ try {
     & (Join-Path $TdRoot 'bin/td_commands_prompt.exe') run.tcl *> td-console.log
     $tdExit=$LASTEXITCODE
     Get-Content td-console.log -Tail 25
+    if(!(Test-Path s4_gate.area)){throw "TD gate report missing, exit=$tdExit; see $work"}
+    & $ramCheck -AreaReport (Join-Path $work 's4_gate.area') -ConsoleLog (Join-Path $work 'td-console.log') | Tee-Object -FilePath 'ram-inference.log'
     if($tdExit -ne 0 -or !(Test-Path s4_pr.timing)){throw "TD implementation incomplete, exit=$tdExit; see $work"}
     Write-Output "TD reports ready; timing acceptance must inspect reports: $work"
 } finally {Pop-Location}

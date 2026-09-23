@@ -1,5 +1,7 @@
 # 新对话核收入口｜2026-09-22 S4仿真完成
 
+> **2026-09-23 A2 更新**：音符纵坐标改写后，TD routed 像素时钟组 WNS=+1.166 ns；全设计 WNS=-6.699 ns，剩余违例在 SDRAM 时钟组。A2 差分、S2、S3、S4 生命周期通过；本轮整机长测中止，不能把旧版整机 PASS 算作新版本 PASS。独立证据和核收入口见 [A2 报告](../projects/rhythm_game_m2_virtual/tests/2026-09-23-s4-a2-renderer-timing.md)。下文较早的时间点均为历史记录。
+
 > **后续核验更新**：新对话已独立重跑 S4 全部七项，包括整机长测（18分18秒、最终计数一致），见 [独立核验](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-independent-acceptance.md)。用户随后授权电脑端硬件时序验收，并明确板卡尚未到手。TD 诊断封装综合成功但布局容量失败：18349 LUT，5758/4900 MSlice；综合 WNS=-29.340 ns，无 routed STA。读 FIFO 参数单变量对照确认 BRAM 推断问题，未将改变延迟的对照合入功能源码。详见 [时序核验](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md)。以下保留最初交接；“未综合新顶层”应按此更新区分诊断封装与板级顶层。
 
 > **2026-09-23 再更新**：读 FIFO 已正式改为同步读 BRAM 模式，S2/S3/S4 整机回归通过；TD 完成布局布线，综合 9520 LUT、3595 寄存器、18 BRAM9K，routed setup WNS=-20.854 ns，像素算术路径仍未收敛。[修复报告及新证据](../projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-read-fifo-bram-fix.md) 已入库；下文原交接是历史口径，不能覆盖此更新。
@@ -26,7 +28,7 @@
 & .\projects\rhythm_game_m2_virtual\scripts\run_s4_validation.ps1 -Cases system
 ```
 
-**`audit_s4_results.ps1` 退出码语义**：`0` = 归档证据完好**且**当前工作树与已验收版本一致；`2` = 归档证据完好、但当前源码已偏离 —— **旧证据仍然有效，当前源码尚未验收**（开发中途出现 2 属正常，须统一重跑回归并通过后才能重新验收）；`1` = 真实失败（证据被篡改、用例缺失，或必需 PASS 标记缺失）。
+**`audit_s4_results.ps1` 退出码语义**：`0` = 归档证据完好**且**当前工作树与该归档版本一致；`2` = 归档证据完好、但当前源码已偏离 —— **旧证据仍然有效，不能单凭它验收当前源码**（请查 [A2 证据索引](仿真与实现证据索引_2026-09-23.md)）；`1` = 真实失败（证据被篡改、用例缺失，或必需 PASS 标记缺失）。
 
 核验退出码请用 `-File` 或会话内直接调用；**不要用 `powershell -Command "& '...'"`** —— 它不会忠实传递 `exit N`，会把 2 映射成 1。
 
