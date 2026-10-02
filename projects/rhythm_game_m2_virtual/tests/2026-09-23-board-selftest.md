@@ -21,3 +21,11 @@
 可直接交给队友的副本已归档在 [board-selftest-evidence/board_selftest_TIMING_PASS.bit](board-selftest-evidence/board_selftest_TIMING_PASS.bit)，同目录保存功能日志、routed 报告、构建输入 SHA256、结果 JSON 与证据文件哈希。它与上述本机原始位流的 SHA256 完全一致。
 
 这证明本地自检设计的内部 50 MHz 时序与位流生成通过；**尚未证明真实板卡下载、数码管电气或其它外部接口**。下载后只运行在 SRAM 配置中；不要在首轮自检时固化到 QSPI Flash。板测现象需另行记录。
+
+## 2026年10月2日首次实板验证
+
+用户通过BitWriter手动下载`01_board_selftest_TIMING_PASS.bit`，模式PROGRAM_SRAM、5MHz，目标EG4S20BG256。TD日志`E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/bin/log/bw_2026-10-02_22-28-09.log`记录相同位流路径、JTAG配置和`GUI-1001 : Downloading succeeded!`。下载包SHA256仍为`B4DC85B51DF6342303688E9B33EB98C00C24BE4EBB4F97D2032BDA6BF853473F`。
+
+用户将SW6上推切到数码管，重新下载后保持通电且不按其它按键，确认数字依次为0、1、2、3、4、5并循环；位置从正面左起第三位移动到最右位，每次一位亮，约每半秒移动。结论：首次SRAM下载与50MHz计数/六位数码管显示实板自检通过。观察依据为用户现场反馈，无照片或视频；用户进一步确认短按KEY1后立即回到起始位置显示0，KEY1复位实板验证通过。
+
+初次反馈为0至9及更多符号，与本位流不符；重新下载后的受控观察符合预期。用户随后反馈上次按错了按键，判断误按Config；该反馈与重新加载默认Flash例程的解释一致，未作独立复现。未写Flash，未验证TF、SDRAM、HDMI、音频或完整游戏；整体媒体时序违例仍开放。

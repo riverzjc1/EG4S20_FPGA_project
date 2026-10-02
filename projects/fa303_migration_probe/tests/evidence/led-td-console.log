@@ -1,0 +1,1015 @@
+============================================================
+   Tang Dynasty, V6.2.168116
+   Copyright (c) 2012-2025 Anlogic Inc.
+   Executable = E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/bin/td_commands_prompt.exe
+   Built at =   16:32:07 Jun 12 2025
+   Run by =     sanduo
+   Run Date =   Wed Sep 30 11:05:33 2026
+
+   Run on =     DESKTOP-BQ9OS13
+============================================================
+RUN-1002 : start command "import_device eagle_20.db -package EG4X20BG256"
+RUN-1001 : Using default speed grade: NA
+ARC-1001 : Device Initialization.
+ARC-1001 : ------------------------------------------------------------------
+ARC-1001 :            OPTION            |          IO          |   SETTING   
+ARC-1001 : ------------------------------------------------------------------
+ARC-1001 :   cso_b/cclk/mosi/miso/dout  |  T3/R11/T10/P10/M14  |    gpio    
+ARC-1001 :             done             |         P13          |    gpio    
+ARC-1001 :           program_b          |          T2          |  dedicate  
+ARC-1001 :        tdi/tms/tck/tdo       |   C12/A15/C14/E14    |  dedicate  
+ARC-1001 : ------------------------------------------------------------------
+ARC-1004 : Device setting, marked 5 dedicate IOs in total.
+RUN-1002 : start command "open_project probe.prj"
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-1007 : analyze verilog file LED_Run.v
+PRJ-1401 : Successfully analyzed 1 source files.
+RUN-1002 : start command "elaborate -top LED_Run"
+HDL-1007 : elaborate module LED_Run in LED_Run.v(9)
+HDL-1200 : Current top model is LED_Run
+HDL-1100 : Inferred 0 RAMs.
+RUN-1002 : start command "read_adc probe.adc"
+RUN-1002 : start command "set_pin_assignment  CLK_50M   LOCATION = T8; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; "
+RUN-1002 : start command "set_pin_assignment  LED1 	  location = P4; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; "
+RUN-1002 : start command "set_pin_assignment  RST_N   LOCATION = C3; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; "
+RUN-1001 : Starting of IO setups legality check.
+RUN-1001 : Starting of IO vref setups legality check.
+RUN-1002 : start command "read_sdc probe.sdc"
+RUN-1002 : start command "optimize_rtl"
+RUN-1001 : Open license file E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/license/Anlogic.lic
+SYN-1001 : Stage 1 | Optimize RTL
+SYN-1001 : Stage 1.1 | Check Design Sanity
+SYN-1001 : End Stage 1.1 | Check Design Sanity; Time: 0.000129s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 90, reserved = 101, peak = 90;
+
+SYN-1079 : finish stage Check Design Sanity. Total instances: 68, Total nets: 148.
+
+SYN-1001 : Stage 1.2 | Initialize Design
+SYN-1001 : End Stage 1.2 | Initialize Design; Time: 0.003628s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 90, reserved = 101, peak = 90;
+
+SYN-1079 : finish stage Initialize Design. Total instances: 10, Total nets: 90.
+
+SYN-1001 : Stage 1.3 | Flatten Module
+SYN-1011 : Flatten model LED_Run
+SYN-1001 : End Stage 1.3 | Flatten Module; Time: 0.000201s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 90, reserved = 101, peak = 90;
+
+SYN-1079 : finish stage Flatten Module. Total instances: 10, Total nets: 90.
+
+SYN-1001 : Stage 1.4 | Uniform Instance
+SYN-1001 : End Stage 1.4 | Uniform Instance; Time: 0.000697s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (n/a%); Memory(MB): used = 91, reserved = 101, peak = 91;
+
+SYN-1079 : finish stage Uniform Instance. Total instances: 10, Total nets: 90.
+
+SYN-1001 : Stage 1.5 | Optimize Design
+SYN-1001 : End Stage 1.5 | Optimize Design; Time: 0.092070s wall, 0.078125s user + 0.000000s system = 0.078125s CPU (84.9%); Memory(MB): used = 102, reserved = 101, peak = 102;
+
+SYN-1079 : finish stage Optimize Design. Total instances: 48, Total nets: 75.
+
+SYN-1001 : Stage 1.6 | Optimize Iteratively
+SYN-1014 : Optimize round 1
+SYN-1015 : Optimize round 1, 28 better
+SYN-1014 : Optimize round 2
+SYN-1015 : Optimize round 2, 0 better
+SYN-1014 : Optimize round 1
+SYN-1015 : Optimize round 1, 0 better
+SYN-1001 : End Stage 1.6 | Optimize Iteratively; Time: 0.142609s wall, 0.156250s user + 0.000000s system = 0.156250s CPU (109.6%); Memory(MB): used = 100, reserved = 99, peak = 102;
+
+SYN-1079 : finish stage Optimize Iteratively. Total instances: 47, Total nets: 74.
+
+SYN-1001 : Stage 1.7 | Check Design
+SYN-1001 : End Stage 1.7 | Check Design; Time: 0.000044s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 100, reserved = 99, peak = 102;
+
+SYN-1079 : finish stage Check Design. Total instances: 47, Total nets: 74.
+
+SYN-1001 : End Stage 1 | Optimize RTL; Time: 0.240054s wall, 0.250000s user + 0.000000s system = 0.250000s CPU (104.1%); Memory(MB): used = 100, reserved = 99, peak = 102;
+
+SYN-1079 : finish stage Optimize RTL. Total instances: 47, Total nets: 74.
+
+RUN-1002 : start command "report_area -file rtl.area"
+RUN-1001 : standard
+***Report Model: LED_Run Device: EG4X20BG256***
+
+IO Statistics
+#IO                         3
+  #input                    2
+  #output                   1
+  #inout                    0
+
+Gate Statistics
+#Basic gates               30
+  #and                      0
+  #nand                     0
+  #or                       0
+  #nor                      0
+  #xor                      0
+  #xnor                     0
+  #buf                      0
+  #not                      2
+  #bufif1                   0
+  #MX21                     0
+  #FADD                     0
+  #DFF                     28
+  #LATCH                    0
+#MACRO_ADD                  1
+#MACRO_EQ                   1
+#MACRO_MUX                 13
+
+RUN-1002 : start command "optimize_gate -packarea gate.area"
+RUN-1001 : Open license file E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/license/Anlogic.lic
+SYN-1001 : Stage 2 | Optimize Gate
+SYN-1001 : Stage 2.1 | Map Reg
+SYN-1001 : End Stage 2.1 | Map Reg; Time: 0.001258s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 99, reserved = 98, peak = 102;
+
+SYN-1079 : finish stage Map Reg. Total instances: 47, Total nets: 74.
+
+SYN-1001 : Stage 2.2 | Map IO
+SYN-2001 : Map 3 IOs to PADs of model 'LED_Run'
+SYN-1001 : End Stage 2.2 | Map IO; Time: 0.004212s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (371.0%); Memory(MB): used = 100, reserved = 98, peak = 102;
+
+SYN-1001 : Stage 2.3 | Map Macro
+RUN-1002 : start command "update_pll_param -module LED_Run"
+SYN-2501 : Processed 0 LOGIC_BUF instances.
+SYN-2571 : Optimize after map_dsp, round 1
+SYN-2571 : Optimize after map_dsp, round 1, 0 better
+SYN-1001 : Throwback 1 control mux instances
+SYN-2501 : Optimize round 1
+SYN-2501 : Optimize round 1, 27 better
+SYN-2501 : Optimize round 2
+SYN-2501 : Optimize round 2, 0 better
+SYN-2501 : Optimize round 1
+SYN-2501 : Optimize round 1, 0 better
+SYN-2501 : Map 1 macro adder(s)
+SYN-1016 : Merged 1 instances.
+SYN-1001 : End Stage 2.3 | Map Macro; Time: 0.040599s wall, 0.031250s user + 0.000000s system = 0.031250s CPU (77.0%); Memory(MB): used = 103, reserved = 101, peak = 103;
+
+SYN-1079 : finish stage Map Macro. Total instances: 117, Total nets: 143.
+
+SYN-1001 : Stage 2.4 | Map Gate
+SYN-3001 : Collect 40 PI 18 PO (2 timing unconstrained) for mapping
+SYN-2581 : Mapping with K=5, #lut = 23 (2.74), #lev = 5 (4.69), #crit_level = 0
+SYN-2551 : Post LUT mapping optimization.
+SYN-2581 : Mapping with K=5, #lut = 23 (2.74), #lev = 5 (4.17), #crit_level = 0
+SYN-3001 : Logic optimization opt = 0.11 sec, map = 0.00 sec, post map opt = 0.06 sec.
+SYN-1001 : End Stage 2.4 | Map Gate; Time: 0.188140s wall, 0.203125s user + 0.000000s system = 0.203125s CPU (108.0%); Memory(MB): used = 115, reserved = 101, peak = 115;
+
+SYN-1001 : Packing model "LED_Run" ...
+SYN-4010 : Pack lib has 59 rtl pack models with 26 top pack blocks
+SYN-1014 : Optimize round 1
+SYN-1015 : Optimize round 1, 0 better
+SYN-4002 : Packing 28 DFF/LATCH to SEQ ...
+SYN-4009 : Pack 1 carry chain into lslice
+SYN-4007 : Packing 0 adder to BLE ...
+SYN-4008 : Packed 0 adder and 0 SEQ to BLE.
+SYN-4007 : Packing 0 gate4 to BLE ...
+SYN-4008 : Packed 0 gate4 and 0 SEQ to BLE.
+RUN-1002 : start command "report_qor -step gate -file gate.qor"
+RUN-1002 : start command "start_timer"
+-----------------------------------------------------------
+| QoR metrics               |         value               |
+-----------------------------------------------------------
+| Timing                    |                             |
+|     Setup WNS             |        13768                |
+|     Setup TNS             |            0                |
+|     Num of violated S-EP  |            0                |
+|     Hold WNS              |         1556                |
+|     Hold TNS              |            0                |
+|     Num of violated H-EP  |            0                |
+-----------------------------------------------------------
+| Utilization               |                             |
+|     #registers            |           28                |
+|     #luts                 |           23                |
+|     #lut1                 |            1                |
+|     #lut1(~A)             |            1                |
+|     #slices               |            7                |
+|     slices percentage     |        0.07%                |
+|     #RAMs                 |            0                |
+|     #DSPs                 |            0                |
+|     #f7mux                |        0.00%                |
+|     #MACROs               |            1                |
+|     #insts in MACRO       |            7                |
+-----------------------------------------------------------
+| kept_net                  |                             |
+|     #syn_keep             |            0                |
+|     #keep_hier            |            0                |
+|     #dont_touch           |            0                |
+|     #mark_debug           |            0                |
+|     #max_fanout_keep      |            0                |
+|     #async_reg            |            0                |
+-----------------------------------------------------------
+| Top 10% datanet fanout#   |          inf                |
+| dff(single fanout)->dff   |            0                |
+| dff(single fanout)->dram  |            0                |
+-----------------------------------------------------------
+| Over-quota path num*      |                             |
+|     Total                 |            0                |
+-----------------------------------------------------------
+| Rent**                    |                             |
+-----------------------------------------------------------
+Note*: Over-quota path shows the over-path-level-threshold path number of each clock.
+       The clock will not be shown if no path is with path level over the threshold.
+       The threshold is defined as worst path_margin / 800ps.
+Note**: Rent shows the rent exponent value of the modules whose rent value exceeds the threshold.
+        Only modules under top are reported, and the threshold is defined as 0.7.
+
+Logic Level Distribution
+--------------------------------------------------------
+  Clock  |  Period            |  1  |  2   |  4  |  5
+--------------------------------------------------------
+  clk50  |  20.000ns (50MHz)  |  3  |  12  |  1  |  14
+--------------------------------------------------------
+Note: The table count the worst 100000 paths, each endpoint count only one time.(30 paths analyzed)
+
+Hierarchical Rent Exponent Report
++--------------------------------------------------------+
+|Inst     |Model  |Rent     |Cell     |Pin     |Term     |
++--------------------------------------------------------+
++--------------------------------------------------------+
+Note: Cell represents total number of cells inside module; Pin represents total number of pins
+      which have net connection inside module; Term represents total number of PIs and POs of module.
+      Rent represents the relationship between number of terms and number of cells in module.
+      A module with higher rent corresponds to highly connected logic and strong connectivity with others.
+Report gate stage QoR done.
+
+RUN-1002 : start command "report_area -file gate.area"
+RUN-1001 : standard
+***Report Model: LED_Run Device: EG4X20BG256***
+
+IO Statistics
+#IO                         3   out of    188    1.60%
+  #input                    2
+  #output                   1
+  #inout                    0
+
+LUT Statistics
+#Total_luts                23
+  #lut4                    21
+  #lut5                     2
+  #lut6                     0
+  #lut5_mx41                0
+  #lut4_alu1b               0
+
+Utilization Statistics
+#lut                       37   out of  19600    0.19%
+#reg                       28   out of  19600    0.14%
+#bram                       0   out of     64    0.00%
+  #bram9k                   0
+  #fifo9k                   0
+#bram32k                    0   out of     16    0.00%
+#dsp                        0   out of     29    0.00%
+#pad                        3   out of    188    1.60%
+  #ireg                     0
+  #oreg                     1
+  #treg                     0
+#pll                        0   out of      4    0.00%
+#gclk                       0   out of     16    0.00%
+
+SYN-1001 : End Stage 2 | Optimize Gate; Time: 0.254571s wall, 0.265625s user + 0.000000s system = 0.265625s CPU (104.3%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+RUN-1002 : start command "legalize_phy_inst"
+SYN-1001 : Stage 3 | Legalize Phy Inst
+SYN-1011 : Flatten model LED_Run
+SYN-1001 : End Stage 3 | Legalize Phy Inst; Time: 0.000352s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+RUN-1002 : start command "update_timing"
+RUN-1002 : start command "start_timer"
+RUN-1002 : start command "report_timing_summary -file gate.timing"
+RUN-1002 : start command "place"
+RUN-1001 : Open license file E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/license/Anlogic.lic
+PHY-3001 : Placer runs in 16 thread(s).
+PHY-1001 : Stage 1 | Initialize Design
+PHY-1001 : Stage 1.1 | Build Design
+PHY-1001 : 23 luts, 28 seqs, 0 mslices, 7 lslices, 3 pads, 0 brams, 0 dsps
+RUN-1002 : start command "legalize_phy_inst"
+SYN-1011 : Flatten model LED_Run
+PHY-1001 : Remove keep and sweep redundant instances ...
+PHY-1001 : 23 luts, 28 seqs, 0 mslices, 7 lslices, 3 pads, 0 brams, 0 dsps
+PHY-1001 : End Stage 1.1 | Build Design; Time: 0.000513s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+PHY-1001 : Stage 1.2 | Optimize Design
+OPT-1001 : Stage 1.2.1 | Simplify Lut
+OPT-1001 : End Stage 1.2.1 | Simplify Lut; Time: 0.000103s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+OPT-1001 : Stage 1.2.2 | Sweep
+OPT-1001 : End Stage 1.2.2 | Sweep; Time: 0.000064s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+OPT-1001 : Stage 1.2.3 | Synthesize High-fanout Net
+OPT-1001 : Current memory(MB): used = 116, reserved = 101, peak = 116.
+OPT-1001 : End Stage 1.2.3 | Synthesize High-fanout Net; Time: 0.000036s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+OPT-1001 : End physical optimization;  0.000347s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+PHY-1001 : End Stage 1.2 | Optimize Design; Time: 0.000399s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+PHY-1001 : Stage 1.3 | Initialize Clock
+SYN-4024 : Net "CLK_50M_dup_1" drives clk pins.
+SYN-4025 : Tag rtl::Net CLK_50M_dup_1 as clock net
+SYN-4026 : Tagged 1 rtl::Net as clock net
+PHY-1001 : Populate physical database on model LED_Run.
+RUN-1001 : There are total 64 instances
+RUN-0007 : 23 luts, 28 seqs, 0 mslices, 7 lslices, 3 pads, 0 brams, 0 dsps
+RUN-1001 : There are total 90 nets
+RUN-1001 : 57 nets have 2 pins
+RUN-1001 : 29 nets have [3 - 5] pins
+RUN-1001 : 1 nets have [11 - 20] pins
+RUN-1001 : 3 nets have [21 - 99] pins
+PHY-1001 : End Stage 1.3 | Initialize Clock; Time: 0.000371s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+PHY-1001 : End Stage 1 | Initialize Design; Time: 0.001576s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 116, reserved = 101, peak = 116;
+
+PHY-1001 : Stage 2 | Global Placement
+RUN-1001 : Report Control nets information:
+RUN-1001 : DFF Distribution
+RUN-1001 : -------------------------------------
+RUN-1001 :   CE   |  SSR  |  ASR  |  DFF Count  
+RUN-1001 : -------------------------------------
+RUN-1001 :   No   |  No   |  No   |      0      
+RUN-1001 :   No   |  No   |  Yes  |     28      
+RUN-1001 :   No   |  Yes  |  No   |      0      
+RUN-1001 :   Yes  |  No   |  No   |      0      
+RUN-1001 :   Yes  |  No   |  Yes  |      0      
+RUN-1001 :   Yes  |  Yes  |  No   |      0      
+RUN-1001 : -------------------------------------
+RUN-1001 : Control Group Statistic
+RUN-1001 : -----------------------------
+RUN-1001 :   #CLK  |  #CE  |  #SSR/ASR  
+RUN-1001 : -----------------------------
+RUN-1001 :    1    |   1   |     2      
+RUN-1001 : -----------------------------
+RUN-0007 : Control Set = 1
+PHY-1001 : Stage 2.1 | Place Fixed Instances
+PHY-1001 : End Stage 2.1 | Place Fixed Instances; Time: 0.000816s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 117, reserved = 101, peak = 117;
+
+PHY-1001 : Stage 2.2 | Pre-Place DRC Check
+PHY-1001 : Stage 2.2.1 | Force Route Constraint Check
+PHY-1001 : Check Pass.
+PHY-1001 : End Stage 2.2.1 | Force Route Constraint Check; Time: 0.000035s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 117, reserved = 101, peak = 117;
+
+PHY-1001 : End Stage 2.2 | Pre-Place DRC Check; Time: 0.000068s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 117, reserved = 101, peak = 117;
+
+PHY-1001 : Stage 2.3 | Global Placement Step 1
+PHY-3001 : Target density is 80%
+PHY-1001 : Stage 2.3.1 | Update Timing
+RUN-1002 : start command "start_timer"
+PHY-1001 : SWNS: 13768, STNS: 0, FEP: 0
+PHY-1001 : End Stage 2.3.1 | Update Timing; Time: 0.003964s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-0007 : Cell area utilization is 0%
+PHY-3001 : Clustering ...
+PHY-3001 : End clustering;  0.000033s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+PHY-3001 : Target density is 80%
+PHY-1001 : Stage 2.3.2 | GP Iteration
+PHY-1001 : End Stage 2.3.2 | GP Iteration; Time: 0.142715s wall, 0.265625s user + 0.109375s system = 0.375000s CPU (262.8%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-3001 : Multithread accelerating rate: 2.61
+PHY-3001 : Low accelerating rate: 2.61. This may happen when it is heavy-loaded.
+TMR-2502 : Net delay update with mode: Placed
+PHY-3001 : No need to merge 9x9 Dsps.
+PHY-1001 : Populate physical database on model LED_Run.
+PHY-1001 : End Stage 2.3 | Global Placement Step 1; Time: 0.152475s wall, 0.281250s user + 0.109375s system = 0.390625s CPU (256.2%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-1001 : Stage 2.4 | RAM/DSP Legalization and Detailed Placement
+PHY-1001 : Stage 2.4.1 | Legalization
+PHY-3001 : Before Legalized: Len = 1372.4
+PHY-3001 : After Legalized: Len = 1372.4, Over = 0
+PHY-1001 : End Stage 2.4.1 | Legalization; Time: 0.000507s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-1001 : End Stage 2.4 | RAM/DSP Legalization and Detailed Placement; Time: 0.000624s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-1001 : Stage 2.5 | Global Placement Step 2
+PHY-3001 : Target density is 80%
+PHY-1001 : Stage 2.5.1 | Update Timing
+PHY-1001 : SWNS: 16264, STNS: 0, FEP: 0
+PHY-1001 : End Stage 2.5.1 | Update Timing; Time: 0.000193s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-1001 : Stage 2.5.2 | GP Iteration
+PHY-1001 : End Stage 2.5.2 | GP Iteration; Time: 0.224393s wall, 0.390625s user + 0.187500s system = 0.578125s CPU (257.6%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-3001 : Multithread accelerating rate: 2.56
+PHY-3001 : Low accelerating rate: 2.56. This may happen when it is heavy-loaded.
+PHY-1001 : End Stage 2.5 | Global Placement Step 2; Time: 0.227662s wall, 0.390625s user + 0.187500s system = 0.578125s CPU (253.9%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-1001 : Stage 2.6 | RAM/DSP Detailed Placement
+PHY-1001 : End Stage 2.6 | RAM/DSP Detailed Placement; Time: 0.000040s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+PHY-1001 : Stage 2.7 | Optimize Design
+OPT-1001 : Start physical optimization ...
+OPT-1001 : Total overflow 1.47 peak overflow 0.84
+OPT-1001 : Stage 2.7.1 | Synthesize High-fanout Net
+OPT-1001 : Start high-fanout net optimization in pre-pack flow with medium effort ...
+OPT-1001 : Update timing in Manhattan mode
+OPT-1001 : End timing update;  0.001745s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+OPT-1001 : Start: SWNS 16864 STNS 0 NUM_FEPS 0
+OPT-1001 : Total overflow 1.47 peak overflow 0.84
+PHY-1001 : Populate physical database on model LED_Run.
+OPT-1001 : 0 high-fanout net processed.
+OPT-1001 : Total overflow 1.47 peak overflow 0.84
+RUN-1001 : HFN opt statistic
+RUN-1001 : ------------------------------------------------------
+RUN-1001 :   DriverCell type  |  HFN count  |  Duplicated count  
+RUN-1001 : ------------------------------------------------------
+RUN-1001 :         REG        |      0      |         0          
+RUN-1001 :        LUT6        |      0      |         0          
+RUN-1001 :        LUT5        |      0      |         0          
+RUN-1001 :        LUT4        |      0      |         0          
+RUN-1001 :        LUT3        |      0      |         0          
+RUN-1001 :        LUT2        |      0      |         0          
+RUN-1001 :        TOTAL       |      0      |         0          
+RUN-1001 : ------------------------------------------------------
+OPT-1001 : End high-fanout net optimization;  0.004343s wall, 0.046875s user + 0.078125s system = 0.125000s CPU (2878.3%)
+
+OPT-1001 : Current memory(MB): used = 118, reserved = 102, peak = 118.
+OPT-1001 : End Stage 2.7.1 | Synthesize High-fanout Net; Time: 0.004594s wall, 0.046875s user + 0.078125s system = 0.125000s CPU (2720.6%); Memory(MB): used = 118, reserved = 102, peak = 118;
+
+OPT-1001 : Stage 2.7.2 | Global Optimization
+OPT-1001 : Start global optimization ...
+OPT-0007 : Start: SWNS 16864 STNS 0 NUM_FEPS 0
+OPT-1001 : Start congestion update ...
+RUN-1001 : Generating global routing grids ...
+RUN-1001 : Building simple global routing graph ...
+PHY-1001 : Generate routing nets ...
+PHY-1001 : Reuse net number 0/43.
+PHY-1001 : Global iterations in 16 thread ...
+PHY-1002 : len = 944, over cnt = 5(0%), over = 22, worst = 7
+PHY-1002 : len = 1176, over cnt = 5(0%), over = 7, worst = 2
+PHY-1002 : len = 1256, over cnt = 2(0%), over = 2, worst = 1
+PHY-1002 : len = 1288, over cnt = 0(0%), over = 0, worst = 0
+PHY-1001 : End global iterations;  0.006918s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (225.9%)
+
+PHY-1001 : Congestion index:
+PHY-1001 : top1  = 3.81(S 5.58, N 7.42, E 1.03, W 1.47, I 0.00, O 0.00)
+PHY-1001 : top5  = 0.75(S 1.10, N 1.46, E 0.20, W 0.29, I 0.00, O 0.00)
+PHY-1001 : top10 = 0.37(S 0.55, N 0.73, E 0.10, W 0.14, I 0.00, O 0.00)
+PHY-1001 : top15 = 0.25(S 0.37, N 0.49, E 0.07, W 0.10, I 0.00, O 0.00)
+OPT-1001 : End congestion update;  0.045642s wall, 0.046875s user + 0.000000s system = 0.046875s CPU (102.7%)
+
+OPT-1001 : Overall commit ratio -1.00
+OPT-1001 : End global optimization;  0.045701s wall, 0.046875s user + 0.000000s system = 0.046875s CPU (102.6%)
+
+OPT-1001 : Current memory(MB): used = 130, reserved = 114, peak = 130.
+OPT-1001 : End Stage 2.7.2 | Global Optimization; Time: 0.046066s wall, 0.046875s user + 0.000000s system = 0.046875s CPU (101.8%); Memory(MB): used = 130, reserved = 114, peak = 130;
+
+OPT-0007 : End flow prepack: SWNS 16864 STNS 0 NUM_FEPS 0
+OPT-1001 : End physical optimization;  0.052207s wall, 0.093750s user + 0.078125s system = 0.171875s CPU (329.2%)
+
+PHY-1001 : End Stage 2.7 | Optimize Design; Time: 0.052292s wall, 0.093750s user + 0.078125s system = 0.171875s CPU (328.7%); Memory(MB): used = 130, reserved = 114, peak = 130;
+
+PHY-1001 : Stage 2.8 | Place Packing
+PHY-1001 : Stage 2.8.1 | Packing
+SYN-4007 : Packing 0 MUX to BLE ...
+SYN-4008 : Packed 0 MUX and 0 SEQ to BLE.
+SYN-4007 : Packing 23 LUT to BLE ...
+SYN-4008 : Packed 23 LUT and 14 SEQ to BLE.
+SYN-4003 : Packing 14 remaining SEQ's ...
+SYN-4005 : Packed 10 SEQ with LUT/SLICE
+SYN-4006 : 1 single LUT's are left
+SYN-4006 : 4 single SEQ's are left
+SYN-4011 : Packing model "LED_Run" (AL_USER_NORMAL) with 27/40 primitive instances ...
+PHY-1001 : Populate physical database on model LED_Run.
+RUN-1001 : There are total 28 instances
+RUN-1001 : 11 mslices, 11 lslices, 3 pads, 0 brams, 0 dsps
+RUN-1001 : There are total 76 nets
+RUN-1001 : 43 nets have 2 pins
+RUN-1001 : 29 nets have [3 - 5] pins
+RUN-1001 : 3 nets have [11 - 20] pins
+RUN-1001 : 1 nets have [21 - 99] pins
+PHY-3001 : Target density is 80%
+RUN-1002 : start command "start_timer"
+PHY-1001 : End Stage 2.8.1 | Packing; Time: 0.010217s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-1001 : Stage 2.8.2 | Post Pack GP
+PHY-3001 : Target density is 80%
+PHY-3001 : Cell area utilization is 0%
+PHY-3001 : After packing: Len = 938.8, Over = 1.75
+PHY-3001 : Target density is 80%
+PHY-1001 : Stage 2.8.2.1 | Update Timing
+PHY-1001 : SWNS: 17110, STNS: 0, FEP: 0
+PHY-1001 : End Stage 2.8.2.1 | Update Timing; Time: 0.000182s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-1001 : Stage 2.8.2.2 | GP Iteration
+PHY-1001 : End Stage 2.8.2.2 | GP Iteration; Time: 0.080529s wall, 0.218750s user + 0.062500s system = 0.281250s CPU (349.3%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-3001 : Multithread accelerating rate: 3.46
+PHY-3001 : Low accelerating rate: 3.46. This may happen when it is heavy-loaded.
+PHY-1001 : End Stage 2.8.2 | Post Pack GP; Time: 0.083887s wall, 0.218750s user + 0.062500s system = 0.281250s CPU (335.3%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-1001 : End Stage 2.8 | Place Packing; Time: 0.094180s wall, 0.218750s user + 0.062500s system = 0.281250s CPU (298.6%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-1001 : Stage 2.9 | Legalization
+PHY-3001 : Before Legalized: Len = 880.7
+PHY-3001 : After Legalized: Len = 2076.8, Over = 0
+PHY-1001 : End Stage 2.9 | Legalization; Time: 0.003216s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-1001 : Stage 2.10 | Global Placement Step 3
+PHY-3001 : Target density is 80%
+PHY-1001 : Stage 2.10.1 | Update Timing
+PHY-1001 : SWNS: 16860, STNS: 0, FEP: 0
+PHY-1001 : End Stage 2.10.1 | Update Timing; Time: 0.001613s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-1001 : Stage 2.10.2 | GP Iteration
+PHY-1001 : End Stage 2.10.2 | GP Iteration; Time: 0.024766s wall, 0.031250s user + 0.015625s system = 0.046875s CPU (189.3%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-3001 : Multithread accelerating rate: 1.83
+PHY-3001 : Low accelerating rate: 1.83. This may happen when it is heavy-loaded.
+PHY-1001 : End Stage 2.10 | Global Placement Step 3; Time: 0.027318s wall, 0.031250s user + 0.015625s system = 0.046875s CPU (171.6%); Memory(MB): used = 131, reserved = 115, peak = 131;
+
+PHY-1001 : Stage 2.11 | Final Legalization
+PHY-3001 : Before Legalized: Len = 999.8
+PHY-3001 : After Legalized: Len = 1307.8, Over = 0
+PHY-1001 : End Stage 2.11 | Final Legalization; Time: 0.003210s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+PHY-1001 : End Stage 2 | Global Placement; Time: 0.564824s wall, 1.015625s user + 0.453125s system = 1.468750s CPU (260.0%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+PHY-1001 : Stage 3 | Detailed Placement
+PHY-1001 : Stage 3.1 | SLICE Detailed Placement
+PHY-1001 : Stage 3.1.1 | Spreading
+PHY-3001 : End spreading;  0.000893s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+PHY-1001 : End Stage 3.1.1 | Spreading; Time: 0.000925s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+PHY-3001 : Final: Len = 1307.8, Over = 0
+PHY-1001 : End Stage 3.1 | SLICE Detailed Placement; Time: 0.001947s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+PHY-3001 : End Detailed Place; 
+PHY-1001 : Stage 3.2 | Optimize Design
+OPT-1001 : Start physical optimization ...
+OPT-1001 : Total overflow 0.00 peak overflow 0.00
+OPT-1001 : Stage 3.2.1 | Physical Optimization
+OPT-1001 : Start high-fanout net optimization in optimize equivalent flow with medium effort ...
+OPT-1001 : Clean unloaded insts before merging registers
+PHY-1001 : Populate physical database on model LED_Run.
+PHY-1001 : Populate physical database on model LED_Run.
+OPT-1001 : Total overflow 0.00 peak overflow 0.00
+OPT-1001 : End optimize duplicated nets. Total 0 instances are merged and 0 sinks are reconnected,  0.001039s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+OPT-1001 : End high-fanout net optimization;  0.001076s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+OPT-1001 : Update timing in Manhattan mode
+RUN-1002 : start command "start_timer"
+OPT-1001 : End timing update;  0.003567s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+OPT-1001 : Current memory(MB): used = 132, reserved = 115, peak = 132.
+OPT-1001 : End Stage 3.2.1 | Physical Optimization; Time: 0.004934s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+OPT-1001 : Stage 3.2.2 | Synthesize High-fanout Net
+OPT-1001 : Start high-fanout net optimization in post-pack flow with medium effort ...
+OPT-1001 : Start: SWNS 16860 STNS 0 NUM_FEPS 0
+OPT-1001 : Total overflow 0.00 peak overflow 0.00
+PHY-1001 : Populate physical database on model LED_Run.
+OPT-1001 : 0 high-fanout net processed.
+OPT-1001 : Total overflow 0.00 peak overflow 0.00
+RUN-1001 : HFN opt statistic
+RUN-1001 : ------------------------------------------------------
+RUN-1001 :   DriverCell type  |  HFN count  |  Duplicated count  
+RUN-1001 : ------------------------------------------------------
+RUN-1001 :       LSLICE       |      0      |         0          
+RUN-1001 :       MSLICE       |      0      |         0          
+RUN-1001 :        TOTAL       |      0      |         0          
+RUN-1001 : ------------------------------------------------------
+OPT-1001 : End high-fanout net optimization;  0.002164s wall, 0.062500s user + 0.031250s system = 0.093750s CPU (4332.1%)
+
+OPT-1001 : Current memory(MB): used = 132, reserved = 115, peak = 132.
+OPT-1001 : End Stage 3.2.2 | Synthesize High-fanout Net; Time: 0.002447s wall, 0.062500s user + 0.031250s system = 0.093750s CPU (3831.5%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+OPT-1001 : Stage 3.2.3 | Optimize Path
+OPT-1001 : Start path based optimization ...
+OPT-0007 : Start: SWNS 16860 STNS 0 NUM_FEPS 0 with mode 0
+OPT-0007 : Skip optimization due to slack greater than threshold 3000
+OPT-1001 : Current memory(MB): used = 132, reserved = 115, peak = 132.
+OPT-1001 : End Stage 3.2.3 | Optimize Path; Time: 0.000229s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+OPT-1001 : Stage 3.2.4 | Optimize Duplicated Nets
+OPT-1001 : Start: WNS 16860 TNS 0 NUM_FEPS 0
+OPT-1001 : Clean unloaded insts before merging registers
+PHY-1001 : Populate physical database on model LED_Run.
+PHY-1001 : Populate physical database on model LED_Run.
+OPT-1001 : Total overflow 0.00 peak overflow 0.00
+OPT-1001 : End optimize duplicated nets. Total 0 instances are merged and 0 sinks are reconnected,  0.001206s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+OPT-1001 : Update timing in Manhattan mode
+RUN-1002 : start command "start_timer"
+OPT-1001 : End timing update;  0.003394s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+OPT-1001 : Current memory(MB): used = 132, reserved = 115, peak = 132.
+OPT-1001 : End Stage 3.2.4 | Optimize Duplicated Nets; Time: 0.004942s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+OPT-1001 : Stage 3.2.5 | Swap Pins
+OPT-1001 : Start pin optimization...
+OPT-0007 : Skip optimization due to slack greater than threshold 3000
+OPT-1001 : Current memory(MB): used = 132, reserved = 115, peak = 132.
+OPT-1001 : End Stage 3.2.5 | Swap Pins; Time: 0.000190s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+OPT-0007 : End flow postpack: SWNS 16860 STNS 0 NUM_FEPS 0
+RUN-1001 : Generating global routing grids ...
+PHY-1001 : Generate routing nets ...
+PHY-1001 : Reuse net number 1/60.
+PHY-1001 : Global iterations in 16 thread ...
+PHY-1002 : len = 1480, over cnt = 8(0%), over = 16, worst = 4
+PHY-1002 : len = 1616, over cnt = 2(0%), over = 2, worst = 1
+PHY-1002 : len = 1640, over cnt = 0(0%), over = 0, worst = 0
+PHY-1001 : End global iterations;  0.006714s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+PHY-1001 : Congestion index:
+PHY-1001 : top1  = 5.30(S 4.87, N 8.98, E 3.10, W 4.74, I 0.00, O 0.00)
+PHY-1001 : top5  = 1.07(S 0.96, N 1.80, E 0.61, W 0.94, I 0.00, O 0.00)
+PHY-1001 : top10 = 0.53(S 0.48, N 0.90, E 0.31, W 0.47, I 0.00, O 0.00)
+PHY-1001 : top15 = 0.36(S 0.32, N 0.60, E 0.20, W 0.31, I 0.00, O 0.00)
+RUN-1001 : QoR Analysis:
+OPT-0007 :   SWNS 16860 STNS 0 NUM_FEPS 0
+RUN-1001 :   No local congestion issue, and most congested 1% tile average routing util is 4.862069
+RUN-1001 :   Top critical paths
+RUN-1001 :       #1 path slack 16860ps with logic level 5 
+RUN-1001 :       #2 path slack 16860ps with logic level 5 
+RUN-1001 :       #3 path slack 16910ps with logic level 5 
+RUN-1001 :       #4 path slack 16910ps with logic level 5 
+RUN-1001 :       #5 path slack 16910ps with logic level 5 
+RUN-1001 :       #6 path slack 16910ps with logic level 5 
+RUN-1001 :       #7 path slack 16935ps with logic level 5 
+RUN-1001 :       #8 path slack 16935ps with logic level 5 
+RUN-1001 :       #9 path slack 16960ps with logic level 5 
+RUN-1001 :       #10 path slack 16960ps with logic level 5 
+OPT-1001 : End physical optimization;  0.032585s wall, 0.078125s user + 0.031250s system = 0.109375s CPU (335.7%)
+
+PHY-1001 : End Stage 3.2 | Optimize Design; Time: 0.032649s wall, 0.078125s user + 0.031250s system = 0.109375s CPU (335.0%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+PHY-1001 : End Stage 3 | Detailed Placement; Time: 0.034835s wall, 0.078125s user + 0.031250s system = 0.109375s CPU (314.0%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+PHY-1001 : Stage 4 | Optimize Design
+PHY-3001 : Start incremental legalization ...
+PHY-1001 : Populate physical database on model LED_Run.
+PHY-3001 : Target density is 80%
+PHY-3001 : Target density is 80%
+PHY-3001 : Initial: Len = 1307.8, Over = 0
+PHY-1001 : Stage 4.1 | Spreading
+PHY-3001 : End spreading;  0.000977s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+PHY-1001 : End Stage 4.1 | Spreading; Time: 0.001018s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 132, reserved = 115, peak = 132;
+
+PHY-3001 : Final: Len = 1307.8, Over = 0
+PHY-3001 : End incremental legalization;  0.008435s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (185.2%)
+
+RUN-1002 : start command "report_qor -step place -file place.qor"
+RUN-1001 : Generating global routing grids ...
+-----------------------------------------------------------
+| QoR metrics               |         value               |
+-----------------------------------------------------------
+| Timing                    |                             |
+|     Setup WNS             |        16860                |
+|     Setup TNS             |            0                |
+|     Num of violated S-EP  |            0                |
+|     FMAX                  |   318.471MHz                |
+|     SWNS path clock period |      20000ps                |
+|     Hold WNS              |          389                |
+|     Hold TNS              |            0                |
+|     Num of violated H-EP  |            0                |
+-----------------------------------------------------------
+| Routing Resource          |                             |
+|     Wire length           |         1295                |
+-----------------------------------------------------------
+| Utilization               |                             |
+|     #slices               |           22                |
+|     slices percentage     |        0.22%                |
+|     #RAMs                 |            0                |
+|     #DSPs                 |            0                |
+|     #DRAMHARDCON          |            0                |
+-----------------------------------------------------------
+| Congestion                |                             |
+|     Top 1% tile util      |            1                |
+|     Top 1% tile avg util  |        4.86%                |
+|     Over 100% util #tile  |            0                |
+-----------------------------------------------------------
+Report place stage QoR done.
+
+PHY-1001 : End Stage 4 | Optimize Design; Time: 0.035031s wall, 0.031250s user + 0.000000s system = 0.031250s CPU (89.2%); Memory(MB): used = 133, reserved = 116, peak = 133;
+
+PHY-1001 : Stage 5 | DRC Check
+PHY-1001 : Stage 5.1 | Force Route Constraint Check
+PHY-1001 : Check Pass.
+PHY-1001 : End Stage 5.1 | Force Route Constraint Check; Time: 0.000060s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 133, reserved = 116, peak = 133;
+
+PHY-1001 : Stage 5.2 | Duplicated SelfDriven Check
+PHY-1001 : Check pass.
+PHY-1001 : End Stage 5.2 | Duplicated SelfDriven Check; Time: 0.000182s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 133, reserved = 116, peak = 133;
+
+PHY-1001 : Stage 5.3 | Clock Rule Check
+PHY-1001 : End Stage 5.3 | Clock Rule Check; Time: 0.000017s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 133, reserved = 116, peak = 133;
+
+PHY-1001 : End Stage 5 | DRC Check; Time: 0.007732s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (202.1%); Memory(MB): used = 133, reserved = 116, peak = 133;
+
+OPT-1001 : QoR tracer report on placement steps:
+    SWNS [   incr ]    STNS [   incr ]    FEPS [   incr ]    CRIT [   incr ]      CELL [     incr ]        WL [     incr ]    CONG [   incr ]    PDES [   incr ]   RT(s) [   incr ]   MEM(mb) [     incr ]
+       0 [      0 ]       0 [      0 ]       0 [      0 ]       0 [      0 ]        64 [        0 ]         0 [        0 ]    0.00 [   0.00 ]       0 [      0 ]       0 [      0 ]       116 [        0 ] : preplace:simplify_lut
+       0 [      0 ]       0 [      0 ]       0 [      0 ]       0 [      0 ]        64 [        0 ]         0 [        0 ]    0.00 [   0.00 ]       0 [      0 ]       0 [      0 ]       116 [        0 ] : preplace:sweep
+       0 [      0 ]       0 [      0 ]       0 [      0 ]       0 [      0 ]        64 [        0 ]         0 [        0 ]    0.00 [   0.00 ]       0 [      0 ]       0 [      0 ]       116 [        0 ] : preplace:hfn_opt
+   16264 [  16264 ]       0 [      0 ]       0 [      0 ]   16264 [  16264 ]        64 [        0 ]      1360 [     1360 ]    0.00 [   0.00 ]       0 [      0 ]       0 [      0 ]       118 [        2 ] : step1_gp
+   16264 [      0 ]       0 [      0 ]       0 [      0 ]   16264 [      0 ]        64 [        0 ]      1360 [        0 ]    0.00 [   0.00 ]       0 [      0 ]       0 [      0 ]       118 [        0 ] : step1_legal
+   16864 [    600 ]       0 [      0 ]       0 [      0 ]   16864 [    600 ]        64 [        0 ]       889 [     -471 ]    0.00 [   0.00 ]       0 [      0 ]       0 [      0 ]       118 [        0 ] : step2_gp
+   16864 [      0 ]       0 [      0 ]       0 [      0 ]   16864 [      0 ]        64 [        0 ]       889 [        0 ]    0.00 [   0.00 ]       0 [      0 ]       0 [      0 ]       118 [        0 ] : prepack:hfn_opt
+   16864 [      0 ]       0 [      0 ]       0 [      0 ]   16864 [      0 ]        64 [        0 ]       889 [        0 ]    3.52 [   3.52 ]       0 [      0 ]       0 [      0 ]       130 [       12 ] : prepack:global_opt
+   17110 [    246 ]       0 [      0 ]       0 [      0 ]   17110 [    246 ]        28 [      -36 ]       926 [       37 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       131 [        1 ] : pack
+   16860 [   -250 ]       0 [      0 ]       0 [      0 ]   16860 [   -250 ]        28 [        0 ]      1295 [      369 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       132 [        1 ] : post_pack_place
+   16860 [      0 ]       0 [      0 ]       0 [      0 ]   16860 [      0 ]        28 [        0 ]      1295 [        0 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       132 [        0 ] : post_pack_spreading
+   16860 [      0 ]       0 [      0 ]       0 [      0 ]   16860 [      0 ]        28 [        0 ]      1295 [        0 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       132 [        0 ] : postpack:optimize_equivalent_quick
+   16860 [      0 ]       0 [      0 ]       0 [      0 ]   16860 [      0 ]        28 [        0 ]      1295 [        0 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       132 [        0 ] : postpack:hfn_opt
+   16860 [      0 ]       0 [      0 ]       0 [      0 ]   16860 [      0 ]        28 [        0 ]      1295 [        0 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       132 [        0 ] : postpack:path_opt
+   16860 [      0 ]       0 [      0 ]       0 [      0 ]   16860 [      0 ]        28 [        0 ]      1295 [        0 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       132 [        0 ] : postpack:optimize_equivalent
+   16860 [      0 ]       0 [      0 ]       0 [      0 ]   16860 [      0 ]        28 [        0 ]      1295 [        0 ]    3.52 [   0.00 ]       0 [      0 ]       0 [      0 ]       132 [        0 ] : postpack:pin_opt
+
+RUN-1002 : start command "route"
+RUN-1001 : Open license file E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/license/Anlogic.lic
+PHY-1001 : Route runs in 16 thread(s)
+RUN-1001 : There are total 28 instances
+RUN-1001 : 11 mslices, 11 lslices, 3 pads, 0 brams, 0 dsps
+RUN-1001 : There are total 76 nets
+RUN-1001 : 43 nets have 2 pins
+RUN-1001 : 29 nets have [3 - 5] pins
+RUN-1001 : 3 nets have [11 - 20] pins
+RUN-1001 : 1 nets have [21 - 99] pins
+RUN-1002 : start command "start_timer"
+PHY-1001 : 11 mslices, 11 lslices, 3 pads, 0 brams, 0 dsps
+
+PHY-1001 : Stage 1 | Global Routing
+PHY-1001 : Start global routing, caller is route ...
+RUN-1001 : Generating global routing grids ...
+PHY-1001 : Generate routing nets ...
+RUN-1001 : Generate nets statistics:
+RUN-1001 : ---------------------------
+RUN-1001 :        Type       |  Nets  
+RUN-1001 : ---------------------------
+RUN-1001 :   TotalRouteNets  |   65   
+RUN-1001 :   DontRouteNets   |   8    
+RUN-1001 :     RouteNets     |   57   
+RUN-1001 :     RouteSinks    |   86   
+RUN-1001 : ---------------------------
+PHY-1001 : Global iterations in 16 thread ...
+PHY-1002 : len = 1464, over cnt = 8(0%), over = 16, worst = 4
+PHY-1002 : len = 1600, over cnt = 2(0%), over = 2, worst = 1
+PHY-1002 : len = 1624, over cnt = 0(0%), over = 0, worst = 0
+PHY-1001 : End global iterations;  0.006448s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+PHY-1001 : Congestion index:
+PHY-1001 : top1  = 5.33(S 4.89, N 9.32, E 3.10, W 4.22, I 0.00, O 0.00)
+PHY-1001 : top5  = 1.06(S 0.97, N 1.84, E 0.61, W 0.83, I 0.00, O 0.00)
+PHY-1001 : top10 = 0.53(S 0.48, N 0.92, E 0.31, W 0.42, I 0.00, O 0.00)
+PHY-1001 : top15 = 0.35(S 0.32, N 0.61, E 0.20, W 0.28, I 0.00, O 0.00)
+PHY-1001 : End global routing;  0.017987s wall, 0.031250s user + 0.000000s system = 0.031250s CPU (173.7%)
+
+PHY-1001 : End Stage 1 | Global Routing; Time: 0.018037s wall, 0.031250s user + 0.000000s system = 0.031250s CPU (173.3%); Memory(MB): used = 134, reserved = 116, peak = 134;
+
+PHY-1001 : Stage 2 | Detail Routing
+PHY-1001 : Stage 2.1 | Build Routing Design
+PHY-1001 : Routing in high effort: false
+PHY-1001 : Routing Mode: normal
+PHY-1001 : Generate detailed routing grids ...
+PHY-1001 : End build routing graph; 2.615257s wall, 2.546875s user + 0.046875s system = 2.593750s CPU (99.2%)
+
+PHY-1001 : Generate nets ...
+PHY-1001 : net CLK_50M_dup_1 will be routed on clock mesh
+RUN-1001 : Generate nets statistics:
+RUN-1001 : -----------------------------
+RUN-1001 :         Type        |  Nets  
+RUN-1001 : -----------------------------
+RUN-1001 :        Route        |   65   
+RUN-1001 :      DontRoute      |   11   
+RUN-1001 :      RouteSinks     |  138   
+RUN-1001 :   RouteEntitySinks  |   0    
+RUN-1001 :       Lut2Dff       |   0    
+RUN-1001 :       Ram2Dff       |   0    
+RUN-1001 :      Carry2Dff      |   0    
+RUN-1001 : -----------------------------
+RUN-1001 : DR clock net summary:
+RUN-1001 : --------------------------------------------
+RUN-1001 :   Net Idx  |    Net Name     |  Clock Type  
+RUN-1001 : --------------------------------------------
+RUN-1001 :      1     |  CLK_50M_dup_1  |    Normal    
+RUN-1001 : --------------------------------------------
+RUN-1001 : DR clock buffer summary:
+RUN-1001 : ----------------
+RUN-1001 :   Idx  |  Name  
+RUN-1001 : ----------------
+RUN-1001 : ----------------
+PHY-1001 : End Stage 2.1 | Build Routing Design; Time: 2.618695s wall, 2.546875s user + 0.046875s system = 2.593750s CPU (99.0%); Memory(MB): used = 411, reserved = 394, peak = 411;
+
+RUN-1001 : Top Percentage Crit. Net Stat.
+RUN-1001 : ------------------------------------------------------
+RUN-1001 :   Top %  |  Net Count  |  Avg. Fanout  |  Avg. Slack  
+RUN-1001 : ------------------------------------------------------
+RUN-1001 : ------------------------------------------------------
+PHY-1001 : Stage 2.2 | Clock Nets Routing
+PHY-1001 : Routed 1% nets.
+PHY-1001 : len = 1856, over cnt = 0(0%), over = 0, worst = 0, crit = 0
+PHY-1001 : End Stage 2.2 | Clock Nets Routing; Time: 0.017986s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (86.9%); Memory(MB): used = 414, reserved = 396, peak = 414;
+
+PHY-1001 : Stage 2.3 | Routing Initialization
+PHY-1001 : Mark 1% net(place mode slack < 16860ps) as critical nets.
+PHY-1001 : Stage 2.3.1 | Normal Nets Routing
+
+PHY-1001 : Routed 85% nets.
+PHY-1001 : len = 3976, over cnt = 3(0%), over = 3, worst = 1, crit = 0
+PHY-1001 : End Stage 2.3.1 | Normal Nets Routing; Time: 0.103067s wall, 0.093750s user + 0.015625s system = 0.109375s CPU (106.1%); Memory(MB): used = 420, reserved = 402, peak = 420;
+
+PHY-1001 : Stage 2.3.2 | Update Timing
+RUN-1002 : start command "start_timer"
+TMR-2502 : Net delay update with mode: Routed
+PHY-1001 : 0/65(0%) critical/total net(s).
+PHY-1001 : Setup: WNS(ns) = 14.843, TNS(ns) = 0.000, FEP = 0 | Hold: WNS(ns) = 0.611, TNS(ns) = 0.000, FEP = 0.
+PHY-1001 : End Stage 2.3.2 | Update Timing; Time: 0.005448s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 420, reserved = 402, peak = 420;
+
+PHY-1001 : End Stage 2.3 | Routing Initialization; Time: 0.110775s wall, 0.093750s user + 0.015625s system = 0.109375s CPU (98.7%); Memory(MB): used = 420, reserved = 402, peak = 420;
+
+PHY-1001 : Stage 2.4 | Routing Optimization
+PHY-1001 : Build lut bridge;  0.039179s wall, 0.015625s user + 0.015625s system = 0.031250s CPU (79.8%)
+
+PHY-1001 : Stage 2.4.1 | Phase 1
+PHY-1001 : Stage 2.4.1.1 | Setup TimeOptimization
+PHY-1001 : len = 3976, over cnt = 3(0%), over = 3, worst = 1, crit = 0
+PHY-1001 : End Stage 2.4.1.1 | Setup TimeOptimization; Time: 0.004322s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 425, reserved = 407, peak = 425;
+
+PHY-1001 : Stage 2.4.1.2 | Rip-up And ReRoute
+PHY-1001 : Iter 1: len = 4008, over cnt = 0(0%), over = 0, worst = 0, crit = 0, time(s) = 0.01
+PHY-1001 : End Stage 2.4.1.2 | Rip-up And ReRoute; Time: 0.017105s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (91.3%); Memory(MB): used = 425, reserved = 407, peak = 425;
+
+PHY-1001 : Stage 2.4.1.3 | Update Timing
+RUN-1002 : start command "start_timer"
+PHY-1001 : 0/65(0%) critical/total net(s).
+PHY-1001 : Setup: WNS(ns) = 14.843, TNS(ns) = 0.000, FEP = 0 | Hold: WNS(ns) = 0.611, TNS(ns) = 0.000, FEP = 0.
+PHY-1001 : End Stage 2.4.1.3 | Update Timing; Time: 0.005951s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (262.6%); Memory(MB): used = 425, reserved = 407, peak = 425;
+
+PHY-1001 : Stage 2.4.1.4 | Commit Data
+PHY-1001 : Commit better result to database ...
+PHY-1001 : 0 feed throughs used by 0 nets
+PHY-1001 : End Stage 2.4.1.4 | Commit Data; Time: 0.005689s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 429, reserved = 411, peak = 429;
+
+PHY-1001 : End Stage 2.4.1 | Phase 1; Time: 0.033488s wall, 0.031250s user + 0.000000s system = 0.031250s CPU (93.3%); Memory(MB): used = 429, reserved = 411, peak = 429;
+
+PHY-1001 : End Stage 2.4 | Routing Optimization; Time: 0.076267s wall, 0.062500s user + 0.015625s system = 0.078125s CPU (102.4%); Memory(MB): used = 429, reserved = 411, peak = 429;
+
+PHY-1003 : Routed, final wirelength = 4008
+RUN-1002 : start command "export_db probe_pr.db"
+RUN-1001 : Exported flow parameters
+RUN-1001 : Exported /
+RUN-1001 : Exported libs
+RUN-1001 : Exported entities
+RUN-1001 : Exported ports
+RUN-1001 : Exported pins
+RUN-1001 : Exported instances
+RUN-1001 : Exported nets
+RUN-1001 : Exported buses
+RUN-1001 : Exported models
+RUN-1001 : Exported phy database
+RUN-1001 : Exported packer
+RUN-1001 : Exported congestions
+RUN-1001 : Exported violations
+RUN-1001 : Exported ATMR Setting
+RUN-1001 : Exported timing constraints
+RUN-1001 : Exported IO constraints
+RUN-1001 : Exported Inst constraints
+RUN-1001 : Exported ChipWatcher
+PHY-1001 : Current memory(MB): used = 430, reserved = 549, peak = 430.
+PHY-1001 : End export database. 0.068946s wall, 0.031250s user + 0.000000s system = 0.031250s CPU (45.3%)
+
+PHY-1001 : End detail routing;  2.983668s wall, 2.828125s user + 0.078125s system = 2.906250s CPU (97.4%)
+
+PHY-1001 : End Stage 2 | Detail Routing; Time: 2.983767s wall, 2.828125s user + 0.078125s system = 2.906250s CPU (97.4%); Memory(MB): used = 430, reserved = 549, peak = 430;
+
+PHY-1001 : Stage 3 | Hold Fix
+RUN-1002 : start command "start_timer"
+RUN-1001 : No hold violation.
+PHY-1001 : End Stage 3 | Hold Fix; Time: 0.005234s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 430, reserved = 549, peak = 430;
+
+PHY-1001 : Stage 4 | Report Route Qor
+RUN-1002 : start command "report_qor -step route -file route.qor"
+RUN-1002 : start command "start_timer"
+-----------------------------------------------------------
+| QoR metrics               |         value               |
+-----------------------------------------------------------
+| Timing                    |                             |
+|     Setup WNS             |        14843                |
+|     Setup TNS             |            0                |
+|     Num of violated S-EP  |            0                |
+|     Hold WNS              |          611                |
+|     Hold TNS              |            0                |
+|     Num of violated H-EP  |            0                |
+-----------------------------------------------------------
+| Routing Resource          |                             |
+|     Wire length           |         4008                |
+-----------------------------------------------------------
+| Utilization               |                             |
+|     #slices               |           22                |
+|     slices percentage     |        0.22%                |
+|     #RAMs                 |            0                |
+|     #DSPs                 |            0                |
+|     #DRAMHARDCON          |            0                |
+-----------------------------------------------------------
+Report route stage QoR done.
+
+RUN-1002 : start command "update_timing -mode final"
+RUN-1002 : start command "start_timer"
+RUN-1002 : start command "report_timing_summary -file final_timing.rpt"
+OPT-1001 : QoR tracer report on route step:
+    SWNS [   incr ]    STNS [   incr ]  S-FEPS [   incr ]    HWNS [   incr ]      HTNS [     incr ]    H-FEPS [     incr ]    CELL [   incr ]      WL [   incr ]   RT(s) [   incr ]   MEM(mb) [     incr ]
+   14843 [      0 ]       0 [      0 ]       0 [      0 ]     611 [      0 ]         0 [        0 ]         0 [        0 ]      28 [      0 ]    3976 [      0 ]       2 [      0 ]       420 [        0 ] : dr_initialization
+   14843 [      0 ]       0 [      0 ]       0 [      0 ]     611 [      0 ]         0 [        0 ]         0 [        0 ]      28 [      0 ]    3976 [      0 ]       2 [      0 ]       425 [        5 ] : dr_timing_opt_phase1
+   14843 [      0 ]       0 [      0 ]       0 [      0 ]     611 [      0 ]         0 [        0 ]         0 [        0 ]      28 [      0 ]    4008 [     32 ]       2 [      0 ]       429 [        4 ] : dr_opt_phase1
+   14843 [      0 ]       0 [      0 ]       0 [      0 ]     611 [      0 ]         0 [        0 ]         0 [        0 ]      28 [      0 ]    4008 [      0 ]       2 [      0 ]       429 [        0 ] : multi_try_opt
+   14843 [      0 ]       0 [      0 ]       0 [      0 ]     611 [      0 ]         0 [        0 ]         0 [        0 ]      28 [      0 ]    4008 [      0 ]       3 [      1 ]       430 [        1 ] : fix_hold_opt
+
+PHY-1001 : End Stage 4 | Report Route Qor; Time: 0.015871s wall, 0.015625s user + 0.000000s system = 0.015625s CPU (98.4%); Memory(MB): used = 430, reserved = 549, peak = 430;
+
+PHY-1001 : Stage 5 | Routing DRC
+PHY-1001 : Start multi-drive drc check......
+PHY-1001 : No multi-drive.
+PHY-1001 : Stage 5.1 | Clock Net Status Check
+PHY-1001 : All clock nets do not utilize local routing resource.
+PHY-1001 : End Stage 5.1 | Clock Net Status Check; Time: 0.000040s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 430, reserved = 549, peak = 430;
+
+PHY-1001 : Stage 5.2 | Abnormal Timing Path check
+PHY-1001 : No abnormal timing path.
+PHY-1001 : End Stage 5.2 | Abnormal Timing Path check; Time: 0.000126s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 430, reserved = 549, peak = 430;
+
+PHY-1001 : End Stage 5 | Routing DRC; Time: 0.002949s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%); Memory(MB): used = 430, reserved = 549, peak = 430;
+
+RUN-1003 : finish command "route" in  3.053047s wall, 2.890625s user + 0.078125s system = 2.968750s CPU (97.2%)
+
+RUN-1004 : used memory is 430 MB, reserved memory is 549 MB, peak memory is 430 MB
+RUN-1002 : start command "update_timing -mode final"
+RUN-1002 : start command "start_timer"
+RUN-1002 : start command "report_area -io_info -file routed.area"
+RUN-1001 : standard
+***Report Model: LED_Run Device: EG4X20BG256***
+
+IO Statistics
+#IO                         3   out of    188    1.60%
+  #input                    2
+  #output                   1
+  #inout                    0
+
+Utilization Statistics
+#lut                       37   out of  19600    0.19%
+#reg                       28   out of  19600    0.14%
+#le                        41
+  #lut only                13   out of     41   31.71%
+  #reg only                 4   out of     41    9.76%
+  #lut&reg                 24   out of     41   58.54%
+#bram                       0   out of     64    0.00%
+  #bram9k                   0
+  #fifo9k                   0
+#bram32k                    0   out of     16    0.00%
+#dsp                        0   out of     29    0.00%
+#pad                        3   out of    188    1.60%
+  #ireg                     0
+  #oreg                     1
+  #treg                     0
+#pll                        0   out of      4    0.00%
+#gclk                       0   out of     16    0.00%
+
+
+DataNet Average Fanout:
+
+   Index     Fanout    Nets  
+    #1         1        40   
+    #2         2        27   
+    #3         3        1    
+    #4       11-50      2    
+  Average     1.83           
+
+RUN-1002 : start command "report_timing_summary -file routed.timing"
+RUN-1002 : start command "report_timing_status -file routed.ts"
+RUN-1002 : start command "export_db routed.db"
+RUN-1001 : Exported flow parameters
+RUN-1001 : Exported /
+RUN-1001 : Exported libs
+RUN-1001 : Exported entities
+RUN-1001 : Exported ports
+RUN-1001 : Exported pins
+RUN-1001 : Exported instances
+RUN-1001 : Exported nets
+RUN-1001 : Exported buses
+RUN-1001 : Exported models
+RUN-1001 : Exported phy database
+RUN-1001 : Exported packer
+RUN-1001 : Exported congestions
+RUN-1001 : Exported violations
+RUN-1001 : Exported ATMR Setting
+RUN-1001 : Exported timing constraints
+RUN-1001 : Exported IO constraints
+RUN-1001 : Exported Inst constraints
+RUN-1001 : Exported ChipWatcher
+FA303_PROBE_IMPLEMENTATION_FINISHED

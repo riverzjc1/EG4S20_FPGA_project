@@ -1,0 +1,1248 @@
+{
+  "status": "NATIVE_ROUTED_DRC_PASS_NOT_MANUFACTURING_RELEASE",
+  "units": "world_mm",
+  "native_coordinate_transform_verified": true,
+  "board": {
+    "bounds_world_mm": [
+      0,
+      330,
+      15,
+      115
+    ],
+    "bottom_z_mm": 10,
+    "thickness_mm": 1.6,
+    "layers": 2,
+    "cutouts": [
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          4,
+          18,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          6.5,
+          15.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          26,
+          40,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          28.5,
+          37.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          48,
+          62,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          50.5,
+          59.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          70,
+          84,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          72.5,
+          81.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          92,
+          106,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          94.5,
+          103.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          114,
+          128,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          116.5,
+          125.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          136,
+          150,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          138.5,
+          147.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          158,
+          172,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          160.5,
+          169.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          180,
+          194,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          182.5,
+          191.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          202,
+          216,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          204.5,
+          213.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          224,
+          238,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          226.5,
+          235.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          246,
+          260,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          248.5,
+          257.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          268,
+          282,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          270.5,
+          279.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          290,
+          304,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          292.5,
+          301.5,
+          52.5,
+          57.5
+        ]
+      },
+      {
+        "purpose": "white guide",
+        "bounds_world_mm": [
+          312,
+          326,
+          34.5,
+          47.5
+        ]
+      },
+      {
+        "purpose": "white hard stop",
+        "bounds_world_mm": [
+          314.5,
+          323.5,
+          52.5,
+          57.5
+        ]
+      }
+    ],
+    "mounting_holes": [
+      {
+        "center_world_mm": [
+          8,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          58,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          74,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          124,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          140,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          190,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          206,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          256,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          272,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      },
+      {
+        "center_world_mm": [
+          322,
+          78
+        ],
+        "diameter_mm": 3.2,
+        "plated": false,
+        "copper_keepout_radius_mm": 4
+      }
+    ]
+  },
+  "switches": [
+    {
+      "ref": "SW1",
+      "mpn": "CPG151101D70",
+      "pitch": 0,
+      "black": false,
+      "center_world_mm": [
+        11,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW0",
+        "2": "KEY00"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW2",
+      "mpn": "CPG151101D70",
+      "pitch": 1,
+      "black": true,
+      "center_world_mm": [
+        22,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW0",
+        "2": "KEY01"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW3",
+      "mpn": "CPG151101D70",
+      "pitch": 2,
+      "black": false,
+      "center_world_mm": [
+        33,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW0",
+        "2": "KEY02"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW4",
+      "mpn": "CPG151101D70",
+      "pitch": 3,
+      "black": true,
+      "center_world_mm": [
+        44,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW0",
+        "2": "KEY03"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW5",
+      "mpn": "CPG151101D70",
+      "pitch": 4,
+      "black": false,
+      "center_world_mm": [
+        55,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW0",
+        "2": "KEY04"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW6",
+      "mpn": "CPG151101D70",
+      "pitch": 5,
+      "black": false,
+      "center_world_mm": [
+        77,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW1",
+        "2": "KEY05"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW7",
+      "mpn": "CPG151101D70",
+      "pitch": 6,
+      "black": true,
+      "center_world_mm": [
+        88,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW1",
+        "2": "KEY06"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW8",
+      "mpn": "CPG151101D70",
+      "pitch": 7,
+      "black": false,
+      "center_world_mm": [
+        99,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW1",
+        "2": "KEY07"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW9",
+      "mpn": "CPG151101D70",
+      "pitch": 8,
+      "black": true,
+      "center_world_mm": [
+        110,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW1",
+        "2": "KEY08"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW10",
+      "mpn": "CPG151101D70",
+      "pitch": 9,
+      "black": false,
+      "center_world_mm": [
+        121,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW1",
+        "2": "KEY09"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW11",
+      "mpn": "CPG151101D70",
+      "pitch": 10,
+      "black": true,
+      "center_world_mm": [
+        132,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW2",
+        "2": "KEY10"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW12",
+      "mpn": "CPG151101D70",
+      "pitch": 11,
+      "black": false,
+      "center_world_mm": [
+        143,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW2",
+        "2": "KEY11"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW13",
+      "mpn": "CPG151101D70",
+      "pitch": 12,
+      "black": false,
+      "center_world_mm": [
+        165,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW2",
+        "2": "KEY12"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW14",
+      "mpn": "CPG151101D70",
+      "pitch": 13,
+      "black": true,
+      "center_world_mm": [
+        176,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW2",
+        "2": "KEY13"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW15",
+      "mpn": "CPG151101D70",
+      "pitch": 14,
+      "black": false,
+      "center_world_mm": [
+        187,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW2",
+        "2": "KEY14"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW16",
+      "mpn": "CPG151101D70",
+      "pitch": 15,
+      "black": true,
+      "center_world_mm": [
+        198,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW3",
+        "2": "KEY15"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW17",
+      "mpn": "CPG151101D70",
+      "pitch": 16,
+      "black": false,
+      "center_world_mm": [
+        209,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW3",
+        "2": "KEY16"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW18",
+      "mpn": "CPG151101D70",
+      "pitch": 17,
+      "black": false,
+      "center_world_mm": [
+        231,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW3",
+        "2": "KEY17"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW19",
+      "mpn": "CPG151101D70",
+      "pitch": 18,
+      "black": true,
+      "center_world_mm": [
+        242,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW3",
+        "2": "KEY18"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW20",
+      "mpn": "CPG151101D70",
+      "pitch": 19,
+      "black": false,
+      "center_world_mm": [
+        253,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW3",
+        "2": "KEY19"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW21",
+      "mpn": "CPG151101D70",
+      "pitch": 20,
+      "black": true,
+      "center_world_mm": [
+        264,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW4",
+        "2": "KEY20"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW22",
+      "mpn": "CPG151101D70",
+      "pitch": 21,
+      "black": false,
+      "center_world_mm": [
+        275,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW4",
+        "2": "KEY21"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW23",
+      "mpn": "CPG151101D70",
+      "pitch": 22,
+      "black": true,
+      "center_world_mm": [
+        286,
+        105
+      ],
+      "logical_pins": {
+        "1": "ROW4",
+        "2": "KEY22"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW24",
+      "mpn": "CPG151101D70",
+      "pitch": 23,
+      "black": false,
+      "center_world_mm": [
+        297,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW4",
+        "2": "KEY23"
+      },
+      "native_footprint_pin_mapping_verified": true
+    },
+    {
+      "ref": "SW25",
+      "mpn": "CPG151101D70",
+      "pitch": 24,
+      "black": false,
+      "center_world_mm": [
+        319,
+        25
+      ],
+      "logical_pins": {
+        "1": "ROW4",
+        "2": "KEY24"
+      },
+      "native_footprint_pin_mapping_verified": true
+    }
+  ],
+  "diodes": [
+    {
+      "ref": "D1",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL0",
+        "K": "KEY00"
+      },
+      "candidate_center_world_mm": [
+        11,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D2",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL1",
+        "K": "KEY01"
+      },
+      "candidate_center_world_mm": [
+        22,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D3",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL2",
+        "K": "KEY02"
+      },
+      "candidate_center_world_mm": [
+        33,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D4",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL3",
+        "K": "KEY03"
+      },
+      "candidate_center_world_mm": [
+        44,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D5",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL4",
+        "K": "KEY04"
+      },
+      "candidate_center_world_mm": [
+        55,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D6",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL0",
+        "K": "KEY05"
+      },
+      "candidate_center_world_mm": [
+        77,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D7",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL1",
+        "K": "KEY06"
+      },
+      "candidate_center_world_mm": [
+        88,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D8",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL2",
+        "K": "KEY07"
+      },
+      "candidate_center_world_mm": [
+        99,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D9",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL3",
+        "K": "KEY08"
+      },
+      "candidate_center_world_mm": [
+        110,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D10",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL4",
+        "K": "KEY09"
+      },
+      "candidate_center_world_mm": [
+        121,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D11",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL0",
+        "K": "KEY10"
+      },
+      "candidate_center_world_mm": [
+        132,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D12",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL1",
+        "K": "KEY11"
+      },
+      "candidate_center_world_mm": [
+        143,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D13",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL2",
+        "K": "KEY12"
+      },
+      "candidate_center_world_mm": [
+        165,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D14",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL3",
+        "K": "KEY13"
+      },
+      "candidate_center_world_mm": [
+        176,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D15",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL4",
+        "K": "KEY14"
+      },
+      "candidate_center_world_mm": [
+        187,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D16",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL0",
+        "K": "KEY15"
+      },
+      "candidate_center_world_mm": [
+        198,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D17",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL1",
+        "K": "KEY16"
+      },
+      "candidate_center_world_mm": [
+        209,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D18",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL2",
+        "K": "KEY17"
+      },
+      "candidate_center_world_mm": [
+        231,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D19",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL3",
+        "K": "KEY18"
+      },
+      "candidate_center_world_mm": [
+        242,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D20",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL4",
+        "K": "KEY19"
+      },
+      "candidate_center_world_mm": [
+        253,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D21",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL0",
+        "K": "KEY20"
+      },
+      "candidate_center_world_mm": [
+        264,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D22",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL1",
+        "K": "KEY21"
+      },
+      "candidate_center_world_mm": [
+        275,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D23",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL2",
+        "K": "KEY22"
+      },
+      "candidate_center_world_mm": [
+        286,
+        91
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D24",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL3",
+        "K": "KEY23"
+      },
+      "candidate_center_world_mm": [
+        297,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    },
+    {
+      "ref": "D25",
+      "mpn": "ST BAT42",
+      "package": "DO-35",
+      "logical_pins": {
+        "A": "COL4",
+        "K": "KEY24"
+      },
+      "candidate_center_world_mm": [
+        319,
+        49
+      ],
+      "candidate_lead_pitch_mm": 7.0,
+      "native_footprint_verified": true
+    }
+  ],
+  "pullups": [
+    {
+      "ref": "R1",
+      "mpn": "CFR-25JT-52-10K",
+      "logical_pins": {
+        "1": "3V3",
+        "2": "COL0"
+      },
+      "value_ohm": 10000
+    },
+    {
+      "ref": "R2",
+      "mpn": "CFR-25JT-52-10K",
+      "logical_pins": {
+        "1": "3V3",
+        "2": "COL1"
+      },
+      "value_ohm": 10000
+    },
+    {
+      "ref": "R3",
+      "mpn": "CFR-25JT-52-10K",
+      "logical_pins": {
+        "1": "3V3",
+        "2": "COL2"
+      },
+      "value_ohm": 10000
+    },
+    {
+      "ref": "R4",
+      "mpn": "CFR-25JT-52-10K",
+      "logical_pins": {
+        "1": "3V3",
+        "2": "COL3"
+      },
+      "value_ohm": 10000
+    },
+    {
+      "ref": "R5",
+      "mpn": "CFR-25JT-52-10K",
+      "logical_pins": {
+        "1": "3V3",
+        "2": "COL4"
+      },
+      "value_ohm": 10000
+    }
+  ],
+  "connector": {
+    "ref": "J1",
+    "candidate_mpn": "S12B-XH-A(LF)(SN)",
+    "logical_pin_signals": [
+      "GND",
+      "3V3",
+      "ROW0",
+      "ROW1",
+      "ROW2",
+      "ROW3",
+      "ROW4",
+      "COL0",
+      "COL1",
+      "COL2",
+      "COL3",
+      "COL4"
+    ],
+    "fpga_j1_candidate_pins": [
+      30,
+      29,
+      5,
+      6,
+      7,
+      8,
+      10,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "physical_pin1_and_complete_suffix_verified": false,
+    "native_pin1_world_mm": [
+      178.749909,
+      84
+    ],
+    "complete_suffix_verified": true,
+    "physical_fpga_pin1_verified": false
+  },
+  "totals": {
+    "switches": 25,
+    "diodes": 25,
+    "pullups": 5,
+    "electrical_solder_joints": 122,
+    "mounting_holes": 10,
+    "guide_and_stop_cutouts": 30
+  },
+  "scan_policy": {
+    "selected_row": "low",
+    "other_rows": "high_impedance",
+    "columns": "3V3 pullup, synchronized input"
+  },
+  "acceptance": {
+    "native_schematic_erc": false,
+    "native_pcb_drc": true,
+    "routed": true,
+    "gerber_exported": true,
+    "switch_pins_and_connector_cad_included": false,
+    "physical_assembly_tested": false,
+    "native_schematic_exact_37_net_membership_verified": true,
+    "native_schematic_erc_warning_count_last_checked": 7,
+    "gerber_dimensions_audited": true
+  },
+  "native_transform": "native mil X=world X/.0254, Y=-world Y/.0254; component origin is not switch body center",
+  "latest_gerber_draft": "pcb/Piano25_v2_DRC0_ARTWORK_DRAFT.zip",
+  "resistor_attribute_update_evidence": "tests/resistor_substitution_native.json",
+  "silkscreen_repair_evidence": "tests/native_silkscreen_repair.json"
+}

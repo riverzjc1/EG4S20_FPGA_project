@@ -30,6 +30,7 @@ foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller
 Add-Source (Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v') 'pcm_spectrum_4band.v'
 foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $project 'src/board/m2v_board_smoke_top.v') 'm2v_board_smoke_top.v'
+Add-Source (Join-Path $project 'src/board/m2v_board_status.v') 'm2v_board_status.v'
 Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.sdc') -Destination $work
 $inputs.Add((Join-Path $project 'src/board/hx4s20c_smoke.sdc'))
 Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.adc') -Destination $work

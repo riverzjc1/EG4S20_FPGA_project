@@ -1,0 +1,22 @@
+{
+  "version": "v005",
+  "status": "design_candidate_not_manufacturing_release",
+  "board_mm": [57, 96],
+  "board_count": 5,
+  "white_pitch_mm": 19,
+  "switch": "KW10-Z2P candidate; actual vendor and force suffix unverified",
+  "supply_v": 3.3,
+  "ic": "SN74HC165N DIP-16",
+  "module_serial_bit_order": ["H", "G", "B2", "B1", "B0", "W2", "W1", "W0"],
+  "module_fixed_high_bits": [0, 1],
+  "headers": {"pin_1": "3V3", "pin_2": "GND", "pin_3": "CLK", "pin_4": "LOAD_N", "pin_5": "DATA", "pin_6": "GND"},
+  "modules": [
+    {"name": "M0", "white_midi": [48, 50, 52], "black_midi": [null, 49, 51]},
+    {"name": "M1", "white_midi": [53, 55, 57], "black_midi": [null, 54, 56]},
+    {"name": "M2", "white_midi": [59, 60, 62], "black_midi": [58, null, 61]},
+    {"name": "M3", "white_midi": [64, 65, 67], "black_midi": [63, null, 66]},
+    {"name": "M4", "white_midi": [69, 71, 72], "black_midi": [68, 70, null]}
+  ],
+  "host_hx4s20c_j1": {"3V3": 29, "GND_A": 30, "CLK": 5, "LOAD_N": 6, "DATA": 7, "GND_B": 12},
+  "host_fpga_pins": {"CLK": "H13", "LOAD_N": "H14", "DATA": "J14"}
+}

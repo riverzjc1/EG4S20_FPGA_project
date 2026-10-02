@@ -1,0 +1,8 @@
+READ_ONLY_CABLE_CHECK
+RUN-1002 : start command "list_cable"
+PRG-1000 : Connect device:
+
+RUN-1003 : finish command "list_cable" in  0.003770s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+RUN-1004 : used memory is 25 MB, reserved memory is 10 MB, peak memory is 25 MB
+CABLE_CHECK_RESULT: 

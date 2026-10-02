@@ -1,0 +1,40 @@
+{
+  "get_status": {
+    "ok": true,
+    "connected": true,
+    "revision": "34.1.1",
+    "user_control": true,
+    "active_document": "piano25_v005c_layout.SLDASM",
+    "current_part": null
+  },
+  "open_assembly": {
+    "ok": true,
+    "title": "piano25_v005c_layout.SLDASM",
+    "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano25_v005c_layout.sldasm"
+  },
+  "get_assembly_bounding_box": {
+    "ok": true,
+    "bounding_box_mm": {
+      "min_mm": [
+        -5.0,
+        -4.0,
+        0.0
+      ],
+      "max_mm": [
+        290.0,
+        118.0,
+        33.0
+      ],
+      "size_mm": [
+        295.0,
+        122.0,
+        33.0
+      ]
+    }
+  },
+  "check_interference": {
+    "ok": true,
+    "count": 0,
+    "interferences": []
+  }
+}

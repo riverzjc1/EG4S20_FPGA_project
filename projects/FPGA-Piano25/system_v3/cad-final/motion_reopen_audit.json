@@ -1,0 +1,52 @@
+{
+  "assembly_step_reopened": true,
+  "assembly_fcstd_reopened": true,
+  "components": 200,
+  "finite_samples": [
+    {
+      "fraction": 0.1,
+      "interferences": []
+    },
+    {
+      "fraction": 0.2,
+      "interferences": []
+    },
+    {
+      "fraction": 0.3,
+      "interferences": []
+    },
+    {
+      "fraction": 0.4,
+      "interferences": []
+    },
+    {
+      "fraction": 0.5,
+      "interferences": []
+    },
+    {
+      "fraction": 0.6,
+      "interferences": []
+    },
+    {
+      "fraction": 0.7,
+      "interferences": []
+    },
+    {
+      "fraction": 0.8,
+      "interferences": []
+    },
+    {
+      "fraction": 0.9,
+      "interferences": []
+    }
+  ],
+  "physical_tested": false,
+  "passed": true,
+  "not_proven": [
+    "continuous swept volume",
+    "asynchronous neighboring key trajectories",
+    "manufacturing tolerances",
+    "elastic deflection",
+    "physical fit and return force"
+  ]
+}

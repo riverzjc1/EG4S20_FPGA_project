@@ -1,0 +1,1137 @@
+Created by          : Tang Dynasty v6.2.168116
+                    : Copyright (c) 2012-2025 Anlogic Inc.
+Generated           : Wed Sep 30 11:05:38 2026
+
+Top Model           : LED_Run
+Device              : EG4X20BG256
+Speed               : NA
+STA coverage        : 91.56%
+Constraint File     : E:/FPGA_Sim/fa303_probe_20260930_05/led/probe.sdc;
+Confidence          : Routed
+Check Corner        : Both (Slow and Fast)
+CRPR Enabled        : Yes
+Report Scheme       : 10 end point(s) per path group, 1 path(s) per end point
+
+
+Check Status
+-------------
+
+Corner   | Max      Min     
+------------------------------------
+Slow     | yes      yes     
+Fast     | yes      yes     
+
+
+Timing Status
+--------------------
+	SWNS: 14.843ns, STNS: 0.000ns
+	HWNS: 0.611ns, HTNS: 0.000ns
+	Period Check WNS: 0.000ns
+
+
+Clock Summary
+--------------------
+
+       Clock-Id:       C-Freq       Fanout   Clock-Name
+--------------------------------------------------------------------------------
+           clk0:       50.000           16   clk50
+--------------------------------------------------------------------------------
+
+       Name            Type         Rise(ns)   Fall(ns)          C-Period(ns)     C-Freq(MHz)          R-Period(ns)     R-Freq(MHz)         SWNS(ns)   STNS(ns)         HWNS(ns)   HTNS(ns)         Skew(ns)           Fanout        Max-Level        CC-From    CC-To
+       clk0           local            0.000     10.000                20.000          50.000                 5.157         193.911           14.843      0.000            0.611      0.000            0.254               16                5             no       no
+
+Notes
+----------
+C-Period  :  constraint period
+C-Freq    :  constraint freq
+R-Period  :  report min period
+R-Freq    :  report fmax
+CC-From   :  has path(s) from cross-domain clock
+CC-To     :  has path(s) to cross-domain clock
+
+
+*   Clock R-Period data only takes intra-clock timing. SWNS/STNS/HWNS/HTNS take both intra-clock and inter-clock timing.
+*   If there is mismatch between R-Period and SWNS, check inter-clock timing of this clock as capture clock.
+*   SWNS/STNS/HWNS/HTNS of timing exception (SMCP/SMD) only counted in global Timing Status, not counted in Clock Summary.
+
+Intra clock domain timing
+--------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     clk50 -> clk50
+Type           :     Self
+From Clock     :     clk50
+To Clock       :     clk50
+Min Period     :     5.157ns
+Fmax           :     193.911MHz
+
+Statistics:
+Max            : SWNS     14.843ns, STNS      0.000ns,         0 Viol Endpoints,        30 Total Endpoints,       104 Paths Analyzed
+Min            : HWNS      0.611ns, HTNS      0.000ns,         0 Viol Endpoints,        30 Total Endpoints,       104 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 14.843ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[15]_syn_4.d[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.905ns (cell 2.049ns (41%), net 2.856ns (59%))
+Clock Skew          : 0.036ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.682          8.313          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[15]_syn_4.d[0]
+LUT2 (reg)          x030y067z0          0.314    r     8.627       5  net: time_cnt[20],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.627               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[15]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.340         23.470               
+--------------------------------------------------------------------  ---------------
+Required                                              23.470               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.843               
+
+Slack               : 14.843ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[15]_syn_4.d[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.905ns (cell 2.049ns (41%), net 2.856ns (59%))
+Clock Skew          : 0.036ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.682          8.313          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[15]_syn_4.d[1]
+LUT2 (reg)          x030y067z0          0.314    r     8.627       5  net: time_cnt[15],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.627               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[15]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.340         23.470               
+--------------------------------------------------------------------  ---------------
+Required                                              23.470               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.843               
+
+Slack               : 14.966ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[23]_syn_4.d[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.754ns (cell 2.049ns (43%), net 2.705ns (57%))
+Clock Skew          : 0.064ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.531          8.162          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[23]_syn_4.d[0]
+LUT2 (reg)          x031y067z0          0.314    r     8.476       5  net: time_cnt[25],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.476               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[23]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.966               
+
+Slack               : 14.966ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[23]_syn_4.d[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.754ns (cell 2.049ns (43%), net 2.705ns (57%))
+Clock Skew          : 0.064ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.531          8.162          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[23]_syn_4.d[1]
+LUT2 (reg)          x031y067z0          0.314    r     8.476       5  net: time_cnt[23],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.476               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[23]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.966               
+
+Slack               : 14.975ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : LED1_syn_4.ce (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.790ns (cell 1.735ns (36%), net 3.055ns (64%))
+Clock Skew          : 0.252ns
+Logic Level         : 4 ( LUT5=2  LUT4=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.881          8.512          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: LED1_syn_4.ce
+PAD (reg)           x033y071            0.000    f     8.512               
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.512               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.665          3.158          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: LED1_syn_4.osclk
+capture edge                           20.000    r    23.158               
+--------------------------------------------------------------------  ---------------
+setup                                   0.117         23.275               
+clock uncertainty                      -0.100         23.175               
+clock pessimism                         0.312         23.487               
+--------------------------------------------------------------------  ---------------
+Required                                              23.487               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.975               
+
+Slack               : 14.977ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[7]_syn_4.d[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.743ns (cell 2.049ns (43%), net 2.694ns (57%))
+Clock Skew          : 0.064ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.520          8.151          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[7]_syn_4.d[1]
+LUT2 (reg)          x031y065z1          0.314    r     8.465       5  net: time_cnt[7],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.465               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[7]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.977               
+
+Slack               : 14.980ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[19]_syn_4.d[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.740ns (cell 2.049ns (43%), net 2.691ns (57%))
+Clock Skew          : 0.064ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.517          8.148          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[19]_syn_4.d[0]
+LUT2 (reg)          x031y065z0          0.314    r     8.462       5  net: time_cnt[0],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.462               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[19]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.980               
+
+Slack               : 14.980ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[19]_syn_4.d[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.740ns (cell 2.049ns (43%), net 2.691ns (57%))
+Clock Skew          : 0.064ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.517          8.148          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[19]_syn_4.d[1]
+LUT2 (reg)          x031y065z0          0.314    r     8.462       5  net: time_cnt[19],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.462               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[19]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 14.980               
+
+Slack               : 15.024ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : led_reg_reg_syn_8.d[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.696ns (cell 2.049ns (43%), net 2.647ns (57%))
+Clock Skew          : 0.064ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.473          8.104          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: led_reg_reg_syn_8.d[0]
+LUT2 (reg)          x031y067z1          0.314    r     8.418       5  net: LED1_dup_3,  LED_Run.v(18)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.418               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: led_reg_reg_syn_8.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.312         23.442               
+--------------------------------------------------------------------  ---------------
+Required                                              23.442               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.024               
+
+Slack               : 15.037ns
+Begin Point         : time_cnt_reg[16]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[12]_syn_4.d[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 20.000ns { clk50 rising@20.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 4.711ns (cell 2.049ns (43%), net 2.662ns (57%))
+Clock Skew          : 0.036ns
+Logic Level         : 5 ( LUT5=2  LUT2=2  LUT4=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.660          1.660          pin: CLK_50M_syn_2.di
+net (fo=16)                             2.062          3.722          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[16]_syn_4.clk
+launch edge                             0.000    r     3.722               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y065z1          0.146    r     3.868          pin: time_cnt_reg[16]_syn_4.q[0]
+net (fo=2)                              0.952          4.820          net: time_cnt[17],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[16]_syn_4.b[1]
+LUT2                x030y065z1          0.333    f     5.153       1  pin: time_cnt_reg[16]_syn_4.f[1]
+net (fo=1)                              0.459          5.612          net: time_cnt_n[22]_syn_2,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[0]
+LUT5                x031y067z2          0.424    f     6.036       2  pin: time_cnt_reg[24]_syn_4.f[0]
+net (fo=1)                              0.456          6.492          net: time_cnt_n[22]_syn_4,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[24]_syn_4.a[1]
+LUT5                x031y067z2          0.424    f     6.916       3  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.307          7.223          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.408    f     7.631       4  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.488          8.119          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[12]_syn_4.d[0]
+LUT2 (reg)          x030y066z1          0.314    r     8.433       5  net: time_cnt[12],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                8.433               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.493          1.493          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.853          3.346          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[12]_syn_4.clk
+capture edge                           20.000    r    23.346               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.116         23.230               
+clock uncertainty                      -0.100         23.130               
+clock pessimism                         0.340         23.470               
+--------------------------------------------------------------------  ---------------
+Required                                              23.470               
+--------------------------------------------------------------------  ---------------
+Slack                                                 15.037               
+
+
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 0.611ns
+Begin Point         : led_reg_reg_syn_8.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : led_reg_reg_syn_8.c[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 0.672ns (cell 0.350ns (52%), net 0.322ns (48%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( LUT2=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: led_reg_reg_syn_8.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y067z1          0.109    f     3.049          pin: led_reg_reg_syn_8.q[0]
+net (fo=2)                              0.322          3.371          net: LED1_dup_3,  LED_Run.v(18)
+                                                                      pin: led_reg_reg_syn_8.c[0]
+LUT2 (reg)          x031y067z1          0.241    f     3.612       1  net: LED1_dup_3,  LED_Run.v(18)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.612               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: led_reg_reg_syn_8.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.611               
+
+Slack               : 0.628ns
+Begin Point         : time_cnt_reg[19]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[19]_syn_4.c[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 0.689ns (cell 0.350ns (50%), net 0.339ns (50%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( LUT2=1 )
+Max Fanout          : 3
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[19]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y065z0          0.109    f     3.049          pin: time_cnt_reg[19]_syn_4.q[0]
+net (fo=3)                              0.339          3.388          net: time_cnt[0],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[19]_syn_4.c[0]
+LUT2 (reg)          x031y065z0          0.241    f     3.629       1  net: time_cnt[0],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.629               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[19]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.628               
+
+Slack               : 0.854ns
+Begin Point         : led_reg_reg_syn_8.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : LED1_syn_4.do[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 0.831ns (cell 0.235ns (28%), net 0.596ns (72%))
+Clock Skew          : 0.120ns
+Logic Level         : 1 ( LUT1=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: led_reg_reg_syn_8.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y067z1          0.109    f     3.049          pin: led_reg_reg_syn_8.q[0]
+net (fo=2)                              0.225          3.274          net: LED1_dup_3,  LED_Run.v(18)
+                                                                      pin: led_reg_n_n1_syn_4.d[0]
+LUT1                x031y069z1          0.126    f     3.400       1  pin: led_reg_n_n1_syn_4.f[0]
+net (fo=1)                              0.371          3.771          net: led_reg_n_n1,  NOFILE(0)
+                                                                      pin: LED1_syn_4.do[0]
+PAD (reg)           x033y071            0.000    f     3.771          net: LED1,  LED_Run.v(18)
+--------------------------------------------------------------------  ---------------
+Arrival                                                3.771               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.765          3.067          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: LED1_syn_4.osclk
+capture edge                            0.000    r     3.067               
+--------------------------------------------------------------------  ---------------
+hold                                   -0.003          3.064               
+clock uncertainty                       0.100          3.164               
+clock pessimism                        -0.247          2.917               
+--------------------------------------------------------------------  ---------------
+Required                                               2.917               
+--------------------------------------------------------------------  ---------------
+Slack                                                  0.854               
+
+Slack               : 1.080ns
+Begin Point         : time_cnt_reg[1]_syn_3.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[1]_syn_3.mi[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 1.141ns (cell 0.717ns (62%), net 0.424ns (38%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( ADDER=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[1]_syn_3.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y062z3          0.109    f     3.049          pin: time_cnt_reg[1]_syn_3.q[1]
+net (fo=2)                              0.216          3.265          net: time_cnt[1],  LED_Run.v(20)
+                                                                      pin: add0_syn_164.a[1]
+ADDER               x031y063z2          0.513    r     3.778       1  pin: add0_syn_164.f[1]
+net (fo=1)                              0.208          3.986          net: time_cnt_n_b[1],  NOFILE(0)
+                                                                      pin: time_cnt_reg[1]_syn_3.mi[1]
+reg                 x031y062z3          0.095    f     4.081          net: time_cnt[1],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.081               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[1]_syn_3.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.080               
+
+Slack               : 1.081ns
+Begin Point         : time_cnt_reg[9]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[9]_syn_4.mi[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 1.142ns (cell 0.717ns (62%), net 0.425ns (38%))
+Clock Skew          : 0.000ns
+Logic Level         : 1 ( ADDER=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[9]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y064z1          0.109    f     3.049          pin: time_cnt_reg[9]_syn_4.q[1]
+net (fo=2)                              0.111          3.160          net: time_cnt[9],  LED_Run.v(20)
+                                                                      pin: add0_syn_166.a[1]
+ADDER               x031y064z2          0.513    r     3.673       1  pin: add0_syn_166.f[1]
+net (fo=1)                              0.314          3.987          net: time_cnt_n_b[9],  NOFILE(0)
+                                                                      pin: time_cnt_reg[9]_syn_4.mi[1]
+reg                 x031y064z1          0.095    f     4.082          net: time_cnt[9],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.082               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[9]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.000          3.293               
+clock pessimism                        -0.292          3.001               
+--------------------------------------------------------------------  ---------------
+Required                                               3.001               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.081               
+
+Slack               : 1.087ns
+Begin Point         : time_cnt_reg[12]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[11]_syn_4.mi[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 1.277ns (cell 0.717ns (56%), net 0.560ns (44%))
+Clock Skew          : 0.029ns
+Logic Level         : 1 ( ADDER=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[12]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x030y066z1          0.109    f     3.049          pin: time_cnt_reg[12]_syn_4.q[0]
+net (fo=2)                              0.341          3.390          net: time_cnt[12],  LED_Run.v(20)
+                                                                      pin: add0_syn_167.b[0]
+ADDER               x031y064z3          0.513    r     3.903       1  pin: add0_syn_167.f[0]
+net (fo=1)                              0.219          4.122          net: time_cnt_n_b[11],  NOFILE(0)
+                                                                      pin: time_cnt_reg[11]_syn_4.mi[1]
+reg                 x030y064z3          0.095    f     4.217          net: time_cnt[11],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.217               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[11]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.263          3.130               
+--------------------------------------------------------------------  ---------------
+Required                                               3.130               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.087               
+
+Slack               : 1.128ns
+Begin Point         : time_cnt_reg[7]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : add0_syn_164.mi[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 1.318ns (cell 0.886ns (67%), net 0.432ns (33%))
+Clock Skew          : 0.029ns
+Logic Level         : 1 ( ADDER=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[7]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y065z1          0.109    f     3.049          pin: time_cnt_reg[7]_syn_4.q[1]
+net (fo=2)                              0.225          3.274          net: time_cnt[7],  LED_Run.v(20)
+                                                                      pin: add0_syn_166.a[0]
+ADDER               x031y064z2          0.682    r     3.956       1  pin: add0_syn_166.fx[0]
+net (fo=1)                              0.207          4.163          net: time_cnt_n_b[8],  NOFILE(0)
+                                                                      pin: add0_syn_164.mi[1]
+ADDER (reg)         x031y063z2          0.095    f     4.258          net: time_cnt[8],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.258               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: add0_syn_164.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.263          3.130               
+--------------------------------------------------------------------  ---------------
+Required                                               3.130               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.128               
+
+Slack               : 1.133ns
+Begin Point         : time_cnt_reg[24]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[13]_syn_4.d[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 1.339ns (cell 0.786ns (58%), net 0.553ns (42%))
+Clock Skew          : 0.045ns
+Logic Level         : 3 ( LUT5=1  LUT4=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[24]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y067z2          0.109    f     3.049          pin: time_cnt_reg[24]_syn_4.q[0]
+net (fo=2)                              0.111          3.160          net: time_cnt[26],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[24]_syn_4.d[1]
+LUT5                x031y067z2          0.179    f     3.339       1  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.219          3.558          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.282    r     3.840       2  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.223          4.063          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[13]_syn_4.d[0]
+LUT2 (reg)          x030y065z0          0.216    f     4.279       3  net: time_cnt[14],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.279               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[13]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.133               
+
+Slack               : 1.133ns
+Begin Point         : time_cnt_reg[24]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[13]_syn_4.d[1] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 1.339ns (cell 0.786ns (58%), net 0.553ns (42%))
+Clock Skew          : 0.045ns
+Logic Level         : 3 ( LUT5=1  LUT4=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[24]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y067z2          0.109    f     3.049          pin: time_cnt_reg[24]_syn_4.q[0]
+net (fo=2)                              0.111          3.160          net: time_cnt[26],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[24]_syn_4.d[1]
+LUT5                x031y067z2          0.179    f     3.339       1  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.219          3.558          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.282    r     3.840       2  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.223          4.063          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[13]_syn_4.d[1]
+LUT2 (reg)          x030y065z0          0.216    f     4.279       3  net: time_cnt[13],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.279               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[13]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.247          3.146               
+--------------------------------------------------------------------  ---------------
+Required                                               3.146               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.133               
+
+Slack               : 1.169ns
+Begin Point         : time_cnt_reg[24]_syn_4.clk (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+End Point           : time_cnt_reg[21]_syn_4.d[0] (rising edge triggered by clock clk50  { rise@0.000000ns  fall@10.000000ns  period=20.000000 })
+Check Type          : hold
+Process             : fast
+Budget              : 0.000ns { clk50 rising@0.000ns - clk50 rising@0.000ns }
+Data Path Delay     : 1.359ns (cell 0.786ns (57%), net 0.573ns (43%))
+Clock Skew          : 0.029ns
+Logic Level         : 3 ( LUT5=1  LUT4=1  LUT2=1 )
+Max Fanout          : 15
+Clock Uncertainty   : 0.100ns (sdc uncertainty: 0.000ns, default uncertainty: 0.100ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.184          1.184          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.756          2.940          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[24]_syn_4.clk
+launch edge                             0.000    r     2.940               
+--------------------------------------------------------------------  ---------------
+clk2q               x031y067z2          0.109    f     3.049          pin: time_cnt_reg[24]_syn_4.q[0]
+net (fo=2)                              0.111          3.160          net: time_cnt[26],  LED_Run.v(20)
+                                                                      pin: time_cnt_reg[24]_syn_4.d[1]
+LUT5                x031y067z2          0.179    f     3.339       1  pin: time_cnt_reg[24]_syn_4.f[1]
+net (fo=1)                              0.219          3.558          net: time_cnt_n[22]_syn_6,  LED_Run.v(21)
+                                                                      pin: time_cnt_reg[7]_syn_4.a[0]
+LUT4                x031y065z1          0.282    r     3.840       2  pin: time_cnt_reg[7]_syn_4.f[0]
+net (fo=15)                             0.243          4.083          net: led_reg_n_n2,  NOFILE(0)
+                                                                      pin: time_cnt_reg[21]_syn_4.d[0]
+LUT2 (reg)          x031y066z0          0.216    f     4.299       3  net: time_cnt[22],  LED_Run.v(20)
+--------------------------------------------------------------------  ---------------
+Arrival                                                4.299               
+
+source latency                          0.000          0.000               
+port                T8                  0.000          0.000          pin: CLK_50M
+hierarchy                               0.000          0.000          pin: CLK_50M_syn_2.ipad
+PAD                 x017y071            1.302          1.302          pin: CLK_50M_syn_2.di
+net (fo=16)                             1.930          3.232          net: CLK_50M_dup_1,  LED_Run.v(16)
+                                                                      pin: time_cnt_reg[21]_syn_4.clk
+capture edge                            0.000    r     3.232               
+--------------------------------------------------------------------  ---------------
+hold                                    0.061          3.293               
+clock uncertainty                       0.100          3.393               
+clock pessimism                        -0.263          3.130               
+--------------------------------------------------------------------  ---------------
+Required                                               3.130               
+--------------------------------------------------------------------  ---------------
+Slack                                                  1.169               
+
+
+Inter clock domain timing
+--------------------------------------------------
+
+IP timing
+--------------------------------------------------

@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf8'?>
+<Project Version="3" Minor="2">
+  <Project_Created_Time />
+  <TD_Version>6.2.168116</TD_Version>
+  <Name>probe</Name>
+  <HardWare>
+    <Family>EG4</Family>
+    <Device>EG4X20BG256</Device>
+    <Speed />
+  </HardWare>
+  <Source_Files>
+    <Verilog>
+      <File Path="rhythm_game_core.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="1" />
+        </FileInfo>
+      </File>
+      <File Path="rhythm_renderer.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="2" />
+        </FileInfo>
+      </File>
+      <File Path="rhythm_m2_ui_controller.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="3" />
+        </FileInfo>
+      </File>
+      <File Path="rhythm_m2_ui_renderer.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="4" />
+        </FileInfo>
+      </File>
+      <File Path="pcm_spectrum_4band.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="5" />
+        </FileInfo>
+      </File>
+      <File Path="m2v_pcm_sequence.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="6" />
+        </FileInfo>
+      </File>
+      <File Path="m2v_ui_snapshot.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="7" />
+        </FileInfo>
+      </File>
+      <File Path="m2v_ui_compositor.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="8" />
+        </FileInfo>
+      </File>
+      <File Path="m2v_game_scene.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="9" />
+        </FileInfo>
+      </File>
+      <File Path="fa303_game_logic_probe.v">
+        <FileInfo>
+          <Attr Name="UsedInSyn" Val="true" />
+          <Attr Name="UsedInP&amp;R" Val="true" />
+          <Attr Name="BelongTo" Val="design_1" />
+          <Attr Name="CompileOrder" Val="10" />
+        </FileInfo>
+      </File>
+    </Verilog>
+  </Source_Files>
+  <FileSets>
+    <FileSet Name="design_1" Type="DesignFiles" />
+  </FileSets>
+  <TOP_MODULE>
+    <LABEL>fa303_game_logic_probe</LABEL>
+    <MODULE>fa303_game_logic_probe</MODULE>
+    <CREATEINDEX>user</CREATEINDEX>
+  </TOP_MODULE>
+  <Property />
+  <Device_Settings />
+  <Configurations />
+</Project>

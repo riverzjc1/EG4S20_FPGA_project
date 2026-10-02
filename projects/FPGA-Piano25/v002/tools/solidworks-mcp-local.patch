@@ -1,0 +1,92 @@
+diff --git a/src/solidworks_mcp/binding.py b/src/solidworks_mcp/binding.py
+index a1b5105..a9a9ca9 100644
+--- a/src/solidworks_mcp/binding.py
++++ b/src/solidworks_mcp/binding.py
+@@ -83,11 +83,11 @@ def connect():
+     global _mod
+     try:
+         raw = win32com.client.GetActiveObject("SldWorks.Application")
+-    except pythoncom.com_error as exc:
+-        raise SolidWorksError(
+-            "No running SolidWorks found. Start SolidWorks and try again. "
+-            f"(COM error: {exc})"
+-        )
++    except pythoncom.com_error:
++        # Local adapter: this workstation does not expose SW in the ROT.
++        # Dispatch by ProgID performs the supported COM activation and also
++        # works with pywin32 builds that do not expose CLSIDFromProgID.
++        raw = win32com.client.Dispatch("SldWorks.Application")
+     # Read the revision without type info: the matching wrappers aren't loaded yet.
+     revision = win32com.client.dynamic.DumbDispatch(raw._oleobj_).RevisionNumber
+     _mod = _load_module(revision)
+diff --git a/src/solidworks_mcp/session.py b/src/solidworks_mcp/session.py
+index 6007bf0..44dfabe 100644
+--- a/src/solidworks_mcp/session.py
++++ b/src/solidworks_mcp/session.py
+@@ -2748,7 +2748,9 @@ class SolidWorksSession:
+             "quality": sw.GetUserPreferenceIntegerValue(SW_STL_QUALITY),
+             "deviation": sw.GetUserPreferenceDoubleValue(SW_STL_DEVIATION),
+             "angle": sw.GetUserPreferenceDoubleValue(SW_STL_ANGLE_TOLERANCE),
++            "dont_translate": sw.GetUserPreferenceToggle(SW_TOGGLE_STL_DONT_TRANSLATE),
+         }
++        sw.SetUserPreferenceToggle(SW_TOGGLE_STL_DONT_TRANSLATE, True)
+         if deviation_mm is not None:
+             sw.SetUserPreferenceIntegerValue(SW_STL_QUALITY, SW_STL_QUALITY_CUSTOM)
+             sw.SetUserPreferenceDoubleValue(SW_STL_DEVIATION, mm_to_m(deviation_mm))
+@@ -2764,6 +2766,7 @@ class SolidWorksSession:
+         sw.SetUserPreferenceIntegerValue(SW_STL_QUALITY, old["quality"])
+         sw.SetUserPreferenceDoubleValue(SW_STL_DEVIATION, old["deviation"])
+         sw.SetUserPreferenceDoubleValue(SW_STL_ANGLE_TOLERANCE, old["angle"])
++        sw.SetUserPreferenceToggle(SW_TOGGLE_STL_DONT_TRANSLATE, old["dont_translate"])
+ 
+     def export(self, path: str, file_format: str | None = None, quality: str = "fine",
+                deviation_mm: float | None = None, angle_deg: float | None = None) -> dict:
+diff --git a/src/solidworks_mcp/session.py b/src/solidworks_mcp/session.py
+index 6007bf0..e2ea103 100644
+--- a/src/solidworks_mcp/session.py
++++ b/src/solidworks_mcp/session.py
+@@ -189,5 +189,28 @@ class SolidWorksSession:
+         self._model = None
+         return {"ok": True, "closed": title}
+ 
++    def close_inactive_documents(self) -> dict:
++        """Close every loaded document except the current part or assembly.
++
++        SolidWorks may expose component parts as independent document windows while
++        an assembly is inspected.  Keeping the current document open but closing
++        those extra windows bounds memory use without discarding the assembly.
++        """
++        model = self._require_model()
++        keep_title = model.GetTitle()
++        titles = []
++        doc = binding.wrap(self._sw.GetFirstDocument(), self._mod.IModelDoc2)
++        while doc is not None:
++            titles.append(doc.GetTitle())
++            doc = binding.wrap(doc.GetNext(), self._mod.IModelDoc2)
++        closed = []
++        for title in titles:
++            if title != keep_title:
++                self._sw.CloseDoc(title)
++                closed.append(title)
++        self._sw.ActivateDoc3(keep_title, True, 0, 0)
++        self._model = model
++        return {"ok": True, "kept": keep_title, "closed_count": len(closed), "closed": closed}
++
+     def _write_via_saveas3(self, abs_path: str) -> None:
+         """SaveAs3 to abs_path (silent) and verify the file was actually (re)written.
+diff --git a/src/solidworks_mcp/server.py b/src/solidworks_mcp/server.py
+index cf6d769..629c67a 100644
+--- a/src/solidworks_mcp/server.py
++++ b/src/solidworks_mcp/server.py
+@@ -566,5 +566,11 @@ async def close_part(save: bool = False) -> dict:
+     return await _call(_session.close_part, save)
+ 
+ 
++@mcp.tool()
++async def close_inactive_documents() -> dict:
++    """Keep the current part/assembly open and close all other SolidWorks document windows."""
++    return await _call(_session.close_inactive_documents)
++
++
+ @mcp.tool()
+ async def save_part(path: str) -> dict:

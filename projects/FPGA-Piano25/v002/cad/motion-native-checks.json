@@ -1,0 +1,256 @@
+[
+  {
+    "case": "all_half",
+    "fractions": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "native_count": 0,
+    "expected_compliant_contacts": [],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "all_down",
+    "fractions": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "native_count": 5,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-2",
+          "black_felt-2"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-1",
+          "black_felt-1"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-1",
+          "white_felt-2"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-1",
+          "white_felt-1"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-1",
+          "white_felt-3"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "alternating",
+    "fractions": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "native_count": 3,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-1",
+          "white_felt-2"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-1",
+          "white_felt-1"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-1",
+          "white_felt-3"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "blacks_down",
+    "fractions": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "native_count": 2,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-2",
+          "black_felt-2"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-1",
+          "black_felt-1"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "key0_alone",
+    "fractions": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_R-1",
+          "white_felt-1"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "key1_alone",
+    "fractions": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-1",
+          "black_felt-1"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "key2_alone",
+    "fractions": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-1",
+          "white_felt-2"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "key3_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-2",
+          "black_felt-2"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "key4_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_L-1",
+          "white_felt-3"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  }
+]

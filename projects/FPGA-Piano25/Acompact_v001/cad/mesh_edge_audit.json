@@ -1,0 +1,506 @@
+{
+  "rounding_mm": 1e-05,
+  "all_edges_used_twice": true,
+  "parts": [
+    {
+      "name": "flat_base_reference",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "front_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 20
+    },
+    {
+      "name": "rear_cover_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "rear_wall_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "front_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 20
+    },
+    {
+      "name": "rear_cover_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "rear_wall_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "side_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 36
+    },
+    {
+      "name": "side_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 36
+    },
+    {
+      "name": "foot_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "foot_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "foot_2",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "foot_3",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "pcb_envelope_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "hc165_envelope_0_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "hc165_envelope_0_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "pcb_envelope_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "hc165_envelope_1_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "hc165_envelope_1_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "pcb_envelope_2",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "hc165_envelope_2_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "hc165_envelope_2_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "white_48",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_48",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_48",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_50",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 800
+    },
+    {
+      "name": "switch_body_50",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_50",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_52",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_52",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_52",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_53",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_53",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_53",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_55",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 800
+    },
+    {
+      "name": "switch_body_55",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_55",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_57",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 800
+    },
+    {
+      "name": "switch_body_57",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_57",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_59",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_59",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_59",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_60",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_60",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_60",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_62",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 800
+    },
+    {
+      "name": "switch_body_62",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_62",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_64",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_64",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_64",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_65",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_65",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_65",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_67",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 800
+    },
+    {
+      "name": "switch_body_67",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_67",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_69",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 800
+    },
+    {
+      "name": "switch_body_69",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_69",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_71",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 788
+    },
+    {
+      "name": "switch_body_71",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_71",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "white_72",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 776
+    },
+    {
+      "name": "switch_body_72",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_72",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_49",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_49",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_49",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_51",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_51",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_51",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_54",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_54",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_54",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_56",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_56",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_56",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_58",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_58",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_58",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_61",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_61",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_61",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_63",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_63",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_63",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_66",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_66",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_66",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_68",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_68",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_68",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "black_70",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 792
+    },
+    {
+      "name": "switch_body_70",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 12
+    },
+    {
+      "name": "actuator_envelope_70",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 248
+    },
+    {
+      "name": "guide_envelope_0",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 10744
+    },
+    {
+      "name": "guide_envelope_1",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 10848
+    },
+    {
+      "name": "guide_envelope_2",
+      "nonmanifold_or_boundary_edges": 0,
+      "triangle_count": 10188
+    }
+  ]
+}

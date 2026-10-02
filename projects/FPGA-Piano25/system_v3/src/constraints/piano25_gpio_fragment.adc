@@ -1,0 +1,14 @@
+# Integration fragment only: HX4S20C J1 GPIO, NOT a complete board project.
+# Match piano25_scan_io ports; verify bank voltage, pin1 and project conflicts.
+# No internal pull-ups/down or keeper; 47k pull-ups on ONE module only.
+set_pin_assignment { row[0] } { LOCATION = H13; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 4; PULLTYPE = NONE; }
+set_pin_assignment { row[1] } { LOCATION = H14; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 4; PULLTYPE = NONE; }
+set_pin_assignment { row[2] } { LOCATION = J14; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 4; PULLTYPE = NONE; }
+set_pin_assignment { row[3] } { LOCATION = J13; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 4; PULLTYPE = NONE; }
+set_pin_assignment { row[4] } { LOCATION = L14; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 4; PULLTYPE = NONE; }
+set_pin_assignment { col[0] } { LOCATION = D16; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; }
+set_pin_assignment { col[1] } { LOCATION = E15; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; }
+set_pin_assignment { col[2] } { LOCATION = F14; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; }
+set_pin_assignment { col[3] } { LOCATION = F15; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; }
+set_pin_assignment { col[4] } { LOCATION = G16; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; }
+# Clock/reset assignments and create_clock remain the main project's responsibility.

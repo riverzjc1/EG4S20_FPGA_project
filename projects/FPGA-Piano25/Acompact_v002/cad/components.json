@@ -1,0 +1,1934 @@
+[
+  {
+    "name": "white_48",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_48.stl",
+    "printable": true
+  },
+  {
+    "name": "white_50",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_50.stl",
+    "printable": true
+  },
+  {
+    "name": "white_52",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_52.stl",
+    "printable": true
+  },
+  {
+    "name": "white_53",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_53.stl",
+    "printable": true
+  },
+  {
+    "name": "white_55",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_55.stl",
+    "printable": true
+  },
+  {
+    "name": "white_57",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_57.stl",
+    "printable": true
+  },
+  {
+    "name": "white_59",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_59.stl",
+    "printable": true
+  },
+  {
+    "name": "white_60",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_60.stl",
+    "printable": true
+  },
+  {
+    "name": "white_62",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_62.stl",
+    "printable": true
+  },
+  {
+    "name": "white_64",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_64.stl",
+    "printable": true
+  },
+  {
+    "name": "white_65",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_65.stl",
+    "printable": true
+  },
+  {
+    "name": "white_67",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_67.stl",
+    "printable": true
+  },
+  {
+    "name": "white_69",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_69.stl",
+    "printable": true
+  },
+  {
+    "name": "white_71",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_71.stl",
+    "printable": true
+  },
+  {
+    "name": "white_72",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_72.stl",
+    "printable": true
+  },
+  {
+    "name": "black_49",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_49.stl",
+    "printable": true
+  },
+  {
+    "name": "black_51",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_51.stl",
+    "printable": true
+  },
+  {
+    "name": "black_54",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_54.stl",
+    "printable": true
+  },
+  {
+    "name": "black_56",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_56.stl",
+    "printable": true
+  },
+  {
+    "name": "black_58",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_58.stl",
+    "printable": true
+  },
+  {
+    "name": "black_61",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_61.stl",
+    "printable": true
+  },
+  {
+    "name": "black_63",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_63.stl",
+    "printable": true
+  },
+  {
+    "name": "black_66",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_66.stl",
+    "printable": true
+  },
+  {
+    "name": "black_68",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_68.stl",
+    "printable": true
+  },
+  {
+    "name": "black_70",
+    "color": "#222529",
+    "kind": "key",
+    "file": "black_70.stl",
+    "printable": true
+  },
+  {
+    "name": "stop_nut_48",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_48.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_48",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_48.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_50",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_50.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_50",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_50.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_52",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_52.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_52",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_52.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_53",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_53.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_53",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_53.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_55",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_55.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_55",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_55.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_49",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_49.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_49",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_49.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_51",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_51.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_51",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_51.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_54",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_54.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_54",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_54.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_0_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_0_0",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_0_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_0_1",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_0_2",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_0_2.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_0_2",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_0_2.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_0_3",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_0_3.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_0_3",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_0_3.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_0_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_0_0",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_0_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_0_1",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_0_2",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_0_2.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_0_2",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_0_2.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_0_3",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_0_3.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_0_3",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_0_3.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_nut_0_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "lid_nut_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_screw_0_0",
+    "color": "#555b5e",
+    "kind": "screw",
+    "file": "lid_screw_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_nut_0_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "lid_nut_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_screw_0_1",
+    "color": "#555b5e",
+    "kind": "screw",
+    "file": "lid_screw_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "rear_lid_0",
+    "color": "#30363b",
+    "kind": "cover",
+    "file": "rear_lid_0.stl",
+    "printable": true
+  },
+  {
+    "name": "stop_nut_57",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_57.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_57",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_57.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_59",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_59.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_59",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_59.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_60",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_60.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_60",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_60.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_62",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_62.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_62",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_62.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_64",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_64.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_64",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_64.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_56",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_56.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_56",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_56.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_58",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_58.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_58",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_58.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_61",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_61.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_61",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_61.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_63",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_63.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_63",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_63.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_1_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_1_0",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_1_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_1_1",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_1_2",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_1_2.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_1_2",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_1_2.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_1_3",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_1_3.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_1_3",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_1_3.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_1_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_1_0",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_1_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_1_1",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_1_2",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_1_2.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_1_2",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_1_2.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_1_3",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_1_3.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_1_3",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_1_3.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_nut_1_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "lid_nut_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_screw_1_0",
+    "color": "#555b5e",
+    "kind": "screw",
+    "file": "lid_screw_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_nut_1_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "lid_nut_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_screw_1_1",
+    "color": "#555b5e",
+    "kind": "screw",
+    "file": "lid_screw_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "rear_lid_1",
+    "color": "#30363b",
+    "kind": "cover",
+    "file": "rear_lid_1.stl",
+    "printable": true
+  },
+  {
+    "name": "stop_nut_65",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_65.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_65",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_65.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_67",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_67.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_67",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_67.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_69",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_69.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_69",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_69.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_71",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_71.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_71",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_71.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_72",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_72.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_72",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_72.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_66",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_66.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_66",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_66.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_68",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_68.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_68",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_68.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_nut_70",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "stop_nut_70.stl",
+    "printable": false
+  },
+  {
+    "name": "stop_screw_70",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "stop_screw_70.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_2_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_2_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_2_0",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_2_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_2_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_2_1.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_2_1",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_2_1.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_2_2",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_2_2.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_2_2",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_2_2.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_nut_2_3",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "pcb_nut_2_3.stl",
+    "printable": false
+  },
+  {
+    "name": "pcb_screw_2_3",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "pcb_screw_2_3.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_2_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_2_0.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_2_0",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_2_0.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_2_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_2_1.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_2_1",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_2_1.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_2_2",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_2_2.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_2_2",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_2_2.stl",
+    "printable": false
+  },
+  {
+    "name": "base_nut_2_3",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "base_nut_2_3.stl",
+    "printable": false
+  },
+  {
+    "name": "base_screw_2_3",
+    "color": "#979c9e",
+    "kind": "screw",
+    "file": "base_screw_2_3.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_nut_2_0",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "lid_nut_2_0.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_screw_2_0",
+    "color": "#555b5e",
+    "kind": "screw",
+    "file": "lid_screw_2_0.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_nut_2_1",
+    "color": "#888d92",
+    "kind": "nut",
+    "file": "lid_nut_2_1.stl",
+    "printable": false
+  },
+  {
+    "name": "lid_screw_2_1",
+    "color": "#555b5e",
+    "kind": "screw",
+    "file": "lid_screw_2_1.stl",
+    "printable": false
+  },
+  {
+    "name": "rear_lid_2",
+    "color": "#30363b",
+    "kind": "cover",
+    "file": "rear_lid_2.stl",
+    "printable": true
+  },
+  {
+    "name": "switch_body_48",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_48.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_48",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_48.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_48_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_48_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_48_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_48_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_50",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_50.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_50",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_50.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_50_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_50_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_50_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_50_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_52",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_52.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_52",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_52.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_52_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_52_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_52_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_52_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_53",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_53.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_53",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_53.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_53_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_53_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_53_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_53_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_55",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_55.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_55",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_55.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_55_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_55_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_55_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_55_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_57",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_57.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_57",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_57.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_57_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_57_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_57_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_57_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_59",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_59.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_59",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_59.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_59_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_59_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_59_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_59_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_60",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_60.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_60",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_60.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_60_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_60_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_60_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_60_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_62",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_62.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_62",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_62.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_62_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_62_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_62_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_62_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_64",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_64.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_64",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_64.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_64_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_64_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_64_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_64_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_65",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_65.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_65",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_65.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_65_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_65_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_65_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_65_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_67",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_67.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_67",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_67.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_67_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_67_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_67_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_67_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_69",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_69.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_69",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_69.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_69_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_69_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_69_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_69_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_71",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_71.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_71",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_71.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_71_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_71_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_71_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_71_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_72",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_72.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_72",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_72.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_72_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_72_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_72_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_72_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_49",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_49.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_49",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_49.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_49_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_49_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_49_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_49_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_51",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_51.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_51",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_51.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_51_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_51_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_51_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_51_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_54",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_54.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_54",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_54.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_54_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_54_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_54_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_54_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_56",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_56.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_56",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_56.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_56_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_56_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_56_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_56_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_58",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_58.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_58",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_58.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_58_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_58_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_58_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_58_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_61",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_61.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_61",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_61.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_61_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_61_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_61_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_61_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_63",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_63.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_63",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_63.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_63_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_63_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_63_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_63_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_66",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_66.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_66",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_66.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_66_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_66_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_66_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_66_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_68",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_68.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_68",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_68.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_68_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_68_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_68_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_68_1.stl",
+    "printable": false
+  },
+  {
+    "name": "switch_body_70",
+    "color": "#4b5054",
+    "kind": "switch_body",
+    "file": "switch_body_70.stl",
+    "printable": false
+  },
+  {
+    "name": "stem_70",
+    "color": "#41474a",
+    "kind": "actuator",
+    "file": "stem_70.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_70_0",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_70_0.stl",
+    "printable": false
+  },
+  {
+    "name": "pin_70_1",
+    "color": "#a6a6a1",
+    "kind": "pin",
+    "file": "pin_70_1.stl",
+    "printable": false
+  },
+  {
+    "name": "tray_0",
+    "color": "#30363b",
+    "kind": "frame",
+    "file": "tray_0.stl",
+    "printable": true
+  },
+  {
+    "name": "pcb_0",
+    "color": "#2d684e",
+    "kind": "pcb",
+    "file": "pcb_0.stl",
+    "printable": false
+  },
+  {
+    "name": "hc165_0_0",
+    "color": "#202529",
+    "kind": "ic",
+    "file": "hc165_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "hc165_0_1",
+    "color": "#202529",
+    "kind": "ic",
+    "file": "hc165_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "tray_1",
+    "color": "#30363b",
+    "kind": "frame",
+    "file": "tray_1.stl",
+    "printable": true
+  },
+  {
+    "name": "pcb_1",
+    "color": "#2d684e",
+    "kind": "pcb",
+    "file": "pcb_1.stl",
+    "printable": false
+  },
+  {
+    "name": "hc165_1_0",
+    "color": "#202529",
+    "kind": "ic",
+    "file": "hc165_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "hc165_1_1",
+    "color": "#202529",
+    "kind": "ic",
+    "file": "hc165_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "tray_2",
+    "color": "#30363b",
+    "kind": "frame",
+    "file": "tray_2.stl",
+    "printable": true
+  },
+  {
+    "name": "pcb_2",
+    "color": "#2d684e",
+    "kind": "pcb",
+    "file": "pcb_2.stl",
+    "printable": false
+  },
+  {
+    "name": "hc165_2_0",
+    "color": "#202529",
+    "kind": "ic",
+    "file": "hc165_2_0.stl",
+    "printable": false
+  },
+  {
+    "name": "hc165_2_1",
+    "color": "#202529",
+    "kind": "ic",
+    "file": "hc165_2_1.stl",
+    "printable": false
+  },
+  {
+    "name": "base_sheet",
+    "color": "#303438",
+    "kind": "sheet_base",
+    "file": "base_sheet.stl",
+    "printable": false
+  },
+  {
+    "name": "shaft_3x300",
+    "color": "#949a9d",
+    "kind": "shaft",
+    "file": "shaft_3x300.stl",
+    "printable": false
+  },
+  {
+    "name": "foot_0",
+    "color": "#191b1e",
+    "kind": "foot",
+    "file": "foot_0.stl",
+    "printable": false
+  },
+  {
+    "name": "foot_1",
+    "color": "#191b1e",
+    "kind": "foot",
+    "file": "foot_1.stl",
+    "printable": false
+  },
+  {
+    "name": "foot_2",
+    "color": "#191b1e",
+    "kind": "foot",
+    "file": "foot_2.stl",
+    "printable": false
+  },
+  {
+    "name": "foot_3",
+    "color": "#191b1e",
+    "kind": "foot",
+    "file": "foot_3.stl",
+    "printable": false
+  },
+  {
+    "name": "foot_4",
+    "color": "#191b1e",
+    "kind": "foot",
+    "file": "foot_4.stl",
+    "printable": false
+  },
+  {
+    "name": "foot_5",
+    "color": "#191b1e",
+    "kind": "foot",
+    "file": "foot_5.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_0_0",
+    "color": "#bb7169",
+    "kind": "wire_envelope",
+    "file": "ribbon_0_0.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_0_1",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_0_1.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_0_2",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_0_2.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_0_3",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_0_3.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_0_4",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_0_4.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_0_5",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_0_5.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_1_0",
+    "color": "#bb7169",
+    "kind": "wire_envelope",
+    "file": "ribbon_1_0.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_1_1",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_1_1.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_1_2",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_1_2.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_1_3",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_1_3.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_1_4",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_1_4.stl",
+    "printable": false
+  },
+  {
+    "name": "ribbon_1_5",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "ribbon_1_5.stl",
+    "printable": false
+  },
+  {
+    "name": "exit_wire_0",
+    "color": "#bb7169",
+    "kind": "wire_envelope",
+    "file": "exit_wire_0.stl",
+    "printable": false
+  },
+  {
+    "name": "exit_wire_1",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "exit_wire_1.stl",
+    "printable": false
+  },
+  {
+    "name": "exit_wire_2",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "exit_wire_2.stl",
+    "printable": false
+  },
+  {
+    "name": "exit_wire_3",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "exit_wire_3.stl",
+    "printable": false
+  },
+  {
+    "name": "exit_wire_4",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "exit_wire_4.stl",
+    "printable": false
+  },
+  {
+    "name": "exit_wire_5",
+    "color": "#a2a5a5",
+    "kind": "wire_envelope",
+    "file": "exit_wire_5.stl",
+    "printable": false
+  }
+]

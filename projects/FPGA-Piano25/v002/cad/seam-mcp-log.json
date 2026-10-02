@@ -1,0 +1,3887 @@
+[
+  {
+    "tool": "open_assembly",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\trial5_mechanism.sldasm"
+    },
+    "result": {
+      "ok": true,
+      "title": "trial5_mechanism.SLDASM",
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\trial5_mechanism.sldasm"
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "trial5_mechanism.SLDASM"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "\u96f6\u4ef61"
+    }
+  },
+  {
+    "tool": "add_disc",
+    "arguments": {
+      "diameter_mm": 3,
+      "thickness_mm": 16,
+      "name": "M3x16ShankEnvelope"
+    },
+    "result": {
+      "ok": true,
+      "feature": "M3x16ShankEnvelope",
+      "rebuild_ok": true,
+      "dimensions": {
+        "diameter": "diameter@\u8349\u56fe1",
+        "thickness": "D1@M3x16ShankEnvelope"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 113.09733552923261,
+        "mass_kg": 0.00011309733552923262,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 164.93361431346418,
+        "center_of_mass_mm": [
+          -0.0,
+          0.0,
+          8.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -1.5,
+            -1.5,
+            0.0
+          ],
+          "max_mm": [
+            1.5,
+            1.5,
+            16.0
+          ],
+          "size_mm": [
+            3.0,
+            3.0,
+            16.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_extruded_profile_on_face",
+    "arguments": {
+      "points_mm": [
+        [
+          2.75,
+          0.0,
+          16
+        ],
+        [
+          2.5406687144060385,
+          1.0523794390039969,
+          16
+        ],
+        [
+          1.9445436482630059,
+          1.9445436482630059,
+          16
+        ],
+        [
+          1.052379439003997,
+          2.5406687144060385,
+          16
+        ],
+        [
+          1.6838893488276108e-16,
+          2.75,
+          16
+        ],
+        [
+          -1.0523794390039967,
+          2.5406687144060385,
+          16
+        ],
+        [
+          -1.9445436482630054,
+          1.9445436482630059,
+          16
+        ],
+        [
+          -2.5406687144060385,
+          1.052379439003997,
+          16
+        ],
+        [
+          -2.75,
+          3.3677786976552215e-16,
+          16
+        ],
+        [
+          -2.540668714406039,
+          -1.0523794390039967,
+          16
+        ],
+        [
+          -1.944543648263006,
+          -1.9445436482630054,
+          16
+        ],
+        [
+          -1.0523794390039984,
+          -2.540668714406038,
+          16
+        ],
+        [
+          -5.051668046482832e-16,
+          -2.75,
+          16
+        ],
+        [
+          1.0523794390039976,
+          -2.540668714406038,
+          16
+        ],
+        [
+          1.9445436482630052,
+          -1.944543648263006,
+          16
+        ],
+        [
+          2.540668714406038,
+          -1.0523794390039987,
+          16
+        ]
+      ],
+      "face": "+z",
+      "depth_mm": 3,
+      "name": "HeadEnvelope"
+    },
+    "result": {
+      "ok": true,
+      "feature": "HeadEnvelope",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@\u8349\u56fe2",
+        "x1": "x1@\u8349\u56fe2",
+        "x2": "x2@\u8349\u56fe2",
+        "x3": "x3@\u8349\u56fe2",
+        "x5": "x5@\u8349\u56fe2",
+        "x6": "x6@\u8349\u56fe2",
+        "x7": "x7@\u8349\u56fe2",
+        "x8": "x8@\u8349\u56fe2",
+        "x9": "x9@\u8349\u56fe2",
+        "x10": "x10@\u8349\u56fe2",
+        "x11": "x11@\u8349\u56fe2",
+        "x13": "x13@\u8349\u56fe2",
+        "x14": "x14@\u8349\u56fe2",
+        "x15": "x15@\u8349\u56fe2",
+        "y1": "y1@\u8349\u56fe2",
+        "y2": "y2@\u8349\u56fe2",
+        "y3": "y3@\u8349\u56fe2",
+        "y4": "y4@\u8349\u56fe2",
+        "y5": "y5@\u8349\u56fe2",
+        "y6": "y6@\u8349\u56fe2",
+        "y7": "y7@\u8349\u56fe2",
+        "y9": "y9@\u8349\u56fe2",
+        "y10": "y10@\u8349\u56fe2",
+        "y11": "y11@\u8349\u56fe2",
+        "y12": "y12@\u8349\u56fe2",
+        "y13": "y13@\u8349\u56fe2",
+        "y14": "y14@\u8349\u56fe2",
+        "y15": "y15@\u8349\u56fe2",
+        "depth": "D1@HeadEnvelope"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 182.5543785034964,
+        "mass_kg": 0.0001825543785034964,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 248.60498770074372,
+        "center_of_mass_mm": [
+          0.0,
+          -0.0,
+          11.614495
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -2.75,
+            -2.75,
+            0.0
+          ],
+          "max_mm": [
+            2.75,
+            2.75,
+            19.0
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "bytes": 99474
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.step",
+      "format": "step",
+      "bytes": 49165
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.stl",
+      "file_format": "stl"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.stl",
+      "format": "stl",
+      "resolution": "fine",
+      "bytes": 10384
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "bolt_m3x16_envelope.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "\u96f6\u4ef62"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          2.7500000000000004,
+          1.5877132402714706
+        ],
+        [
+          1.9443879376623294e-16,
+          3.1754264805429417
+        ],
+        [
+          -2.7499999999999996,
+          1.587713240271472
+        ],
+        [
+          -2.7500000000000004,
+          -1.58771324027147
+        ],
+        [
+          -5.833163812986988e-16,
+          -3.1754264805429417
+        ],
+        [
+          2.7500000000000004,
+          -1.5877132402714698
+        ]
+      ],
+      "depth_mm": 2.4,
+      "name": "NutEnvelope"
+    },
+    "result": {
+      "ok": true,
+      "feature": "NutEnvelope",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@\u8349\u56fe1",
+        "x2": "x2@\u8349\u56fe1",
+        "y0": "y0@\u8349\u56fe1",
+        "y1": "y1@\u8349\u56fe1",
+        "y2": "y2@\u8349\u56fe1",
+        "y3": "y3@\u8349\u56fe1",
+        "y4": "y4@\u8349\u56fe1",
+        "y5": "y5@\u8349\u56fe1",
+        "depth": "D1@NutEnvelope"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 62.87344431475024,
+        "mass_kg": 6.287344431475024e-05,
+        "density_kg_m3": 1000.0000000000001,
+        "surface_area_mm2": 98.1206782487769,
+        "center_of_mass_mm": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -2.75,
+            -3.1754,
+            0.0
+          ],
+          "max_mm": [
+            2.75,
+            3.1754,
+            2.4
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole_on_face",
+    "arguments": {
+      "diameter_mm": 3.2,
+      "face": "+z",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 2.4,
+      "name": "ThreadEnvelope"
+    },
+    "result": {
+      "ok": true,
+      "feature": "ThreadEnvelope",
+      "rebuild_ok": true,
+      "dimensions": {
+        "diameter": "diameter@\u8349\u56fe2"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 43.57149905109456,
+        "mass_kg": 4.357149905109456e-05,
+        "density_kg_m3": 999.9999999999999,
+        "surface_area_mm2": 106.16315544196678,
+        "center_of_mass_mm": [
+          -0.0,
+          0.0,
+          1.2
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -2.75,
+            -3.1754,
+            0.0
+          ],
+          "max_mm": [
+            2.75,
+            3.1754,
+            2.4
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "bytes": 81202
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.step",
+      "format": "step",
+      "bytes": 25726
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.stl",
+      "file_format": "stl"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.stl",
+      "format": "stl",
+      "resolution": "fine",
+      "bytes": 10284
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "nut_m3_envelope.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "\u96f6\u4ef63"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -10,
+          -8
+        ],
+        [
+          142,
+          -8
+        ],
+        [
+          142,
+          204
+        ],
+        [
+          -10,
+          204
+        ]
+      ],
+      "depth_mm": 6,
+      "name": "Backing"
+    },
+    "result": {
+      "ok": true,
+      "feature": "Backing",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@\u8349\u56fe1",
+        "x1": "x1@\u8349\u56fe1",
+        "y0": "y0@\u8349\u56fe1",
+        "y2": "y2@\u8349\u56fe1",
+        "depth": "D1@Backing"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 193343.99999999997,
+        "mass_kg": 0.19334399999999996,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 68815.99999999999,
+        "center_of_mass_mm": [
+          66.0,
+          98.0,
+          3.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -10.0,
+            -8.0,
+            0.0
+          ],
+          "max_mm": [
+            142.0,
+            204.0,
+            6.0
+          ],
+          "size_mm": [
+            152.0,
+            212.0,
+            6.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole_on_face",
+    "arguments": {
+      "diameter_mm": 3.4,
+      "face": "+z",
+      "x_mm": 33,
+      "y_mm": 0,
+      "z_mm": 6,
+      "name": "Mount"
+    },
+    "result": {
+      "ok": true,
+      "feature": "Mount",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@\u8349\u56fe2",
+        "diameter": "diameter@\u8349\u56fe2"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 193289.52478338676,
+        "mass_kg": 0.19328952478338673,
+        "density_kg_m3": 999.9999999999999,
+        "surface_area_mm2": 68861.93008459547,
+        "center_of_mass_mm": [
+          66.0093,
+          98.02762,
+          3.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -10.0,
+            -8.0,
+            0.0
+          ],
+          "max_mm": [
+            142.0,
+            204.0,
+            6.0
+          ],
+          "size_mm": [
+            152.0,
+            212.0,
+            6.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole_on_face",
+    "arguments": {
+      "diameter_mm": 3.4,
+      "face": "+z",
+      "x_mm": 33,
+      "y_mm": 194,
+      "z_mm": 6,
+      "name": "Mount"
+    },
+    "result": {
+      "ok": true,
+      "feature": "\u5207\u9664-\u62c9\u4f382",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@\u8349\u56fe3",
+        "y": "y@\u8349\u56fe3",
+        "diameter": "diameter@\u8349\u56fe3"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 193235.04956677346,
+        "mass_kg": 0.19323504956677348,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 68907.86016919096,
+        "center_of_mass_mm": [
+          66.018606,
+          98.000564,
+          3.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -10.0,
+            -8.0,
+            0.0
+          ],
+          "max_mm": [
+            142.0,
+            204.0,
+            6.0
+          ],
+          "size_mm": [
+            152.0,
+            212.0,
+            6.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole_on_face",
+    "arguments": {
+      "diameter_mm": 3.4,
+      "face": "+z",
+      "x_mm": 99,
+      "y_mm": 0,
+      "z_mm": 6,
+      "name": "Mount"
+    },
+    "result": {
+      "ok": true,
+      "feature": "\u5207\u9664-\u62c9\u4f383",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@\u8349\u56fe4",
+        "diameter": "diameter@\u8349\u56fe4"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 193180.5743501602,
+        "mass_kg": 0.1931805743501602,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 68953.79025378643,
+        "center_of_mass_mm": [
+          66.009306,
+          98.028199,
+          3.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -10.0,
+            -8.0,
+            0.0
+          ],
+          "max_mm": [
+            142.0,
+            204.0,
+            6.0
+          ],
+          "size_mm": [
+            152.0,
+            212.0,
+            6.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole_on_face",
+    "arguments": {
+      "diameter_mm": 3.4,
+      "face": "+z",
+      "x_mm": 99,
+      "y_mm": 194,
+      "z_mm": 6,
+      "name": "Mount"
+    },
+    "result": {
+      "ok": true,
+      "feature": "\u5207\u9664-\u62c9\u4f384",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@\u8349\u56fe5",
+        "y": "y@\u8349\u56fe5",
+        "diameter": "diameter@\u8349\u56fe5"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 193126.09913354696,
+        "mass_kg": 0.19312609913354697,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 68999.7203383819,
+        "center_of_mass_mm": [
+          66.0,
+          98.001128,
+          3.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -10.0,
+            -8.0,
+            0.0
+          ],
+          "max_mm": [
+            142.0,
+            204.0,
+            6.0
+          ],
+          "size_mm": [
+            152.0,
+            212.0,
+            6.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.sldprt",
+      "bytes": 77345
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.step",
+      "format": "step",
+      "bytes": 36919
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.stl",
+      "file_format": "stl"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.stl",
+      "format": "stl",
+      "resolution": "fine",
+      "bytes": 30284
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "backing_seam.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_assembly",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "\u88c5\u914d\u4f532"
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.sldprt",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": -6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "backing_seam-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\backing_seam.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          0.0,
+          0.0,
+          -6.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -10.0,
+            -8.0,
+            -6.0
+          ],
+          "max_mm": [
+            142.0,
+            204.0,
+            0.0
+          ],
+          "size_mm": [
+            152.0,
+            212.0,
+            6.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\frame_common.sldprt",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 0,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "frame_common-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\frame_common.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -4.5,
+            -8.0,
+            0.0
+          ],
+          "max_mm": [
+            66.0,
+            204.0,
+            48.0
+          ],
+          "size_mm": [
+            70.5,
+            212.0,
+            48.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\keeper.sldprt",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 48,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "keeper-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\keeper.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          0.0,
+          0.0,
+          48.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            157.0,
+            44.0
+          ],
+          "max_mm": [
+            66.0,
+            200.0,
+            52.0
+          ],
+          "size_mm": [
+            66.0,
+            43.0,
+            8.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\rod66.sldprt",
+      "x_mm": 0,
+      "y_mm": 160,
+      "z_mm": 35,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "rod66-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\rod66.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          0.0,
+          160.0,
+          35.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            158.5,
+            33.5
+          ],
+          "max_mm": [
+            66.0,
+            161.5,
+            36.5
+          ],
+          "size_mm": [
+            66.0,
+            3.0,
+            3.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\pcb_envelope.sldprt",
+      "x_mm": 3,
+      "y_mm": 56,
+      "z_mm": 10,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "pcb_envelope-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\pcb_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          3.0,
+          56.0,
+          10.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            3.0,
+            56.0,
+            10.0
+          ],
+          "max_mm": [
+            63.0,
+            106.0,
+            11.6
+          ],
+          "size_mm": [
+            60.0,
+            50.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\tail_felt.sldprt",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 34,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "tail_felt-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\tail_felt.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          0.0,
+          0.0,
+          34.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            180.0,
+            34.0
+          ],
+          "max_mm": [
+            66.0,
+            185.0,
+            35.0
+          ],
+          "size_mm": [
+            66.0,
+            5.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 8,
+      "y_mm": 194,
+      "z_mm": 52,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          8.0,
+          194.0,
+          52.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            4.5,
+            190.5,
+            52.0
+          ],
+          "max_mm": [
+            11.5,
+            197.5,
+            52.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 8,
+      "y_mm": 194,
+      "z_mm": 36.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          8.0,
+          194.0,
+          36.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            5.25,
+            191.25,
+            36.5
+          ],
+          "max_mm": [
+            10.75,
+            196.75,
+            55.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 8,
+      "y_mm": 194,
+      "z_mm": 40.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          8.0,
+          194.0,
+          40.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            5.25,
+            190.8246,
+            40.6
+          ],
+          "max_mm": [
+            10.75,
+            197.1754,
+            43.0
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 58,
+      "y_mm": 194,
+      "z_mm": 52,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          58.0,
+          194.0,
+          52.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            54.5,
+            190.5,
+            52.0
+          ],
+          "max_mm": [
+            61.5,
+            197.5,
+            52.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 58,
+      "y_mm": 194,
+      "z_mm": 36.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          58.0,
+          194.0,
+          36.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            55.25,
+            191.25,
+            36.5
+          ],
+          "max_mm": [
+            60.75,
+            196.75,
+            55.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 58,
+      "y_mm": 194,
+      "z_mm": 40.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          58.0,
+          194.0,
+          40.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            55.25,
+            190.8246,
+            40.6
+          ],
+          "max_mm": [
+            60.75,
+            197.1754,
+            43.0
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 33,
+      "y_mm": 0,
+      "z_mm": 6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-3",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          0.0,
+          6.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            29.5,
+            -3.5,
+            6.0
+          ],
+          "max_mm": [
+            36.5,
+            3.5,
+            6.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 33,
+      "y_mm": 0,
+      "z_mm": -9.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-3",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          0.0,
+          -9.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            30.25,
+            -2.75,
+            -9.5
+          ],
+          "max_mm": [
+            35.75,
+            2.75,
+            9.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 33,
+      "y_mm": 0,
+      "z_mm": -6.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-4",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          0.0,
+          -6.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            29.5,
+            -3.5,
+            -6.5
+          ],
+          "max_mm": [
+            36.5,
+            3.5,
+            -6.0
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 33,
+      "y_mm": 0,
+      "z_mm": -8.9,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-3",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          0.0,
+          -8.9
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            30.25,
+            -3.1754,
+            -8.9
+          ],
+          "max_mm": [
+            35.75,
+            3.1754,
+            -6.5
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 33,
+      "y_mm": 194,
+      "z_mm": 6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-5",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          194.0,
+          6.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            29.5,
+            190.5,
+            6.0
+          ],
+          "max_mm": [
+            36.5,
+            197.5,
+            6.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 33,
+      "y_mm": 194,
+      "z_mm": -9.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-4",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          194.0,
+          -9.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            30.25,
+            191.25,
+            -9.5
+          ],
+          "max_mm": [
+            35.75,
+            196.75,
+            9.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 33,
+      "y_mm": 194,
+      "z_mm": -6.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-6",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          194.0,
+          -6.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            29.5,
+            190.5,
+            -6.5
+          ],
+          "max_mm": [
+            36.5,
+            197.5,
+            -6.0
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 33,
+      "y_mm": 194,
+      "z_mm": -8.9,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-4",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          33.0,
+          194.0,
+          -8.9
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            30.25,
+            190.8246,
+            -8.9
+          ],
+          "max_mm": [
+            35.75,
+            197.1754,
+            -6.5
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\frame_common.sldprt",
+      "x_mm": 66,
+      "y_mm": 0,
+      "z_mm": 0,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "frame_common-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\frame_common.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            61.5,
+            -8.0,
+            0.0
+          ],
+          "max_mm": [
+            132.0,
+            204.0,
+            48.0
+          ],
+          "size_mm": [
+            70.5,
+            212.0,
+            48.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\keeper.sldprt",
+      "x_mm": 66,
+      "y_mm": 0,
+      "z_mm": 48,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "keeper-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\keeper.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.0,
+          0.0,
+          48.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            66.0,
+            157.0,
+            44.0
+          ],
+          "max_mm": [
+            132.0,
+            200.0,
+            52.0
+          ],
+          "size_mm": [
+            66.0,
+            43.0,
+            8.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\rod66.sldprt",
+      "x_mm": 66,
+      "y_mm": 160,
+      "z_mm": 35,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "rod66-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\rod66.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.0,
+          160.0,
+          35.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            66.0,
+            158.5,
+            33.5
+          ],
+          "max_mm": [
+            132.0,
+            161.5,
+            36.5
+          ],
+          "size_mm": [
+            66.0,
+            3.0,
+            3.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\pcb_envelope.sldprt",
+      "x_mm": 69,
+      "y_mm": 56,
+      "z_mm": 10,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "pcb_envelope-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\pcb_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          69.0,
+          56.0,
+          10.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            69.0,
+            56.0,
+            10.0
+          ],
+          "max_mm": [
+            129.0,
+            106.0,
+            11.6
+          ],
+          "size_mm": [
+            60.0,
+            50.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\tail_felt.sldprt",
+      "x_mm": 66,
+      "y_mm": 0,
+      "z_mm": 34,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "tail_felt-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\tail_felt.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.0,
+          0.0,
+          34.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            66.0,
+            180.0,
+            34.0
+          ],
+          "max_mm": [
+            132.0,
+            185.0,
+            35.0
+          ],
+          "size_mm": [
+            66.0,
+            5.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 74,
+      "y_mm": 194,
+      "z_mm": 52,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-7",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          74.0,
+          194.0,
+          52.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            70.5,
+            190.5,
+            52.0
+          ],
+          "max_mm": [
+            77.5,
+            197.5,
+            52.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 74,
+      "y_mm": 194,
+      "z_mm": 36.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-5",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          74.0,
+          194.0,
+          36.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            71.25,
+            191.25,
+            36.5
+          ],
+          "max_mm": [
+            76.75,
+            196.75,
+            55.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 74,
+      "y_mm": 194,
+      "z_mm": 40.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-5",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          74.0,
+          194.0,
+          40.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            71.25,
+            190.8246,
+            40.6
+          ],
+          "max_mm": [
+            76.75,
+            197.1754,
+            43.0
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 124,
+      "y_mm": 194,
+      "z_mm": 52,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-8",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          124.0,
+          194.0,
+          52.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            120.5,
+            190.5,
+            52.0
+          ],
+          "max_mm": [
+            127.5,
+            197.5,
+            52.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 124,
+      "y_mm": 194,
+      "z_mm": 36.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-6",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          124.0,
+          194.0,
+          36.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            121.25,
+            191.25,
+            36.5
+          ],
+          "max_mm": [
+            126.75,
+            196.75,
+            55.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 124,
+      "y_mm": 194,
+      "z_mm": 40.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-6",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          124.0,
+          194.0,
+          40.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            121.25,
+            190.8246,
+            40.6
+          ],
+          "max_mm": [
+            126.75,
+            197.1754,
+            43.0
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 99,
+      "y_mm": 0,
+      "z_mm": 6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-9",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          0.0,
+          6.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            95.5,
+            -3.5,
+            6.0
+          ],
+          "max_mm": [
+            102.5,
+            3.5,
+            6.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 99,
+      "y_mm": 0,
+      "z_mm": -9.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-7",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          0.0,
+          -9.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            96.25,
+            -2.75,
+            -9.5
+          ],
+          "max_mm": [
+            101.75,
+            2.75,
+            9.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 99,
+      "y_mm": 0,
+      "z_mm": -6.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-10",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          0.0,
+          -6.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            95.5,
+            -3.5,
+            -6.5
+          ],
+          "max_mm": [
+            102.5,
+            3.5,
+            -6.0
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 99,
+      "y_mm": 0,
+      "z_mm": -8.9,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-7",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          0.0,
+          -8.9
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            96.25,
+            -3.1754,
+            -8.9
+          ],
+          "max_mm": [
+            101.75,
+            3.1754,
+            -6.5
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 99,
+      "y_mm": 194,
+      "z_mm": 6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-11",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          194.0,
+          6.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            95.5,
+            190.5,
+            6.0
+          ],
+          "max_mm": [
+            102.5,
+            197.5,
+            6.5
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.sldprt",
+      "x_mm": 99,
+      "y_mm": 194,
+      "z_mm": -9.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "bolt_m3x16_envelope-8",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\bolt_m3x16_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          194.0,
+          -9.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            96.25,
+            191.25,
+            -9.5
+          ],
+          "max_mm": [
+            101.75,
+            196.75,
+            9.5
+          ],
+          "size_mm": [
+            5.5,
+            5.5,
+            19.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.sldprt",
+      "x_mm": 99,
+      "y_mm": 194,
+      "z_mm": -6.5,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "washer-12",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\washer.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          194.0,
+          -6.5
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            95.5,
+            190.5,
+            -6.5
+          ],
+          "max_mm": [
+            102.5,
+            197.5,
+            -6.0
+          ],
+          "size_mm": [
+            7.0,
+            7.0,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.sldprt",
+      "x_mm": 99,
+      "y_mm": 194,
+      "z_mm": -8.9,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "nut_m3_envelope-8",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\nut_m3_envelope.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          99.0,
+          194.0,
+          -8.9
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            96.25,
+            190.8246,
+            -8.9
+          ],
+          "max_mm": [
+            101.75,
+            197.1754,
+            -6.5
+          ],
+          "size_mm": [
+            5.5,
+            6.3509,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\white_LR.sldprt",
+      "x_mm": 55,
+      "y_mm": 0,
+      "z_mm": 35,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_LR-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\white_LR.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          55.0,
+          0.0,
+          35.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            44.25,
+            0.0,
+            20.0
+          ],
+          "max_mm": [
+            65.75,
+            185.0,
+            43.0
+          ],
+          "size_mm": [
+            21.5,
+            185.0,
+            23.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\white_felt.sldprt",
+      "x_mm": 55,
+      "y_mm": 0,
+      "z_mm": 25,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_felt-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\white_felt.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          55.0,
+          0.0,
+          25.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            51.0,
+            15.0,
+            25.0
+          ],
+          "max_mm": [
+            59.0,
+            21.0,
+            26.0
+          ],
+          "size_mm": [
+            8.0,
+            6.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\black.sldprt",
+      "x_mm": 66,
+      "y_mm": 0,
+      "z_mm": 35,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\black.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.0,
+          0.0,
+          35.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            60.25,
+            85.0,
+            20.0
+          ],
+          "max_mm": [
+            71.75,
+            185.0,
+            55.0
+          ],
+          "size_mm": [
+            11.5,
+            100.0,
+            35.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\black_felt.sldprt",
+      "x_mm": 66,
+      "y_mm": 0,
+      "z_mm": 27.1,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_felt-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\black_felt.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.0,
+          0.0,
+          27.1
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            63.0,
+            95.0,
+            27.1
+          ],
+          "max_mm": [
+            69.0,
+            101.0,
+            28.1
+          ],
+          "size_mm": [
+            6.0,
+            6.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\white_L.sldprt",
+      "x_mm": 77,
+      "y_mm": 0,
+      "z_mm": 35,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L-1",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\white_L.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          77.0,
+          0.0,
+          35.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            66.25,
+            0.0,
+            20.0
+          ],
+          "max_mm": [
+            87.75,
+            185.0,
+            43.0
+          ],
+          "size_mm": [
+            21.5,
+            185.0,
+            23.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\white_felt.sldprt",
+      "x_mm": 77,
+      "y_mm": 0,
+      "z_mm": 25,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_felt-2",
+        "path": "E:\\FPGA_CAD\\Piano25_v002\\white_felt.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          77.0,
+          0.0,
+          25.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            73.0,
+            15.0,
+            25.0
+          ],
+          "max_mm": [
+            81.0,
+            21.0,
+            26.0
+          ],
+          "size_mm": [
+            8.0,
+            6.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_LR-1",
+      "x_mm": 55,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "white_LR-1",
+      "position_mm": [
+        55.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          44.25,
+          0.0,
+          20.0
+        ],
+        "max_mm": [
+          65.75,
+          185.0,
+          43.0
+        ],
+        "size_mm": [
+          21.5,
+          185.0,
+          23.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "black-1",
+      "x_mm": 66,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "black-1",
+      "position_mm": [
+        66.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          60.25,
+          85.0,
+          20.0
+        ],
+        "max_mm": [
+          71.75,
+          185.0,
+          55.0
+        ],
+        "size_mm": [
+          11.5,
+          100.0,
+          35.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_L-1",
+      "x_mm": 77,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "white_L-1",
+      "position_mm": [
+        77.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          66.25,
+          0.0,
+          20.0
+        ],
+        "max_mm": [
+          87.75,
+          185.0,
+          43.0
+        ],
+        "size_mm": [
+          21.5,
+          185.0,
+          23.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "check_interference",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    }
+  },
+  {
+    "tool": "close_inactive_documents",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "kept": "\u88c5\u914d\u4f532",
+      "closed_count": 14,
+      "closed": [
+        "backing_seam.SLDPRT",
+        "frame_common.SLDPRT",
+        "keeper.SLDPRT",
+        "rod66.SLDPRT",
+        "pcb_envelope.SLDPRT",
+        "tail_felt.SLDPRT",
+        "washer.SLDPRT",
+        "bolt_m3x16_envelope.SLDPRT",
+        "nut_m3_envelope.SLDPRT",
+        "white_LR.SLDPRT",
+        "white_felt.SLDPRT",
+        "black.SLDPRT",
+        "black_felt.SLDPRT",
+        "white_L.SLDPRT"
+      ]
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_LR-1",
+      "x_mm": 55,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "white_LR-1",
+      "position_mm": [
+        55.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          44.25,
+          0.0,
+          20.0
+        ],
+        "max_mm": [
+          65.75,
+          185.0,
+          43.0
+        ],
+        "size_mm": [
+          21.5,
+          185.0,
+          23.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "black-1",
+      "x_mm": 66,
+      "y_mm": 0.9007391220775673,
+      "z_mm": 18.046381268331558,
+      "rx_deg": 6.082485821473968
+    },
+    "result": {
+      "ok": true,
+      "component": "black-1",
+      "position_mm": [
+        66.0,
+        0.9007,
+        18.0464
+      ],
+      "rotation_deg": [
+        6.082486,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          60.25,
+          83.303,
+          12.1374
+        ],
+        "max_mm": [
+          71.75,
+          186.4487,
+          57.5364
+        ],
+        "size_mm": [
+          11.5,
+          103.1456,
+          45.399
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_L-1",
+      "x_mm": 77,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "white_L-1",
+      "position_mm": [
+        77.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          66.25,
+          0.0,
+          20.0
+        ],
+        "max_mm": [
+          87.75,
+          185.0,
+          43.0
+        ],
+        "size_mm": [
+          21.5,
+          185.0,
+          23.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "check_interference",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "count": 1,
+      "interferences": [
+        {
+          "components": [
+            "black-1",
+            "black_felt-1"
+          ],
+          "volume_mm3": 0.0196,
+          "regions": 1
+        }
+      ]
+    }
+  },
+  {
+    "tool": "close_inactive_documents",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "kept": "\u88c5\u914d\u4f532",
+      "closed_count": 14,
+      "closed": [
+        "backing_seam.SLDPRT",
+        "frame_common.SLDPRT",
+        "keeper.SLDPRT",
+        "rod66.SLDPRT",
+        "pcb_envelope.SLDPRT",
+        "tail_felt.SLDPRT",
+        "washer.SLDPRT",
+        "bolt_m3x16_envelope.SLDPRT",
+        "nut_m3_envelope.SLDPRT",
+        "white_LR.SLDPRT",
+        "white_felt.SLDPRT",
+        "black.SLDPRT",
+        "black_felt.SLDPRT",
+        "white_L.SLDPRT"
+      ]
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_LR-1",
+      "x_mm": 55,
+      "y_mm": 0.30744795198435426,
+      "z_mm": 25.08592816286809,
+      "rx_deg": 3.55249118393693
+    },
+    "result": {
+      "ok": true,
+      "component": "white_LR-1",
+      "position_mm": [
+        55.0,
+        0.3074,
+        25.0859
+      ],
+      "rotation_deg": [
+        3.552491,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          44.25,
+          -0.1883,
+          10.1148
+        ],
+        "max_mm": [
+          65.75,
+          185.8814,
+          44.5337
+        ],
+        "size_mm": [
+          21.5,
+          186.0697,
+          34.4189
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "black-1",
+      "x_mm": 66,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "black-1",
+      "position_mm": [
+        66.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          60.25,
+          85.0,
+          20.0
+        ],
+        "max_mm": [
+          71.75,
+          185.0,
+          55.0
+        ],
+        "size_mm": [
+          11.5,
+          100.0,
+          35.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_L-1",
+      "x_mm": 77,
+      "y_mm": 0.30744795198435426,
+      "z_mm": 25.08592816286809,
+      "rx_deg": 3.55249118393693
+    },
+    "result": {
+      "ok": true,
+      "component": "white_L-1",
+      "position_mm": [
+        77.0,
+        0.3074,
+        25.0859
+      ],
+      "rotation_deg": [
+        3.552491,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          66.25,
+          -0.1883,
+          10.1148
+        ],
+        "max_mm": [
+          87.75,
+          185.8814,
+          44.5337
+        ],
+        "size_mm": [
+          21.5,
+          186.0697,
+          34.4189
+        ]
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "check_interference",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "count": 2,
+      "interferences": [
+        {
+          "components": [
+            "white_L-1",
+            "white_felt-2"
+          ],
+          "volume_mm3": 0.0002,
+          "regions": 1
+        },
+        {
+          "components": [
+            "white_LR-1",
+            "white_felt-1"
+          ],
+          "volume_mm3": 0.0002,
+          "regions": 1
+        }
+      ]
+    }
+  },
+  {
+    "tool": "close_inactive_documents",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "kept": "\u88c5\u914d\u4f532",
+      "closed_count": 14,
+      "closed": [
+        "backing_seam.SLDPRT",
+        "frame_common.SLDPRT",
+        "keeper.SLDPRT",
+        "rod66.SLDPRT",
+        "pcb_envelope.SLDPRT",
+        "tail_felt.SLDPRT",
+        "washer.SLDPRT",
+        "bolt_m3x16_envelope.SLDPRT",
+        "nut_m3_envelope.SLDPRT",
+        "white_LR.SLDPRT",
+        "white_felt.SLDPRT",
+        "black.SLDPRT",
+        "black_felt.SLDPRT",
+        "white_L.SLDPRT"
+      ]
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_LR-1",
+      "x_mm": 55,
+      "y_mm": 0.30744795198435426,
+      "z_mm": 25.08592816286809,
+      "rx_deg": 3.55249118393693
+    },
+    "result": {
+      "ok": true,
+      "component": "white_LR-1",
+      "position_mm": [
+        55.0,
+        0.3074,
+        25.0859
+      ],
+      "rotation_deg": [
+        3.552491,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          44.25,
+          -0.1883,
+          10.1148
+        ],
+        "max_mm": [
+          65.75,
+          185.8814,
+          44.5337
+        ],
+        "size_mm": [
+          21.5,
+          186.0697,
+          34.4189
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "black-1",
+      "x_mm": 66,
+      "y_mm": 0.9007391220775673,
+      "z_mm": 18.046381268331558,
+      "rx_deg": 6.082485821473968
+    },
+    "result": {
+      "ok": true,
+      "component": "black-1",
+      "position_mm": [
+        66.0,
+        0.9007,
+        18.0464
+      ],
+      "rotation_deg": [
+        6.082486,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          60.25,
+          83.303,
+          12.1374
+        ],
+        "max_mm": [
+          71.75,
+          186.4487,
+          57.5364
+        ],
+        "size_mm": [
+          11.5,
+          103.1456,
+          45.399
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_L-1",
+      "x_mm": 77,
+      "y_mm": 0.30744795198435426,
+      "z_mm": 25.08592816286809,
+      "rx_deg": 3.55249118393693
+    },
+    "result": {
+      "ok": true,
+      "component": "white_L-1",
+      "position_mm": [
+        77.0,
+        0.3074,
+        25.0859
+      ],
+      "rotation_deg": [
+        3.552491,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          66.25,
+          -0.1883,
+          10.1148
+        ],
+        "max_mm": [
+          87.75,
+          185.8814,
+          44.5337
+        ],
+        "size_mm": [
+          21.5,
+          186.0697,
+          34.4189
+        ]
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "check_interference",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "count": 3,
+      "interferences": [
+        {
+          "components": [
+            "black-1",
+            "black_felt-1"
+          ],
+          "volume_mm3": 0.0196,
+          "regions": 1
+        },
+        {
+          "components": [
+            "white_L-1",
+            "white_felt-2"
+          ],
+          "volume_mm3": 0.0002,
+          "regions": 1
+        },
+        {
+          "components": [
+            "white_LR-1",
+            "white_felt-1"
+          ],
+          "volume_mm3": 0.0002,
+          "regions": 1
+        }
+      ]
+    }
+  },
+  {
+    "tool": "close_inactive_documents",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "kept": "\u88c5\u914d\u4f532",
+      "closed_count": 14,
+      "closed": [
+        "backing_seam.SLDPRT",
+        "frame_common.SLDPRT",
+        "keeper.SLDPRT",
+        "rod66.SLDPRT",
+        "pcb_envelope.SLDPRT",
+        "tail_felt.SLDPRT",
+        "washer.SLDPRT",
+        "bolt_m3x16_envelope.SLDPRT",
+        "nut_m3_envelope.SLDPRT",
+        "white_LR.SLDPRT",
+        "white_felt.SLDPRT",
+        "black.SLDPRT",
+        "black_felt.SLDPRT",
+        "white_L.SLDPRT"
+      ]
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_LR-1",
+      "x_mm": 55,
+      "y_mm": 0.0768804586364702,
+      "z_mm": 30.040581066420394,
+      "rx_deg": 1.776245591968465
+    },
+    "result": {
+      "ok": true,
+      "component": "white_LR-1",
+      "position_mm": [
+        55.0,
+        0.0769,
+        30.0406
+      ],
+      "rotation_deg": [
+        1.776246,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          44.25,
+          -0.1711,
+          15.0478
+        ],
+        "max_mm": [
+          65.75,
+          185.4529,
+          43.7711
+        ],
+        "size_mm": [
+          21.5,
+          185.624,
+          28.7233
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "black-1",
+      "x_mm": 66,
+      "y_mm": 0.22534346701354124,
+      "z_mm": 26.511235085938296,
+      "rx_deg": 3.041242910736984
+    },
+    "result": {
+      "ok": true,
+      "component": "black-1",
+      "position_mm": [
+        66.0,
+        0.2253,
+        26.5112
+      ],
+      "rotation_deg": [
+        3.041243,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          60.25,
+          84.0445,
+          16.042
+        ],
+        "max_mm": [
+          71.75,
+          185.7606,
+          56.2982
+        ],
+        "size_mm": [
+          11.5,
+          101.7161,
+          40.2562
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_L-1",
+      "x_mm": 77,
+      "y_mm": 0.0768804586364702,
+      "z_mm": 30.040581066420394,
+      "rx_deg": 1.776245591968465
+    },
+    "result": {
+      "ok": true,
+      "component": "white_L-1",
+      "position_mm": [
+        77.0,
+        0.0769,
+        30.0406
+      ],
+      "rotation_deg": [
+        1.776246,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          66.25,
+          -0.1711,
+          15.0478
+        ],
+        "max_mm": [
+          87.75,
+          185.4529,
+          43.7711
+        ],
+        "size_mm": [
+          21.5,
+          185.624,
+          28.7233
+        ]
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "check_interference",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    }
+  },
+  {
+    "tool": "close_inactive_documents",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "kept": "\u88c5\u914d\u4f532",
+      "closed_count": 14,
+      "closed": [
+        "backing_seam.SLDPRT",
+        "frame_common.SLDPRT",
+        "keeper.SLDPRT",
+        "rod66.SLDPRT",
+        "pcb_envelope.SLDPRT",
+        "tail_felt.SLDPRT",
+        "washer.SLDPRT",
+        "bolt_m3x16_envelope.SLDPRT",
+        "nut_m3_envelope.SLDPRT",
+        "white_LR.SLDPRT",
+        "white_felt.SLDPRT",
+        "black.SLDPRT",
+        "black_felt.SLDPRT",
+        "white_L.SLDPRT"
+      ]
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_LR-1",
+      "x_mm": 55,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "white_LR-1",
+      "position_mm": [
+        55.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          44.25,
+          0.0,
+          20.0
+        ],
+        "max_mm": [
+          65.75,
+          185.0,
+          43.0
+        ],
+        "size_mm": [
+          21.5,
+          185.0,
+          23.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "black-1",
+      "x_mm": 66,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "black-1",
+      "position_mm": [
+        66.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          60.25,
+          85.0,
+          20.0
+        ],
+        "max_mm": [
+          71.75,
+          185.0,
+          55.0
+        ],
+        "size_mm": [
+          11.5,
+          100.0,
+          35.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "set_component_transform",
+    "arguments": {
+      "name": "white_L-1",
+      "x_mm": 77,
+      "y_mm": 0.0,
+      "z_mm": 35.0,
+      "rx_deg": 0.0
+    },
+    "result": {
+      "ok": true,
+      "component": "white_L-1",
+      "position_mm": [
+        77.0,
+        0.0,
+        35.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          66.25,
+          0.0,
+          20.0
+        ],
+        "max_mm": [
+          87.75,
+          185.0,
+          43.0
+        ],
+        "size_mm": [
+          21.5,
+          185.0,
+          23.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "save_assembly",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\seam3_validation.sldasm"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\seam3_validation.sldasm",
+      "bytes": 204341
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\seam3_validation.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_v002\\seam3_validation.step",
+      "format": "step",
+      "bytes": 1039027
+    }
+  },
+  {
+    "tool": "close_inactive_documents",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "kept": "seam3_validation.SLDASM",
+      "closed_count": 14,
+      "closed": [
+        "backing_seam.SLDPRT",
+        "frame_common.SLDPRT",
+        "keeper.SLDPRT",
+        "rod66.SLDPRT",
+        "pcb_envelope.SLDPRT",
+        "tail_felt.SLDPRT",
+        "washer.SLDPRT",
+        "bolt_m3x16_envelope.SLDPRT",
+        "nut_m3_envelope.SLDPRT",
+        "white_LR.SLDPRT",
+        "white_felt.SLDPRT",
+        "black.SLDPRT",
+        "black_felt.SLDPRT",
+        "white_L.SLDPRT"
+      ]
+    }
+  }
+]

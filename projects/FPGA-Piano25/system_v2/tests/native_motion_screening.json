@@ -1,0 +1,40 @@
+{
+  "status": "FOUR_NOMINAL_POSES_SCREENING_NOT_FULL_ACCEPTANCE",
+  "cases": [
+    {
+      "case": "all_half",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    },
+    {
+      "case": "all_down",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    },
+    {
+      "case": "white_down",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    },
+    {
+      "case": "black_down",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    }
+  ],
+  "final_rest": {
+    "ok": true,
+    "count": 0,
+    "interferences": []
+  },
+  "all_zero_interference": true,
+  "nominal_terminal_connector_harness_included": true,
+  "native_components": 357,
+  "terminal_connector_harness_and_tolerance_tested": false,
+  "tolerance_tested": false,
+  "physical_tested": false
+}

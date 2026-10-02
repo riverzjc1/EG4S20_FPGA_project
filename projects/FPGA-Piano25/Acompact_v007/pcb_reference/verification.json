@@ -1,0 +1,52 @@
+{
+  "change": "Removed one duplicate closed rectangular outline polyline; retained four existing board outline lines.",
+  "deletedPrimitiveId": "db3aaf8a7adf44f0",
+  "boardMm": [
+    57,
+    96
+  ],
+  "npthHoles": [
+    {
+      "x": 162.4803,
+      "y": 157.4803,
+      "hole": [
+        "ROUND",
+        126
+      ]
+    },
+    {
+      "x": 2091.6142,
+      "y": 157.4803,
+      "hole": [
+        "ROUND",
+        126
+      ]
+    },
+    {
+      "x": 162.4803,
+      "y": 3622.0472,
+      "hole": [
+        "ROUND",
+        126
+      ]
+    },
+    {
+      "x": 2091.6142,
+      "y": 3622.0472,
+      "hole": [
+        "ROUND",
+        126
+      ]
+    }
+  ],
+  "allLinesUnchanged": true,
+  "nativeDrc": {
+    "project_id": "388b9aaeb22e453ab85117a53e7f91a5",
+    "violations": [],
+    "total_violations": 0,
+    "error_count": 0,
+    "warning_count": 0,
+    "passed": true
+  },
+  "notes": "The board_dimensions bridge reported 57x192 before duplicate outline removal; now 57x96. mounting_hole_count=0 is a bridge counting limitation; four NPTH pads verified via native API."
+}

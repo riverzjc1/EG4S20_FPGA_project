@@ -1,0 +1,136 @@
+[
+  {
+    "name": "Omron_D2F",
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf",
+    "pages": 6,
+    "bytes": 850668,
+    "sha256": "d3f2ed08101cf7ec6f57577643225f73faa5475026dda0072bcddf2d99fb04db",
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Omron_SS",
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ss.pdf",
+    "pages": 8,
+    "bytes": 1417688,
+    "sha256": "b7c3cc9e838c1049d58772242b56cd06af3526ac422907769acd892668ba1a09",
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "name": "Daier_micro_switch",
+    "source": "https://www.chinadaier.com/wp-content/uploads/2017/08/Micro-switch.pdf",
+    "pages": 5,
+    "bytes": 2811008,
+    "sha256": "5a1c560979522a2e5eba8018715d176deda07a59a9f71817f892cea9ba32d7ba",
+    "rendered_pages": []
+  },
+  {
+    "name": "Daier_KW10",
+    "source": "https://www.chinadaier.com/wp-content/uploads/2017/07/KW10-E-catalogue.pdf",
+    "pages": 5,
+    "bytes": 1837012,
+    "sha256": "184e7faf37a266b73af394150d615de7ec09cbddd99c02c787b545a2afbec752",
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "Panasonic_AH1",
+    "source": "https://mediap.industry.panasonic.eu/assets/imported/industrial.panasonic.com/ac/cdn/e/control/switch/micro/catalog/sw_m_eng_ah1.pdf",
+    "pages": 16,
+    "bytes": 343937,
+    "sha256": "4f453ad14f040a9ea77c1c27e3250140ab6d32659f4a9a9eeb7f01e3b4620fe6",
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  {
+    "name": "Panasonic_AEQ",
+    "source": "https://mediap.industry.panasonic.eu/assets/imported/industrial.panasonic.com/ac/cdn/e/control/switch/micro/catalog/sw_m_eng_aeq.pdf",
+    "pages": 18,
+    "bytes": 277691,
+    "sha256": "e7b941dba12196318869474d072b99b26ace637e105d6c67d89763764c18811b",
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  {
+    "name": "KLS7_KW10",
+    "source": "https://www.rcscomponents.kiev.ua/datasheets/kls7-kw10-datasheet.pdf",
+    "pages": 5,
+    "bytes": 1492276,
+    "sha256": "6a1eff7325c094e1428ac48eb71c072f8ee1849ad9eacc094e0f9c6aefe70012",
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "ETC7_KW10",
+    "source": "https://etc-prd.oss-cn-hongkong.aliyuncs.com/file/20240528/ETC7-KW10.pdf",
+    "pages": 5,
+    "bytes": 2683153,
+    "sha256": "1c507706ebbf9ca415f6c5d248aa4bacdc53bf2035b893fee8660ce45b58b564",
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

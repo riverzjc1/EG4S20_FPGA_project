@@ -1,0 +1,77 @@
+{
+  "scope": "Conditional analytic design envelope; measurements and physical cycling still required",
+  "assumptions": {
+    "printed_boundary_error_each_mm": 0.2,
+    "key_side_float_each_mm": 0.4,
+    "guide_actual_total_clearance_mm": [
+      0.4,
+      0.8
+    ],
+    "PCB_routed_width_error_mm": 0.2,
+    "PCB_extra_placement_each_mm": 0.1,
+    "vertical_total_stack_error_mm": 0.5,
+    "spring_min_N_at_actual_installed_length": 0.9,
+    "max_shim_including_adhesive_mm": 3.4
+  },
+  "margins_mm": {
+    "white_front_gap_min": 0.19999999999999984,
+    "black_white_shoulder_Y_nominal": 0.9943867847784489,
+    "black_white_shoulder_Y_min_with_edges_and_placement": 0.39438678477844885,
+    "PCB_gap_min": 0.09999999999999998,
+    "module_gap_min_with_external_edge_error": 0.0,
+    "spring_ID_to_M3_nominal_radial": 0.6000000000000001,
+    "spring_seat_radial_min_at_measured_5p5mm": 0.25,
+    "key_tail_to_guide_each_nominal": 0.3999999999999999
+  },
+  "gravity_upper_bound": [
+    {
+      "part": "black_offset0",
+      "solid_upper_mass_g_at_density_1p3": 8.719008890809631,
+      "gravity_torque_Nmm": 2.982519280651874,
+      "required_spring_N_ignoring_friction": 0.21303709147513386,
+      "spring_torque_at_0p9N": 12.6,
+      "torque_margin_Nmm": 9.617480719348126
+    },
+    {
+      "part": "black_offset3",
+      "solid_upper_mass_g_at_density_1p3": 8.719008890809631,
+      "gravity_torque_Nmm": 2.982519280651874,
+      "required_spring_N_ignoring_friction": 0.21303709147513386,
+      "spring_torque_at_0p9N": 12.6,
+      "torque_margin_Nmm": 9.617480719348126
+    },
+    {
+      "part": "white_L0_R0",
+      "solid_upper_mass_g_at_density_1p3": 14.745557636644408,
+      "gravity_torque_Nmm": 7.572896778983646,
+      "required_spring_N_ignoring_friction": 0.5409211984988318,
+      "spring_torque_at_0p9N": 12.6,
+      "torque_margin_Nmm": 5.027103221016354
+    },
+    {
+      "part": "white_L0_R1",
+      "solid_upper_mass_g_at_density_1p3": 11.5924076366444,
+      "gravity_torque_Nmm": 6.165953151238746,
+      "required_spring_N_ignoring_friction": 0.44042522508848186,
+      "spring_torque_at_0p9N": 12.6,
+      "torque_margin_Nmm": 6.434046848761254
+    },
+    {
+      "part": "white_L1_R0",
+      "solid_upper_mass_g_at_density_1p3": 11.191097636644413,
+      "gravity_torque_Nmm": 5.98688753782139,
+      "required_spring_N_ignoring_friction": 0.4276348241300993,
+      "spring_torque_at_0p9N": 12.6,
+      "torque_margin_Nmm": 6.613112462178609
+    },
+    {
+      "part": "white_L1_R1",
+      "solid_upper_mass_g_at_density_1p3": 8.037947636644402,
+      "gravity_torque_Nmm": 4.579943910216134,
+      "required_spring_N_ignoring_friction": 0.3271388507297238,
+      "spring_torque_at_0p9N": 12.6,
+      "torque_margin_Nmm": 8.020056089783866
+    }
+  ],
+  "geometry_notes": "Spring can float between two seats and is centered half-way during side-float CAD poses. Reamed shaft and cleaned guide fit must pass coupon acceptance. Extreme external module edges may touch; assembly must not be forced."
+}

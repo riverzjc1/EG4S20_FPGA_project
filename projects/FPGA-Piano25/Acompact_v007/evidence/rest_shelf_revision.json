@@ -1,0 +1,8 @@
+{
+  "feature": "D1@TailRestShelf_Z18",
+  "old_depth_mm": 14,
+  "new_depth_mm": 8,
+  "contact_front_global_Y_mm": 136,
+  "reason": "Reduce axle-clearance amplification; support directly under spring/stop instead of at Y130",
+  "collision_proof": "Only material removed; prior 9-pose clearance audit remains conservative"
+}

@@ -1,0 +1,70 @@
+{
+  "board_mm": [
+    350,
+    212,
+    6
+  ],
+  "origin": "front-left wood corner",
+  "holes": [
+    {
+      "hole": "H1",
+      "x_mm": 43,
+      "y_mm": 8,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H2",
+      "x_mm": 43,
+      "y_mm": 202,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H3",
+      "x_mm": 109,
+      "y_mm": 8,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H4",
+      "x_mm": 109,
+      "y_mm": 202,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H5",
+      "x_mm": 175,
+      "y_mm": 8,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H6",
+      "x_mm": 175,
+      "y_mm": 202,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H7",
+      "x_mm": 241,
+      "y_mm": 8,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H8",
+      "x_mm": 241,
+      "y_mm": 202,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H9",
+      "x_mm": 307,
+      "y_mm": 8,
+      "diameter_mm": 3.4
+    },
+    {
+      "hole": "H10",
+      "x_mm": 307,
+      "y_mm": 202,
+      "diameter_mm": 3.4
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "project_id": "bff97455398a4e0c85a392920f181b8b",
+  "artifact_path": "E:\\AI_codex_workspace\\AI_CAD\\Artifacts\\EasyEDA\\Piano25_v3_BAT43_47k_20260929.zip",
+  "byte_length": 20650,
+  "exported": true,
+  "production_review": {
+    "mode": "block",
+    "passed": true,
+    "blocked": false,
+    "error_count": 0,
+    "warning_count": 4,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "PCB_MISSING_STACKUP",
+        "message": "Detailed layer stackup is not defined",
+        "severity": "warning",
+        "remediationHint": "Define a layer stackup with thickness, material, and copper weight for each layer to ensure manufacturability"
+      },
+      {
+        "code": "PCB_MISSING_NET_CLASSES",
+        "message": "No net classes with routing rules are defined",
+        "severity": "warning",
+        "remediationHint": "Define net classes for power, signal, and high-speed nets to enforce trace width and clearance rules"
+      },
+      {
+        "code": "PCB_MISSING_PLACEMENT_ZONES",
+        "message": "No placement zones defined for component grouping",
+        "severity": "warning",
+        "remediationHint": "Define placement zones (power, analog, digital, etc.) to guide component placement and improve signal integrity"
+      },
+      {
+        "code": "PCB_FIDUCIAL_REQUIRED",
+        "message": "No fiducial marks defined for SMT assembly",
+        "severity": "warning",
+        "remediationHint": "Add at least 3 fiducial marks (global, near board corners) for pick-and-place machine alignment"
+      }
+    ]
+  }
+}

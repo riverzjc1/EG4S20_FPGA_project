@@ -1,0 +1,547 @@
+[
+  {
+    "part": "middle",
+    "role": "PCB mount 3,24",
+    "dimension": "diameter@草图4",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图4",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 16356.057537276101,
+        "mass_kg": 0.016356057537276102,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 13722.35927018208,
+        "center_of_mass_mm": [
+          28.515151,
+          77.207958,
+          1.753289
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            8.0
+          ],
+          "size_mm": [
+            57.0,
+            152.0,
+            8.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "middle",
+    "role": "PCB mount 52,24",
+    "dimension": "diameter@草图6",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图6",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 16337.961963591428,
+        "mass_kg": 0.016337961963591427,
+        "density_kg_m3": 999.9999999999999,
+        "surface_area_mm2": 13723.364579831228,
+        "center_of_mass_mm": [
+          28.48914,
+          77.266889,
+          1.753016
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            8.0
+          ],
+          "size_mm": [
+            57.0,
+            152.0,
+            8.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "middle",
+    "role": "PCB mount 3,112",
+    "dimension": "diameter@草图8",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图8",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 16319.866389906749,
+        "mass_kg": 0.016319866389906748,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 13724.369889480377,
+        "center_of_mass_mm": [
+          28.517402,
+          77.228377,
+          1.752742
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            8.0
+          ],
+          "size_mm": [
+            57.0,
+            152.0,
+            8.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "middle",
+    "role": "PCB mount 52,112",
+    "dimension": "diameter@草图10",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图10",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 16301.770816222075,
+        "mass_kg": 0.016301770816222076,
+        "density_kg_m3": 1000.0000000000001,
+        "surface_area_mm2": 13725.375199129525,
+        "center_of_mass_mm": [
+          28.491336,
+          77.189779,
+          1.752467
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            8.0
+          ],
+          "size_mm": [
+            57.0,
+            152.0,
+            8.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "left",
+    "role": "PCB mount 3,24",
+    "dimension": "diameter@草图5",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图5",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28356.0575372761,
+        "mass_kg": 0.028356057537276103,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19754.359270182093,
+        "center_of_mass_mm": [
+          15.304153,
+          69.51946,
+          5.24533
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "left",
+    "role": "PCB mount 52,24",
+    "dimension": "diameter@草图7",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图7",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28337.961963591435,
+        "mass_kg": 0.028337961963591434,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19755.36457983124,
+        "center_of_mass_mm": [
+          15.280721,
+          69.548527,
+          5.247403
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "left",
+    "role": "PCB mount 3,112",
+    "dimension": "diameter@草图9",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图9",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28319.866389906758,
+        "mass_kg": 0.02831986638990676,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19756.36988948039,
+        "center_of_mass_mm": [
+          15.288568,
+          69.521401,
+          5.249478
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "left",
+    "role": "PCB mount 52,112",
+    "dimension": "diameter@草图11",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图11",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28301.770816222073,
+        "mass_kg": 0.028301770816222076,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19757.375199129536,
+        "center_of_mass_mm": [
+          15.265095,
+          69.494241,
+          5.251555
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "left",
+    "role": "left cheek inside edge",
+    "result": {
+      "ok": true,
+      "dimension": "x1@草图3",
+      "old_value_mm": 0.5,
+      "requested_value_mm": 1.5,
+      "new_value_mm": 1.5,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 26141.770816222084,
+        "mass_kg": 0.026141770816222085,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19721.37519912954,
+        "center_of_mass_mm": [
+          16.609021,
+          70.609222,
+          4.693956
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "right",
+    "role": "PCB mount 3,24",
+    "dimension": "diameter@草图5",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图5",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28356.057537276094,
+        "mass_kg": 0.028356057537276096,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19754.359270182093,
+        "center_of_mass_mm": [
+          41.713325,
+          69.51946,
+          5.24533
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            62.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "right",
+    "role": "PCB mount 52,24",
+    "dimension": "diameter@草图7",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图7",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28337.961963591417,
+        "mass_kg": 0.028337961963591417,
+        "density_kg_m3": 999.9999999999999,
+        "surface_area_mm2": 19755.36457983124,
+        "center_of_mass_mm": [
+          41.706756,
+          69.548527,
+          5.247403
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            62.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "right",
+    "role": "PCB mount 3,112",
+    "dimension": "diameter@草图9",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图9",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28319.86638990674,
+        "mass_kg": 0.028319866389906738,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19756.36988948039,
+        "center_of_mass_mm": [
+          41.731489,
+          69.521401,
+          5.249478
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            62.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "part": "right",
+    "role": "PCB mount 52,112",
+    "dimension": "diameter@草图11",
+    "result": {
+      "ok": true,
+      "dimension": "diameter@草图11",
+      "old_value_mm": 3.2,
+      "requested_value_mm": 4,
+      "new_value_mm": 4.0,
+      "applied": true,
+      "rebuild_ok": true,
+      "mass_properties": {
+        "volume_mm3": 28301.770816222073,
+        "mass_kg": 0.028301770816222073,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 19757.375199129536,
+        "center_of_mass_mm": [
+          41.724924,
+          69.494241,
+          5.251555
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -0.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            62.0,
+            148.0,
+            21.0
+          ],
+          "size_mm": [
+            62.0,
+            152.0,
+            21.0
+          ]
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,7 @@
+piano_J1_pin,signal,host_connector,host_pin,fpga_ball,direction
+1,3V3,HX4S20C_J1,29,POWER,host_to_piano
+2,GND,HX4S20C_J1,30,GND,common
+3,CLK_IN,HX4S20C_J1,5,H13,host_to_piano
+4,LOAD_IN,HX4S20C_J1,6,H14,host_to_piano
+5,SER_OUT,HX4S20C_J1,7,J14,piano_to_host
+6,GND,HX4S20C_J1,12,GND,common

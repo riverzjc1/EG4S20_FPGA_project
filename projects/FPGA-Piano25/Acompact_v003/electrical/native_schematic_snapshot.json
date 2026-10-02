@@ -1,0 +1,3065 @@
+{
+  "notice": "Native state archive; not a portable epro2",
+  "componentStates": [
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "sheet",
+      "PrimitiveId": "00faf5b971fbb3e4",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "afb90975e9c760ea",
+        "name": "Drawing-Symbol_A4"
+      },
+      "X": 0,
+      "Y": 0,
+      "SubPartName": "pid8a0e77bacb214e",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": null,
+      "Footprint": null,
+      "Designator": null,
+      "Name": null,
+      "UniqueId": null,
+      "Manufacturer": null,
+      "ManufacturerId": null,
+      "Supplier": null,
+      "SupplierId": null,
+      "OtherProperty": null
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "80fcd7f8f397e34f",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1db30a42f88b2f53",
+        "name": "74HC165D,653"
+      },
+      "X": 250,
+      "Y": 430,
+      "SubPartName": "74HC165D,653.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "83ec60f4b6c92608",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "74HC165D,653"
+      },
+      "Footprint": {
+        "uuid": "f6670ad26e365907",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL"
+      },
+      "Designator": "U1",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge1",
+      "Manufacturer": "Nexperia(安世)",
+      "ManufacturerId": "74HC165D,653",
+      "Supplier": "LCSC",
+      "SupplierId": "C5613",
+      "OtherProperty": {
+        "LCSC Part Name": "补充型输出 并行或串行至串行移位寄存器",
+        "Supplier Footprint": "SOIC-16",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/74HC165D%252C653/6064.html",
+        "Function": "并行或串行至串行",
+        "Voltage - Supply": "2V~6V",
+        "Clock Frequency": "35MHz",
+        "Number of Elements": "1",
+        "Output Type": "互补式",
+        "Series": "74HC",
+        "Pd - Power Dissipation": "500mW",
+        "Propagation Delay": "28ns@6V,50pF",
+        "Output Current": "25mA",
+        "Resolution": "8",
+        "Input Type": "标准CMOS",
+        "Current - Output Low(IOL)": "25mA",
+        "Current - Output High(IOH)": "25mA",
+        "Operating Temperature": "-40℃~+125℃",
+        "Features": "异步并行加载功能",
+        "Description": "功能:并行或串行至串行;工作电压:2V~6V;时钟频率(fc):35MHz;元件数:1;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "7108f560fcdccdb4",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1db30a42f88b2f53",
+        "name": "74HC165D,653"
+      },
+      "X": 650,
+      "Y": 430,
+      "SubPartName": "74HC165D,653.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "83ec60f4b6c92608",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "74HC165D,653"
+      },
+      "Footprint": {
+        "uuid": "f6670ad26e365907",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL"
+      },
+      "Designator": "U2",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge2",
+      "Manufacturer": "Nexperia(安世)",
+      "ManufacturerId": "74HC165D,653",
+      "Supplier": "LCSC",
+      "SupplierId": "C5613",
+      "OtherProperty": {
+        "LCSC Part Name": "补充型输出 并行或串行至串行移位寄存器",
+        "Supplier Footprint": "SOIC-16",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/74HC165D%252C653/6064.html",
+        "Function": "并行或串行至串行",
+        "Voltage - Supply": "2V~6V",
+        "Clock Frequency": "35MHz",
+        "Number of Elements": "1",
+        "Output Type": "互补式",
+        "Series": "74HC",
+        "Pd - Power Dissipation": "500mW",
+        "Propagation Delay": "28ns@6V,50pF",
+        "Output Current": "25mA",
+        "Resolution": "8",
+        "Input Type": "标准CMOS",
+        "Current - Output Low(IOL)": "25mA",
+        "Current - Output High(IOH)": "25mA",
+        "Operating Temperature": "-40℃~+125℃",
+        "Features": "异步并行加载功能",
+        "Description": "功能:并行或串行至串行;工作电压:2V~6V;时钟频率(fc):35MHz;元件数:1;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "d9965d8ce7933b69",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 120,
+      "Y": 730,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW1",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge3",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "3f4052c8525438b6",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 120,
+      "Y": 780,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R1",
+      "Name": "={Value}",
+      "UniqueId": "gge4",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "d021961bffab802d",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 300,
+      "Y": 730,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW2",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge5",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "b71dca32eb4a8cac",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 300,
+      "Y": 780,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R2",
+      "Name": "={Value}",
+      "UniqueId": "gge6",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "d18bfee18a161599",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 480,
+      "Y": 730,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW3",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge7",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "1f80ad97e852a364",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 480,
+      "Y": 780,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R3",
+      "Name": "={Value}",
+      "UniqueId": "gge8",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "a1f2dcb3080878e0",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 660,
+      "Y": 730,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW4",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge9",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "52465d456bddabb2",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 660,
+      "Y": 780,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R4",
+      "Name": "={Value}",
+      "UniqueId": "gge10",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "ddd2bc649da5b074",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 840,
+      "Y": 730,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW5",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge11",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "a2a6822f4c2e0de0",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 840,
+      "Y": 780,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R5",
+      "Name": "={Value}",
+      "UniqueId": "gge12",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "f83ffbe31b2559c8",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 120,
+      "Y": 580,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW6",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge13",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "d6850c670846eeaf",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 120,
+      "Y": 630,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R6",
+      "Name": "={Value}",
+      "UniqueId": "gge14",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "c532c6ee674dac01",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 300,
+      "Y": 580,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW7",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge15",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "7cde46b4b66b1f1a",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 300,
+      "Y": 630,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R7",
+      "Name": "={Value}",
+      "UniqueId": "gge16",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "f86f85a51ecc657c",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 480,
+      "Y": 580,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW8",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge17",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "7375a9a85d78a13f",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 480,
+      "Y": 630,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R8",
+      "Name": "={Value}",
+      "UniqueId": "gge18",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "b9e34e281b8fc529",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 660,
+      "Y": 580,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW9",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge19",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "0c04fd48b16d6ecf",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 660,
+      "Y": 630,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R9",
+      "Name": "={Value}",
+      "UniqueId": "gge20",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "d43d69862d21384e",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "29f46021f23e8696",
+        "name": "CPG151101D01"
+      },
+      "X": 840,
+      "Y": 580,
+      "SubPartName": "CPG151101D01.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "200e24ccb3f22298",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CPG151101D01"
+      },
+      "Footprint": {
+        "uuid": "fc1734230524d442",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SW-TH_CPG151101D9X"
+      },
+      "Designator": "SW10",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge21",
+      "Manufacturer": "HanElectricity(瀚源)",
+      "ManufacturerId": "CPG151101D01",
+      "Supplier": "LCSC",
+      "SupplierId": "CPG151101D01.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Axis Type": "",
+        "Operation Force": "",
+        "Conduction Travel": "",
+        "Voltage Rating": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "e495bf4f4d99c2a1",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 840,
+      "Y": 630,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R10",
+      "Name": "={Value}",
+      "UniqueId": "gge22",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "C17414",
+      "OtherProperty": {
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "125mW",
+        "Voltage-Supply(Max)": "150V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;"
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "07c8d3d6533dd601",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 620,
+      "Y": 210,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R11",
+      "Name": "={Value}",
+      "UniqueId": "gge23",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "0805W8F1002T5E.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Type": "",
+        "Value": "",
+        "Tolerance": "",
+        "Power(Watts)": "",
+        "Voltage-Supply(Max)": "",
+        "Temperature Coefficient": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "c33e48024b68341e",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "cd4adb84ea539a9b",
+        "name": "0805W8F330JT5E"
+      },
+      "X": 620,
+      "Y": 150,
+      "SubPartName": "0805W8F330JT5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "df1be07c2c7e6d6c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F330JT5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R14",
+      "Name": "={Value}",
+      "UniqueId": "gge24",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F330JT5E",
+      "Supplier": "LCSC",
+      "SupplierId": "0805W8F330JT5E.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Type": "",
+        "Value": "",
+        "Tolerance": "",
+        "Power(Watts)": "",
+        "Voltage-Supply(Max)": "",
+        "Temperature Coefficient": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "6f281f207171a473",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "be54c06a1a0f1dcf",
+        "name": "CC0805KRX7R9BB104"
+      },
+      "X": 620,
+      "Y": 295,
+      "SubPartName": "CC0805KRX7R9BB104.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "be704626cec19010",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0805KRX7R9BB104"
+      },
+      "Footprint": {
+        "uuid": "cfbfce87b36ec87d",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0805"
+      },
+      "Designator": "C1",
+      "Name": "={Value}",
+      "UniqueId": "gge25",
+      "Manufacturer": "YAGEO(国巨)",
+      "ManufacturerId": "CC0805KRX7R9BB104",
+      "Supplier": "LCSC",
+      "SupplierId": "CC0805KRX7R9BB104.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Value": "",
+        "Tolerance": "",
+        "Voltage Rating": "",
+        "Temperature Coefficient": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "df7de9a2ad5627db",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 800,
+      "Y": 210,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R12",
+      "Name": "={Value}",
+      "UniqueId": "gge26",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "0805W8F1002T5E.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Type": "",
+        "Value": "",
+        "Tolerance": "",
+        "Power(Watts)": "",
+        "Voltage-Supply(Max)": "",
+        "Temperature Coefficient": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "77012ea5e7e6ef81",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "cd4adb84ea539a9b",
+        "name": "0805W8F330JT5E"
+      },
+      "X": 800,
+      "Y": 150,
+      "SubPartName": "0805W8F330JT5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "df1be07c2c7e6d6c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F330JT5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R15",
+      "Name": "={Value}",
+      "UniqueId": "gge27",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F330JT5E",
+      "Supplier": "LCSC",
+      "SupplierId": "0805W8F330JT5E.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Type": "",
+        "Value": "",
+        "Tolerance": "",
+        "Power(Watts)": "",
+        "Voltage-Supply(Max)": "",
+        "Temperature Coefficient": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "5a526bfb31169a88",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "be54c06a1a0f1dcf",
+        "name": "CC0805KRX7R9BB104"
+      },
+      "X": 800,
+      "Y": 295,
+      "SubPartName": "CC0805KRX7R9BB104.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "be704626cec19010",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0805KRX7R9BB104"
+      },
+      "Footprint": {
+        "uuid": "cfbfce87b36ec87d",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0805"
+      },
+      "Designator": "C2",
+      "Name": "={Value}",
+      "UniqueId": "gge28",
+      "Manufacturer": "YAGEO(国巨)",
+      "ManufacturerId": "CC0805KRX7R9BB104",
+      "Supplier": "LCSC",
+      "SupplierId": "CC0805KRX7R9BB104.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Value": "",
+        "Tolerance": "",
+        "Voltage Rating": "",
+        "Temperature Coefficient": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "af7fe999811f1292",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c5159bfc8f91e3b3",
+        "name": "0805W8F1002T5E_C17414"
+      },
+      "X": 980,
+      "Y": 210,
+      "SubPartName": "0805W8F1002T5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "651709a0e735f13c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F1002T5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R13",
+      "Name": "={Value}",
+      "UniqueId": "gge29",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F1002T5E",
+      "Supplier": "LCSC",
+      "SupplierId": "0805W8F1002T5E.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Type": "",
+        "Value": "",
+        "Tolerance": "",
+        "Power(Watts)": "",
+        "Voltage-Supply(Max)": "",
+        "Temperature Coefficient": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "12c52412d6fba98c",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "cd4adb84ea539a9b",
+        "name": "0805W8F330JT5E"
+      },
+      "X": 980,
+      "Y": 150,
+      "SubPartName": "0805W8F330JT5E.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "df1be07c2c7e6d6c",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0805W8F330JT5E"
+      },
+      "Footprint": {
+        "uuid": "fef905f22280facf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0805"
+      },
+      "Designator": "R16",
+      "Name": "={Value}",
+      "UniqueId": "gge30",
+      "Manufacturer": "UNI-ROYAL(厚声)",
+      "ManufacturerId": "0805W8F330JT5E",
+      "Supplier": "LCSC",
+      "SupplierId": "0805W8F330JT5E.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Type": "",
+        "Value": "",
+        "Tolerance": "",
+        "Power(Watts)": "",
+        "Voltage-Supply(Max)": "",
+        "Temperature Coefficient": "",
+        "Operating Temperature": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "eac252b16a80c92e",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "7e83b6e339cb4ed0",
+        "name": "CL21B105KBFNNNE"
+      },
+      "X": 980,
+      "Y": 295,
+      "SubPartName": "CL21B105KBFNNNE.1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "2396ef6d4baa0043",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CL21B105KBFNNNE"
+      },
+      "Footprint": {
+        "uuid": "cfbfce87b36ec87d",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0805"
+      },
+      "Designator": "C3",
+      "Name": "={Value}",
+      "UniqueId": "gge31",
+      "Manufacturer": "SAMSUNG(三星)",
+      "ManufacturerId": "CL21B105KBFNNNE",
+      "Supplier": "LCSC",
+      "SupplierId": "CL21B105KBFNNNE.1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Value": "",
+        "Tolerance": "",
+        "Voltage Rating": "",
+        "Temperature Coefficient": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "a65ee6047b9048f0",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "ce44e28da5e191b4",
+        "name": "S6B-XH-A(LF)(SN)"
+      },
+      "X": 120,
+      "Y": 200,
+      "SubPartName": "S6B-XH-A (LF)(SN).1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "7adc1f604e12cc6e",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "S6B-XH-A (LF)(SN)"
+      },
+      "Footprint": {
+        "uuid": "c297aa71b0fc54ab",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CONN-TH_S6B-XH-A-LF-SN"
+      },
+      "Designator": "J1",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge32",
+      "Manufacturer": "JST",
+      "ManufacturerId": "S6B-XH-A(LF)(SN)",
+      "Supplier": "LCSC",
+      "SupplierId": "S6B-XH-A (LF)(SN).1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Pins Structure": "",
+        "Pitch": "",
+        "Mounting Type": "",
+        "Reference Series": "",
+        "Number of Pins": "",
+        "Number of Rows": "",
+        "Number of PINs Per Row": "",
+        "Row Spacing": "",
+        "Current Rating": "",
+        "Contact Material": "",
+        "Contact Plating": "",
+        "Operating Temperature": "",
+        "Voltage Rating": "",
+        "Plastic Material": "",
+        "Flame Retardant Rating": "",
+        "Supplementary Features": "",
+        "Color": "",
+        "Z-Height of the Board": "",
+        "X-Length of Bottom Edge on Board (Spacing Line)": "",
+        "Y-Width of Bottom Edge on Board": "",
+        "Description": ""
+      }
+    },
+    {
+      "PrimitiveType": "Component",
+      "ComponentType": "part",
+      "PrimitiveId": "29c695bf26e53432",
+      "Component": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "ce44e28da5e191b4",
+        "name": "S6B-XH-A(LF)(SN)"
+      },
+      "X": 390,
+      "Y": 200,
+      "SubPartName": "S6B-XH-A (LF)(SN).1",
+      "Rotation": 0,
+      "Mirror": false,
+      "AddIntoBom": true,
+      "AddIntoPcb": true,
+      "Net": "",
+      "Symbol": {
+        "uuid": "7adc1f604e12cc6e",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "S6B-XH-A (LF)(SN)"
+      },
+      "Footprint": {
+        "uuid": "c297aa71b0fc54ab",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CONN-TH_S6B-XH-A-LF-SN"
+      },
+      "Designator": "J2",
+      "Name": "={Manufacturer Part}",
+      "UniqueId": "gge33",
+      "Manufacturer": "JST",
+      "ManufacturerId": "S6B-XH-A(LF)(SN)",
+      "Supplier": "LCSC",
+      "SupplierId": "S6B-XH-A (LF)(SN).1",
+      "OtherProperty": {
+        "LCSC Part Name": "",
+        "Supplier Footprint": "",
+        "JLCPCB Part Class": "",
+        "Datasheet": "",
+        "Pins Structure": "",
+        "Pitch": "",
+        "Mounting Type": "",
+        "Reference Series": "",
+        "Number of Pins": "",
+        "Number of Rows": "",
+        "Number of PINs Per Row": "",
+        "Row Spacing": "",
+        "Current Rating": "",
+        "Contact Material": "",
+        "Contact Plating": "",
+        "Operating Temperature": "",
+        "Voltage Rating": "",
+        "Plastic Material": "",
+        "Flame Retardant Rating": "",
+        "Supplementary Features": "",
+        "Color": "",
+        "Z-Height of the Board": "",
+        "X-Length of Bottom Edge on Board (Spacing Line)": "",
+        "Y-Width of Bottom Edge on Board": "",
+        "Description": ""
+      }
+    }
+  ],
+  "wireStates": [
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "6398addba68c0732",
+      "Line": [
+        605,
+        465,
+        615,
+        465
+      ],
+      "Net": "LOAD_N",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "25f895b970be7a67",
+      "Line": [
+        605,
+        455,
+        615,
+        455
+      ],
+      "Net": "CLK",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "72e1c4d0fde259d7",
+      "Line": [
+        605,
+        445,
+        615,
+        445
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "4f4f6a0657938909",
+      "Line": [
+        605,
+        435,
+        615,
+        435
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "544d55feefcd4157",
+      "Line": [
+        605,
+        425,
+        615,
+        425
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "2deeb729469b7465",
+      "Line": [
+        605,
+        415,
+        615,
+        415
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "12ac23d33ddeb8be",
+      "Line": [
+        605,
+        395,
+        615,
+        395
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b4fdd0b05550729d",
+      "Line": [
+        695,
+        395,
+        685,
+        395
+      ],
+      "Net": "SER_Q",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "7898fcd270540981",
+      "Line": [
+        695,
+        405,
+        685,
+        405
+      ],
+      "Net": "CHAIN_LOCAL",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "6ab29594a867abbd",
+      "Line": [
+        695,
+        415,
+        685,
+        415
+      ],
+      "Net": "KEY8",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "64265f474897e58a",
+      "Line": [
+        695,
+        425,
+        685,
+        425
+      ],
+      "Net": "KEY9",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b0e25550048345e1",
+      "Line": [
+        695,
+        435,
+        685,
+        435
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "de4a61ba2c3958ca",
+      "Line": [
+        695,
+        445,
+        685,
+        445
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b6e82dce0e2101a1",
+      "Line": [
+        695,
+        455,
+        685,
+        455
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "675418daa9927941",
+      "Line": [
+        695,
+        465,
+        685,
+        465
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "a0fd039790b0e51a",
+      "Line": [
+        215,
+        465,
+        205,
+        465
+      ],
+      "Net": "LOAD_N",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "fa587344b89c6e40",
+      "Line": [
+        215,
+        455,
+        205,
+        455
+      ],
+      "Net": "CLK",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b3a389e777b7ee80",
+      "Line": [
+        215,
+        445,
+        205,
+        445
+      ],
+      "Net": "KEY4",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "f7960f240d1151f9",
+      "Line": [
+        215,
+        435,
+        205,
+        435
+      ],
+      "Net": "KEY5",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "6899f470bc29881b",
+      "Line": [
+        215,
+        425,
+        205,
+        425
+      ],
+      "Net": "KEY6",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "04d4fc067fd8cdcf",
+      "Line": [
+        215,
+        415,
+        205,
+        415
+      ],
+      "Net": "KEY7",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "f32f68a99628f1e5",
+      "Line": [
+        285,
+        395,
+        295,
+        395
+      ],
+      "Net": "CHAIN_LOCAL",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "a71867dec47361ef",
+      "Line": [
+        285,
+        405,
+        295,
+        405
+      ],
+      "Net": "SER_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "14bbb07bee730de4",
+      "Line": [
+        285,
+        415,
+        295,
+        415
+      ],
+      "Net": "KEY0",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "bd5fe475d32654cc",
+      "Line": [
+        285,
+        425,
+        295,
+        425
+      ],
+      "Net": "KEY1",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "0425c3d003e1d0b8",
+      "Line": [
+        285,
+        435,
+        295,
+        435
+      ],
+      "Net": "KEY2",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "3106e44e7f711a2e",
+      "Line": [
+        285,
+        445,
+        295,
+        445
+      ],
+      "Net": "KEY3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "4d57afe57d3ede9b",
+      "Line": [
+        285,
+        455,
+        295,
+        455
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "0828aabafc8d793f",
+      "Line": [
+        285,
+        465,
+        295,
+        465
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "22f7c8f930c66c81",
+      "Line": [
+        80,
+        730,
+        90,
+        730
+      ],
+      "Net": "KEY0",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "9a10c6d9272bb8bc",
+      "Line": [
+        160,
+        730,
+        150,
+        730
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "516ab00ceff0bd61",
+      "Line": [
+        90,
+        780,
+        100,
+        780
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "94c6c5516de4ab2f",
+      "Line": [
+        150,
+        780,
+        140,
+        780
+      ],
+      "Net": "KEY0",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "06c9bbbc14ab0bd1",
+      "Line": [
+        260,
+        730,
+        270,
+        730
+      ],
+      "Net": "KEY1",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "f9e0748db8464484",
+      "Line": [
+        340,
+        730,
+        330,
+        730
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b7cf44ed9f00f6fc",
+      "Line": [
+        270,
+        780,
+        280,
+        780
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "dfa4578199745053",
+      "Line": [
+        330,
+        780,
+        320,
+        780
+      ],
+      "Net": "KEY1",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "2aec6ddec8907398",
+      "Line": [
+        440,
+        730,
+        450,
+        730
+      ],
+      "Net": "KEY2",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "d6b19ccb891dd661",
+      "Line": [
+        520,
+        730,
+        510,
+        730
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "7debee6d6befaa4b",
+      "Line": [
+        450,
+        780,
+        460,
+        780
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "03272a0e374870ae",
+      "Line": [
+        510,
+        780,
+        500,
+        780
+      ],
+      "Net": "KEY2",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "9c4617ffacb92a81",
+      "Line": [
+        620,
+        730,
+        630,
+        730
+      ],
+      "Net": "KEY3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b727025da4bf78ca",
+      "Line": [
+        700,
+        730,
+        690,
+        730
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "e9426711b1d75425",
+      "Line": [
+        630,
+        780,
+        640,
+        780
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "89b3c048b1a35963",
+      "Line": [
+        690,
+        780,
+        680,
+        780
+      ],
+      "Net": "KEY3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "a12c3271ee866c2d",
+      "Line": [
+        800,
+        730,
+        810,
+        730
+      ],
+      "Net": "KEY4",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "3dbbc7f2a5bcc51c",
+      "Line": [
+        880,
+        730,
+        870,
+        730
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "c8a86d5683adb004",
+      "Line": [
+        810,
+        780,
+        820,
+        780
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "7c82aeb3c5a73bcb",
+      "Line": [
+        870,
+        780,
+        860,
+        780
+      ],
+      "Net": "KEY4",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "6b3c4e2eae5cae7b",
+      "Line": [
+        80,
+        580,
+        90,
+        580
+      ],
+      "Net": "KEY5",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "2f285509574256d8",
+      "Line": [
+        160,
+        580,
+        150,
+        580
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "163205569077e2fe",
+      "Line": [
+        90,
+        630,
+        100,
+        630
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "706cd82a7e39f222",
+      "Line": [
+        150,
+        630,
+        140,
+        630
+      ],
+      "Net": "KEY5",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "de188b1966446bbf",
+      "Line": [
+        260,
+        580,
+        270,
+        580
+      ],
+      "Net": "KEY6",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "0ac4bac9f20c7b4b",
+      "Line": [
+        340,
+        580,
+        330,
+        580
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "5c5fd7ff74dd0afc",
+      "Line": [
+        270,
+        630,
+        280,
+        630
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "9039fee953ac0210",
+      "Line": [
+        330,
+        630,
+        320,
+        630
+      ],
+      "Net": "KEY6",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "f17d011c97094bd1",
+      "Line": [
+        440,
+        580,
+        450,
+        580
+      ],
+      "Net": "KEY7",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "765b27d09b88b74b",
+      "Line": [
+        520,
+        580,
+        510,
+        580
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "29592260584b2b3c",
+      "Line": [
+        450,
+        630,
+        460,
+        630
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b52df0bffd9e7ed0",
+      "Line": [
+        510,
+        630,
+        500,
+        630
+      ],
+      "Net": "KEY7",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "5e746179d9db1f0f",
+      "Line": [
+        620,
+        580,
+        630,
+        580
+      ],
+      "Net": "KEY8",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "52d0f3a6e8164b6d",
+      "Line": [
+        700,
+        580,
+        690,
+        580
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "702ae151bfe3540f",
+      "Line": [
+        630,
+        630,
+        640,
+        630
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "9e9afff04b9f72cf",
+      "Line": [
+        690,
+        630,
+        680,
+        630
+      ],
+      "Net": "KEY8",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "93b49ad231b5e228",
+      "Line": [
+        800,
+        580,
+        810,
+        580
+      ],
+      "Net": "KEY9",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "191178bbf1747ca7",
+      "Line": [
+        880,
+        580,
+        870,
+        580
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "1e33e50d506dcc90",
+      "Line": [
+        810,
+        630,
+        820,
+        630
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "6fb80514370dcd7a",
+      "Line": [
+        870,
+        630,
+        860,
+        630
+      ],
+      "Net": "KEY9",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "7b0bb7fbf3220b09",
+      "Line": [
+        590,
+        210,
+        600,
+        210
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "2b7e4db92c6b6615",
+      "Line": [
+        650,
+        210,
+        640,
+        210
+      ],
+      "Net": "SER_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "f201b20b2b2db262",
+      "Line": [
+        590,
+        150,
+        600,
+        150
+      ],
+      "Net": "CLK_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "210f0df631321b59",
+      "Line": [
+        650,
+        150,
+        640,
+        150
+      ],
+      "Net": "CLK",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "8289aeace903cc41",
+      "Line": [
+        590,
+        295,
+        600,
+        295
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "3234df31cdf5d032",
+      "Line": [
+        650,
+        295,
+        640,
+        295
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "92fae1cd7387e750",
+      "Line": [
+        770,
+        210,
+        780,
+        210
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "329c4a3b79ec228f",
+      "Line": [
+        830,
+        210,
+        820,
+        210
+      ],
+      "Net": "LOAD_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "2cf798287c628847",
+      "Line": [
+        770,
+        150,
+        780,
+        150
+      ],
+      "Net": "LOAD_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "a0505a196a7c99f7",
+      "Line": [
+        830,
+        150,
+        820,
+        150
+      ],
+      "Net": "LOAD_N",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "d2b3f63dd734d17e",
+      "Line": [
+        770,
+        295,
+        780,
+        295
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "2496c49c15fec3d4",
+      "Line": [
+        830,
+        295,
+        820,
+        295
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "e911a3669d2d7ffa",
+      "Line": [
+        950,
+        210,
+        960,
+        210
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "ace5c79b4c8d55cf",
+      "Line": [
+        1010,
+        210,
+        1000,
+        210
+      ],
+      "Net": "CLK_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "a8e9602054b5ba5a",
+      "Line": [
+        950,
+        150,
+        960,
+        150
+      ],
+      "Net": "SER_Q",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "fcea5fda46a0ef1e",
+      "Line": [
+        1010,
+        150,
+        1000,
+        150
+      ],
+      "Net": "SER_OUT",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "bb15bd37545741aa",
+      "Line": [
+        955,
+        295,
+        965,
+        295
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "471d0d44d5243e2f",
+      "Line": [
+        1005,
+        295,
+        995,
+        295
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b7f382c4caa68b4e",
+      "Line": [
+        85,
+        225,
+        95,
+        225
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "d67bf0dff44427ce",
+      "Line": [
+        85,
+        215,
+        95,
+        215
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "699dea7c0f99b2ea",
+      "Line": [
+        85,
+        205,
+        95,
+        205
+      ],
+      "Net": "CLK_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "9416b40a2d24ddb0",
+      "Line": [
+        85,
+        195,
+        95,
+        195
+      ],
+      "Net": "LOAD_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "7a284c83df8c6e39",
+      "Line": [
+        85,
+        185,
+        95,
+        185
+      ],
+      "Net": "SER_OUT",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "b5dfe056e0647214",
+      "Line": [
+        85,
+        175,
+        95,
+        175
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "712c03e530ddfcb3",
+      "Line": [
+        355,
+        225,
+        365,
+        225
+      ],
+      "Net": "3V3",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "c8197b7a8bf642d3",
+      "Line": [
+        355,
+        215,
+        365,
+        215
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "7a8b1197c1933c98",
+      "Line": [
+        355,
+        205,
+        365,
+        205
+      ],
+      "Net": "CLK",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "c550b197c1d2442e",
+      "Line": [
+        355,
+        195,
+        365,
+        195
+      ],
+      "Net": "LOAD_N",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "447520bdce22082d",
+      "Line": [
+        355,
+        185,
+        365,
+        185
+      ],
+      "Net": "SER_IN",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "26e91a23a58c4a7f",
+      "Line": [
+        355,
+        175,
+        365,
+        175
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    },
+    {
+      "PrimitiveType": "Wire",
+      "PrimitiveId": "ac1d00a4def54c23",
+      "Line": [
+        205,
+        395,
+        215,
+        395
+      ],
+      "Net": "GND",
+      "Color": null,
+      "LineWidth": null,
+      "LineType": null
+    }
+  ]
+}

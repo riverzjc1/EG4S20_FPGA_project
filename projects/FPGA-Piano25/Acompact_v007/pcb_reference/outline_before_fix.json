@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "path": "PCB_PrimitivePolyline.getAll",
+  "resolvedPath": "eda.pcb_PrimitivePolyline.getAll",
+  "result": [
+    {
+      "__class": "dn",
+      "state": {
+        "PrimitiveType": "Polyline",
+        "PrimitiveId": "db3aaf8a7adf44f0",
+        "Net": null,
+        "Layer": 11,
+        "Polygon": {
+          "__class": "Et",
+          "__methods": [
+            "getSource",
+            "getCenter",
+            "discretize",
+            "validateSource"
+          ],
+          "polygon": [
+            "R",
+            5,
+            3779.5276,
+            2244.0945,
+            3779.5276,
+            0,
+            0
+          ]
+        },
+        "LineWidth": 10,
+        "PrimitiveLock": false
+      },
+      "__methods": [
+        "create",
+        "getState_PrimitiveType",
+        "getState_PrimitiveId",
+        "getState_Net",
+        "getState_Layer",
+        "getState_Polygon",
+        "getState_LineWidth",
+        "getState_PrimitiveLock",
+        "setState_Net",
+        "setState_Layer",
+        "setState_Polygon",
+        "setState_LineWidth",
+        "setState_PrimitiveLock",
+        "toAsync",
+        "toSync",
+        "isAsync",
+        "reset",
+        "done",
+        "convertToFill",
+        "convertToPour",
+        "convertToRegion"
+      ],
+      "async": true,
+      "primitiveType": "Polyline",
+      "net": null,
+      "layer": 11,
+      "polygon": {
+        "__class": "Et",
+        "__methods": [
+          "getSource",
+          "getCenter",
+          "discretize",
+          "validateSource"
+        ],
+        "polygon": [
+          "R",
+          5,
+          3779.5276,
+          2244.0945,
+          3779.5276,
+          0,
+          0
+        ]
+      },
+      "lineWidth": 10,
+      "primitiveLock": false,
+      "primitiveId": "db3aaf8a7adf44f0"
+    }
+  ]
+}

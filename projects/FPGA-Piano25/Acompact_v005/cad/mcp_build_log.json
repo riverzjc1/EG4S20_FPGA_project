@@ -1,0 +1,4382 @@
+[
+  {
+    "tool": "get_status",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "connected": true,
+      "revision": "34.1.1",
+      "user_control": true,
+      "active_document": "piano25_v005b_layout.SLDASM",
+      "current_part": null
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件18"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -9.25,
+          0
+        ],
+        [
+          9.25,
+          0
+        ],
+        [
+          9.25,
+          45
+        ],
+        [
+          9.25,
+          108
+        ],
+        [
+          -9.25,
+          108
+        ],
+        [
+          -9.25,
+          45
+        ]
+      ],
+      "depth_mm": 7,
+      "name": "WhiteKeyCap"
+    },
+    "result": {
+      "ok": true,
+      "feature": "WhiteKeyCap",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图1",
+        "x1": "x1@草图1",
+        "y2": "y2@草图1",
+        "y3": "y3@草图1",
+        "y5": "y5@草图1",
+        "depth": "D1@WhiteKeyCap"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 13986.0,
+        "mass_kg": 0.013986,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 5767.0,
+        "center_of_mass_mm": [
+          0.0,
+          54.0,
+          3.5
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -9.25,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            9.25,
+            108.0,
+            7.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -9.25,
+          0.0,
+          0.0
+        ],
+        "max_mm": [
+          9.25,
+          108.0,
+          7.0
+        ],
+        "size_mm": [
+          18.5,
+          108.0,
+          7.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R0_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R0_c.sldprt",
+      "bytes": 54211
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R0_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R0_c.step",
+      "format": "step",
+      "bytes": 15757
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "white_L0_R0_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件19"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -9.25,
+          0
+        ],
+        [
+          9.25,
+          0
+        ],
+        [
+          9.25,
+          45
+        ],
+        [
+          4.0,
+          45
+        ],
+        [
+          4.0,
+          108
+        ],
+        [
+          -9.25,
+          108
+        ],
+        [
+          -9.25,
+          45
+        ]
+      ],
+      "depth_mm": 7,
+      "name": "WhiteKeyCap"
+    },
+    "result": {
+      "ok": true,
+      "feature": "WhiteKeyCap",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图1",
+        "x1": "x1@草图1",
+        "x3": "x3@草图1",
+        "y2": "y2@草图1",
+        "y4": "y4@草图1",
+        "y6": "y6@草图1",
+        "depth": "D1@WhiteKeyCap"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 11670.75,
+        "mass_kg": 0.01167075,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 5105.5,
+        "center_of_mass_mm": [
+          -1.314271,
+          49.536437,
+          3.5
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -9.25,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            9.25,
+            108.0,
+            7.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -9.25,
+          0.0,
+          0.0
+        ],
+        "max_mm": [
+          9.25,
+          108.0,
+          7.0
+        ],
+        "size_mm": [
+          18.5,
+          108.0,
+          7.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.sldprt",
+      "bytes": 57389
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.step",
+      "format": "step",
+      "bytes": 20308
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "white_L0_R1_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件20"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -9.25,
+          0
+        ],
+        [
+          9.25,
+          0
+        ],
+        [
+          9.25,
+          45
+        ],
+        [
+          9.25,
+          108
+        ],
+        [
+          -3.0,
+          108
+        ],
+        [
+          -3.0,
+          45
+        ],
+        [
+          -9.25,
+          45
+        ]
+      ],
+      "depth_mm": 7,
+      "name": "WhiteKeyCap"
+    },
+    "result": {
+      "ok": true,
+      "feature": "WhiteKeyCap",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图1",
+        "x1": "x1@草图1",
+        "x4": "x4@草图1",
+        "y2": "y2@草图1",
+        "y3": "y3@草图1",
+        "y5": "y5@草图1",
+        "depth": "D1@WhiteKeyCap"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 11229.749999999998,
+        "mass_kg": 0.011229749999999998,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 4979.5,
+        "center_of_mass_mm": [
+          1.503331,
+          48.47756,
+          3.5
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -9.25,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            9.25,
+            108.0,
+            7.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -9.25,
+          0.0,
+          0.0
+        ],
+        "max_mm": [
+          9.25,
+          108.0,
+          7.0
+        ],
+        "size_mm": [
+          18.5,
+          108.0,
+          7.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.sldprt",
+      "bytes": 56472
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.step",
+      "format": "step",
+      "bytes": 20321
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "white_L1_R0_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件21"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -9.25,
+          0
+        ],
+        [
+          9.25,
+          0
+        ],
+        [
+          9.25,
+          45
+        ],
+        [
+          4.0,
+          45
+        ],
+        [
+          4.0,
+          108
+        ],
+        [
+          -3.0,
+          108
+        ],
+        [
+          -3.0,
+          45
+        ],
+        [
+          -9.25,
+          45
+        ]
+      ],
+      "depth_mm": 7,
+      "name": "WhiteKeyCap"
+    },
+    "result": {
+      "ok": true,
+      "feature": "WhiteKeyCap",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图1",
+        "x1": "x1@草图1",
+        "x3": "x3@草图1",
+        "x5": "x5@草图1",
+        "y2": "y2@草图1",
+        "y4": "y4@草图1",
+        "y6": "y6@草图1",
+        "depth": "D1@WhiteKeyCap"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 8914.5,
+        "mass_kg": 0.008914499999999999,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 4318.0,
+        "center_of_mass_mm": [
+          0.173145,
+          41.199647,
+          3.5
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -9.25,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            9.25,
+            108.0,
+            7.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -9.25,
+          0.0,
+          0.0
+        ],
+        "max_mm": [
+          9.25,
+          108.0,
+          7.0
+        ],
+        "size_mm": [
+          18.5,
+          108.0,
+          7.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt",
+      "bytes": 58016
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.step",
+      "format": "step",
+      "bytes": 24873
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "white_L1_R1_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件22"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -5,
+          45
+        ],
+        [
+          5,
+          45
+        ],
+        [
+          5,
+          106
+        ],
+        [
+          -5,
+          106
+        ]
+      ],
+      "depth_mm": 8,
+      "name": "BlackKeyStem"
+    },
+    "result": {
+      "ok": true,
+      "feature": "BlackKeyStem",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图1",
+        "x1": "x1@草图1",
+        "y0": "y0@草图1",
+        "y2": "y2@草图1",
+        "depth": "D1@BlackKeyStem"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 4879.999999999999,
+        "mass_kg": 0.004879999999999999,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 2356.0,
+        "center_of_mass_mm": [
+          0.0,
+          75.5,
+          4.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            45.0,
+            0.0
+          ],
+          "max_mm": [
+            5.0,
+            106.0,
+            8.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            8.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_extruded_profile_on_face",
+    "arguments": {
+      "points_mm": [
+        [
+          -5,
+          45,
+          8
+        ],
+        [
+          5,
+          45,
+          8
+        ],
+        [
+          5,
+          100,
+          8
+        ],
+        [
+          -5,
+          100,
+          8
+        ]
+      ],
+      "face": "+z",
+      "depth_mm": 7,
+      "name": "RaisedBlackCap"
+    },
+    "result": {
+      "ok": true,
+      "feature": "RaisedBlackCap",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图2",
+        "x1": "x1@草图2",
+        "y0": "y0@草图2",
+        "y2": "y2@草图2",
+        "depth": "D1@RaisedBlackCap"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 8730.0,
+        "mass_kg": 0.00873,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 3266.0000000000005,
+        "center_of_mass_mm": [
+          0.0,
+          74.176976,
+          7.30756
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            45.0,
+            0.0
+          ],
+          "max_mm": [
+            5.0,
+            106.0,
+            15.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -5.0,
+          45.0,
+          0.0
+        ],
+        "max_mm": [
+          5.0,
+          106.0,
+          15.0
+        ],
+        "size_mm": [
+          10.0,
+          61.0,
+          15.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "bytes": 63518
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.step",
+      "format": "step",
+      "bytes": 20311
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "black_key_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件23"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          0,
+          0
+        ],
+        [
+          57,
+          0
+        ],
+        [
+          57,
+          90
+        ],
+        [
+          0,
+          90
+        ]
+      ],
+      "depth_mm": 1.6,
+      "name": "PCB57x90"
+    },
+    "result": {
+      "ok": true,
+      "feature": "PCB57x90",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x1": "x1@草图1",
+        "y2": "y2@草图1",
+        "depth": "D1@PCB57x90"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 8207.999999999998,
+        "mass_kg": 0.008207999999999998,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 10730.400000000001,
+        "center_of_mass_mm": [
+          28.5,
+          45.0,
+          0.8
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            90.0,
+            1.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole",
+    "arguments": {
+      "diameter_mm": 3.2,
+      "x_mm": 4,
+      "y_mm": 4,
+      "name": "Mount_4_4"
+    },
+    "result": {
+      "ok": true,
+      "feature": "Mount_4_4",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@草图2",
+        "y": "y@草图2",
+        "diameter": "diameter@草图2"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 8195.132036490895,
+        "mass_kg": 0.008195132036490896,
+        "density_kg_m3": 1000.0000000000001,
+        "surface_area_mm2": 10730.4,
+        "center_of_mass_mm": [
+          28.53847,
+          45.064378,
+          0.8
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            90.0,
+            1.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole",
+    "arguments": {
+      "diameter_mm": 3.2,
+      "x_mm": 53,
+      "y_mm": 4,
+      "name": "Mount_53_4"
+    },
+    "result": {
+      "ok": true,
+      "feature": "Mount_53_4",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@草图3",
+        "y": "y@草图3",
+        "diameter": "diameter@草图3"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 8182.264072981791,
+        "mass_kg": 0.00818226407298179,
+        "density_kg_m3": 999.9999999999999,
+        "surface_area_mm2": 10730.400000000001,
+        "center_of_mass_mm": [
+          28.5,
+          45.128959,
+          0.8
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            90.0,
+            1.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole",
+    "arguments": {
+      "diameter_mm": 3.2,
+      "x_mm": 4,
+      "y_mm": 86,
+      "name": "Mount_4_86"
+    },
+    "result": {
+      "ok": true,
+      "feature": "Mount_4_86",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@草图4",
+        "y": "y@草图4",
+        "diameter": "diameter@草图4"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 8169.396109472687,
+        "mass_kg": 0.008169396109472687,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 10730.400000000003,
+        "center_of_mass_mm": [
+          28.538591,
+          45.064581,
+          0.8
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            90.0,
+            1.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_hole",
+    "arguments": {
+      "diameter_mm": 3.2,
+      "x_mm": 53,
+      "y_mm": 86,
+      "name": "Mount_53_86"
+    },
+    "result": {
+      "ok": true,
+      "feature": "Mount_53_86",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x": "x@草图5",
+        "y": "y@草图5",
+        "diameter": "diameter@草图5"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 8156.528145963584,
+        "mass_kg": 0.008156528145963585,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 10730.400000000001,
+        "center_of_mass_mm": [
+          28.5,
+          45.0,
+          0.8
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_mm": [
+            57.0,
+            90.0,
+            1.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_mm": [
+          57.0,
+          90.0,
+          1.6
+        ],
+        "size_mm": [
+          57.0,
+          90.0,
+          1.6
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.sldprt",
+      "bytes": 78660
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.step",
+      "format": "step",
+      "bytes": 36857
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "pcb_envelope_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件24"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -2.9,
+          -6.4
+        ],
+        [
+          2.9,
+          -6.4
+        ],
+        [
+          2.9,
+          6.4
+        ],
+        [
+          -2.9,
+          6.4
+        ]
+      ],
+      "depth_mm": 6.5,
+      "name": "KW10Body"
+    },
+    "result": {
+      "ok": true,
+      "feature": "KW10Body",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图1",
+        "x1": "x1@草图1",
+        "y0": "y0@草图1",
+        "y2": "y2@草图1",
+        "depth": "D1@KW10Body"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 482.5599999999998,
+        "mass_kg": 0.00048255999999999977,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 390.28,
+        "center_of_mass_mm": [
+          0.0,
+          0.0,
+          3.25
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -2.9,
+            -6.4,
+            0.0
+          ],
+          "max_mm": [
+            2.9,
+            6.4,
+            6.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            6.5
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_extruded_profile_on_face",
+    "arguments": {
+      "points_mm": [
+        [
+          -1.8,
+          -6.4,
+          6.5
+        ],
+        [
+          1.8,
+          -6.4,
+          6.5
+        ],
+        [
+          1.8,
+          6.4,
+          6.5
+        ],
+        [
+          -1.8,
+          6.4,
+          6.5
+        ]
+      ],
+      "face": "+z",
+      "depth_mm": 3.4,
+      "name": "LeverTravelEnvelope"
+    },
+    "result": {
+      "ok": true,
+      "feature": "LeverTravelEnvelope",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图2",
+        "x1": "x1@草图2",
+        "y0": "y0@草图2",
+        "y2": "y2@草图2",
+        "depth": "D1@LeverTravelEnvelope"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 639.2319999999997,
+        "mass_kg": 0.0006392319999999998,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 501.80000000000007,
+        "center_of_mass_mm": [
+          0.0,
+          -0.0,
+          4.463216
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -2.9,
+            -6.4,
+            0.0
+          ],
+          "max_mm": [
+            2.9,
+            6.4,
+            9.9
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -2.9,
+          -6.4,
+          0.0
+        ],
+        "max_mm": [
+          2.9,
+          6.4,
+          9.9
+        ],
+        "size_mm": [
+          5.8,
+          12.8,
+          9.9
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "bytes": 67554
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.step",
+      "format": "step",
+      "bytes": 24917
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "kw10_envelope_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "零件25"
+    }
+  },
+  {
+    "tool": "add_extruded_profile",
+    "arguments": {
+      "points_mm": [
+        [
+          -5,
+          -4
+        ],
+        [
+          290,
+          -4
+        ],
+        [
+          290,
+          118
+        ],
+        [
+          -5,
+          118
+        ]
+      ],
+      "depth_mm": 3,
+      "name": "PianoBase"
+    },
+    "result": {
+      "ok": true,
+      "feature": "PianoBase",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图1",
+        "x1": "x1@草图1",
+        "y0": "y0@草图1",
+        "y2": "y2@草图1",
+        "depth": "D1@PianoBase"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 107969.99999999999,
+        "mass_kg": 0.10796999999999998,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 74481.99999999999,
+        "center_of_mass_mm": [
+          142.5,
+          57.0,
+          1.5
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            290.0,
+            118.0,
+            3.0
+          ],
+          "size_mm": [
+            295.0,
+            122.0,
+            3.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_extruded_profile_on_face",
+    "arguments": {
+      "points_mm": [
+        [
+          -5,
+          -4,
+          3
+        ],
+        [
+          -1,
+          -4,
+          3
+        ],
+        [
+          -1,
+          110,
+          3
+        ],
+        [
+          -5,
+          110,
+          3
+        ]
+      ],
+      "face": "+z",
+      "depth_mm": 18,
+      "name": "LeftCheek"
+    },
+    "result": {
+      "ok": true,
+      "feature": "LeftCheek",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图2",
+        "x1": "x1@草图2",
+        "y0": "y0@草图2",
+        "y2": "y2@草图2",
+        "depth": "D1@LeftCheek"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 116178.0,
+        "mass_kg": 0.116178,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 78730.0,
+        "center_of_mass_mm": [
+          132.220395,
+          56.717399,
+          2.241827
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            290.0,
+            118.0,
+            21.0
+          ],
+          "size_mm": [
+            295.0,
+            122.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_extruded_profile_on_face",
+    "arguments": {
+      "points_mm": [
+        [
+          286,
+          -4,
+          3
+        ],
+        [
+          290,
+          -4,
+          3
+        ],
+        [
+          290,
+          110,
+          3
+        ],
+        [
+          286,
+          110,
+          3
+        ]
+      ],
+      "face": "+z",
+      "depth_mm": 18,
+      "name": "RightCheek"
+    },
+    "result": {
+      "ok": true,
+      "feature": "RightCheek",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图3",
+        "x1": "x1@草图3",
+        "y0": "y0@草图3",
+        "y2": "y2@草图3",
+        "depth": "D1@RightCheek"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 124385.99999999999,
+        "mass_kg": 0.12438599999999998,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 82978.0,
+        "center_of_mass_mm": [
+          142.5,
+          56.472095,
+          2.885751
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            290.0,
+            118.0,
+            21.0
+          ],
+          "size_mm": [
+            295.0,
+            122.0,
+            21.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_extruded_profile_on_face",
+    "arguments": {
+      "points_mm": [
+        [
+          -5,
+          110,
+          3
+        ],
+        [
+          290,
+          110,
+          3
+        ],
+        [
+          290,
+          118,
+          3
+        ],
+        [
+          -5,
+          118,
+          3
+        ]
+      ],
+      "face": "+z",
+      "depth_mm": 23,
+      "name": "RearPanel"
+    },
+    "result": {
+      "ok": true,
+      "feature": "RearPanel",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图4",
+        "x1": "x1@草图4",
+        "y0": "y0@草图4",
+        "y2": "y2@草图4",
+        "depth": "D1@RearPanel"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 178665.99999999997,
+        "mass_kg": 0.17866599999999996,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 96627.99999999997,
+        "center_of_mass_mm": [
+          142.5,
+          73.949481,
+          6.414242
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            290.0,
+            118.0,
+            26.0
+          ],
+          "size_mm": [
+            295.0,
+            122.0,
+            26.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "add_extruded_profile_on_face",
+    "arguments": {
+      "points_mm": [
+        [
+          -1,
+          -4,
+          3
+        ],
+        [
+          286,
+          -4,
+          3
+        ],
+        [
+          286,
+          0,
+          3
+        ],
+        [
+          -1,
+          0,
+          3
+        ]
+      ],
+      "face": "+z",
+      "depth_mm": 5,
+      "name": "FrontLip"
+    },
+    "result": {
+      "ok": true,
+      "feature": "FrontLip",
+      "rebuild_ok": true,
+      "dimensions": {
+        "x0": "x0@草图5",
+        "x1": "x1@草图5",
+        "y0": "y0@草图5",
+        "depth": "D1@FrontLip"
+      },
+      "fully_defined": true,
+      "mass_properties": {
+        "volume_mm3": 184405.99999999997,
+        "mass_kg": 0.18440599999999996,
+        "density_kg_m3": 1000.0,
+        "surface_area_mm2": 99457.99999999997,
+        "center_of_mass_mm": [
+          142.5,
+          71.585404,
+          6.385785
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            290.0,
+            118.0,
+            26.0
+          ],
+          "size_mm": [
+            295.0,
+            122.0,
+            26.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -5.0,
+          -4.0,
+          0.0
+        ],
+        "max_mm": [
+          290.0,
+          118.0,
+          26.0
+        ],
+        "size_mm": [
+          295.0,
+          122.0,
+          26.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_part",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano_base_c.sldprt"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano_base_c.sldprt",
+      "bytes": 93709
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano_base_c.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano_base_c.step",
+      "format": "step",
+      "bytes": 34014
+    }
+  },
+  {
+    "tool": "close_part",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "closed": "piano_base_c.SLDPRT"
+    }
+  },
+  {
+    "tool": "new_assembly",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "title": "装配体3"
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano_base_c.sldprt",
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "piano_base_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano_base_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -5.0,
+            -4.0,
+            0.0
+          ],
+          "max_mm": [
+            290.0,
+            118.0,
+            26.0
+          ],
+          "size_mm": [
+            295.0,
+            122.0,
+            26.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.sldprt",
+      "x_mm": -1,
+      "y_mm": 20,
+      "z_mm": 4,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "pcb_envelope_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          -1.0,
+          20.0,
+          4.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            -1.0,
+            20.0,
+            4.0
+          ],
+          "max_mm": [
+            56.0,
+            110.0,
+            5.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.sldprt",
+      "x_mm": 56,
+      "y_mm": 20,
+      "z_mm": 4,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "pcb_envelope_c-2",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          56.0,
+          20.0,
+          4.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            56.0,
+            20.0,
+            4.0
+          ],
+          "max_mm": [
+            113.0,
+            110.0,
+            5.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.sldprt",
+      "x_mm": 113,
+      "y_mm": 20,
+      "z_mm": 4,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "pcb_envelope_c-3",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          113.0,
+          20.0,
+          4.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            113.0,
+            20.0,
+            4.0
+          ],
+          "max_mm": [
+            170.0,
+            110.0,
+            5.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.sldprt",
+      "x_mm": 170,
+      "y_mm": 20,
+      "z_mm": 4,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "pcb_envelope_c-4",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          170.0,
+          20.0,
+          4.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            170.0,
+            20.0,
+            4.0
+          ],
+          "max_mm": [
+            227.0,
+            110.0,
+            5.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.sldprt",
+      "x_mm": 227,
+      "y_mm": 20,
+      "z_mm": 4,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "pcb_envelope_c-5",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\pcb_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          227.0,
+          20.0,
+          4.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            227.0,
+            20.0,
+            4.0
+          ],
+          "max_mm": [
+            284.0,
+            110.0,
+            5.6
+          ],
+          "size_mm": [
+            57.0,
+            90.0,
+            1.6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.sldprt",
+      "x_mm": 9.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L0_R1_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          9.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            0.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            18.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt",
+      "x_mm": 28.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R1_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          28.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            19.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            37.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.sldprt",
+      "x_mm": 47.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R0_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          47.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            38.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            56.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.sldprt",
+      "x_mm": 66.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L0_R1_c-2",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            57.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            75.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt",
+      "x_mm": 85.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R1_c-2",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          85.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            76.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            94.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt",
+      "x_mm": 104.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R1_c-3",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          104.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            95.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            113.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.sldprt",
+      "x_mm": 123.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R0_c-2",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          123.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            114.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            132.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.sldprt",
+      "x_mm": 142.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L0_R1_c-3",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          142.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            133.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            151.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt",
+      "x_mm": 161.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R1_c-4",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          161.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            152.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            170.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.sldprt",
+      "x_mm": 180.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R0_c-3",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          180.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            171.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            189.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.sldprt",
+      "x_mm": 199.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L0_R1_c-4",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          199.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            190.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            208.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt",
+      "x_mm": 218.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R1_c-5",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          218.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            209.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            227.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.sldprt",
+      "x_mm": 237.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R1_c-6",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R1_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          237.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            228.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            246.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.sldprt",
+      "x_mm": 256.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L1_R0_c-4",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L1_R0_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          256.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            247.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            265.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R0_c.sldprt",
+      "x_mm": 275.5,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "white_L0_R0_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\white_L0_R0_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          275.5,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            266.25,
+            0.0,
+            18.0
+          ],
+          "max_mm": [
+            284.75,
+            108.0,
+            25.0
+          ],
+          "size_mm": [
+            18.5,
+            108.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 19,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          19.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            14.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            24.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 38,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-2",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          38.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            33.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            43.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 76,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-3",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          76.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            71.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            81.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 95,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-4",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          95.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            90.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            100.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 114,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-5",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          114.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            109.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            119.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 152,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-6",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          152.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            147.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            157.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 171,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-7",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          171.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            166.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            176.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 209,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-8",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          209.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            204.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            214.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 228,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-9",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          228.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            223.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            233.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.sldprt",
+      "x_mm": 247,
+      "y_mm": 0,
+      "z_mm": 18,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "black_key_c-10",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\black_key_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          247.0,
+          0.0,
+          18.0
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            242.0,
+            45.0,
+            18.0
+          ],
+          "max_mm": [
+            252.0,
+            106.0,
+            33.0
+          ],
+          "size_mm": [
+            10.0,
+            61.0,
+            15.0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 9.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-1",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          9.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            6.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            12.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 28.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-2",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          28.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            25.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            31.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 47.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-3",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          47.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            44.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            50.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 19,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-4",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          19.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            16.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            21.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 38,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-5",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          38.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            35.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            40.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 66.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-6",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          66.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            63.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            69.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 85.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-7",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          85.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            82.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            88.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 104.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-8",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          104.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            101.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            107.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 76,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-9",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          76.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            73.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            78.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 95,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-10",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          95.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            92.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            97.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 123.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-11",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          123.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            120.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            126.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 142.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-12",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          142.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            139.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            145.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 161.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-13",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          161.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            158.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            164.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 117.0,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-14",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          117.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            114.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            119.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 152,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-15",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          152.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            149.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            154.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 180.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-16",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          180.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            177.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            183.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 199.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-17",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          199.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            196.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            202.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 218.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-18",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          218.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            215.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            221.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 174.0,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-19",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          174.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            171.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            176.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 209,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-20",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          209.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            206.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            211.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 237.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-21",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          237.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            234.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            240.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 256.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-22",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          256.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            253.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            259.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 275.5,
+      "y_mm": 44,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-23",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          275.5,
+          44.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            272.6,
+            37.6,
+            5.6
+          ],
+          "max_mm": [
+            278.4,
+            50.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 231.0,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-24",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          231.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            228.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            233.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "insert_component",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.sldprt",
+      "x_mm": 247,
+      "y_mm": 74,
+      "z_mm": 5.6,
+      "fixed": true
+    },
+    "result": {
+      "ok": true,
+      "component": {
+        "name": "kw10_envelope_c-25",
+        "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\kw10_envelope_c.SLDPRT",
+        "fixed": true,
+        "position_mm": [
+          247.0,
+          74.0,
+          5.6
+        ],
+        "rotation_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounding_box_mm": {
+          "min_mm": [
+            244.1,
+            67.6,
+            5.6
+          ],
+          "max_mm": [
+            249.9,
+            80.4,
+            15.5
+          ],
+          "size_mm": [
+            5.8,
+            12.8,
+            9.9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "tool": "rebuild",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "rebuild_ok": true
+    }
+  },
+  {
+    "tool": "get_assembly_bounding_box",
+    "arguments": {},
+    "result": {
+      "ok": true,
+      "bounding_box_mm": {
+        "min_mm": [
+          -5.0,
+          -4.0,
+          0.0
+        ],
+        "max_mm": [
+          290.0,
+          118.0,
+          33.0
+        ],
+        "size_mm": [
+          295.0,
+          122.0,
+          33.0
+        ]
+      }
+    }
+  },
+  {
+    "tool": "save_assembly",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano25_v005c_layout.sldasm"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano25_v005c_layout.sldasm",
+      "bytes": 100803
+    }
+  },
+  {
+    "tool": "export",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano25_v005c_layout.step",
+      "file_format": "step"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano25_v005c_layout.step",
+      "format": "step",
+      "bytes": 329572
+    }
+  },
+  {
+    "tool": "screenshot",
+    "arguments": {
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano25_v005c_layout.png"
+    },
+    "result": {
+      "ok": true,
+      "path": "E:\\FPGA_CAD\\Piano25_Acompact_v005c\\piano25_v005c_layout.png",
+      "format": "png",
+      "bytes": 247492
+    }
+  }
+]

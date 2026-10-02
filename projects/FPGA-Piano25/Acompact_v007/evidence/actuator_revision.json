@@ -1,0 +1,158 @@
+[
+  {
+    "stem": "white_L0_R0",
+    "changes": [
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y0@草图7",
+        "old_mm": 40.0,
+        "new_mm": 51.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y2@草图7",
+        "old_mm": 54.0,
+        "new_mm": 55.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "D1@LongLeverContactRail_Final",
+        "old_mm": 2.2,
+        "new_mm": 1.6
+      }
+    ],
+    "old_circular_actuator_suppressed": true
+  },
+  {
+    "stem": "white_L0_R1",
+    "changes": [
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y0@草图7",
+        "old_mm": 40.0,
+        "new_mm": 51.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y2@草图7",
+        "old_mm": 54.0,
+        "new_mm": 55.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "D1@LongLeverContactRail_Final",
+        "old_mm": 2.2,
+        "new_mm": 1.6
+      }
+    ],
+    "old_circular_actuator_suppressed": true
+  },
+  {
+    "stem": "white_L1_R0",
+    "changes": [
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y0@草图7",
+        "old_mm": 40.0,
+        "new_mm": 51.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y2@草图7",
+        "old_mm": 54.0,
+        "new_mm": 55.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "D1@LongLeverContactRail_Final",
+        "old_mm": 2.2,
+        "new_mm": 1.6
+      }
+    ],
+    "old_circular_actuator_suppressed": true
+  },
+  {
+    "stem": "white_L1_R1",
+    "changes": [
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y0@草图7",
+        "old_mm": 40.0,
+        "new_mm": 51.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y2@草图7",
+        "old_mm": 54.0,
+        "new_mm": 55.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "D1@LongLeverContactRail_Final",
+        "old_mm": 2.2,
+        "new_mm": 1.6
+      }
+    ],
+    "old_circular_actuator_suppressed": true
+  },
+  {
+    "stem": "black_offset0",
+    "changes": [
+      {
+        "feature": "RearLighteningPocket",
+        "dimension": "y0@草图4",
+        "old_mm": 79.0,
+        "new_mm": 86
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y0@草图8",
+        "old_mm": 70.0,
+        "new_mm": 81.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y2@草图8",
+        "old_mm": 84.0,
+        "new_mm": 85.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "D1@LongLeverContactRail_Final",
+        "old_mm": 2.2,
+        "new_mm": 1.6
+      }
+    ],
+    "old_circular_actuator_suppressed": false
+  },
+  {
+    "stem": "black_offset3",
+    "changes": [
+      {
+        "feature": "RearLighteningPocket",
+        "dimension": "y0@草图4",
+        "old_mm": 79.0,
+        "new_mm": 86
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y0@草图8",
+        "old_mm": 70.0,
+        "new_mm": 81.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "y2@草图8",
+        "old_mm": 84.0,
+        "new_mm": 85.2
+      },
+      {
+        "feature": "LongLeverContactRail_Final",
+        "dimension": "D1@LongLeverContactRail_Final",
+        "old_mm": 2.2,
+        "new_mm": 1.6
+      }
+    ],
+    "old_circular_actuator_suppressed": false
+  }
+]

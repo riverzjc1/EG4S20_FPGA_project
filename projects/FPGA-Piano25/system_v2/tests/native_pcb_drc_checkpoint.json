@@ -1,0 +1,26 @@
+{
+  "projectUuid": "cd0695b1e3e44e708a7b33054faefcf6",
+  "pcbUuid": "ceb704bcceaab0c7",
+  "status": "NATIVE_DRC_PASS_NOT_FULL_ASSEMBLY_ACCEPTANCE",
+  "drc": {
+    "project_id": "ceb704bcceaab0c7",
+    "violations": [],
+    "total_violations": 0,
+    "error_count": 0,
+    "warning_count": 0,
+    "passed": true
+  },
+  "componentCount": 56,
+  "boardMm": [
+    330,
+    100
+  ],
+  "cutouts": 30,
+  "mounts": 10,
+  "routingWidthMm": 0.25,
+  "copperLineSegmentsFinalReadback": 646,
+  "outlineLineSegments": 124,
+  "interlayerPthCount": 46,
+  "interlayerImplementation": "Native plated pads OD0.6096/drill0.3048 at layer-change points. Native Via API-produced shapes exported correctly but failed runtime connectivity; replaced with actual PTH pad primitives, no blind holes. Redundant PTH inside D20 pin2 removed.",
+  "physicalTested": false
+}

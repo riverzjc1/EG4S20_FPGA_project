@@ -1,0 +1,658 @@
+{
+  "status": "NOMINAL_COMPLETE_PROXY_FIT_NOT_PHYSICAL_ACCEPTANCE",
+  "native_components": 357,
+  "roles": {
+    "wood": 1,
+    "metal": 71,
+    "print": 10,
+    "felt": 5,
+    "pcb": 1,
+    "pcb_fastener": 30,
+    "key": 25,
+    "switch_envelope": 25,
+    "actuator_envelope": 25,
+    "electrical_fit": 87,
+    "peg_fit": 75,
+    "harness_clearance": 2
+  },
+  "unique_parts": 31,
+  "meshes": [
+    {
+      "part": "backing_350x212x6",
+      "triangles": 1588,
+      "raw_export_triangles": 1588,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -10.0,
+        -8.0,
+        0.0
+      ],
+      "max_mm": [
+        340.0,
+        204.0,
+        6.0
+      ],
+      "volume_mm3": 444658.009752965
+    },
+    {
+      "part": "black_v2",
+      "triangles": 148,
+      "raw_export_triangles": 148,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -5.75,
+        85.0,
+        -15.0
+      ],
+      "max_mm": [
+        5.75,
+        185.0,
+        20.0
+      ],
+      "volume_mm3": 15598.225567465503
+    },
+    {
+      "part": "bolt_m3x12_envelope",
+      "triangles": 312,
+      "raw_export_triangles": 312,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -2.75,
+        -2.74231,
+        0.0
+      ],
+      "max_mm": [
+        2.75,
+        2.74231,
+        15.0
+      ],
+      "volume_mm3": 155.4024031661999
+    },
+    {
+      "part": "bolt_m3x16_envelope",
+      "triangles": 206,
+      "raw_export_triangles": 206,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -2.75,
+        -2.75,
+        0.0
+      ],
+      "max_mm": [
+        2.75,
+        2.75,
+        19.0
+      ],
+      "volume_mm3": 181.98110634319985
+    },
+    {
+      "part": "bolt_m3x6_envelope",
+      "triangles": 352,
+      "raw_export_triangles": 352,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -2.75,
+        -2.74457,
+        0.0
+      ],
+      "max_mm": [
+        2.75,
+        2.74457,
+        9.0
+      ],
+      "volume_mm3": 113.29944551099997
+    },
+    {
+      "part": "diode_fit_envelope",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -2.05,
+        -0.9,
+        0.0
+      ],
+      "max_mm": [
+        2.05,
+        0.9,
+        1.8
+      ],
+      "volume_mm3": 13.284000000000002
+    },
+    {
+      "part": "diode_underpcb_envelope",
+      "triangles": 24,
+      "raw_export_triangles": 25,
+      "raw_export_zero_area_separators": 1,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 2,
+      "min_mm": [
+        -3.75,
+        -0.25,
+        0.0
+      ],
+      "max_mm": [
+        3.75,
+        0.25,
+        1.25
+      ],
+      "volume_mm3": 0.6249999999999999
+    },
+    {
+      "part": "frame_common_v2",
+      "triangles": 3842,
+      "raw_export_triangles": 3842,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        0.0,
+        -8.0,
+        4.0
+      ],
+      "max_mm": [
+        66.0,
+        204.0,
+        48.0
+      ],
+      "volume_mm3": 51903.24402631091
+    },
+    {
+      "part": "frame_first_v2",
+      "triangles": 3854,
+      "raw_export_triangles": 3854,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -3.0,
+        -8.0,
+        4.0
+      ],
+      "max_mm": [
+        66.0,
+        204.0,
+        48.0
+      ],
+      "volume_mm3": 52133.64402631089
+    },
+    {
+      "part": "frame_last_v2",
+      "triangles": 3854,
+      "raw_export_triangles": 3854,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        0.0,
+        -8.0,
+        4.0
+      ],
+      "max_mm": [
+        69.0,
+        204.0,
+        48.0
+      ],
+      "volume_mm3": 52133.64402631093
+    },
+    {
+      "part": "han_switch_actuator_envelope",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -3.6,
+        -2.75,
+        0.0
+      ],
+      "max_mm": [
+        3.6,
+        2.75,
+        0.8
+      ],
+      "volume_mm3": 31.680000000000003
+    },
+    {
+      "part": "han_switch_housing_envelope",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -7.9,
+        -7.9,
+        0.0
+      ],
+      "max_mm": [
+        7.9,
+        7.9,
+        7.0
+      ],
+      "volume_mm3": 1747.48
+    },
+    {
+      "part": "harness_side_exit_clearance",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        160.0,
+        60.0,
+        0.0
+      ],
+      "max_mm": [
+        340.0,
+        64.0,
+        4.0
+      ],
+      "volume_mm3": 2880.0
+    },
+    {
+      "part": "jst12_fit_envelope",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -16.2,
+        -9.2,
+        0.0
+      ],
+      "max_mm": [
+        16.2,
+        2.3,
+        6.1
+      ],
+      "volume_mm3": 2272.8599999999997
+    },
+    {
+      "part": "jst12_plug_clearance",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -16.2,
+        -19.2,
+        0.0
+      ],
+      "max_mm": [
+        16.2,
+        -9.2,
+        6.1
+      ],
+      "volume_mm3": 1976.4
+    },
+    {
+      "part": "jst12_underpcb_envelope",
+      "triangles": 144,
+      "raw_export_triangles": 155,
+      "raw_export_zero_area_separators": 11,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 12,
+      "min_mm": [
+        -14.07,
+        -0.32,
+        0.0
+      ],
+      "max_mm": [
+        14.07,
+        0.32,
+        1.25
+      ],
+      "volume_mm3": 6.144000000000007
+    },
+    {
+      "part": "keeper",
+      "triangles": 336,
+      "raw_export_triangles": 336,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        0.0,
+        157.0,
+        -4.0
+      ],
+      "max_mm": [
+        66.0,
+        200.0,
+        4.0
+      ],
+      "volume_mm3": 7463.734646928001
+    },
+    {
+      "part": "nut_m3_envelope",
+      "triangles": 204,
+      "raw_export_triangles": 204,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -2.75,
+        -3.17543,
+        0.0
+      ],
+      "max_mm": [
+        2.75,
+        3.17543,
+        2.4
+      ],
+      "volume_mm3": 43.63414936512009
+    },
+    {
+      "part": "pcb_system_v2_envelope",
+      "triangles": 36752,
+      "raw_export_triangles": 36752,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "max_mm": [
+        330.0,
+        115.0,
+        1.6
+      ],
+      "volume_mm3": 46325.8927648542
+    },
+    {
+      "part": "resistor_fit_envelope",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -3.15,
+        -1.2,
+        0.0
+      ],
+      "max_mm": [
+        3.15,
+        1.2,
+        2.4
+      ],
+      "volume_mm3": 36.288
+    },
+    {
+      "part": "resistor_underpcb_envelope",
+      "triangles": 24,
+      "raw_export_triangles": 25,
+      "raw_export_zero_area_separators": 1,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 2,
+      "min_mm": [
+        -5.45,
+        -0.3,
+        0.0
+      ],
+      "max_mm": [
+        5.45,
+        0.3,
+        1.25
+      ],
+      "volume_mm3": 0.9000000000000007
+    },
+    {
+      "part": "rod329p5",
+      "triangles": 144,
+      "raw_export_triangles": 144,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        0.0,
+        -1.5,
+        -1.5
+      ],
+      "max_mm": [
+        329.5,
+        1.5,
+        1.5
+      ],
+      "volume_mm3": 2317.2930423604985
+    },
+    {
+      "part": "switch_aux_peg_envelope",
+      "triangles": 216,
+      "raw_export_triangles": 216,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -0.85,
+        -0.84963,
+        0.0
+      ],
+      "max_mm": [
+        0.85,
+        0.84963,
+        2.3
+      ],
+      "volume_mm3": 5.208492922230001
+    },
+    {
+      "part": "switch_center_peg_envelope",
+      "triangles": 240,
+      "raw_export_triangles": 240,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -1.9,
+        -1.9,
+        0.0
+      ],
+      "max_mm": [
+        1.9,
+        1.9,
+        2.3
+      ],
+      "volume_mm3": 26.03701558201997
+    },
+    {
+      "part": "switch_underpcb_envelope",
+      "triangles": 24,
+      "raw_export_triangles": 25,
+      "raw_export_zero_area_separators": 1,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 2,
+      "min_mm": [
+        -5.63,
+        -3.09,
+        0.0
+      ],
+      "max_mm": [
+        -1.99,
+        4.36,
+        1.25
+      ],
+      "volume_mm3": 3.024999999999999
+    },
+    {
+      "part": "tail_felt",
+      "triangles": 12,
+      "raw_export_triangles": 12,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        0.0,
+        180.0,
+        0.0
+      ],
+      "max_mm": [
+        66.0,
+        185.0,
+        1.0
+      ],
+      "volume_mm3": 330.0
+    },
+    {
+      "part": "washer",
+      "triangles": 416,
+      "raw_export_triangles": 416,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -3.5,
+        -3.49551,
+        0.0
+      ],
+      "max_mm": [
+        3.5,
+        3.49551,
+        0.5
+      ],
+      "volume_mm3": 15.203066367500018
+    },
+    {
+      "part": "white_LR_v2",
+      "triangles": 144,
+      "raw_export_triangles": 144,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -10.75,
+        0.0,
+        -15.0
+      ],
+      "max_mm": [
+        10.75,
+        185.0,
+        8.0
+      ],
+      "volume_mm3": 23541.192385456303
+    },
+    {
+      "part": "white_L_v2",
+      "triangles": 136,
+      "raw_export_triangles": 136,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -10.75,
+        0.0,
+        -15.0
+      ],
+      "max_mm": [
+        10.75,
+        185.0,
+        8.0
+      ],
+      "volume_mm3": 28458.092839428715
+    },
+    {
+      "part": "white_R_v2",
+      "triangles": 136,
+      "raw_export_triangles": 136,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -10.75,
+        0.0,
+        -15.0
+      ],
+      "max_mm": [
+        10.75,
+        185.0,
+        8.0
+      ],
+      "volume_mm3": 28458.092839428704
+    },
+    {
+      "part": "white_end_v2",
+      "triangles": 128,
+      "raw_export_triangles": 128,
+      "raw_export_zero_area_separators": 0,
+      "closed_nondegenerate_mesh": true,
+      "closed_shells": 1,
+      "min_mm": [
+        -10.75,
+        0.0,
+        -15.0
+      ],
+      "max_mm": [
+        10.75,
+        185.0,
+        8.0
+      ],
+      "volume_mm3": 33374.993293401116
+    }
+  ],
+  "native_rest_interferences": 0,
+  "four_motion_poses": [
+    {
+      "case": "all_half",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    },
+    {
+      "case": "all_down",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    },
+    {
+      "case": "white_down",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    },
+    {
+      "case": "black_down",
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    }
+  ],
+  "final_rest": {
+    "ok": true,
+    "count": 0,
+    "interferences": []
+  },
+  "all_nominal_clear": true,
+  "verified_saved_component_transforms": 357,
+  "real_baseline_part_hashes_unchanged": 21,
+  "modeled_pcb_drills": 207,
+  "manufacturing_gerber_drills": 253,
+  "stl_export_note": "Native multibody terminal STL has exact zero-area separator facets; raw files preserved, cleaned exchange copies remove only these facets",
+  "omitted_cad_drills": "46 small interlayer PTH, present in actual Gerber; not used as mechanical holes",
+  "not_proven": [
+    "exact manufacturer STEP",
+    "component and print tolerances",
+    "return force and friction",
+    "wire bend radius and strain relief",
+    "physical assembly and endurance",
+    "manufacturing release"
+  ],
+  "archive_files": 104
+}

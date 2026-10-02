@@ -1,0 +1,68 @@
+{
+  "status": "PASS_NATIVE_CONNECTOR_NET_MAP",
+  "source": "native PCB component pads",
+  "board_design_count": 1,
+  "bare_boards": 5,
+  "assembled_boards": 3,
+  "spares": 2,
+  "connectors": [
+    {
+      "ref": "J1",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "3V3"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "3",
+          "net": "CLK_IN"
+        },
+        {
+          "pin": "4",
+          "net": "LOAD_IN"
+        },
+        {
+          "pin": "5",
+          "net": "SER_OUT"
+        },
+        {
+          "pin": "6",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J2",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "3V3"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "3",
+          "net": "CLK"
+        },
+        {
+          "pin": "4",
+          "net": "LOAD_N"
+        },
+        {
+          "pin": "5",
+          "net": "SER_IN"
+        },
+        {
+          "pin": "6",
+          "net": "GND"
+        }
+      ]
+    }
+  ]
+}

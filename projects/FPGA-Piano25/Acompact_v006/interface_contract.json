@@ -1,0 +1,577 @@
+{
+  "status": "NOMINAL_MECHANICAL_PROTOTYPE; physical calibration pending",
+  "electrical_revision": "v005 UNCHANGED",
+  "pcb_mm": [
+    57,
+    96,
+    1.6
+  ],
+  "pcb_count": 5,
+  "pcb_local_NPTH_mm": [
+    [
+      4,
+      4
+    ],
+    [
+      53,
+      4
+    ],
+    [
+      4,
+      92
+    ],
+    [
+      53,
+      92
+    ]
+  ],
+  "pcb_NPTH_diameter_mm": 3.2,
+  "base_mount_diameter_mm": 4,
+  "board_origins_mm": [
+    [
+      -1.3,
+      20,
+      4
+    ],
+    [
+      55.85,
+      20,
+      4
+    ],
+    [
+      113.0,
+      20,
+      4
+    ],
+    [
+      170.15,
+      20,
+      4
+    ],
+    [
+      227.3,
+      20,
+      4
+    ]
+  ],
+  "board_gap_mm": 0.15,
+  "PCB_top_z_mm": 5.6,
+  "switch_centres_mm": [
+    [
+      9.2,
+      44,
+      5.6
+    ],
+    [
+      28.2,
+      44,
+      5.6
+    ],
+    [
+      47.2,
+      44,
+      5.6
+    ],
+    [
+      66.35,
+      44,
+      5.6
+    ],
+    [
+      85.35,
+      44,
+      5.6
+    ],
+    [
+      104.35,
+      44,
+      5.6
+    ],
+    [
+      123.5,
+      44,
+      5.6
+    ],
+    [
+      142.5,
+      44,
+      5.6
+    ],
+    [
+      161.5,
+      44,
+      5.6
+    ],
+    [
+      180.65,
+      44,
+      5.6
+    ],
+    [
+      199.65,
+      44,
+      5.6
+    ],
+    [
+      218.65,
+      44,
+      5.6
+    ],
+    [
+      237.8,
+      44,
+      5.6
+    ],
+    [
+      256.8,
+      44,
+      5.6
+    ],
+    [
+      275.8,
+      44,
+      5.6
+    ],
+    [
+      18.7,
+      74,
+      5.6
+    ],
+    [
+      37.7,
+      74,
+      5.6
+    ],
+    [
+      75.85,
+      74,
+      5.6
+    ],
+    [
+      94.85,
+      74,
+      5.6
+    ],
+    [
+      117.0,
+      74,
+      5.6
+    ],
+    [
+      152.0,
+      74,
+      5.6
+    ],
+    [
+      174.15,
+      74,
+      5.6
+    ],
+    [
+      209.15,
+      74,
+      5.6
+    ],
+    [
+      231.3,
+      74,
+      5.6
+    ],
+    [
+      247.3,
+      74,
+      5.6
+    ]
+  ],
+  "white_pitch_mm": 19,
+  "white_keys": 15,
+  "black_keys": 10,
+  "keys": [
+    {
+      "kind": "white",
+      "x_mm": 9.5,
+      "part": "white_L0_R1",
+      "pivot_mm": [
+        9.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 28.5,
+      "part": "white_L1_R1",
+      "pivot_mm": [
+        28.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 47.5,
+      "part": "white_L1_R0",
+      "pivot_mm": [
+        47.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 66.5,
+      "part": "white_L0_R1",
+      "pivot_mm": [
+        66.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 85.5,
+      "part": "white_L1_R1",
+      "pivot_mm": [
+        85.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 104.5,
+      "part": "white_L1_R1",
+      "pivot_mm": [
+        104.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 123.5,
+      "part": "white_L1_R0",
+      "pivot_mm": [
+        123.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 142.5,
+      "part": "white_L0_R1",
+      "pivot_mm": [
+        142.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 161.5,
+      "part": "white_L1_R1",
+      "pivot_mm": [
+        161.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 180.5,
+      "part": "white_L1_R0",
+      "pivot_mm": [
+        180.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 199.5,
+      "part": "white_L0_R1",
+      "pivot_mm": [
+        199.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 218.5,
+      "part": "white_L1_R1",
+      "pivot_mm": [
+        218.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 237.5,
+      "part": "white_L1_R1",
+      "pivot_mm": [
+        237.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 256.5,
+      "part": "white_L1_R0",
+      "pivot_mm": [
+        256.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "white",
+      "x_mm": 275.5,
+      "part": "white_L0_R0",
+      "pivot_mm": [
+        275.5,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 1.4085578014520532,
+      "stop_tip_z_mm": 24.892035125734882
+    },
+    {
+      "kind": "black",
+      "x_mm": 19,
+      "part": "black_offset0",
+      "pivot_mm": [
+        19,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 38,
+      "part": "black_offset0",
+      "pivot_mm": [
+        38,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 76,
+      "part": "black_offset0",
+      "pivot_mm": [
+        76,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 95,
+      "part": "black_offset0",
+      "pivot_mm": [
+        95,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 114,
+      "part": "black_offset3",
+      "pivot_mm": [
+        114,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 152,
+      "part": "black_offset0",
+      "pivot_mm": [
+        152,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 171,
+      "part": "black_offset3",
+      "pivot_mm": [
+        171,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 209,
+      "part": "black_offset0",
+      "pivot_mm": [
+        209,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 228,
+      "part": "black_offset3",
+      "pivot_mm": [
+        228,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    },
+    {
+      "kind": "black",
+      "x_mm": 247,
+      "part": "black_offset0",
+      "pivot_mm": [
+        247,
+        122,
+        21.5
+      ],
+      "pressed_angle_deg": 2.2703967535609446,
+      "stop_tip_z_mm": 25.126879966708977
+    }
+  ],
+  "axle_mm": {
+    "diameter": 3,
+    "length": 295,
+    "axis_y": 122,
+    "axis_z": 21.5
+  },
+  "rear_cassette_origins_mm": [
+    [
+      4.75,
+      118,
+      3
+    ],
+    [
+      61.75,
+      118,
+      3
+    ],
+    [
+      118.75,
+      118,
+      3
+    ],
+    [
+      175.75,
+      118,
+      3
+    ],
+    [
+      232.75,
+      118,
+      3
+    ]
+  ],
+  "black_front_y_mm": 46.5,
+  "white_shoulder_y_mm": 45,
+  "spring_seat_y_mm": 136,
+  "spring_nominal_mm": {
+    "OD": 4,
+    "ID_min": 3.4,
+    "free_length_candidate": 12,
+    "installed_seat_distance": 10
+  },
+  "spring_required_rest_force_N": [
+    0.7,
+    0.9
+  ],
+  "key_tail_width_mm": 5.5,
+  "guide_slot_width_mm": 5.9,
+  "contact_rail_mm": {
+    "width": 3.6,
+    "length": 14,
+    "height": 2.2,
+    "white_y_range": [
+      40,
+      54
+    ],
+    "black_y_range": [
+      70,
+      84
+    ]
+  },
+  "body_bbox_with_feet_mm": [
+    299.75,
+    152,
+    60
+  ],
+  "independent_key_rotation_interval_shoulder_clearance_mm": 0.9943867848105015,
+  "native_delivery_parts": 23,
+  "native_delivery_assemblies": 2,
+  "native_delivery_components": 231,
+  "printed_types": 12,
+  "printed_pieces": 48,
+  "reference_print_mass_g": 529.5,
+  "gerber_path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\FPGA-Piano25\\Acompact_v005\\pcb\\piano25_v005_beautified_57x96_gerber.zip",
+  "gerber_sha256": "aca5cbfbaa7c998a12b67e05194553975dfb52694280027d26df7ed856881b93",
+  "HX4S20C_J1": {
+    "3V3": 29,
+    "GND": [
+      30,
+      12
+    ],
+    "CLK": 5,
+    "LOAD_N": 6,
+    "DATA": 7,
+    "unused_5V": 11
+  }
+}

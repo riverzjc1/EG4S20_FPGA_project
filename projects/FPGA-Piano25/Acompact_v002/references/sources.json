@@ -1,0 +1,28 @@
+{
+  "switch": {
+    "mpn": "CPG151101D01",
+    "supplier": "HanElectricity",
+    "lcsc": "C49234238",
+    "url": "https://jlcpcb.com/partdetail/HanElectricity-CPG151101D01/C49234238",
+    "datasheet": "CPG151101D01.pdf",
+    "relevant_pages": [
+      3,
+      8
+    ],
+    "pretravel_mm": [
+      1.4,
+      2.6
+    ],
+    "full_travel_mm": [
+      3.6,
+      4.4
+    ]
+  },
+  "price": {
+    "url": "https://lcsc.com/products/Mechanical-Keyboard-Shaft_11148.html",
+    "search_cached_unit_usd": 0.1008,
+    "quantity_tier": 5,
+    "not_live_quote": true
+  },
+  "checked_date": "2026-09-29"
+}

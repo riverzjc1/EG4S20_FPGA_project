@@ -1,0 +1,1319 @@
+{
+  "status": "NATIVE_ERC_CLEANUP_WITH_ONE_CLASSIFIED_WARNING",
+  "geometry_readback_tolerance_mil": 0.001,
+  "all_five_recreated_ROW_wire_undirected_segment_sets_unchanged": true,
+  "native_export_wire_Name_serialization_key": "NET",
+  "schematic": {
+    "errors": 0,
+    "warnings_before": 7,
+    "warnings_after": 1,
+    "remaining": {
+      "net": "GND",
+      "pins": [
+        "J1.1"
+      ],
+      "message": "导线 GND $1N2 是单网络，仅连接了一个元件引脚。",
+      "reason": "无源矩阵板 GND 仅保留外部接口参考线，没有板载耗电器件；不伪造负载或关闭规则消除警告。"
+    }
+  },
+  "pcb": {
+    "errors": 0,
+    "warnings": 0,
+    "import_changes_applied": "five R1-R5 Supplier Part IDs only; route-network update unchecked"
+  },
+  "geometry_comparison": {
+    "components": {
+      "before": 56,
+      "after": 56,
+      "differences": []
+    },
+    "pads": {
+      "before": 178,
+      "after": 178,
+      "differences": []
+    },
+    "lines": {
+      "before": 770,
+      "after": 770,
+      "differences": []
+    }
+  },
+  "net_memberships_unchanged": true,
+  "net_alias_normalization": {
+    "3V3": "+3V3"
+  },
+  "canonical_memberships": [
+    {
+      "net": "+3V3",
+      "nodes": [
+        "J1.2",
+        "R1.1",
+        "R2.1",
+        "R3.1",
+        "R4.1",
+        "R5.1"
+      ]
+    },
+    {
+      "net": "COL0",
+      "nodes": [
+        "D1.2",
+        "D11.2",
+        "D16.2",
+        "D21.2",
+        "D6.2",
+        "J1.8",
+        "R1.2"
+      ]
+    },
+    {
+      "net": "COL1",
+      "nodes": [
+        "D12.2",
+        "D17.2",
+        "D2.2",
+        "D22.2",
+        "D7.2",
+        "J1.9",
+        "R2.2"
+      ]
+    },
+    {
+      "net": "COL2",
+      "nodes": [
+        "D13.2",
+        "D18.2",
+        "D23.2",
+        "D3.2",
+        "D8.2",
+        "J1.10",
+        "R3.2"
+      ]
+    },
+    {
+      "net": "COL3",
+      "nodes": [
+        "D14.2",
+        "D19.2",
+        "D24.2",
+        "D4.2",
+        "D9.2",
+        "J1.11",
+        "R4.2"
+      ]
+    },
+    {
+      "net": "COL4",
+      "nodes": [
+        "D10.2",
+        "D15.2",
+        "D20.2",
+        "D25.2",
+        "D5.2",
+        "J1.12",
+        "R5.2"
+      ]
+    },
+    {
+      "net": "GND",
+      "nodes": [
+        "J1.1"
+      ]
+    },
+    {
+      "net": "KEY00",
+      "nodes": [
+        "D1.1",
+        "SW1.2"
+      ]
+    },
+    {
+      "net": "KEY01",
+      "nodes": [
+        "D2.1",
+        "SW2.2"
+      ]
+    },
+    {
+      "net": "KEY02",
+      "nodes": [
+        "D3.1",
+        "SW3.2"
+      ]
+    },
+    {
+      "net": "KEY03",
+      "nodes": [
+        "D4.1",
+        "SW4.2"
+      ]
+    },
+    {
+      "net": "KEY04",
+      "nodes": [
+        "D5.1",
+        "SW5.2"
+      ]
+    },
+    {
+      "net": "KEY05",
+      "nodes": [
+        "D6.1",
+        "SW6.2"
+      ]
+    },
+    {
+      "net": "KEY06",
+      "nodes": [
+        "D7.1",
+        "SW7.2"
+      ]
+    },
+    {
+      "net": "KEY07",
+      "nodes": [
+        "D8.1",
+        "SW8.2"
+      ]
+    },
+    {
+      "net": "KEY08",
+      "nodes": [
+        "D9.1",
+        "SW9.2"
+      ]
+    },
+    {
+      "net": "KEY09",
+      "nodes": [
+        "D10.1",
+        "SW10.2"
+      ]
+    },
+    {
+      "net": "KEY10",
+      "nodes": [
+        "D11.1",
+        "SW11.2"
+      ]
+    },
+    {
+      "net": "KEY11",
+      "nodes": [
+        "D12.1",
+        "SW12.2"
+      ]
+    },
+    {
+      "net": "KEY12",
+      "nodes": [
+        "D13.1",
+        "SW13.2"
+      ]
+    },
+    {
+      "net": "KEY13",
+      "nodes": [
+        "D14.1",
+        "SW14.2"
+      ]
+    },
+    {
+      "net": "KEY14",
+      "nodes": [
+        "D15.1",
+        "SW15.2"
+      ]
+    },
+    {
+      "net": "KEY15",
+      "nodes": [
+        "D16.1",
+        "SW16.2"
+      ]
+    },
+    {
+      "net": "KEY16",
+      "nodes": [
+        "D17.1",
+        "SW17.2"
+      ]
+    },
+    {
+      "net": "KEY17",
+      "nodes": [
+        "D18.1",
+        "SW18.2"
+      ]
+    },
+    {
+      "net": "KEY18",
+      "nodes": [
+        "D19.1",
+        "SW19.2"
+      ]
+    },
+    {
+      "net": "KEY19",
+      "nodes": [
+        "D20.1",
+        "SW20.2"
+      ]
+    },
+    {
+      "net": "KEY20",
+      "nodes": [
+        "D21.1",
+        "SW21.2"
+      ]
+    },
+    {
+      "net": "KEY21",
+      "nodes": [
+        "D22.1",
+        "SW22.2"
+      ]
+    },
+    {
+      "net": "KEY22",
+      "nodes": [
+        "D23.1",
+        "SW23.2"
+      ]
+    },
+    {
+      "net": "KEY23",
+      "nodes": [
+        "D24.1",
+        "SW24.2"
+      ]
+    },
+    {
+      "net": "KEY24",
+      "nodes": [
+        "D25.1",
+        "SW25.2"
+      ]
+    },
+    {
+      "net": "ROW0",
+      "nodes": [
+        "J1.3",
+        "SW1.1",
+        "SW2.1",
+        "SW3.1",
+        "SW4.1",
+        "SW5.1"
+      ]
+    },
+    {
+      "net": "ROW1",
+      "nodes": [
+        "J1.4",
+        "SW10.1",
+        "SW6.1",
+        "SW7.1",
+        "SW8.1",
+        "SW9.1"
+      ]
+    },
+    {
+      "net": "ROW2",
+      "nodes": [
+        "J1.5",
+        "SW11.1",
+        "SW12.1",
+        "SW13.1",
+        "SW14.1",
+        "SW15.1"
+      ]
+    },
+    {
+      "net": "ROW3",
+      "nodes": [
+        "J1.6",
+        "SW16.1",
+        "SW17.1",
+        "SW18.1",
+        "SW19.1",
+        "SW20.1"
+      ]
+    },
+    {
+      "net": "ROW4",
+      "nodes": [
+        "J1.7",
+        "SW21.1",
+        "SW22.1",
+        "SW23.1",
+        "SW24.1",
+        "SW25.1"
+      ]
+    }
+  ],
+  "row_wire_replacements": [
+    {
+      "before": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "fb271cc329a50145",
+        "Line": [
+          730,
+          730,
+          585,
+          730,
+          585,
+          730,
+          585,
+          690,
+          440,
+          730,
+          585,
+          730,
+          440,
+          730,
+          440,
+          690,
+          295,
+          730,
+          440,
+          730,
+          295,
+          730,
+          295,
+          690,
+          150,
+          730,
+          295,
+          730,
+          150,
+          730,
+          150,
+          690,
+          140,
+          730,
+          150,
+          730,
+          730,
+          730,
+          730,
+          690
+        ],
+        "Net": "ROW0",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      },
+      "after": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "37c8d6fc90147bfb",
+        "Line": [
+          [
+            730,
+            690,
+            730,
+            730
+          ],
+          [
+            730,
+            730,
+            585,
+            730
+          ],
+          [
+            585,
+            690,
+            585,
+            730
+          ],
+          [
+            440,
+            730,
+            585,
+            730
+          ],
+          [
+            440,
+            690,
+            440,
+            730
+          ],
+          [
+            295,
+            730,
+            440,
+            730
+          ],
+          [
+            295,
+            690,
+            295,
+            730
+          ],
+          [
+            150,
+            730,
+            295,
+            730
+          ],
+          [
+            150,
+            690,
+            150,
+            730
+          ],
+          [
+            140,
+            730,
+            150,
+            730
+          ]
+        ],
+        "Net": "ROW0",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "bee8913cde74acb5",
+        "Line": [
+          730,
+          630,
+          585,
+          630,
+          585,
+          630,
+          585,
+          590,
+          440,
+          630,
+          585,
+          630,
+          440,
+          630,
+          440,
+          590,
+          295,
+          630,
+          440,
+          630,
+          295,
+          630,
+          295,
+          590,
+          150,
+          630,
+          295,
+          630,
+          150,
+          630,
+          150,
+          590,
+          140,
+          630,
+          150,
+          630,
+          730,
+          630,
+          730,
+          590
+        ],
+        "Net": "ROW1",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      },
+      "after": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "d64087db065aebbe",
+        "Line": [
+          [
+            730,
+            590,
+            730,
+            630
+          ],
+          [
+            730,
+            630,
+            585,
+            630
+          ],
+          [
+            585,
+            590,
+            585,
+            630
+          ],
+          [
+            440,
+            630,
+            585,
+            630
+          ],
+          [
+            440,
+            590,
+            440,
+            630
+          ],
+          [
+            295,
+            630,
+            440,
+            630
+          ],
+          [
+            295,
+            590,
+            295,
+            630
+          ],
+          [
+            150,
+            630,
+            295,
+            630
+          ],
+          [
+            150,
+            590,
+            150,
+            630
+          ],
+          [
+            140,
+            630,
+            150,
+            630
+          ]
+        ],
+        "Net": "ROW1",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "5941bbcf6c28d7b2",
+        "Line": [
+          730,
+          530,
+          585,
+          530,
+          585,
+          530,
+          585,
+          490,
+          440,
+          530,
+          585,
+          530,
+          440,
+          530,
+          440,
+          490,
+          295,
+          530,
+          440,
+          530,
+          295,
+          530,
+          295,
+          490,
+          150,
+          530,
+          295,
+          530,
+          150,
+          530,
+          150,
+          490,
+          140,
+          530,
+          150,
+          530,
+          730,
+          530,
+          730,
+          490
+        ],
+        "Net": "ROW2",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      },
+      "after": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "14241db17910b2b8",
+        "Line": [
+          [
+            730,
+            490,
+            730,
+            530
+          ],
+          [
+            730,
+            530,
+            585,
+            530
+          ],
+          [
+            585,
+            490,
+            585,
+            530
+          ],
+          [
+            440,
+            530,
+            585,
+            530
+          ],
+          [
+            440,
+            490,
+            440,
+            530
+          ],
+          [
+            295,
+            530,
+            440,
+            530
+          ],
+          [
+            295,
+            490,
+            295,
+            530
+          ],
+          [
+            150,
+            530,
+            295,
+            530
+          ],
+          [
+            150,
+            490,
+            150,
+            530
+          ],
+          [
+            140,
+            530,
+            150,
+            530
+          ]
+        ],
+        "Net": "ROW2",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "a038443df787341b",
+        "Line": [
+          730,
+          430,
+          585,
+          430,
+          585,
+          430,
+          585,
+          390,
+          440,
+          430,
+          585,
+          430,
+          440,
+          430,
+          440,
+          390,
+          295,
+          430,
+          440,
+          430,
+          295,
+          430,
+          295,
+          390,
+          150,
+          430,
+          295,
+          430,
+          150,
+          430,
+          150,
+          390,
+          140,
+          430,
+          150,
+          430,
+          730,
+          430,
+          730,
+          390
+        ],
+        "Net": "ROW3",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      },
+      "after": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "3eac9b18a1f37327",
+        "Line": [
+          [
+            730,
+            390,
+            730,
+            430
+          ],
+          [
+            730,
+            430,
+            585,
+            430
+          ],
+          [
+            585,
+            390,
+            585,
+            430
+          ],
+          [
+            440,
+            430,
+            585,
+            430
+          ],
+          [
+            440,
+            390,
+            440,
+            430
+          ],
+          [
+            295,
+            430,
+            440,
+            430
+          ],
+          [
+            295,
+            390,
+            295,
+            430
+          ],
+          [
+            150,
+            430,
+            295,
+            430
+          ],
+          [
+            150,
+            390,
+            150,
+            430
+          ],
+          [
+            140,
+            430,
+            150,
+            430
+          ]
+        ],
+        "Net": "ROW3",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "37f379406e70c8b1",
+        "Line": [
+          730,
+          330,
+          585,
+          330,
+          585,
+          330,
+          585,
+          290,
+          440,
+          330,
+          585,
+          330,
+          440,
+          330,
+          440,
+          290,
+          295,
+          330,
+          440,
+          330,
+          295,
+          330,
+          295,
+          290,
+          150,
+          330,
+          295,
+          330,
+          150,
+          330,
+          150,
+          290,
+          140,
+          330,
+          150,
+          330,
+          730,
+          330,
+          730,
+          290
+        ],
+        "Net": "ROW4",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      },
+      "after": {
+        "PrimitiveType": "Wire",
+        "PrimitiveId": "76d0440cfd59a09f",
+        "Line": [
+          [
+            730,
+            290,
+            730,
+            330
+          ],
+          [
+            730,
+            330,
+            585,
+            330
+          ],
+          [
+            585,
+            290,
+            585,
+            330
+          ],
+          [
+            440,
+            330,
+            585,
+            330
+          ],
+          [
+            440,
+            290,
+            440,
+            330
+          ],
+          [
+            295,
+            330,
+            440,
+            330
+          ],
+          [
+            295,
+            290,
+            295,
+            330
+          ],
+          [
+            150,
+            330,
+            295,
+            330
+          ],
+          [
+            150,
+            290,
+            150,
+            330
+          ],
+          [
+            140,
+            330,
+            150,
+            330
+          ]
+        ],
+        "Net": "ROW4",
+        "Color": null,
+        "LineWidth": null,
+        "LineType": null
+      }
+    }
+  ],
+  "resistor_metadata": [
+    {
+      "before": {
+        "PrimitiveType": "Component",
+        "ComponentType": "part",
+        "PrimitiveId": "3eda8b9d8c8da845",
+        "Component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "uuid": "a01ec62c217c9f74",
+          "name": "CFR-25JB-52-10K"
+        },
+        "X": 950,
+        "Y": 440,
+        "SubPartName": "pid8a0e77bacb214e",
+        "Rotation": 0,
+        "Mirror": false,
+        "AddIntoBom": true,
+        "AddIntoPcb": true,
+        "Net": "",
+        "Symbol": {
+          "uuid": "8dde87bf923b9b81",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CFR-25JB-52-10K"
+        },
+        "Footprint": {
+          "uuid": "170fad02151f2b34",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RES-TH_BD2.4-L6.3-P10.30-D0.6"
+        },
+        "Designator": "R1",
+        "Name": "10k",
+        "UniqueId": "gge3",
+        "Manufacturer": "YAGEO(国巨)",
+        "ManufacturerId": "CFR-25JT-52-10K",
+        "Supplier": "LCSC",
+        "SupplierId": "C3494467",
+        "OtherProperty": {
+          "LCSC Part Name": "",
+          "Supplier Footprint": "",
+          "JLCPCB Part Class": "",
+          "Datasheet": "",
+          "Type": "",
+          "Value": "",
+          "Tolerance": "",
+          "Power(Watts)": "",
+          "Temperature Coefficient": "",
+          "Operating Temperature": "",
+          "Description": ""
+        }
+      },
+      "patch": {
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturerId": "CFR-25JT-52-10K",
+        "supplier": "LCSC",
+        "supplierId": "C3494467",
+        "otherProperty": {
+          "LCSC Part Name": "碳膜电阻 10kΩ ±5% 250mW",
+          "Supplier Footprint": "插件,D2.4xL6.3mm",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CFR-25JT-52-10K/4061000.html",
+          "Type": "碳膜电阻",
+          "Value": "10kΩ",
+          "Tolerance": "±5%",
+          "Power(Watts)": "250mW",
+          "Temperature Coefficient": "-500ppm/℃~+350ppm/℃",
+          "Operating Temperature": "-55℃~+155℃",
+          "Description": ""
+        },
+        "name": "={Value}"
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Component",
+        "ComponentType": "part",
+        "PrimitiveId": "78201ba905484cda",
+        "Component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "uuid": "a01ec62c217c9f74",
+          "name": "CFR-25JB-52-10K"
+        },
+        "X": 950,
+        "Y": 400,
+        "SubPartName": "pid8a0e77bacb214e",
+        "Rotation": 0,
+        "Mirror": false,
+        "AddIntoBom": true,
+        "AddIntoPcb": true,
+        "Net": "",
+        "Symbol": {
+          "uuid": "8dde87bf923b9b81",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CFR-25JB-52-10K"
+        },
+        "Footprint": {
+          "uuid": "170fad02151f2b34",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RES-TH_BD2.4-L6.3-P10.30-D0.6"
+        },
+        "Designator": "R2",
+        "Name": "10k",
+        "UniqueId": "gge53",
+        "Manufacturer": "YAGEO(国巨)",
+        "ManufacturerId": "CFR-25JT-52-10K",
+        "Supplier": "LCSC",
+        "SupplierId": "C3494467",
+        "OtherProperty": {
+          "LCSC Part Name": "",
+          "Supplier Footprint": "",
+          "JLCPCB Part Class": "",
+          "Datasheet": "",
+          "Type": "",
+          "Value": "",
+          "Tolerance": "",
+          "Power(Watts)": "",
+          "Temperature Coefficient": "",
+          "Operating Temperature": "",
+          "Description": ""
+        }
+      },
+      "patch": {
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturerId": "CFR-25JT-52-10K",
+        "supplier": "LCSC",
+        "supplierId": "C3494467",
+        "otherProperty": {
+          "LCSC Part Name": "碳膜电阻 10kΩ ±5% 250mW",
+          "Supplier Footprint": "插件,D2.4xL6.3mm",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CFR-25JT-52-10K/4061000.html",
+          "Type": "碳膜电阻",
+          "Value": "10kΩ",
+          "Tolerance": "±5%",
+          "Power(Watts)": "250mW",
+          "Temperature Coefficient": "-500ppm/℃~+350ppm/℃",
+          "Operating Temperature": "-55℃~+155℃",
+          "Description": ""
+        },
+        "name": "={Value}"
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Component",
+        "ComponentType": "part",
+        "PrimitiveId": "0b90e960e7d6e832",
+        "Component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "uuid": "a01ec62c217c9f74",
+          "name": "CFR-25JB-52-10K"
+        },
+        "X": 950,
+        "Y": 360,
+        "SubPartName": "pid8a0e77bacb214e",
+        "Rotation": 0,
+        "Mirror": false,
+        "AddIntoBom": true,
+        "AddIntoPcb": true,
+        "Net": "",
+        "Symbol": {
+          "uuid": "8dde87bf923b9b81",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CFR-25JB-52-10K"
+        },
+        "Footprint": {
+          "uuid": "170fad02151f2b34",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RES-TH_BD2.4-L6.3-P10.30-D0.6"
+        },
+        "Designator": "R3",
+        "Name": "10k",
+        "UniqueId": "gge54",
+        "Manufacturer": "YAGEO(国巨)",
+        "ManufacturerId": "CFR-25JT-52-10K",
+        "Supplier": "LCSC",
+        "SupplierId": "C3494467",
+        "OtherProperty": {
+          "LCSC Part Name": "",
+          "Supplier Footprint": "",
+          "JLCPCB Part Class": "",
+          "Datasheet": "",
+          "Type": "",
+          "Value": "",
+          "Tolerance": "",
+          "Power(Watts)": "",
+          "Temperature Coefficient": "",
+          "Operating Temperature": "",
+          "Description": ""
+        }
+      },
+      "patch": {
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturerId": "CFR-25JT-52-10K",
+        "supplier": "LCSC",
+        "supplierId": "C3494467",
+        "otherProperty": {
+          "LCSC Part Name": "碳膜电阻 10kΩ ±5% 250mW",
+          "Supplier Footprint": "插件,D2.4xL6.3mm",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CFR-25JT-52-10K/4061000.html",
+          "Type": "碳膜电阻",
+          "Value": "10kΩ",
+          "Tolerance": "±5%",
+          "Power(Watts)": "250mW",
+          "Temperature Coefficient": "-500ppm/℃~+350ppm/℃",
+          "Operating Temperature": "-55℃~+155℃",
+          "Description": ""
+        },
+        "name": "={Value}"
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Component",
+        "ComponentType": "part",
+        "PrimitiveId": "961d82ae122d2605",
+        "Component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "uuid": "a01ec62c217c9f74",
+          "name": "CFR-25JB-52-10K"
+        },
+        "X": 950,
+        "Y": 320,
+        "SubPartName": "pid8a0e77bacb214e",
+        "Rotation": 0,
+        "Mirror": false,
+        "AddIntoBom": true,
+        "AddIntoPcb": true,
+        "Net": "",
+        "Symbol": {
+          "uuid": "8dde87bf923b9b81",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CFR-25JB-52-10K"
+        },
+        "Footprint": {
+          "uuid": "170fad02151f2b34",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RES-TH_BD2.4-L6.3-P10.30-D0.6"
+        },
+        "Designator": "R4",
+        "Name": "10k",
+        "UniqueId": "gge55",
+        "Manufacturer": "YAGEO(国巨)",
+        "ManufacturerId": "CFR-25JT-52-10K",
+        "Supplier": "LCSC",
+        "SupplierId": "C3494467",
+        "OtherProperty": {
+          "LCSC Part Name": "",
+          "Supplier Footprint": "",
+          "JLCPCB Part Class": "",
+          "Datasheet": "",
+          "Type": "",
+          "Value": "",
+          "Tolerance": "",
+          "Power(Watts)": "",
+          "Temperature Coefficient": "",
+          "Operating Temperature": "",
+          "Description": ""
+        }
+      },
+      "patch": {
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturerId": "CFR-25JT-52-10K",
+        "supplier": "LCSC",
+        "supplierId": "C3494467",
+        "otherProperty": {
+          "LCSC Part Name": "碳膜电阻 10kΩ ±5% 250mW",
+          "Supplier Footprint": "插件,D2.4xL6.3mm",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CFR-25JT-52-10K/4061000.html",
+          "Type": "碳膜电阻",
+          "Value": "10kΩ",
+          "Tolerance": "±5%",
+          "Power(Watts)": "250mW",
+          "Temperature Coefficient": "-500ppm/℃~+350ppm/℃",
+          "Operating Temperature": "-55℃~+155℃",
+          "Description": ""
+        },
+        "name": "={Value}"
+      }
+    },
+    {
+      "before": {
+        "PrimitiveType": "Component",
+        "ComponentType": "part",
+        "PrimitiveId": "99714426ad439392",
+        "Component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "uuid": "a01ec62c217c9f74",
+          "name": "CFR-25JB-52-10K"
+        },
+        "X": 950,
+        "Y": 280,
+        "SubPartName": "pid8a0e77bacb214e",
+        "Rotation": 0,
+        "Mirror": false,
+        "AddIntoBom": true,
+        "AddIntoPcb": true,
+        "Net": "",
+        "Symbol": {
+          "uuid": "8dde87bf923b9b81",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CFR-25JB-52-10K"
+        },
+        "Footprint": {
+          "uuid": "170fad02151f2b34",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RES-TH_BD2.4-L6.3-P10.30-D0.6"
+        },
+        "Designator": "R5",
+        "Name": "10k",
+        "UniqueId": "gge56",
+        "Manufacturer": "YAGEO(国巨)",
+        "ManufacturerId": "CFR-25JT-52-10K",
+        "Supplier": "LCSC",
+        "SupplierId": "C3494467",
+        "OtherProperty": {
+          "LCSC Part Name": "",
+          "Supplier Footprint": "",
+          "JLCPCB Part Class": "",
+          "Datasheet": "",
+          "Type": "",
+          "Value": "",
+          "Tolerance": "",
+          "Power(Watts)": "",
+          "Temperature Coefficient": "",
+          "Operating Temperature": "",
+          "Description": ""
+        }
+      },
+      "patch": {
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturerId": "CFR-25JT-52-10K",
+        "supplier": "LCSC",
+        "supplierId": "C3494467",
+        "otherProperty": {
+          "LCSC Part Name": "碳膜电阻 10kΩ ±5% 250mW",
+          "Supplier Footprint": "插件,D2.4xL6.3mm",
+          "JLCPCB Part Class": "Extended Part",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CFR-25JT-52-10K/4061000.html",
+          "Type": "碳膜电阻",
+          "Value": "10kΩ",
+          "Tolerance": "±5%",
+          "Power(Watts)": "250mW",
+          "Temperature Coefficient": "-500ppm/℃~+350ppm/℃",
+          "Operating Temperature": "-55℃~+155℃",
+          "Description": ""
+        },
+        "name": "={Value}"
+      }
+    }
+  ],
+  "physical_acceptance": false
+}

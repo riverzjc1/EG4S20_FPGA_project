@@ -15,7 +15,9 @@ module m2v_board_smoke_top (
     output wire sd_ncs,
     output wire sd_dclk,
     output wire sd_mosi,
-    input  wire sd_miso
+    input  wire sd_miso,
+    output wire [5:0] seg_sel,
+    output wire [7:0] seg_data
 );
     wire sd_clk, mem_clk, mem_clk_shifted, pix_clk, serial_clk;
     sys_pll sys_pll_m0 (
@@ -42,7 +44,8 @@ module m2v_board_smoke_top (
                                      game_ui_state == 3'd4);
     wire cmd_next = select_press && game_ui_state == 3'd2;
 
-    wire sd_initialized, load_ready;
+    wire sd_initialized, load_ready, write_done, display_valid;
+    wire write_overflow, read_underflow, protocol_error, audio_overflow;
     reg load_start, load_issued;
     always @(posedge sd_clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -68,7 +71,7 @@ module m2v_board_smoke_top (
         .pix_clk(pix_clk), .serial_clk(serial_clk),
         .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),
         .key_rise(4'b0000), .load_start(load_start), .load_sector(32'd0),
-        .load_ready(load_ready), .write_done(), .sd_initialized(sd_initialized),
+        .load_ready(load_ready), .write_done(write_done), .sd_initialized(sd_initialized),
         .manual_next(1'b0), .auto_enable(1'b0), .auto_tick(1'b0),
         .sd_cs(sd_ncs), .sd_sck(sd_dclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso),
         .sdram_clk(sdram_clk), .ras_n(ras_n), .cas_n(cas_n), .we_n(we_n),
@@ -76,9 +79,39 @@ module m2v_board_smoke_top (
         .d0(HDMI_D0_P), .d1(HDMI_D1_P), .d2(HDMI_D2_P), .dc(HDMI_CLK_P),
         .ddc_scl(HDMI_DDC_SCL), .ddc_sda(HDMI_DDC_SDA),
         .game_ui_state(game_ui_state), .game_time_ms(),
-        .display_valid(), .display_bank(),
-        .write_overflow(), .read_underflow(), .protocol_error(),
-        .audio_overflow()
+        .display_valid(display_valid), .display_bank(),
+        .write_overflow(write_overflow), .read_underflow(read_underflow),
+        .protocol_error(protocol_error), .audio_overflow(audio_overflow)
+    );
+
+    reg image_written;
+    always @(posedge sd_clk or negedge rst_n)
+        if (!rst_n) image_written <= 1'b0;
+        else if (write_done) image_written <= 1'b1;
+    wire any_fault = write_overflow | read_underflow |
+                     protocol_error | audio_overflow;
+    reg [1:0] sd_status, load_status, write_status, display_status, fault_status;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            sd_status <= 2'b00;
+            load_status <= 2'b00;
+            write_status <= 2'b00;
+            display_status <= 2'b00;
+            fault_status <= 2'b00;
+        end else begin
+            sd_status <= {sd_status[0], sd_initialized};
+            load_status <= {load_status[0], load_issued};
+            write_status <= {write_status[0], image_written};
+            display_status <= {display_status[0], display_valid};
+            fault_status <= {fault_status[0], any_fault};
+        end
+    end
+    m2v_board_status status_display (
+        .clk(clk), .rst_n(rst_n),
+        .sd_ready(sd_status[1]), .load_started(load_status[1]),
+        .image_written(write_status[1]), .display_ready(display_status[1]),
+        .fault(fault_status[1]), .ui_state(game_ui_state),
+        .seg_sel(seg_sel), .seg_data(seg_data)
     );
     EG_PHY_SDRAM_2M_32 memory (
         .clk(sdram_clk), .ras_n(ras_n), .cas_n(cas_n), .we_n(we_n),

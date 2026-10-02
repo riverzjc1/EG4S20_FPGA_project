@@ -1,0 +1,1802 @@
+[
+  {
+    "part": "base_reference",
+    "x": 0,
+    "y": 0,
+    "z": -3,
+    "kind": null,
+    "module": null,
+    "name": "base_reference_1"
+  },
+  {
+    "part": "module_frame_r2",
+    "x": 0,
+    "y": 0,
+    "z": 10.1,
+    "kind": null,
+    "module": 0,
+    "name": "module_frame_r2_2"
+  },
+  {
+    "part": "pcb_proxy",
+    "x": 0,
+    "y": 0,
+    "z": 5,
+    "kind": null,
+    "module": 0,
+    "name": "pcb_proxy_3"
+  },
+  {
+    "part": "white_keeper",
+    "x": 0,
+    "y": 0,
+    "z": 31.4,
+    "kind": null,
+    "module": 0,
+    "name": "white_keeper_4"
+  },
+  {
+    "part": "black_keeper",
+    "x": 0,
+    "y": 0,
+    "z": 37.4,
+    "kind": null,
+    "module": 0,
+    "name": "black_keeper_5"
+  },
+  {
+    "part": "header_proxy",
+    "x": 55.00116,
+    "y": 61.00064,
+    "z": 6.6,
+    "kind": null,
+    "module": 0,
+    "name": "header_proxy_6"
+  },
+  {
+    "part": "plug_proxy",
+    "x": 55.00116,
+    "y": 61.00064,
+    "z": 15.1,
+    "kind": null,
+    "module": 0,
+    "name": "plug_proxy_7"
+  },
+  {
+    "part": "resistor_proxy",
+    "x": 8,
+    "y": 8,
+    "z": 6.8,
+    "kind": null,
+    "module": 0,
+    "name": "resistor_proxy_8"
+  },
+  {
+    "part": "resistor_proxy",
+    "x": 20,
+    "y": 8,
+    "z": 6.8,
+    "kind": null,
+    "module": 0,
+    "name": "resistor_proxy_9"
+  },
+  {
+    "part": "resistor_proxy",
+    "x": 32,
+    "y": 8,
+    "z": 6.8,
+    "kind": null,
+    "module": 0,
+    "name": "resistor_proxy_10"
+  },
+  {
+    "part": "resistor_proxy",
+    "x": 44,
+    "y": 8,
+    "z": 6.8,
+    "kind": null,
+    "module": 0,
+    "name": "resistor_proxy_11"
+  },
+  {
+    "part": "resistor_proxy",
+    "x": 56,
+    "y": 8,
+    "z": 6.8,
+    "kind": null,
+    "module": 0,
+    "name": "resistor_proxy_12"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 11,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 0,
+    "name": "diode_proxy_13"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 33,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 0,
+    "name": "diode_proxy_14"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 55,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 0,
+    "name": "diode_proxy_15"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 11,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 0,
+    "name": "diode_proxy_16"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 33,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 0,
+    "name": "diode_proxy_17"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 3.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 0,
+    "name": "lower_spacer_18"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 3.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 0,
+    "name": "bolt_m3x20_proxy_19"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 3.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 0,
+    "name": "nut_m3_proxy_20"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 62.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 0,
+    "name": "lower_spacer_21"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 62.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 0,
+    "name": "bolt_m3x20_proxy_22"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 62.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 0,
+    "name": "nut_m3_proxy_23"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 3.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 0,
+    "name": "lower_spacer_24"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 3.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 0,
+    "name": "bolt_m3x20_proxy_25"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 3.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 0,
+    "name": "nut_m3_proxy_26"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 62.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 0,
+    "name": "lower_spacer_27"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 62.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 0,
+    "name": "bolt_m3x20_proxy_28"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 62.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 0,
+    "name": "nut_m3_proxy_29"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 11,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 0,
+    "name": "switch_housing_proxy_30"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 11,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 0,
+    "name": "stem_proxy_31"
+  },
+  {
+    "part": "white_short",
+    "x": 11,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 0,
+    "name": "white_short_32"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 33,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 0,
+    "name": "switch_housing_proxy_33"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 33,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 0,
+    "name": "stem_proxy_34"
+  },
+  {
+    "part": "white_short",
+    "x": 33,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 0,
+    "name": "white_short_35"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 55,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 0,
+    "name": "switch_housing_proxy_36"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 55,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 0,
+    "name": "stem_proxy_37"
+  },
+  {
+    "part": "white_short",
+    "x": 55,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 0,
+    "name": "white_short_38"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 11,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 0,
+    "name": "switch_housing_proxy_39"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 11,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 0,
+    "name": "stem_proxy_40"
+  },
+  {
+    "part": "black_right",
+    "x": 11,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 0,
+    "name": "black_right_41"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 33,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 0,
+    "name": "switch_housing_proxy_42"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 33,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 0,
+    "name": "stem_proxy_43"
+  },
+  {
+    "part": "black_right",
+    "x": 33,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 0,
+    "name": "black_right_44"
+  },
+  {
+    "part": "module_frame_r2",
+    "x": 66,
+    "y": 0,
+    "z": 10.1,
+    "kind": null,
+    "module": 1,
+    "name": "module_frame_r2_45"
+  },
+  {
+    "part": "pcb_proxy",
+    "x": 66,
+    "y": 0,
+    "z": 5,
+    "kind": null,
+    "module": 1,
+    "name": "pcb_proxy_46"
+  },
+  {
+    "part": "white_keeper",
+    "x": 66,
+    "y": 0,
+    "z": 31.4,
+    "kind": null,
+    "module": 1,
+    "name": "white_keeper_47"
+  },
+  {
+    "part": "black_keeper",
+    "x": 66,
+    "y": 0,
+    "z": 37.4,
+    "kind": null,
+    "module": 1,
+    "name": "black_keeper_48"
+  },
+  {
+    "part": "header_proxy",
+    "x": 121.00116,
+    "y": 61.00064,
+    "z": 6.6,
+    "kind": null,
+    "module": 1,
+    "name": "header_proxy_49"
+  },
+  {
+    "part": "plug_proxy",
+    "x": 121.00116,
+    "y": 61.00064,
+    "z": 15.1,
+    "kind": null,
+    "module": 1,
+    "name": "plug_proxy_50"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 77,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 1,
+    "name": "diode_proxy_51"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 99,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 1,
+    "name": "diode_proxy_52"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 121,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 1,
+    "name": "diode_proxy_53"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 77,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 1,
+    "name": "diode_proxy_54"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 99,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 1,
+    "name": "diode_proxy_55"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 69.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 1,
+    "name": "lower_spacer_56"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 69.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 1,
+    "name": "bolt_m3x20_proxy_57"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 69.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 1,
+    "name": "nut_m3_proxy_58"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 128.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 1,
+    "name": "lower_spacer_59"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 128.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 1,
+    "name": "bolt_m3x20_proxy_60"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 128.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 1,
+    "name": "nut_m3_proxy_61"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 69.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 1,
+    "name": "lower_spacer_62"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 69.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 1,
+    "name": "bolt_m3x20_proxy_63"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 69.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 1,
+    "name": "nut_m3_proxy_64"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 128.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 1,
+    "name": "lower_spacer_65"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 128.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 1,
+    "name": "bolt_m3x20_proxy_66"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 128.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 1,
+    "name": "nut_m3_proxy_67"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 77,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 1,
+    "name": "switch_housing_proxy_68"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 77,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 1,
+    "name": "stem_proxy_69"
+  },
+  {
+    "part": "white_short",
+    "x": 77,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 1,
+    "name": "white_short_70"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 99,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 1,
+    "name": "switch_housing_proxy_71"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 99,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 1,
+    "name": "stem_proxy_72"
+  },
+  {
+    "part": "white_short",
+    "x": 99,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 1,
+    "name": "white_short_73"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 121,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 1,
+    "name": "switch_housing_proxy_74"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 121,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 1,
+    "name": "stem_proxy_75"
+  },
+  {
+    "part": "white_short",
+    "x": 121,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 1,
+    "name": "white_short_76"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 77,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 1,
+    "name": "switch_housing_proxy_77"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 77,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 1,
+    "name": "stem_proxy_78"
+  },
+  {
+    "part": "black_right",
+    "x": 77,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 1,
+    "name": "black_right_79"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 99,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 1,
+    "name": "switch_housing_proxy_80"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 99,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 1,
+    "name": "stem_proxy_81"
+  },
+  {
+    "part": "black_right",
+    "x": 99,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 1,
+    "name": "black_right_82"
+  },
+  {
+    "part": "module_frame_r2",
+    "x": 132,
+    "y": 0,
+    "z": 10.1,
+    "kind": null,
+    "module": 2,
+    "name": "module_frame_r2_83"
+  },
+  {
+    "part": "pcb_proxy",
+    "x": 132,
+    "y": 0,
+    "z": 5,
+    "kind": null,
+    "module": 2,
+    "name": "pcb_proxy_84"
+  },
+  {
+    "part": "white_keeper",
+    "x": 132,
+    "y": 0,
+    "z": 31.4,
+    "kind": null,
+    "module": 2,
+    "name": "white_keeper_85"
+  },
+  {
+    "part": "black_keeper",
+    "x": 132,
+    "y": 0,
+    "z": 37.4,
+    "kind": null,
+    "module": 2,
+    "name": "black_keeper_86"
+  },
+  {
+    "part": "header_proxy",
+    "x": 187.00116,
+    "y": 61.00064,
+    "z": 6.6,
+    "kind": null,
+    "module": 2,
+    "name": "header_proxy_87"
+  },
+  {
+    "part": "plug_proxy",
+    "x": 187.00116,
+    "y": 61.00064,
+    "z": 15.1,
+    "kind": null,
+    "module": 2,
+    "name": "plug_proxy_88"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 143,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 2,
+    "name": "diode_proxy_89"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 165,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 2,
+    "name": "diode_proxy_90"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 187,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 2,
+    "name": "diode_proxy_91"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 143,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 2,
+    "name": "diode_proxy_92"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 165,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 2,
+    "name": "diode_proxy_93"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 135.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 2,
+    "name": "lower_spacer_94"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 135.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 2,
+    "name": "bolt_m3x20_proxy_95"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 135.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 2,
+    "name": "nut_m3_proxy_96"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 194.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 2,
+    "name": "lower_spacer_97"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 194.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 2,
+    "name": "bolt_m3x20_proxy_98"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 194.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 2,
+    "name": "nut_m3_proxy_99"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 135.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 2,
+    "name": "lower_spacer_100"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 135.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 2,
+    "name": "bolt_m3x20_proxy_101"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 135.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 2,
+    "name": "nut_m3_proxy_102"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 194.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 2,
+    "name": "lower_spacer_103"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 194.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 2,
+    "name": "bolt_m3x20_proxy_104"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 194.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 2,
+    "name": "nut_m3_proxy_105"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 143,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 2,
+    "name": "switch_housing_proxy_106"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 143,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 2,
+    "name": "stem_proxy_107"
+  },
+  {
+    "part": "white_short",
+    "x": 143,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 2,
+    "name": "white_short_108"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 165,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 2,
+    "name": "switch_housing_proxy_109"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 165,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 2,
+    "name": "stem_proxy_110"
+  },
+  {
+    "part": "white_short",
+    "x": 165,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 2,
+    "name": "white_short_111"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 187,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 2,
+    "name": "switch_housing_proxy_112"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 187,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 2,
+    "name": "stem_proxy_113"
+  },
+  {
+    "part": "white_short",
+    "x": 187,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 2,
+    "name": "white_short_114"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 143,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 2,
+    "name": "switch_housing_proxy_115"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 143,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 2,
+    "name": "stem_proxy_116"
+  },
+  {
+    "part": "black_left",
+    "x": 143,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 2,
+    "name": "black_left_117"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 165,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 2,
+    "name": "switch_housing_proxy_118"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 165,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 2,
+    "name": "stem_proxy_119"
+  },
+  {
+    "part": "black_right",
+    "x": 165,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 2,
+    "name": "black_right_120"
+  },
+  {
+    "part": "module_frame_r2",
+    "x": 198,
+    "y": 0,
+    "z": 10.1,
+    "kind": null,
+    "module": 3,
+    "name": "module_frame_r2_121"
+  },
+  {
+    "part": "pcb_proxy",
+    "x": 198,
+    "y": 0,
+    "z": 5,
+    "kind": null,
+    "module": 3,
+    "name": "pcb_proxy_122"
+  },
+  {
+    "part": "white_keeper",
+    "x": 198,
+    "y": 0,
+    "z": 31.4,
+    "kind": null,
+    "module": 3,
+    "name": "white_keeper_123"
+  },
+  {
+    "part": "black_keeper",
+    "x": 198,
+    "y": 0,
+    "z": 37.4,
+    "kind": null,
+    "module": 3,
+    "name": "black_keeper_124"
+  },
+  {
+    "part": "header_proxy",
+    "x": 253.00116,
+    "y": 61.00064,
+    "z": 6.6,
+    "kind": null,
+    "module": 3,
+    "name": "header_proxy_125"
+  },
+  {
+    "part": "plug_proxy",
+    "x": 253.00116,
+    "y": 61.00064,
+    "z": 15.1,
+    "kind": null,
+    "module": 3,
+    "name": "plug_proxy_126"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 209,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 3,
+    "name": "diode_proxy_127"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 231,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 3,
+    "name": "diode_proxy_128"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 253,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 3,
+    "name": "diode_proxy_129"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 209,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 3,
+    "name": "diode_proxy_130"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 231,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 3,
+    "name": "diode_proxy_131"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 201.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 3,
+    "name": "lower_spacer_132"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 201.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 3,
+    "name": "bolt_m3x20_proxy_133"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 201.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 3,
+    "name": "nut_m3_proxy_134"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 260.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 3,
+    "name": "lower_spacer_135"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 260.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 3,
+    "name": "bolt_m3x20_proxy_136"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 260.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 3,
+    "name": "nut_m3_proxy_137"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 201.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 3,
+    "name": "lower_spacer_138"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 201.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 3,
+    "name": "bolt_m3x20_proxy_139"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 201.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 3,
+    "name": "nut_m3_proxy_140"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 260.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 3,
+    "name": "lower_spacer_141"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 260.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 3,
+    "name": "bolt_m3x20_proxy_142"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 260.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 3,
+    "name": "nut_m3_proxy_143"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 209,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 3,
+    "name": "switch_housing_proxy_144"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 209,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 3,
+    "name": "stem_proxy_145"
+  },
+  {
+    "part": "white_short",
+    "x": 209,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 3,
+    "name": "white_short_146"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 231,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 3,
+    "name": "switch_housing_proxy_147"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 231,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 3,
+    "name": "stem_proxy_148"
+  },
+  {
+    "part": "white_short",
+    "x": 231,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 3,
+    "name": "white_short_149"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 253,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 3,
+    "name": "switch_housing_proxy_150"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 253,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 3,
+    "name": "stem_proxy_151"
+  },
+  {
+    "part": "white_short",
+    "x": 253,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 3,
+    "name": "white_short_152"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 209,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 3,
+    "name": "switch_housing_proxy_153"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 209,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 3,
+    "name": "stem_proxy_154"
+  },
+  {
+    "part": "black_left",
+    "x": 209,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 3,
+    "name": "black_left_155"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 231,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 3,
+    "name": "switch_housing_proxy_156"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 231,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 3,
+    "name": "stem_proxy_157"
+  },
+  {
+    "part": "black_right",
+    "x": 231,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 3,
+    "name": "black_right_158"
+  },
+  {
+    "part": "module_frame_r2",
+    "x": 264,
+    "y": 0,
+    "z": 10.1,
+    "kind": null,
+    "module": 4,
+    "name": "module_frame_r2_159"
+  },
+  {
+    "part": "pcb_proxy",
+    "x": 264,
+    "y": 0,
+    "z": 5,
+    "kind": null,
+    "module": 4,
+    "name": "pcb_proxy_160"
+  },
+  {
+    "part": "white_keeper",
+    "x": 264,
+    "y": 0,
+    "z": 31.4,
+    "kind": null,
+    "module": 4,
+    "name": "white_keeper_161"
+  },
+  {
+    "part": "black_keeper",
+    "x": 264,
+    "y": 0,
+    "z": 37.4,
+    "kind": null,
+    "module": 4,
+    "name": "black_keeper_162"
+  },
+  {
+    "part": "header_proxy",
+    "x": 319.00116,
+    "y": 61.00064,
+    "z": 6.6,
+    "kind": null,
+    "module": 4,
+    "name": "header_proxy_163"
+  },
+  {
+    "part": "plug_proxy",
+    "x": 319.00116,
+    "y": 61.00064,
+    "z": 15.1,
+    "kind": null,
+    "module": 4,
+    "name": "plug_proxy_164"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 275,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 4,
+    "name": "diode_proxy_165"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 297,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 4,
+    "name": "diode_proxy_166"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 319,
+    "y": 35,
+    "z": 7.1,
+    "kind": null,
+    "module": 4,
+    "name": "diode_proxy_167"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 275,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 4,
+    "name": "diode_proxy_168"
+  },
+  {
+    "part": "diode_proxy",
+    "x": 297,
+    "y": 59,
+    "z": 7.1,
+    "kind": null,
+    "module": 4,
+    "name": "diode_proxy_169"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 267.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 4,
+    "name": "lower_spacer_170"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 267.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 4,
+    "name": "bolt_m3x20_proxy_171"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 267.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 4,
+    "name": "nut_m3_proxy_172"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 326.5,
+    "y": 3.5,
+    "z": 0,
+    "kind": null,
+    "module": 4,
+    "name": "lower_spacer_173"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 326.5,
+    "y": 3.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 4,
+    "name": "bolt_m3x20_proxy_174"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 326.5,
+    "y": 3.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 4,
+    "name": "nut_m3_proxy_175"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 267.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 4,
+    "name": "lower_spacer_176"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 267.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 4,
+    "name": "bolt_m3x20_proxy_177"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 267.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 4,
+    "name": "nut_m3_proxy_178"
+  },
+  {
+    "part": "lower_spacer",
+    "x": 326.5,
+    "y": 66.5,
+    "z": 0,
+    "kind": null,
+    "module": 4,
+    "name": "lower_spacer_179"
+  },
+  {
+    "part": "bolt_m3x20_proxy",
+    "x": 326.5,
+    "y": 66.5,
+    "z": 11.6,
+    "kind": null,
+    "module": 4,
+    "name": "bolt_m3x20_proxy_180"
+  },
+  {
+    "part": "nut_m3_proxy",
+    "x": 326.5,
+    "y": 66.5,
+    "z": -5.4,
+    "kind": null,
+    "module": 4,
+    "name": "nut_m3_proxy_181"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 275,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 4,
+    "name": "switch_housing_proxy_182"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 275,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 4,
+    "name": "stem_proxy_183"
+  },
+  {
+    "part": "white_short",
+    "x": 275,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 4,
+    "name": "white_short_184"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 297,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 4,
+    "name": "switch_housing_proxy_185"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 297,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 4,
+    "name": "stem_proxy_186"
+  },
+  {
+    "part": "white_short",
+    "x": 297,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 4,
+    "name": "white_short_187"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 319,
+    "y": 22,
+    "z": 6.6,
+    "kind": null,
+    "module": 4,
+    "name": "switch_housing_proxy_188"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 319,
+    "y": 22,
+    "z": 17.8,
+    "kind": "stem_white",
+    "module": 4,
+    "name": "stem_proxy_189"
+  },
+  {
+    "part": "white_short",
+    "x": 319,
+    "y": 0,
+    "z": 26.6,
+    "kind": "white",
+    "module": 4,
+    "name": "white_short_190"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 275,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 4,
+    "name": "switch_housing_proxy_191"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 275,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 4,
+    "name": "stem_proxy_192"
+  },
+  {
+    "part": "black_left",
+    "x": 275,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 4,
+    "name": "black_left_193"
+  },
+  {
+    "part": "switch_housing_proxy",
+    "x": 297,
+    "y": 48,
+    "z": 6.6,
+    "kind": null,
+    "module": 4,
+    "name": "switch_housing_proxy_194"
+  },
+  {
+    "part": "stem_proxy",
+    "x": 297,
+    "y": 48,
+    "z": 17.8,
+    "kind": "stem_black",
+    "module": 4,
+    "name": "stem_proxy_195"
+  },
+  {
+    "part": "black_left",
+    "x": 297,
+    "y": 0,
+    "z": 32.6,
+    "kind": "black",
+    "module": 4,
+    "name": "black_left_196"
+  },
+  {
+    "part": "rubber_foot_proxy",
+    "x": 8,
+    "y": 8,
+    "z": -9,
+    "kind": null,
+    "module": null,
+    "name": "rubber_foot_proxy_197"
+  },
+  {
+    "part": "rubber_foot_proxy",
+    "x": 312,
+    "y": 8,
+    "z": -9,
+    "kind": null,
+    "module": null,
+    "name": "rubber_foot_proxy_198"
+  },
+  {
+    "part": "rubber_foot_proxy",
+    "x": 8,
+    "y": 60,
+    "z": -9,
+    "kind": null,
+    "module": null,
+    "name": "rubber_foot_proxy_199"
+  },
+  {
+    "part": "rubber_foot_proxy",
+    "x": 312,
+    "y": 60,
+    "z": -9,
+    "kind": null,
+    "module": null,
+    "name": "rubber_foot_proxy_200"
+  }
+]

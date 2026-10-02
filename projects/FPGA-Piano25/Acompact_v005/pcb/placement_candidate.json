@@ -1,0 +1,242 @@
+{
+  "width_mm": 57,
+  "height_mm": 96,
+  "thickness_mm": 1.6,
+  "mount_holes_mm": [
+    [
+      4,
+      4
+    ],
+    [
+      53,
+      4
+    ],
+    [
+      4,
+      92
+    ],
+    [
+      53,
+      92
+    ]
+  ],
+  "placements": [
+    {
+      "ref": "SW_W0",
+      "center_mm": [
+        10.5,
+        24
+      ],
+      "body_mm": [
+        5.8,
+        12.8
+      ],
+      "type": "KW10-Z2P candidate"
+    },
+    {
+      "ref": "SW_W1",
+      "center_mm": [
+        29.5,
+        24
+      ],
+      "body_mm": [
+        5.8,
+        12.8
+      ],
+      "type": "KW10-Z2P candidate"
+    },
+    {
+      "ref": "SW_W2",
+      "center_mm": [
+        48.5,
+        24
+      ],
+      "body_mm": [
+        5.8,
+        12.8
+      ],
+      "type": "KW10-Z2P candidate"
+    },
+    {
+      "ref": "SW_B0",
+      "center_mm": [
+        4,
+        54
+      ],
+      "body_mm": [
+        5.8,
+        12.8
+      ],
+      "type": "KW10-Z2P candidate"
+    },
+    {
+      "ref": "SW_B1",
+      "center_mm": [
+        20,
+        54
+      ],
+      "body_mm": [
+        5.8,
+        12.8
+      ],
+      "type": "KW10-Z2P candidate"
+    },
+    {
+      "ref": "SW_B2",
+      "center_mm": [
+        39,
+        54
+      ],
+      "body_mm": [
+        5.8,
+        12.8
+      ],
+      "type": "KW10-Z2P candidate"
+    },
+    {
+      "ref": "R1",
+      "center_mm": [
+        10.5,
+        38.5
+      ],
+      "body_mm": [
+        4.0,
+        2.0
+      ],
+      "type": "10k axial THT, 7.5mm lead spacing candidate"
+    },
+    {
+      "ref": "R2",
+      "center_mm": [
+        29,
+        38.5
+      ],
+      "body_mm": [
+        4.0,
+        2.0
+      ],
+      "type": "10k axial THT, 7.5mm lead spacing candidate"
+    },
+    {
+      "ref": "R3",
+      "center_mm": [
+        48,
+        38.5
+      ],
+      "body_mm": [
+        4.0,
+        2.0
+      ],
+      "type": "10k axial THT, 7.5mm lead spacing candidate"
+    },
+    {
+      "ref": "R4",
+      "center_mm": [
+        3.5,
+        65.8
+      ],
+      "body_mm": [
+        4.0,
+        2.0
+      ],
+      "type": "10k axial THT, 7.5mm lead spacing candidate"
+    },
+    {
+      "ref": "R5",
+      "center_mm": [
+        19.5,
+        65.8
+      ],
+      "body_mm": [
+        4.0,
+        2.0
+      ],
+      "type": "10k axial THT, 7.5mm lead spacing candidate"
+    },
+    {
+      "ref": "R6",
+      "center_mm": [
+        38.5,
+        65.8
+      ],
+      "body_mm": [
+        4.0,
+        2.0
+      ],
+      "type": "10k axial THT, 7.5mm lead spacing candidate"
+    },
+    {
+      "ref": "R7",
+      "center_mm": [
+        29.5,
+        44.0
+      ],
+      "body_mm": [
+        4.0,
+        2.0
+      ],
+      "type": "10k axial THT, 7.5mm lead spacing candidate"
+    },
+    {
+      "ref": "C1",
+      "center_mm": [
+        29.5,
+        63.0
+      ],
+      "body_mm": [
+        5.0,
+        3.0
+      ],
+      "type": "100nF THT, 2.5mm lead spacing candidate"
+    },
+    {
+      "ref": "C2",
+      "center_mm": [
+        29.5,
+        55.0
+      ],
+      "body_mm": [
+        5.0,
+        3.0
+      ],
+      "type": "100nF THT optional DNP, footprint subject to verification"
+    },
+    {
+      "ref": "U1",
+      "center_mm": [
+        29.5,
+        76.0
+      ],
+      "body_mm": [
+        9.4,
+        19.3
+      ],
+      "type": "SN74HC165N DIP-16 socket"
+    },
+    {
+      "ref": "J1",
+      "center_mm": [
+        11.0,
+        76.0
+      ],
+      "body_mm": [
+        17.4,
+        11.5
+      ],
+      "type": "JST S6B-XH-A right-angle THT"
+    },
+    {
+      "ref": "J2",
+      "center_mm": [
+        47.0,
+        76.0
+      ],
+      "body_mm": [
+        17.4,
+        11.5
+      ],
+      "type": "JST S6B-XH-A right-angle THT"
+    }
+  ],
+  "status": "board and mounting coordinates revised to live EasyEDA and SolidWorks; switch footprint and connector mated envelope remain unverified"
+}

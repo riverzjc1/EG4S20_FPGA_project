@@ -1,0 +1,187 @@
+[
+  {
+    "part": "white_R",
+    "file": "white_R.stl",
+    "quantity": 4,
+    "members": [
+      "white_48",
+      "white_53",
+      "white_60",
+      "white_65"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      18.200000000000003,
+      75.0,
+      6.949999999999996
+    ],
+    "orientation": "top_face_down"
+  },
+  {
+    "part": "white_LR",
+    "file": "white_LR.stl",
+    "quantity": 6,
+    "members": [
+      "white_50",
+      "white_55",
+      "white_57",
+      "white_62",
+      "white_67",
+      "white_69"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      18.199999999999996,
+      75.0,
+      6.949999999999996
+    ],
+    "orientation": "top_face_down"
+  },
+  {
+    "part": "white_L",
+    "file": "white_L.stl",
+    "quantity": 4,
+    "members": [
+      "white_52",
+      "white_59",
+      "white_64",
+      "white_71"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      18.199999999999996,
+      75.0,
+      6.949999999999996
+    ],
+    "orientation": "top_face_down"
+  },
+  {
+    "part": "white_full",
+    "file": "white_full.stl",
+    "quantity": 1,
+    "members": [
+      "white_72"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      18.19999999999999,
+      75.0,
+      6.949999999999996
+    ],
+    "orientation": "top_face_down"
+  },
+  {
+    "part": "black_key",
+    "file": "black_key.stl",
+    "quantity": 10,
+    "members": [
+      "black_49",
+      "black_51",
+      "black_54",
+      "black_56",
+      "black_58",
+      "black_61",
+      "black_63",
+      "black_66",
+      "black_68",
+      "black_70"
+    ],
+    "support_candidate": true,
+    "bounds_mm": [
+      10.5,
+      46.4,
+      11.997704113439283
+    ],
+    "orientation": "top_face_down"
+  },
+  {
+    "part": "tray_0",
+    "file": "tray_0.stl",
+    "quantity": 1,
+    "members": [
+      "tray_0"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      98.2,
+      96.0,
+      34.8
+    ],
+    "orientation": "base_down"
+  },
+  {
+    "part": "tray_1",
+    "file": "tray_1.stl",
+    "quantity": 1,
+    "members": [
+      "tray_1"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      99.4,
+      96.0,
+      32.4
+    ],
+    "orientation": "base_down"
+  },
+  {
+    "part": "tray_2",
+    "file": "tray_2.stl",
+    "quantity": 1,
+    "members": [
+      "tray_2"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      104.6,
+      96.0,
+      34.8
+    ],
+    "orientation": "base_down"
+  },
+  {
+    "part": "rear_lid_0",
+    "file": "rear_lid_0.stl",
+    "quantity": 1,
+    "members": [
+      "rear_lid_0"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      95.2,
+      25.200000000000003,
+      6.000000000000007
+    ],
+    "orientation": "top_face_down"
+  },
+  {
+    "part": "rear_lid_1",
+    "file": "rear_lid_1.stl",
+    "quantity": 1,
+    "members": [
+      "rear_lid_1"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      99.4,
+      25.200000000000003,
+      6.000000000000007
+    ],
+    "orientation": "top_face_down"
+  },
+  {
+    "part": "rear_lid_2",
+    "file": "rear_lid_2.stl",
+    "quantity": 1,
+    "members": [
+      "rear_lid_2"
+    ],
+    "support_candidate": false,
+    "bounds_mm": [
+      101.6,
+      25.200000000000003,
+      6.000000000000007
+    ],
+    "orientation": "top_face_down"
+  }
+]

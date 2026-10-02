@@ -1,0 +1,99 @@
+{
+  "version": "system_v2_single_contact_draft_20260929",
+  "status": "DESIGN_DRAFT_NOT_FOR_ORDER",
+  "superseded_for_current_request": {
+    "date": "2026-09-29",
+    "reason": "330x100 board violates <=100x100 per board; 278-439 CNY exceeds ~100 CNY first-build target",
+    "current_requirements_document": "docs/25键钢琴_100元分板重设计_2026-09-29.md",
+    "approved_for_current_requirements": false
+  },
+  "requirements": {
+    "keys": 25,
+    "white_keys": 15,
+    "black_keys": 10,
+    "piano_appearance": true,
+    "piano_action_feel": false,
+    "velocity_sensing": false,
+    "external_mcu": false,
+    "preassembled_electronics": true
+  },
+  "switch": {
+    "manufacturer": "HanElectricity",
+    "mpn": "CPG151101D70",
+    "supplier_code": "C49234239",
+    "installed": 25,
+    "purchased": 30,
+    "action_max_mm": 2.4,
+    "bottom_out_min_mm": 3.0,
+    "target_compression_mm": 2.7,
+    "required_stack_tolerance_mm": 0.2,
+    "proven_stack_tolerance_mm": null,
+    "source": "https://www.lcsc.com/product-detail/C49234239.html"
+  },
+  "matrix": {
+    "rows": 5,
+    "columns": 5,
+    "unselected_rows": "high_impedance",
+    "selected_row": "drive_low",
+    "diodes": 25,
+    "pullups_ohm": 10000,
+    "pullup_count": 5,
+    "voltage_v": 3.3,
+    "frame_us": 1000,
+    "stable_debounce_ms": 10
+  },
+  "candidate_layout_mm": {
+    "pcb_bounds": [0, 330, 15, 115],
+    "pcb_bottom_z": 10,
+    "pcb_thickness": 1.6,
+    "white_switch_y": 25,
+    "black_switch_y": 105,
+    "body_envelope_xy": [16, 16],
+    "body_envelope_status": "conservative draft envelope, not manufacturer STEP",
+    "shaft_yz": [160, 35],
+    "cad_validated": false,
+    "nominal_native_assembly_screen": {
+      "components": 357,
+      "static_and_four_poses_zero_interference": true,
+      "all_transforms_read_back": true,
+      "evidence": "tests/electrical_fit_audit.json",
+      "exact_vendor_geometry_or_tolerance_proven": false
+    },
+    "guide_cutouts_required": true
+  },
+  "connector_pin_signals": ["GND", "3V3", "ROW0", "ROW1", "ROW2", "ROW3", "ROW4", "COL0", "COL1", "COL2", "COL3", "COL4"],
+  "fpga_j1_candidate_pins": [30, 29, 5, 6, 7, 8, 10, 17, 18, 19, 20, 21],
+  "quote_assumptions": {
+    "currency": "CNY",
+    "usd_budget_factor": 7.2,
+    "risk_reserve_fraction": 0.1,
+    "domestic_combined_shipping_assumed": true,
+    "overseas_shipping_and_tax_included": false,
+    "vendor_quote_obtained": false,
+    "fpga_display_audio_pc_and_tools_excluded": true
+  },
+  "budget": [
+    {"id": "switches", "mpn": "CPG151101D70", "qty": 30, "min": 51.13, "max": 51.13, "basis": "30 x USD 0.2367 x 7.20; web price before shipping/tax"},
+    {"id": "diodes", "mpn": "ST BAT42", "qty": 30, "min": 12.96, "max": 12.96, "basis": "30 x USD 0.06 x 7.20; web price before shipping/tax"},
+    {"id": "resistors", "mpn": "CFR-25JT-52-10K", "qty": 50, "min": 4, "max": 5, "basis": "C3494467; manufacturer CFR PDF pages2-3 verified packaging-only change; SCH/PCB procurement attributes updated; 50 x USD0.0098 x7.2 = CNY3.528; rounded allowance"},
+    {"id": "connector_and_harness", "min": 25, "max": 40, "basis": "C157942 minimum5 x USD0.415 x7.2 = CNY14.94 plus estimated housing, precrimped leads and FPGA adapter; no duplicate header charge"},
+    {"id": "pcb_fabrication", "min": 40, "max": 80, "basis": "estimate; exact minimum order unquoted"},
+    {"id": "solder_and_qa", "min": 20, "max": 40, "basis": "estimate; labor not user assembly"},
+    {"id": "printed_parts", "min": 80, "max": 120, "basis": "estimate; v2 not sliced"},
+    {"id": "wood", "min": 10, "max": 20, "basis": "estimate including holes"},
+    {"id": "shaft", "min": 5, "max": 10, "basis": "estimate"},
+    {"id": "fasteners", "min": 10, "max": 20, "basis": "estimate; counts provisional"},
+    {"id": "pads_feet", "min": 5, "max": 10, "basis": "estimate"},
+    {"id": "shipping", "min": 15, "max": 30, "basis": "estimate, domestic combined"}
+  ],
+  "open_gates": [
+    "actual_vendor_geometry_and_tolerance_clearance_beyond_nominal_CAD",
+    "return_torque_weight_friction_and_switch_minimum_return_force",
+    "actual_stack_tolerance_and_bottom_out_protection",
+    "formal_release_review_of_one_classified_GND_single_pin_ERC_warning_PCB_DRC_zero",
+    "logic_level_temperature_and_GPIO_drive_margin",
+    "physical_pin1_harness_mapping_and_constraint_conflicts",
+    "new_print_slicing_and_complete_vendor_quote",
+    "physical_assembly_multi_key_and_endurance_test"
+  ]
+}

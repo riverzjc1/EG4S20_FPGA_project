@@ -1,0 +1,2028 @@
+[
+  {
+    "part": "backing_350x212x6",
+    "x": 0,
+    "y": 0,
+    "z": -2,
+    "name": "backing_350x212x6-1",
+    "role": "wood"
+  },
+  {
+    "part": "rod329p5",
+    "x": 0.25,
+    "y": 160,
+    "z": 35,
+    "name": "rod329p5-1",
+    "role": "metal"
+  },
+  {
+    "part": "frame_first_wood",
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "name": "frame_first_wood-1",
+    "role": "print"
+  },
+  {
+    "part": "keeper",
+    "x": 0,
+    "y": 0,
+    "z": 48,
+    "name": "keeper-1",
+    "role": "print"
+  },
+  {
+    "part": "pcb_envelope",
+    "x": 3,
+    "y": 56,
+    "z": 10,
+    "name": "pcb_envelope-1",
+    "role": "pcb"
+  },
+  {
+    "part": "tail_felt",
+    "x": 0,
+    "y": 0,
+    "z": 34,
+    "name": "tail_felt-1",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 8,
+    "y": 194,
+    "z": 52,
+    "name": "washer-1",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 8,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-1",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 8,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-1",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 58,
+    "y": 194,
+    "z": 52,
+    "name": "washer-2",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 58,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-2",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 58,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-2",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 0,
+    "z": 6,
+    "name": "washer-3",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 33,
+    "y": 0,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-1",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 0,
+    "z": -2.5,
+    "name": "washer-4",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 33,
+    "y": 0,
+    "z": -4.9,
+    "name": "nut_m3_envelope-3",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 194,
+    "z": 6,
+    "name": "washer-5",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 33,
+    "y": 194,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-2",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 194,
+    "z": -2.5,
+    "name": "washer-6",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 33,
+    "y": 194,
+    "z": -4.9,
+    "name": "nut_m3_envelope-4",
+    "role": "metal"
+  },
+  {
+    "part": "frame_common_wood",
+    "x": 66,
+    "y": 0,
+    "z": 0,
+    "name": "frame_common_wood-1",
+    "role": "print"
+  },
+  {
+    "part": "keeper",
+    "x": 66,
+    "y": 0,
+    "z": 48,
+    "name": "keeper-2",
+    "role": "print"
+  },
+  {
+    "part": "pcb_envelope",
+    "x": 69,
+    "y": 56,
+    "z": 10,
+    "name": "pcb_envelope-2",
+    "role": "pcb"
+  },
+  {
+    "part": "tail_felt",
+    "x": 66,
+    "y": 0,
+    "z": 34,
+    "name": "tail_felt-2",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 74,
+    "y": 194,
+    "z": 52,
+    "name": "washer-7",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 74,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-3",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 74,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-5",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 124,
+    "y": 194,
+    "z": 52,
+    "name": "washer-8",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 124,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-4",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 124,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-6",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 0,
+    "z": 6,
+    "name": "washer-9",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 99,
+    "y": 0,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-3",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 0,
+    "z": -2.5,
+    "name": "washer-10",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 99,
+    "y": 0,
+    "z": -4.9,
+    "name": "nut_m3_envelope-7",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 194,
+    "z": 6,
+    "name": "washer-11",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 99,
+    "y": 194,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-4",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 194,
+    "z": -2.5,
+    "name": "washer-12",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 99,
+    "y": 194,
+    "z": -4.9,
+    "name": "nut_m3_envelope-8",
+    "role": "metal"
+  },
+  {
+    "part": "frame_common_wood",
+    "x": 132,
+    "y": 0,
+    "z": 0,
+    "name": "frame_common_wood-2",
+    "role": "print"
+  },
+  {
+    "part": "keeper",
+    "x": 132,
+    "y": 0,
+    "z": 48,
+    "name": "keeper-3",
+    "role": "print"
+  },
+  {
+    "part": "pcb_envelope",
+    "x": 135,
+    "y": 56,
+    "z": 10,
+    "name": "pcb_envelope-3",
+    "role": "pcb"
+  },
+  {
+    "part": "tail_felt",
+    "x": 132,
+    "y": 0,
+    "z": 34,
+    "name": "tail_felt-3",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 140,
+    "y": 194,
+    "z": 52,
+    "name": "washer-13",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 140,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-5",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 140,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-9",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 190,
+    "y": 194,
+    "z": 52,
+    "name": "washer-14",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 190,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-6",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 190,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-10",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 0,
+    "z": 6,
+    "name": "washer-15",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 165,
+    "y": 0,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-5",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 0,
+    "z": -2.5,
+    "name": "washer-16",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 165,
+    "y": 0,
+    "z": -4.9,
+    "name": "nut_m3_envelope-11",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 194,
+    "z": 6,
+    "name": "washer-17",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 165,
+    "y": 194,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-6",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 194,
+    "z": -2.5,
+    "name": "washer-18",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 165,
+    "y": 194,
+    "z": -4.9,
+    "name": "nut_m3_envelope-12",
+    "role": "metal"
+  },
+  {
+    "part": "frame_common_wood",
+    "x": 198,
+    "y": 0,
+    "z": 0,
+    "name": "frame_common_wood-3",
+    "role": "print"
+  },
+  {
+    "part": "keeper",
+    "x": 198,
+    "y": 0,
+    "z": 48,
+    "name": "keeper-4",
+    "role": "print"
+  },
+  {
+    "part": "pcb_envelope",
+    "x": 201,
+    "y": 56,
+    "z": 10,
+    "name": "pcb_envelope-4",
+    "role": "pcb"
+  },
+  {
+    "part": "tail_felt",
+    "x": 198,
+    "y": 0,
+    "z": 34,
+    "name": "tail_felt-4",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 206,
+    "y": 194,
+    "z": 52,
+    "name": "washer-19",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 206,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-7",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 206,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-13",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 256,
+    "y": 194,
+    "z": 52,
+    "name": "washer-20",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 256,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-8",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 256,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-14",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 0,
+    "z": 6,
+    "name": "washer-21",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 231,
+    "y": 0,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-7",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 0,
+    "z": -2.5,
+    "name": "washer-22",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 231,
+    "y": 0,
+    "z": -4.9,
+    "name": "nut_m3_envelope-15",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 194,
+    "z": 6,
+    "name": "washer-23",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 231,
+    "y": 194,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-8",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 194,
+    "z": -2.5,
+    "name": "washer-24",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 231,
+    "y": 194,
+    "z": -4.9,
+    "name": "nut_m3_envelope-16",
+    "role": "metal"
+  },
+  {
+    "part": "frame_last_wood",
+    "x": 264,
+    "y": 0,
+    "z": 0,
+    "name": "frame_last_wood-1",
+    "role": "print"
+  },
+  {
+    "part": "keeper",
+    "x": 264,
+    "y": 0,
+    "z": 48,
+    "name": "keeper-5",
+    "role": "print"
+  },
+  {
+    "part": "pcb_envelope",
+    "x": 267,
+    "y": 56,
+    "z": 10,
+    "name": "pcb_envelope-5",
+    "role": "pcb"
+  },
+  {
+    "part": "tail_felt",
+    "x": 264,
+    "y": 0,
+    "z": 34,
+    "name": "tail_felt-5",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 272,
+    "y": 194,
+    "z": 52,
+    "name": "washer-25",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 272,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-9",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 272,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-17",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 322,
+    "y": 194,
+    "z": 52,
+    "name": "washer-26",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x16_envelope",
+    "x": 322,
+    "y": 194,
+    "z": 36.5,
+    "name": "bolt_m3x16_envelope-10",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 322,
+    "y": 194,
+    "z": 40.6,
+    "name": "nut_m3_envelope-18",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 0,
+    "z": 6,
+    "name": "washer-27",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 297,
+    "y": 0,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-9",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 0,
+    "z": -2.5,
+    "name": "washer-28",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 297,
+    "y": 0,
+    "z": -4.9,
+    "name": "nut_m3_envelope-19",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 194,
+    "z": 6,
+    "name": "washer-29",
+    "role": "metal"
+  },
+  {
+    "part": "bolt_m3x12_envelope",
+    "x": 297,
+    "y": 194,
+    "z": -5.5,
+    "name": "bolt_m3x12_envelope-10",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 194,
+    "z": -2.5,
+    "name": "washer-30",
+    "role": "metal"
+  },
+  {
+    "part": "nut_m3_envelope",
+    "x": 297,
+    "y": 194,
+    "z": -4.9,
+    "name": "nut_m3_envelope-20",
+    "role": "metal"
+  },
+  {
+    "part": "white_R",
+    "x": 11,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-1",
+    "role": "key",
+    "black": false,
+    "pitch": 0
+  },
+  {
+    "part": "white_LR",
+    "x": 33,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-1",
+    "role": "key",
+    "black": false,
+    "pitch": 2
+  },
+  {
+    "part": "white_L",
+    "x": 55,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-1",
+    "role": "key",
+    "black": false,
+    "pitch": 4
+  },
+  {
+    "part": "white_R",
+    "x": 77,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-2",
+    "role": "key",
+    "black": false,
+    "pitch": 5
+  },
+  {
+    "part": "white_LR",
+    "x": 99,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-2",
+    "role": "key",
+    "black": false,
+    "pitch": 7
+  },
+  {
+    "part": "white_LR",
+    "x": 121,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-3",
+    "role": "key",
+    "black": false,
+    "pitch": 9
+  },
+  {
+    "part": "white_L",
+    "x": 143,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-2",
+    "role": "key",
+    "black": false,
+    "pitch": 11
+  },
+  {
+    "part": "white_R",
+    "x": 165,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-3",
+    "role": "key",
+    "black": false,
+    "pitch": 12
+  },
+  {
+    "part": "white_LR",
+    "x": 187,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-4",
+    "role": "key",
+    "black": false,
+    "pitch": 14
+  },
+  {
+    "part": "white_L",
+    "x": 209,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-3",
+    "role": "key",
+    "black": false,
+    "pitch": 16
+  },
+  {
+    "part": "white_R",
+    "x": 231,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-4",
+    "role": "key",
+    "black": false,
+    "pitch": 17
+  },
+  {
+    "part": "white_LR",
+    "x": 253,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-5",
+    "role": "key",
+    "black": false,
+    "pitch": 19
+  },
+  {
+    "part": "white_LR",
+    "x": 275,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-6",
+    "role": "key",
+    "black": false,
+    "pitch": 21
+  },
+  {
+    "part": "white_L",
+    "x": 297,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-4",
+    "role": "key",
+    "black": false,
+    "pitch": 23
+  },
+  {
+    "part": "white_end",
+    "x": 319,
+    "y": 0,
+    "z": 35,
+    "name": "white_end-1",
+    "role": "key",
+    "black": false,
+    "pitch": 24
+  },
+  {
+    "part": "black",
+    "x": 22,
+    "y": 0,
+    "z": 35,
+    "name": "black-1",
+    "role": "key",
+    "black": true,
+    "pitch": 1
+  },
+  {
+    "part": "black",
+    "x": 44,
+    "y": 0,
+    "z": 35,
+    "name": "black-2",
+    "role": "key",
+    "black": true,
+    "pitch": 3
+  },
+  {
+    "part": "black",
+    "x": 88,
+    "y": 0,
+    "z": 35,
+    "name": "black-3",
+    "role": "key",
+    "black": true,
+    "pitch": 6
+  },
+  {
+    "part": "black",
+    "x": 110,
+    "y": 0,
+    "z": 35,
+    "name": "black-4",
+    "role": "key",
+    "black": true,
+    "pitch": 8
+  },
+  {
+    "part": "black",
+    "x": 132,
+    "y": 0,
+    "z": 35,
+    "name": "black-5",
+    "role": "key",
+    "black": true,
+    "pitch": 10
+  },
+  {
+    "part": "black",
+    "x": 176,
+    "y": 0,
+    "z": 35,
+    "name": "black-6",
+    "role": "key",
+    "black": true,
+    "pitch": 13
+  },
+  {
+    "part": "black",
+    "x": 198,
+    "y": 0,
+    "z": 35,
+    "name": "black-7",
+    "role": "key",
+    "black": true,
+    "pitch": 15
+  },
+  {
+    "part": "black",
+    "x": 242,
+    "y": 0,
+    "z": 35,
+    "name": "black-8",
+    "role": "key",
+    "black": true,
+    "pitch": 18
+  },
+  {
+    "part": "black",
+    "x": 264,
+    "y": 0,
+    "z": 35,
+    "name": "black-9",
+    "role": "key",
+    "black": true,
+    "pitch": 20
+  },
+  {
+    "part": "black",
+    "x": 286,
+    "y": 0,
+    "z": 35,
+    "name": "black-10",
+    "role": "key",
+    "black": true,
+    "pitch": 22
+  },
+  {
+    "part": "washer",
+    "x": 11,
+    "y": 116,
+    "z": 17,
+    "name": "washer-31",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 11,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-32",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 11,
+    "y": 116,
+    "z": 18,
+    "name": "washer-33",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 11,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-34",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 11,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-1",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 11,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-1",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 22,
+    "y": 140,
+    "z": 17,
+    "name": "washer-35",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 22,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-36",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 22,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-1",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 22,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-1",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 116,
+    "z": 17,
+    "name": "washer-37",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-38",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 116,
+    "z": 18,
+    "name": "washer-39",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 33,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-40",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 33,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-2",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 33,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-2",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 44,
+    "y": 140,
+    "z": 17,
+    "name": "washer-41",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 44,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-42",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 44,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-2",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 44,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-2",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 55,
+    "y": 116,
+    "z": 17,
+    "name": "washer-43",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 55,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-44",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 55,
+    "y": 116,
+    "z": 18,
+    "name": "washer-45",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 55,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-46",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 55,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-3",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 55,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-3",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 77,
+    "y": 116,
+    "z": 17,
+    "name": "washer-47",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 77,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-48",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 77,
+    "y": 116,
+    "z": 18,
+    "name": "washer-49",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 77,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-50",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 77,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-4",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 77,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-4",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 88,
+    "y": 140,
+    "z": 17,
+    "name": "washer-51",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 88,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-52",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 88,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-3",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 88,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-3",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 116,
+    "z": 17,
+    "name": "washer-53",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-54",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 116,
+    "z": 18,
+    "name": "washer-55",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 99,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-56",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 99,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-5",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 99,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-5",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 110,
+    "y": 140,
+    "z": 17,
+    "name": "washer-57",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 110,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-58",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 110,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-4",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 110,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-4",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 121,
+    "y": 116,
+    "z": 17,
+    "name": "washer-59",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 121,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-60",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 121,
+    "y": 116,
+    "z": 18,
+    "name": "washer-61",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 121,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-62",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 121,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-6",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 121,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-6",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 132,
+    "y": 140,
+    "z": 17,
+    "name": "washer-63",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 132,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-64",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 132,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-5",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 132,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-5",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 143,
+    "y": 116,
+    "z": 17,
+    "name": "washer-65",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 143,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-66",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 143,
+    "y": 116,
+    "z": 18,
+    "name": "washer-67",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 143,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-68",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 143,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-7",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 143,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-7",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 116,
+    "z": 17,
+    "name": "washer-69",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-70",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 116,
+    "z": 18,
+    "name": "washer-71",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 165,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-72",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 165,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-8",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 165,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-8",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 176,
+    "y": 140,
+    "z": 17,
+    "name": "washer-73",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 176,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-74",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 176,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-6",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 176,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-6",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 187,
+    "y": 116,
+    "z": 17,
+    "name": "washer-75",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 187,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-76",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 187,
+    "y": 116,
+    "z": 18,
+    "name": "washer-77",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 187,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-78",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 187,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-9",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 187,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-9",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 198,
+    "y": 140,
+    "z": 17,
+    "name": "washer-79",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 198,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-80",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 198,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-7",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 198,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-7",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 209,
+    "y": 116,
+    "z": 17,
+    "name": "washer-81",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 209,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-82",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 209,
+    "y": 116,
+    "z": 18,
+    "name": "washer-83",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 209,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-84",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 209,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-10",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 209,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-10",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 116,
+    "z": 17,
+    "name": "washer-85",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-86",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 116,
+    "z": 18,
+    "name": "washer-87",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 231,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-88",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 231,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-11",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 231,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-11",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 242,
+    "y": 140,
+    "z": 17,
+    "name": "washer-89",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 242,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-90",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 242,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-8",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 242,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-8",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 253,
+    "y": 116,
+    "z": 17,
+    "name": "washer-91",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 253,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-92",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 253,
+    "y": 116,
+    "z": 18,
+    "name": "washer-93",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 253,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-94",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 253,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-12",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 253,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-12",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 264,
+    "y": 140,
+    "z": 17,
+    "name": "washer-95",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 264,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-96",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 264,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-9",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 264,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-9",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 275,
+    "y": 116,
+    "z": 17,
+    "name": "washer-97",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 275,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-98",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 275,
+    "y": 116,
+    "z": 18,
+    "name": "washer-99",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 275,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-100",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 275,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-13",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 275,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-13",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 286,
+    "y": 140,
+    "z": 17,
+    "name": "washer-101",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 286,
+    "y": 140,
+    "z": 34.5,
+    "name": "washer-102",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope",
+    "x": 286,
+    "y": 140,
+    "z": 17.5,
+    "name": "spring_envelope-10",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "black_felt",
+    "x": 286,
+    "y": 0,
+    "z": 27.1,
+    "name": "black_felt-10",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 116,
+    "z": 17,
+    "name": "washer-103",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-104",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 116,
+    "z": 18,
+    "name": "washer-105",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 297,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-106",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 297,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-14",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 297,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-14",
+    "role": "felt"
+  },
+  {
+    "part": "washer",
+    "x": 319,
+    "y": 116,
+    "z": 17,
+    "name": "washer-107",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 319,
+    "y": 116,
+    "z": 17.5,
+    "name": "washer-108",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 319,
+    "y": 116,
+    "z": 18,
+    "name": "washer-109",
+    "role": "metal"
+  },
+  {
+    "part": "washer",
+    "x": 319,
+    "y": 116,
+    "z": 34.5,
+    "name": "washer-110",
+    "role": "upper_washer"
+  },
+  {
+    "part": "spring_envelope_white",
+    "x": 319,
+    "y": 116,
+    "z": 18.5,
+    "name": "spring_envelope_white-15",
+    "role": "spring_envelope"
+  },
+  {
+    "part": "white_felt",
+    "x": 319,
+    "y": 0,
+    "z": 25,
+    "name": "white_felt-15",
+    "role": "felt"
+  }
+]

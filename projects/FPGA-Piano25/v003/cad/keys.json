@@ -1,0 +1,252 @@
+[
+  {
+    "part": "white_R",
+    "x": 11,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-1",
+    "role": "key",
+    "black": false,
+    "pitch": 0
+  },
+  {
+    "part": "black",
+    "x": 22,
+    "y": 0,
+    "z": 35,
+    "name": "black-1",
+    "role": "key",
+    "black": true,
+    "pitch": 1
+  },
+  {
+    "part": "white_LR",
+    "x": 33,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-1",
+    "role": "key",
+    "black": false,
+    "pitch": 2
+  },
+  {
+    "part": "black",
+    "x": 44,
+    "y": 0,
+    "z": 35,
+    "name": "black-2",
+    "role": "key",
+    "black": true,
+    "pitch": 3
+  },
+  {
+    "part": "white_L",
+    "x": 55,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-1",
+    "role": "key",
+    "black": false,
+    "pitch": 4
+  },
+  {
+    "part": "white_R",
+    "x": 77,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-2",
+    "role": "key",
+    "black": false,
+    "pitch": 5
+  },
+  {
+    "part": "black",
+    "x": 88,
+    "y": 0,
+    "z": 35,
+    "name": "black-3",
+    "role": "key",
+    "black": true,
+    "pitch": 6
+  },
+  {
+    "part": "white_LR",
+    "x": 99,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-2",
+    "role": "key",
+    "black": false,
+    "pitch": 7
+  },
+  {
+    "part": "black",
+    "x": 110,
+    "y": 0,
+    "z": 35,
+    "name": "black-4",
+    "role": "key",
+    "black": true,
+    "pitch": 8
+  },
+  {
+    "part": "white_LR",
+    "x": 121,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-3",
+    "role": "key",
+    "black": false,
+    "pitch": 9
+  },
+  {
+    "part": "black",
+    "x": 132,
+    "y": 0,
+    "z": 35,
+    "name": "black-5",
+    "role": "key",
+    "black": true,
+    "pitch": 10
+  },
+  {
+    "part": "white_L",
+    "x": 143,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-2",
+    "role": "key",
+    "black": false,
+    "pitch": 11
+  },
+  {
+    "part": "white_R",
+    "x": 165,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-3",
+    "role": "key",
+    "black": false,
+    "pitch": 12
+  },
+  {
+    "part": "black",
+    "x": 176,
+    "y": 0,
+    "z": 35,
+    "name": "black-6",
+    "role": "key",
+    "black": true,
+    "pitch": 13
+  },
+  {
+    "part": "white_LR",
+    "x": 187,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-4",
+    "role": "key",
+    "black": false,
+    "pitch": 14
+  },
+  {
+    "part": "black",
+    "x": 198,
+    "y": 0,
+    "z": 35,
+    "name": "black-7",
+    "role": "key",
+    "black": true,
+    "pitch": 15
+  },
+  {
+    "part": "white_L",
+    "x": 209,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-3",
+    "role": "key",
+    "black": false,
+    "pitch": 16
+  },
+  {
+    "part": "white_R",
+    "x": 231,
+    "y": 0,
+    "z": 35,
+    "name": "white_R-4",
+    "role": "key",
+    "black": false,
+    "pitch": 17
+  },
+  {
+    "part": "black",
+    "x": 242,
+    "y": 0,
+    "z": 35,
+    "name": "black-8",
+    "role": "key",
+    "black": true,
+    "pitch": 18
+  },
+  {
+    "part": "white_LR",
+    "x": 253,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-5",
+    "role": "key",
+    "black": false,
+    "pitch": 19
+  },
+  {
+    "part": "black",
+    "x": 264,
+    "y": 0,
+    "z": 35,
+    "name": "black-9",
+    "role": "key",
+    "black": true,
+    "pitch": 20
+  },
+  {
+    "part": "white_LR",
+    "x": 275,
+    "y": 0,
+    "z": 35,
+    "name": "white_LR-6",
+    "role": "key",
+    "black": false,
+    "pitch": 21
+  },
+  {
+    "part": "black",
+    "x": 286,
+    "y": 0,
+    "z": 35,
+    "name": "black-10",
+    "role": "key",
+    "black": true,
+    "pitch": 22
+  },
+  {
+    "part": "white_L",
+    "x": 297,
+    "y": 0,
+    "z": 35,
+    "name": "white_L-4",
+    "role": "key",
+    "black": false,
+    "pitch": 23
+  },
+  {
+    "part": "white_end",
+    "x": 319,
+    "y": 0,
+    "z": 35,
+    "name": "white_end-1",
+    "role": "key",
+    "black": false,
+    "pitch": 24
+  }
+]

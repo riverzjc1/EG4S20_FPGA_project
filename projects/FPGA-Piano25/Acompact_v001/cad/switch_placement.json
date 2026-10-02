@@ -1,0 +1,272 @@
+[
+  {
+    "module": 0,
+    "slot": 0,
+    "type": "white",
+    "x_local": 4.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 48
+  },
+  {
+    "module": 0,
+    "slot": 5,
+    "type": "black",
+    "x_local": 14.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 49
+  },
+  {
+    "module": 0,
+    "slot": 1,
+    "type": "white",
+    "x_local": 23.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 50
+  },
+  {
+    "module": 0,
+    "slot": 6,
+    "type": "black",
+    "x_local": 33.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 51
+  },
+  {
+    "module": 0,
+    "slot": 2,
+    "type": "white",
+    "x_local": 42.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 52
+  },
+  {
+    "module": 0,
+    "slot": 7,
+    "type": "black",
+    "x_local": 52.25,
+    "y_local": 44,
+    "populated": false,
+    "midi": null
+  },
+  {
+    "module": 0,
+    "slot": 3,
+    "type": "white",
+    "x_local": 61.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 53
+  },
+  {
+    "module": 0,
+    "slot": 8,
+    "type": "black",
+    "x_local": 71.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 54
+  },
+  {
+    "module": 0,
+    "slot": 4,
+    "type": "white",
+    "x_local": 80.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 55
+  },
+  {
+    "module": 0,
+    "slot": 9,
+    "type": "black",
+    "x_local": 90.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 56
+  },
+  {
+    "module": 1,
+    "slot": 0,
+    "type": "white",
+    "x_local": 4.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 57
+  },
+  {
+    "module": 1,
+    "slot": 5,
+    "type": "black",
+    "x_local": 14.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 58
+  },
+  {
+    "module": 1,
+    "slot": 1,
+    "type": "white",
+    "x_local": 23.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 59
+  },
+  {
+    "module": 1,
+    "slot": 6,
+    "type": "black",
+    "x_local": 33.25,
+    "y_local": 44,
+    "populated": false,
+    "midi": null
+  },
+  {
+    "module": 1,
+    "slot": 2,
+    "type": "white",
+    "x_local": 42.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 60
+  },
+  {
+    "module": 1,
+    "slot": 7,
+    "type": "black",
+    "x_local": 52.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 61
+  },
+  {
+    "module": 1,
+    "slot": 3,
+    "type": "white",
+    "x_local": 61.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 62
+  },
+  {
+    "module": 1,
+    "slot": 8,
+    "type": "black",
+    "x_local": 71.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 63
+  },
+  {
+    "module": 1,
+    "slot": 4,
+    "type": "white",
+    "x_local": 80.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 64
+  },
+  {
+    "module": 1,
+    "slot": 9,
+    "type": "black",
+    "x_local": 90.25,
+    "y_local": 44,
+    "populated": false,
+    "midi": null
+  },
+  {
+    "module": 2,
+    "slot": 0,
+    "type": "white",
+    "x_local": 4.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 65
+  },
+  {
+    "module": 2,
+    "slot": 5,
+    "type": "black",
+    "x_local": 14.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 66
+  },
+  {
+    "module": 2,
+    "slot": 1,
+    "type": "white",
+    "x_local": 23.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 67
+  },
+  {
+    "module": 2,
+    "slot": 6,
+    "type": "black",
+    "x_local": 33.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 68
+  },
+  {
+    "module": 2,
+    "slot": 2,
+    "type": "white",
+    "x_local": 42.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 69
+  },
+  {
+    "module": 2,
+    "slot": 7,
+    "type": "black",
+    "x_local": 52.25,
+    "y_local": 44,
+    "populated": true,
+    "midi": 70
+  },
+  {
+    "module": 2,
+    "slot": 3,
+    "type": "white",
+    "x_local": 61.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 71
+  },
+  {
+    "module": 2,
+    "slot": 8,
+    "type": "black",
+    "x_local": 71.25,
+    "y_local": 44,
+    "populated": false,
+    "midi": null
+  },
+  {
+    "module": 2,
+    "slot": 4,
+    "type": "white",
+    "x_local": 80.75,
+    "y_local": 23,
+    "populated": true,
+    "midi": 72
+  },
+  {
+    "module": 2,
+    "slot": 9,
+    "type": "black",
+    "x_local": 90.25,
+    "y_local": 44,
+    "populated": false,
+    "midi": null
+  }
+]

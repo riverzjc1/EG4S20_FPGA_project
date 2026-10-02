@@ -1,0 +1,52 @@
+[
+  {
+    "stage": "rest",
+    "result": {
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    }
+  },
+  {
+    "stage": "B0_module2_3mm",
+    "result": {
+      "ok": true,
+      "count": 1,
+      "interferences": [
+        {
+          "components": [
+            "black_key_c-5",
+            "kw10_envelope_c-14"
+          ],
+          "volume_mm3": 23.04,
+          "regions": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "W0_module2_3mm",
+    "result": {
+      "ok": true,
+      "count": 1,
+      "interferences": [
+        {
+          "components": [
+            "kw10_envelope_c-11",
+            "white_L1_R0_c-2"
+          ],
+          "volume_mm3": 23.04,
+          "regions": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "restored",
+    "result": {
+      "ok": true,
+      "count": 0,
+      "interferences": []
+    }
+  }
+]

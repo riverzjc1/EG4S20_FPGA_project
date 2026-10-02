@@ -1,0 +1,225 @@
+=== PDF PAGE 1 ===
+ETC7-KW10
+Micro Switch Series
+Ⅶ
+Micro Switch Series
+All specification & dimensions are subject to change,please call your nearest ETC sales represesntative for update information
+Switch
+:
+(
+)
+.
+Withstand Voltage
+AC250V 50Hz
+Min
+Temperature -40ºC~+70ºC
+:
+
+
+=== PDF PAGE 2 ===
+ETC7-KW10
+Micro Switch Series
+Ⅶ
+Micro Switch Series
+All specification & dimensions are subject to change,please call your nearest ETC sales represesntative for update information
+ORDER INFORMATION
+Switch
+Part Number
+ET C 7-KW10 - X
+X
+X
+X
+X
+-
+(X)
+Micro Switch Type
+Rating
+3
+:
+: ( . )
+/
+: . ( . )
+/
+.
+: . ( . )
+/
+.
+: . ( .
+)
+/
+.
+0 5 A250V
+1A125VAC
+D
+0 5 0 2 A250V
+0 5A125VAC
+E
+0 3 0 1 A250V
+0 3A125VAC
+F
+0 1 0 05 A250V
+0 1A125VAC
+Actuator forms
+0
+No lever
+1
+Short lever
+2
+Long lever
+3
+Middle lever
+5
+Roller
+6
+Long arc lever
+8
+Short arc lever
+Not standard lever
+:
+:
+:
+:
+:
+:
+:
+:
+Terminal Types
+F
+Solder terminal
+G
+Long s
+:
+:
+:
+:
+:
+:
+-
+:
+older terminal
+P
+PCB terminal
+L
+Left side PCB terminal
+R
+Right side PCB terminal
+S
+Self clinching PCB terminal
+Y
+Not standard terminal
+Operating force
+045 0 45N
+075 0 75N
+150 1 5N
+: .
+: .
+: .
+Note if it is not standard operating force indicate
+with the upper limit
+:
+,
+Additional spec numbers apply to
+when used not standard parts such
+as not standard terminal
+when customer has particular operating
+value or other require ments
+:
+.
+:
+:
+-
+:
+-
+Circuit
+Z
+SPDT
+T
+SPST NO
+D
+SPST NC
+160 : 1. 6N
+1
+No mark
+: 3 ( 0. 5 )  A250V      /   3A125VAC
+
+
+=== PDF PAGE 3 ===
+ETC7-KW10
+Micro Switch Series
+Ⅶ
+Micro Switch Series
+All specification & dimensions are subject to change,please call your nearest ETC sales represesntative for update information
+Switch
+KW10-Z0P45
+KW10-Z0P75
+KW10-Z0P150
+KW10-Z1P30
+KW10-Z1P45
+KW10-Z1P75
+KW10-Z0P45
+KW10-Z0P75
+KW10-Z0P150
+0.45
+0.75
+1.50
+KW10-Z2P30
+KW10-Z2P45
+KW10-Z2P75
+KW10-Z1P30
+KW10-Z1P45
+KW10-Z1P75
+KW10-Z2P30
+KW10-Z2P45
+KW10-Z2P75
+
+
+=== PDF PAGE 4 ===
+ETC7-KW10
+Micro Switch Series
+Ⅶ
+Micro Switch Series
+All specification & dimensions are subject to change,please call your nearest ETC sales represesntative for update information
+Switch
+KW10-Z3P30
+KW10-Z3P45
+KW10-Z3P75
+KW10-Z3P30
+KW10-Z3P45
+KW10-Z3P75
+KW10-Z5P30
+KW10-Z5P45
+KW10-Z5P75
+KW10-Z5P30
+KW10-Z5P45
+KW10-Z5P75
+KW10-Z6P30
+KW10-Z6P45
+KW10-Z6P75
+KW10-Z6P30
+KW10-Z6P45
+KW10-Z6P75
+KW10-Z8P30
+KW10-Z8P45
+KW10-Z8P75
+KW10-Z8P30
+KW10-Z8P45
+KW10-Z8P75
+
+
+=== PDF PAGE 5 ===
+ETC7-KW10
+Micro Switch Series
+Ⅶ
+Micro Switch Series
+All specification & dimensions are subject to change,please call your nearest ETC sales represesntative for update information
+Switch
+KW10-ZEP30
+KW10-ZEP45
+KW10-ZEP75
+KW10-ZEP30
+KW10-ZEP45 KW10-ZEP75
+KW10-ZBP30
+KW10-ZBP45
+KW10-ZBP75
+KW10-ZBP30
+KW10-ZBP45 KW10-ZBP75

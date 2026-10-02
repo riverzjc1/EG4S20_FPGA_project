@@ -1,0 +1,602 @@
+[
+  {
+    "name": "flat_base_reference",
+    "color": "#303337",
+    "kind": "sheet_base",
+    "file": "flat_base_reference.stl"
+  },
+  {
+    "name": "front_0",
+    "color": "#303337",
+    "kind": "case",
+    "file": "front_0.stl"
+  },
+  {
+    "name": "rear_cover_0",
+    "color": "#363a3e",
+    "kind": "cover",
+    "file": "rear_cover_0.stl"
+  },
+  {
+    "name": "rear_wall_0",
+    "color": "#303337",
+    "kind": "case",
+    "file": "rear_wall_0.stl"
+  },
+  {
+    "name": "front_1",
+    "color": "#303337",
+    "kind": "case",
+    "file": "front_1.stl"
+  },
+  {
+    "name": "rear_cover_1",
+    "color": "#363a3e",
+    "kind": "cover",
+    "file": "rear_cover_1.stl"
+  },
+  {
+    "name": "rear_wall_1",
+    "color": "#303337",
+    "kind": "case",
+    "file": "rear_wall_1.stl"
+  },
+  {
+    "name": "side_0",
+    "color": "#303337",
+    "kind": "case",
+    "file": "side_0.stl"
+  },
+  {
+    "name": "side_1",
+    "color": "#303337",
+    "kind": "case",
+    "file": "side_1.stl"
+  },
+  {
+    "name": "foot_0",
+    "color": "#17191a",
+    "kind": "foot",
+    "file": "foot_0.stl"
+  },
+  {
+    "name": "foot_1",
+    "color": "#17191a",
+    "kind": "foot",
+    "file": "foot_1.stl"
+  },
+  {
+    "name": "foot_2",
+    "color": "#17191a",
+    "kind": "foot",
+    "file": "foot_2.stl"
+  },
+  {
+    "name": "foot_3",
+    "color": "#17191a",
+    "kind": "foot",
+    "file": "foot_3.stl"
+  },
+  {
+    "name": "pcb_envelope_0",
+    "color": "#28664e",
+    "kind": "pcb",
+    "file": "pcb_envelope_0.stl"
+  },
+  {
+    "name": "hc165_envelope_0_0",
+    "color": "#23272b",
+    "kind": "ic",
+    "file": "hc165_envelope_0_0.stl"
+  },
+  {
+    "name": "hc165_envelope_0_1",
+    "color": "#23272b",
+    "kind": "ic",
+    "file": "hc165_envelope_0_1.stl"
+  },
+  {
+    "name": "pcb_envelope_1",
+    "color": "#28664e",
+    "kind": "pcb",
+    "file": "pcb_envelope_1.stl"
+  },
+  {
+    "name": "hc165_envelope_1_0",
+    "color": "#23272b",
+    "kind": "ic",
+    "file": "hc165_envelope_1_0.stl"
+  },
+  {
+    "name": "hc165_envelope_1_1",
+    "color": "#23272b",
+    "kind": "ic",
+    "file": "hc165_envelope_1_1.stl"
+  },
+  {
+    "name": "pcb_envelope_2",
+    "color": "#28664e",
+    "kind": "pcb",
+    "file": "pcb_envelope_2.stl"
+  },
+  {
+    "name": "hc165_envelope_2_0",
+    "color": "#23272b",
+    "kind": "ic",
+    "file": "hc165_envelope_2_0.stl"
+  },
+  {
+    "name": "hc165_envelope_2_1",
+    "color": "#23272b",
+    "kind": "ic",
+    "file": "hc165_envelope_2_1.stl"
+  },
+  {
+    "name": "white_48",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_48.stl"
+  },
+  {
+    "name": "switch_body_48",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_48.stl"
+  },
+  {
+    "name": "actuator_envelope_48",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_48.stl"
+  },
+  {
+    "name": "white_50",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_50.stl"
+  },
+  {
+    "name": "switch_body_50",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_50.stl"
+  },
+  {
+    "name": "actuator_envelope_50",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_50.stl"
+  },
+  {
+    "name": "white_52",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_52.stl"
+  },
+  {
+    "name": "switch_body_52",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_52.stl"
+  },
+  {
+    "name": "actuator_envelope_52",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_52.stl"
+  },
+  {
+    "name": "white_53",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_53.stl"
+  },
+  {
+    "name": "switch_body_53",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_53.stl"
+  },
+  {
+    "name": "actuator_envelope_53",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_53.stl"
+  },
+  {
+    "name": "white_55",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_55.stl"
+  },
+  {
+    "name": "switch_body_55",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_55.stl"
+  },
+  {
+    "name": "actuator_envelope_55",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_55.stl"
+  },
+  {
+    "name": "white_57",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_57.stl"
+  },
+  {
+    "name": "switch_body_57",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_57.stl"
+  },
+  {
+    "name": "actuator_envelope_57",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_57.stl"
+  },
+  {
+    "name": "white_59",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_59.stl"
+  },
+  {
+    "name": "switch_body_59",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_59.stl"
+  },
+  {
+    "name": "actuator_envelope_59",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_59.stl"
+  },
+  {
+    "name": "white_60",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_60.stl"
+  },
+  {
+    "name": "switch_body_60",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_60.stl"
+  },
+  {
+    "name": "actuator_envelope_60",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_60.stl"
+  },
+  {
+    "name": "white_62",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_62.stl"
+  },
+  {
+    "name": "switch_body_62",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_62.stl"
+  },
+  {
+    "name": "actuator_envelope_62",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_62.stl"
+  },
+  {
+    "name": "white_64",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_64.stl"
+  },
+  {
+    "name": "switch_body_64",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_64.stl"
+  },
+  {
+    "name": "actuator_envelope_64",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_64.stl"
+  },
+  {
+    "name": "white_65",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_65.stl"
+  },
+  {
+    "name": "switch_body_65",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_65.stl"
+  },
+  {
+    "name": "actuator_envelope_65",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_65.stl"
+  },
+  {
+    "name": "white_67",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_67.stl"
+  },
+  {
+    "name": "switch_body_67",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_67.stl"
+  },
+  {
+    "name": "actuator_envelope_67",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_67.stl"
+  },
+  {
+    "name": "white_69",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_69.stl"
+  },
+  {
+    "name": "switch_body_69",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_69.stl"
+  },
+  {
+    "name": "actuator_envelope_69",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_69.stl"
+  },
+  {
+    "name": "white_71",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_71.stl"
+  },
+  {
+    "name": "switch_body_71",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_71.stl"
+  },
+  {
+    "name": "actuator_envelope_71",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_71.stl"
+  },
+  {
+    "name": "white_72",
+    "color": "#eeeade",
+    "kind": "key",
+    "file": "white_72.stl"
+  },
+  {
+    "name": "switch_body_72",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_72.stl"
+  },
+  {
+    "name": "actuator_envelope_72",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_72.stl"
+  },
+  {
+    "name": "black_49",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_49.stl"
+  },
+  {
+    "name": "switch_body_49",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_49.stl"
+  },
+  {
+    "name": "actuator_envelope_49",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_49.stl"
+  },
+  {
+    "name": "black_51",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_51.stl"
+  },
+  {
+    "name": "switch_body_51",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_51.stl"
+  },
+  {
+    "name": "actuator_envelope_51",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_51.stl"
+  },
+  {
+    "name": "black_54",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_54.stl"
+  },
+  {
+    "name": "switch_body_54",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_54.stl"
+  },
+  {
+    "name": "actuator_envelope_54",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_54.stl"
+  },
+  {
+    "name": "black_56",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_56.stl"
+  },
+  {
+    "name": "switch_body_56",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_56.stl"
+  },
+  {
+    "name": "actuator_envelope_56",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_56.stl"
+  },
+  {
+    "name": "black_58",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_58.stl"
+  },
+  {
+    "name": "switch_body_58",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_58.stl"
+  },
+  {
+    "name": "actuator_envelope_58",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_58.stl"
+  },
+  {
+    "name": "black_61",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_61.stl"
+  },
+  {
+    "name": "switch_body_61",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_61.stl"
+  },
+  {
+    "name": "actuator_envelope_61",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_61.stl"
+  },
+  {
+    "name": "black_63",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_63.stl"
+  },
+  {
+    "name": "switch_body_63",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_63.stl"
+  },
+  {
+    "name": "actuator_envelope_63",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_63.stl"
+  },
+  {
+    "name": "black_66",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_66.stl"
+  },
+  {
+    "name": "switch_body_66",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_66.stl"
+  },
+  {
+    "name": "actuator_envelope_66",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_66.stl"
+  },
+  {
+    "name": "black_68",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_68.stl"
+  },
+  {
+    "name": "switch_body_68",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_68.stl"
+  },
+  {
+    "name": "actuator_envelope_68",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_68.stl"
+  },
+  {
+    "name": "black_70",
+    "color": "#23262a",
+    "kind": "key",
+    "file": "black_70.stl"
+  },
+  {
+    "name": "switch_body_70",
+    "color": "#6a7073",
+    "kind": "switch_body",
+    "file": "switch_body_70.stl"
+  },
+  {
+    "name": "actuator_envelope_70",
+    "color": "#7e8285",
+    "kind": "actuator",
+    "file": "actuator_envelope_70.stl"
+  },
+  {
+    "name": "guide_envelope_0",
+    "color": "#495159",
+    "kind": "guide",
+    "file": "guide_envelope_0.stl"
+  },
+  {
+    "name": "guide_envelope_1",
+    "color": "#495159",
+    "kind": "guide",
+    "file": "guide_envelope_1.stl"
+  },
+  {
+    "name": "guide_envelope_2",
+    "color": "#495159",
+    "kind": "guide",
+    "file": "guide_envelope_2.stl"
+  }
+]

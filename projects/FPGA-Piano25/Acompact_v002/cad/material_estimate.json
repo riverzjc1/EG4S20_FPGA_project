@@ -1,0 +1,6 @@
+{
+  "printed_pieces": 31,
+  "solid_volume_mm3": 231821.17876614231,
+  "solid_equivalent_g_at_assumed_PLA_1_24": 287.4582616700165,
+  "note": "Solid BRep volume, not sliced support/infill mass or quote."
+}

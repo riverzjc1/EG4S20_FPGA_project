@@ -1,0 +1,92 @@
+{
+  "white_keys": [
+    {
+      "index": 0,
+      "part": "white_R",
+      "x_mm": 11
+    },
+    {
+      "index": 1,
+      "part": "white_LR",
+      "x_mm": 33
+    },
+    {
+      "index": 2,
+      "part": "white_L",
+      "x_mm": 55
+    },
+    {
+      "index": 3,
+      "part": "white_R",
+      "x_mm": 77
+    },
+    {
+      "index": 4,
+      "part": "white_LR",
+      "x_mm": 99
+    },
+    {
+      "index": 5,
+      "part": "white_LR",
+      "x_mm": 121
+    },
+    {
+      "index": 6,
+      "part": "white_L",
+      "x_mm": 143
+    },
+    {
+      "index": 7,
+      "part": "white_R",
+      "x_mm": 165
+    },
+    {
+      "index": 8,
+      "part": "white_LR",
+      "x_mm": 187
+    },
+    {
+      "index": 9,
+      "part": "white_L",
+      "x_mm": 209
+    },
+    {
+      "index": 10,
+      "part": "white_R",
+      "x_mm": 231
+    },
+    {
+      "index": 11,
+      "part": "white_LR",
+      "x_mm": 253
+    },
+    {
+      "index": 12,
+      "part": "white_LR",
+      "x_mm": 275
+    },
+    {
+      "index": 13,
+      "part": "white_L",
+      "x_mm": 297
+    },
+    {
+      "index": 14,
+      "part": "white_end",
+      "x_mm": 319
+    }
+  ],
+  "black_x_mm": [
+    22,
+    44,
+    88,
+    110,
+    132,
+    176,
+    198,
+    242,
+    264,
+    286
+  ],
+  "status": "LAYOUT STUDY: no guides, springs, bearing supports or sensor mounts"
+}

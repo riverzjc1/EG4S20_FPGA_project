@@ -1,0 +1,103 @@
+{
+  "status": "PASS_EXPORT_DIMENSIONS_NOT_RELEASED_FOR_ORDER",
+  "source_directory": "pcb\\gerber_artwork_draft_20260929",
+  "world_mm": true,
+  "outer_bounds_mm": [
+    0,
+    330,
+    15,
+    115
+  ],
+  "closed_cutouts": 30,
+  "mounting_holes": 10,
+  "npth_total": 85,
+  "pth_total": 168,
+  "total_holes": 253,
+  "pth_by_diameter_mm": {
+    "0.304800": 46,
+    "0.729996": 50,
+    "0.799998": 10,
+    "0.999998": 12,
+    "1.500022": 50
+  },
+  "track_segments": 646,
+  "track_width_mm": 0.25,
+  "flash_counts": {
+    "top": 178,
+    "bottom": 178
+  },
+  "files": [
+    {
+      "name": "Drill_NPTH_Through.DRL",
+      "bytes": 1448,
+      "sha256": "561db511a511b4d9ed70c8321212e36a0e6f2a355c7cb0bbbfde8421c2749e88"
+    },
+    {
+      "name": "Drill_PTH_Through.DRL",
+      "bytes": 3018,
+      "sha256": "6b58244c9a3ca44fb2cf7210614b34316d57828a4f8425063207f5d535a94105"
+    },
+    {
+      "name": "FlyingProbeTesting.json",
+      "bytes": 79180,
+      "sha256": "464f4db2ffdb8a16927ac91934aa4210f5251fbf44ea41f64eb2a10ebd811d43"
+    },
+    {
+      "name": "Gerber_BoardOutlineLayer.GKO",
+      "bytes": 4934,
+      "sha256": "6fe94501184eeb159a0525d7587d8724572cd1f31fd99c5d8f44af814225388b"
+    },
+    {
+      "name": "Gerber_BottomLayer.GBL",
+      "bytes": 16326,
+      "sha256": "c8c67031dfe6a81d9ba0f1d235980a7033267704b96c34030a6f28fd9f53e3d5"
+    },
+    {
+      "name": "Gerber_BottomSilkscreenLayer.GBO",
+      "bytes": 641,
+      "sha256": "a10085da2a9cb30e44ad62ea9c67a25b7c5bbdff8dafa9584d451e55f1dd243b"
+    },
+    {
+      "name": "Gerber_BottomSolderMaskLayer.GBS",
+      "bytes": 6103,
+      "sha256": "f8b5af1f9fc1efd07a21d3b11be3212c791601349411b6053fd7a7f36677836a"
+    },
+    {
+      "name": "Gerber_DocumentLayer.GDL",
+      "bytes": 17860,
+      "sha256": "b85638a3615e33cdd45ea0e823cefd76dc31397ba798289d98fe7704bd581545"
+    },
+    {
+      "name": "Gerber_TopLayer.GTL",
+      "bytes": 16726,
+      "sha256": "608a846387b8a34eb1aa3c74fd926c3302f7f91cf6a5f5dd8a07037f4e831b11"
+    },
+    {
+      "name": "Gerber_TopSilkscreenLayer.GTO",
+      "bytes": 923765,
+      "sha256": "22c5bc400aa72facfada6fc39c6cdb720ac0e43cd28048c58680b30b751e6d1b"
+    },
+    {
+      "name": "Gerber_TopSolderMaskLayer.GTS",
+      "bytes": 6100,
+      "sha256": "31f1d0236d14d418697af16a28f0da53bf9a1bfbed6ea7a887196d5f402b8be2"
+    },
+    {
+      "name": "PCB下单必读.txt",
+      "bytes": 94,
+      "sha256": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59"
+    }
+  ],
+  "related_evidence": [
+    "tests/gerber_artwork_review.json",
+    "tests/native_project_backup_audit.json"
+  ],
+  "not_checked": [
+    "full copper clearance/connectivity independent of native DRC",
+    "visual QA is recorded separately, not automated here",
+    "manufacturer CAM and routed internal corner radii",
+    "native project restore",
+    "mechanical fit is recorded separately, not automated here",
+    "physical assembly and electronics"
+  ]
+}

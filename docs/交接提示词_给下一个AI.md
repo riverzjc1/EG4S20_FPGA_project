@@ -1,4 +1,84 @@
-# 新对话核收入口｜2026-09-22 S4仿真完成
+# 新对话交接 当前入口
+
+**2026年10月2日 首次实板自检通过**：用户以PROGRAM_SRAM/5MHz下载时序通过的数码管自检位流，TD日志显示Downloading succeeded；SW6上推后，用户确认正面左起第三位至最右位依次显示0～5并循环，每次一位亮、约半秒移位。下载与时钟/显示自检通过；KEY1短按后回到起始位置0也已由用户确认，未写Flash，TF/SDRAM/HDMI/音频与完整游戏尚未板测。详见projects/rhythm_game_m2_virtual/tests/2026-09-23-board-selftest.md的10月2日追加记录。
+
+
+**2026年10月2日 接续复核通过**：用户关闭内存完整性并重启后，Win32_DeviceGuard的SecurityServicesRunning为{0}（HVCI未运行）；下载器为Anlogic usb cable v0.1，服务CYUSB、INF oem98.inf、错误码0，CYUSB服务Running。TD命令行list_cable实际输出0:EG4S20BG256，已识别下载器及目标器件。第一步驱动绑定与正常加载验证通过；尚未执行自检下载、写Flash或板测。此前绑定后代码52的安装日志仍保留。复核记录：E:/FPGA_Sim/handoff_20261002/cyusb_verified_20261002.txt。
+
+
+## 2026年10月2日 板卡已到手与全项目交接
+
+**先读 [项目全量交接](项目全量交接_2026-10-02.md)。用户已买到原HX4S20C赛题板并接电脑，不再迁移FA303。** 本轮命令行确认`USB-JTAG-Cable / VID_0547&PID_1002`错误码0，但实际服务为WINUSB，TD BitWizard的`list_cable`为空，尚未确认FPGA识别或下载成功。下一步先处理正确TD驱动绑定，再用已有时序通过的数码管自检bit验证实板；不写Flash。
+
+当前A2的24个证据文件与57个运行输入核收一致，历史S4/FIFO证据完好但旧输入不同（退出2）；全设计WNS仍−6.699ns，当前A2整机长测曾中止。39项带状态媒体冒烟输入、两份下载包bit哈希一致，但媒体位流仍是TIMING_FAIL排障版。全部代码、官样、运行路径、目标、未完成项和Git状态见全量交接；本轮未重跑仿真、改驱动、下载、提交或推送。
+
+钢琴支线应看`projects/FPGA-Piano25/Acompact_v007`及9月30日v007说明，当前是五块57×96mm板、40位HC165链；不能照下方旧v003机械或旧扫描做新集成。下方均为历史交接，保留追溯，不覆盖本节的板卡主线。
+
+## 历史交接 2026年9月28日 自制25键钢琴键盘
+
+> **2026-09-30替代板试验更新**：HX4S20C暂难购得，用户提供FA303/EG4X20BG256资料包并授权TD转换试验。已完成原01闪灯仿真、TD 6.2实现及测试bit；现有游戏场景也已在EG4X20完成诊断实现，4885 LUT/22 DSP，当前约束下setup/hold通过。没有迁移外接16位SDRAM或HDMI，没有板测、下载或Git提交；正式平台仍未切换。下一步看 [FA303资料审查与转换报告](FA303替代板资料审查与TD转换_2026-09-30.md)，先补SDRAM控制器/刷新适配并确定HDMI扩展。下方键盘停点仍保留，不能混入本轮板卡试验。
+
+## 最新接续入口：用户换对话继续PCB设计
+
+用户已要求本轮收尾并写交接，下一对话继续适配25键机构的PCB；本轮未继续PCB写操作、下单或Git提交。请先读 [25键钢琴PCB专门交接](25键钢琴_PCB设计交接_2026-09-28.md)，内含可直接复制的接续提示词、已有空草稿UUID、MCP只读连接流程、机械外形/孔位合同、电气候选接口与未锁定项。v003机械数字验收已完成，不重复重建；先核嘉立创当前连接、已有草稿及可能的原生对话框，不重复新建工程。下方同日旧停点仅作历史。
+
+**先读本节，再读下方历史记录。当前工作是键盘机械与 PCB 扩展，不是重跑 FPGA 整机长测。** 用户要求简单装配、选好弹簧、自行验证，并把打印预算压低；本轮未提交或推送 Git。
+
+## 2026-09-28 最新完成状态
+
+- **v003完整25键已完成CAD/制造交换验收**：工作目录 `E:/FPGA_CAD/Piano25_v003`，正式归档 `projects/FPGA-Piano25/v003/cad/`。247组件原生总装与STEP；初始/最终静止均0干涉，30项原生动作姿态均0意外干涉，21种闭合且单连通STL、21原点核对、15复用SHA、5键型各501次连续计算通过。详见 `projects/FPGA-Piano25/v003/tests/2026-09-28-full25-verification.md`；状态仍为 `PASS_CAD_AND_CALCULATION_ONLY`，不是实物/触点/电子键盘验收。
+- **制造与预算**：9种STL共35打印件，已有 `Piano25_v003_制造询价包.zip`，含数量、建议方向、物料、木板A3 1:1孔位与重量CSV。木底板350×212×6mm直接承力；钢轴D3×329.5mm、25只OD6/L20弹簧另购；木板固定M3×12、压条M3×16、PCB候选M3×6。用户没有打印机，**不再要求先试打三键再继续建模**；可以一次询完整加工，但未保证首件零返工，也未下单。
+- **重量证据**：实心PETG等效1081.9g，比v002少425.8g（28.2%）。本机Bambu Studio02.08.02.61/A1/.4喷嘴/.2层高/4墙/5顶底的实际CLI参考切片为723.27g：PLA琴键20%填充392.98g，PETG HF底架/压条25%填充330.29g；含单件支撑/裙边、9种无警告，完整配置/3mf/G-code/result.json在 `v003/cad/slice_reference/`。按用户100元/kg仅重量折算72.3元，五金/弹簧/木板/运费等另计，整套≤100元未成立；键床含上述物料粗估1.1～1.3kg，不含FPGA。不能向商家发本机A1 G-code直接打印。
+- **软件当前状态**：默认设置会话PID22152完成全部工作，保持一个总装，无.NET警告；Rx窗口保留。小圆AddToDB与全键批量变换重复枚举开销已独立修正，严格保留逐件矩阵读回。原始构建日志含120秒超时，不算运动成功；新成功证据是 `full25-motion-mcp-log.json`、30项检查JSON和最终静止JSON。无需重建/再重跑未改几何；原.NET启动根因与永久恢复仍未锁定，勿重启这个可用会话去赌原配置。
+- **下一步边界**：实物打印/摩擦/弹簧批次/木板平整度待验收；PCB/双触点/FPGA扫描尚未完成，PCB只是五块60×50带槽包络。当前交付为完整机械制造候选包，不是通电即用键盘。不自动提交；保留 `rhythm_game_m2_virtual` 其它聊天修改。
+- **用户追加的MCP接续纪律**：先收尾本轮；25键PCB作为后续独立扩展。使用已配置 `easyeda-mcp-pro`，每次接续先只读 `easyeda_health_check`、`easyeda_bridge_status`；桥未连接先核端口归属，不能盲开第二实例/改其它聊天端口。本轮实测health=ok、runtime/extension1.0.1、无版本/注册表不匹配，bridge.connected=true、active_port49620；127.0.0.1:49620由PID7268的node.exe监听，运行 `E:/AI_codex_workspace/AI_CAD/MCP/easyeda-mcp-pro-runtime/node_modules/easyeda-mcp-pro/dist/index.js`，与 `C:/Users/sanduo/.codex/config.toml` 一致，未改配置或终止任何MCP。此前在用户授权开始PCB时新建空草稿 `FPGA-Piano25-Scan-v001`（UUID `1447f17a273241109956b25caca2e4a9`）；DMT_Board.createBoard空参调用15秒超时，读回树data=[]，没有重试、放元件或覆盖其它工程。后续应核对该草稿和API是否弹出原生对话框，不能重复创建工程，也不能声称已有PCB/ERC/DRC/Gerber。
+
+## 同日软件故障与续跑阶段（历史，已由上方完成状态取代）
+
+- **同日继续诊断：已恢复可用会话（取代下方“Rx未出现”停点）**：用户重新授权继续，Rx 2026正常可操作。清除本轮无窗口残留PID 26564后，用Rx“对默认设置绕过SOLIDWORKS设置”启动，仅下一会话生效；PID 22152无.NET警告，UI新建零件、MCP矩形拉伸通过。原MCP小圆在此无警告会话仍失败，已确认是独立问题：`add_disc`创建圆时临时 `AddToDB=True` 并finally恢复原值后，D3×12圆柱体积84.8230016469 mm³、原点包围盒、完全定义及重建均通过。脚本结束后主窗口与实体仍在；实际源代码/隔离环境均已同步。详见 `projects/FPGA-Piano25/v003/tests/2026-09-28-solidworks-recovery.md`。
+- **环境限制更新**：没有重装、清理或永久重置配置；保留当前默认设置会话与Rx窗口。具体.NET启动异常组件尚未锁定，清残留和默认设置是组合测试，不能断言某插件损坏或.NET永久修好。Rx待重启提示不代表.NET更新故障：两种Windows servicing重启标志均不存在，所见待重命名项不是.NET/SolidWorks。v003全25键装配和正式打印包仍未完成；可在当前可用会话继续构建。
+- **同日环境复试更新（优先读）**：用户授权尝试操作，并确认点 .NET 弹窗“确定”后 SolidWorks 关闭。已用 computer-use 实际确认多次；小型 `add_disc` 复试仍失败，最终自动测试已停止，未恢复完整25键构建。仅结束了无可见窗口、项目产物已归档的本轮残留 PID 27172、2936；未动其它软件。连接适配器补加 `sw.UserControl=True`（源代码和隔离环境安装副本同步），状态返回实测 `user_control=true`，但弹窗/退出仍存在，**这不是已修好 .NET 的证据**。
+- 本地 `C:/Users/sanduo/AppData/Local/SOLIDWORKS/CXPA/20260928225331_34.1.1.0011.zip` 只有 `SolidWorksPerformance.log`（5180字节），记录 `DOTNETV4RELEASE=533509`，没有具体异常模块/堆栈；未上传。WER 中所见 `Critical_SLDWORKS.exe_*` 是7月3日旧报告，不是本次证据。实际启动 `C:/Program Files/Common Files/SOLIDWORKS Shared/2026/sldrx/sldrx.exe` 也未暴露可操作窗口，因而未执行安全模式、清理、系统修复或安装。后续需要先解决软件环境；不能继续将“点确定后可正常工作”作为假设。
+- **同日后续 v003 停点（优先于下方三键试打建议）**：用户要求直接做完整 25 键可外包加工的一版，因没有打印机，不希望依赖多轮试打。已编写 `projects/FPGA-Piano25/v003/tools/build_full25.py`，工作目录 `E:/FPGA_CAD/Piano25_v003`；三个木板承力轻量底架、350×212×6 mm 木板与 329.5 mm 金属轴的原生/STEP/STL 已生成，五件原点包围盒核对通过。底架删除底部 4 mm，保留并开窗的 2 mm 定位皮，木板顶面装配 Z=4，关键机构高度沿用 v002。尚未完成全25键装配、运动检查、重量报告和正式打印包，不能直接标为可下单。
+- **v003 环境故障**：创建 `bolt_m3x12_envelope` 的 `add_disc` 返回 `CreateCircleByRadius returned nothing`，建模脚本已退出；UI 当时有“没能装入 Microsoft .NET Framework”模态弹窗。随后 SolidWorks 可见窗口消失，但主进程仍存在；computer-use 点击/刷新返回 `no screenshot targets found`，未再输入。只读注册表检出 `Release=533509, Install=1`，按微软文档是 .NET Framework 4.8.1，不能推断“没装 .NET”。未修复系统、重装软件、终止 SolidWorks 或提交 Git。后续先确认用户当前窗口/会话，诊断运行时/插件加载异常，再从已成功零件续跑；不要因弹窗重做或覆盖 v002。
+- v002 已归档至 `projects/FPGA-Piano25/v002/cad/`：87 个文件、约 12.1 MB，包括 22 个原生零件、2 个总装、STEP/STL、检查 JSON、DXF/BOM、Blender 和两张渲染。`frame_wip` 及恢复备份未混入正式打印包。
+- 静止、9 个五键运动姿态、5 个模块接缝/硬件姿态通过，全部 `unexpected_count=0`。原固定 5 对误报是弹簧包络/上垫片停放到同一坐标，已改成分散停放。键/软止挡的微小接触体积保留为柔性压缩证据，不是全部忽略。
+- 22 件闭合 STL 与原生 SolidWorks 包围盒原点全部通过；`mechanism-verification.json` 为 `PASS_CAD_AND_CALCULATION_ONLY`。详见 `projects/FPGA-Piano25/v002/tests/2026-09-28-cad-verification.md`。
+- SolidWorks MCP 已增加 `close_inactive_documents`，每次干涉检查后保留总装、关闭引用零件文档。还修正了冷启动后备用 COM 连接使用不存在 `CLSIDFromProgID` 的问题。最终实测：1 个 SolidWorks 进程、1 个 `trial5_mechanism.SLDASM` 窗口、约 688.6 MB。
+- 当前 25 键正式打印件实心 PETG 上限 1507.7 g，常用 FDM 切片先估 0.8～1.1 kg。按用户提供的 100 元/kg 口径，单打印已约 80～110 元，不能直接打全套。先做 C/C♯/D 三键试打；若继续降本，建立让 6～8 mm 胶合板直接承力、删去 `frame_*` 6 mm 打印底面的轻量版，预估可少打 0.25～0.45 kg，但尚未建模/验证。
+- 下一步不应再重跑未改几何的 CAD；优先选择：（1）按当前 v002 打三键并实测，或（2）先做木底板直接承力的轻量几何版。触点方案、完整 25 键机构和 PCB 电路仍另行验收。
+
+## 需求与现有材料
+
+- 自制 **25 键（15 白、10 黑）**，不拆用户的 XY-339；扫描/力度测速后续在 FPGA 内完成，不加外部处理器。
+- 机械 v002：66 mm 分块底座、3 mm 金属轴下方连续 V 槽支撑、琴键底面开放轴槽，放入后盖压条；每段压条两颗 M3 螺钉、后插防转螺母。先做 C/C♯/D 三键实物试装，五键 CAD 用于同段核查。
+- 候选弹簧 **OD6、自由长20 mm、刚度0.49 N/mm，UF6-20 等效**；黑白键用同一种，白键另加两片0.5 mm平垫。未采购、未测实物手感/寿命，不保证重锤触感。
+- PCB 候选为五块相同 **60×50 mm** 无源扫描板，5行×10列、15路候选GPIO。四轮免费打样按需使用；没有原理图/布线/Gerber。板后缘两个6.8×12.4 mm开口避开黑键止挡，不能恢复成完整矩形。v001的60×80 mm是历史布局。
+- 阅读：[概念方案](钢琴键盘扩展_概念方案.md)、[PCB与打样](钢琴键盘扩展_PCB与打样安排.md)、[装配与弹簧](钢琴键盘扩展_装配与弹簧选型.md)、[v002工具与限制](../projects/FPGA-Piano25/v002/README.md)。
+
+## 历史停点（已由上方最新状态取代）
+
+原生模型工作目录 **`E:/FPGA_CAD/Piano25_v002`**，脚本在 `projects/FPGA-Piano25/v002/tools/`。已有19种零件、五键装配 `trial5_mechanism.SLDASM` 和 STEP。静止装配检查为零干涉；最初 PCB/底座两处干涉已修正，DXF同步更新。v001布局及展示已归档；v002最终模型、验证与渲染**尚未归档**，`v002/cad/`尚不存在。
+
+`mechanism-mcp-log.json` 保留静止+9次运动检查，计数为 `0,5,10,8,7,6,6,6,6,6`；**不算通过**。先查检查工装，别马上大改机构：
+
+1. 脚本把弹簧包络和上端平垫同时搬到 Z=-100，导致它们彼此重叠；每个姿态固定出现5对误报，应隔离到不同位置或明确排除这些刚性占位件。
+2. 其它报告主要是键与软止挡的微小穿入（全按下时白键约0.0002 mm³、黑键约0.0196 mm³）；需核实旋转后的接触位置和软垫压缩模型，不能把所有干涉一概忽略。
+3. 用户清理要求期间已停止自动检查，最后停在恢复姿态的 `set_component_transform`。`motion-native-checks.json`、`seam-native-checks.json`、`stl-origin-checks.json`、`mechanism-verification.json`和v002渲染图均**尚未生成**。
+
+停止前保存了零件，运动状态备份在 `recovery/paused-20260928-215407/`，较早清理备份在 `recovery/cleanup-20260928-214729/`。随后重启 SolidWorks，重新打开磁盘上的静止装配；不要将运动状态备份当成最终可打印装配。
+
+## 工具与接续纪律
+
+本机 SolidWorks 2026 SP1.1；已实际调用的 MCP 是 `E:/FPGA_CAD/tools/SolidWorks-MCP-hjbaard`，隔离环境 `.venv`，stdio服务器 `.venv/Scripts/solidworks-mcp.exe`。没有改全局MCP设置；连接后备与STL保持原点补丁见v002 `tools/solidworks-mcp-local.patch`。前几件STL仍可能带旧版导出平移，须运行 `reexport_verify_origins.py` 后再做尺寸/重心验证和渲染。`frame_wip.SLDPRT`是中途恢复件，不纳入最终打印包；`--resume`只适用于尺寸不变的续跑。
+
+**清理后实测：1个SolidWorks主进程、1个可见装配窗口，约700 MB；本轮CAD自动检查进程已停止。** 干涉检查会把引用的零件重新打开成可见窗口，曾涨到2.4 GB。继续前先修窗口管理，检查后关闭/隐藏已保存的独立零件，仅留当前装配；CAD重活串行，不反复启动实例。不要清空用户其它项目的Blender场景、终止其它对话的MCP进程。
+
+接续顺序：**先修检查工装与窗口管理 → 运动/模块接缝复核 → STL原点、弹簧/间隙计算 → 独立后台Blender渲染 → 归档v002证据与更新文档**。这轮无需TD/ModelSim或S4长测；三键实物试装、触点方案、完整25键机构和PCB电路另行验收。用户未要求提交，勿自动commit/push；现有 `rhythm_game_m2_virtual` 板级准备文件有未提交修改与新增文件，均需保留，不混入键盘提交。
+
+---
+
+## 历史交接｜2026-09-22 S4仿真完成
 
 > **2026-09-23 A2 更新**：音符纵坐标改写后，TD routed 像素时钟组 WNS=+1.166 ns；全设计 WNS=-6.699 ns，剩余违例在 SDRAM 时钟组。A2 差分、S2、S3、S4 生命周期通过；本轮整机长测中止，不能把旧版整机 PASS 算作新版本 PASS。独立证据和核收入口见 [A2 报告](../projects/rhythm_game_m2_virtual/tests/2026-09-23-s4-a2-renderer-timing.md)。下文较早的时间点均为历史记录。
 

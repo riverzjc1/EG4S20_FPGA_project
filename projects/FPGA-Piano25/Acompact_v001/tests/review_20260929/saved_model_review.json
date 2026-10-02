@@ -1,0 +1,381 @@
+{
+  "conclusion": "INCOMPLETE_MECHANICAL_DESIGN_NOT_BUILDABLE_AS_MODELED",
+  "source": "saved FCStd and STEP, no regeneration",
+  "units": "mm",
+  "component_count": 100,
+  "valid_closed_native_solids": true,
+  "native_step_volume_difference_mm3": 2.0372681319713593e-10,
+  "bbox_mm": [
+    301.0,
+    90.0,
+    30.00000000000233
+  ],
+  "static_all_pairs_tested": 4950,
+  "static_overlaps": [],
+  "guide_and_pcb_supports": [
+    {
+      "part": "pcb_envelope_0",
+      "nominal_touching_parts": [
+        "hc165_envelope_0_0",
+        "hc165_envelope_0_1",
+        "switch_body_48",
+        "switch_body_50",
+        "switch_body_52",
+        "switch_body_53",
+        "switch_body_55",
+        "switch_body_49",
+        "switch_body_51",
+        "switch_body_54",
+        "switch_body_56"
+      ],
+      "nearest_case_or_base": [
+        3.9,
+        "flat_base_reference"
+      ],
+      "has_modeled_fastener": false
+    },
+    {
+      "part": "pcb_envelope_1",
+      "nominal_touching_parts": [
+        "hc165_envelope_1_0",
+        "hc165_envelope_1_1",
+        "switch_body_57",
+        "switch_body_59",
+        "switch_body_60",
+        "switch_body_62",
+        "switch_body_64",
+        "switch_body_58",
+        "switch_body_61",
+        "switch_body_63"
+      ],
+      "nearest_case_or_base": [
+        3.9,
+        "flat_base_reference"
+      ],
+      "has_modeled_fastener": false
+    },
+    {
+      "part": "pcb_envelope_2",
+      "nominal_touching_parts": [
+        "hc165_envelope_2_0",
+        "hc165_envelope_2_1",
+        "switch_body_65",
+        "switch_body_67",
+        "switch_body_69",
+        "switch_body_71",
+        "switch_body_72",
+        "switch_body_66",
+        "switch_body_68",
+        "switch_body_70"
+      ],
+      "nearest_case_or_base": [
+        1.35,
+        "side_1"
+      ],
+      "has_modeled_fastener": false
+    },
+    {
+      "part": "guide_envelope_0",
+      "nominal_touching_parts": [],
+      "nearest_case_or_base": [
+        0.6,
+        "side_0"
+      ],
+      "has_modeled_fastener": false
+    },
+    {
+      "part": "guide_envelope_1",
+      "nominal_touching_parts": [],
+      "nearest_case_or_base": [
+        1.2,
+        "front_0"
+      ],
+      "has_modeled_fastener": false
+    },
+    {
+      "part": "guide_envelope_2",
+      "nominal_touching_parts": [],
+      "nearest_case_or_base": [
+        0.1,
+        "side_1"
+      ],
+      "has_modeled_fastener": false
+    }
+  ],
+  "key_vs_fixed_scenarios": [
+    {
+      "key_displacement_z_mm": -0.225,
+      "hits": []
+    },
+    {
+      "key_displacement_z_mm": -0.45,
+      "hits": []
+    },
+    {
+      "key_displacement_z_mm": -1.1,
+      "hits": [
+        [
+          "white_48",
+          "guide_envelope_0",
+          87.360584
+        ],
+        [
+          "white_50",
+          "guide_envelope_0",
+          69.812584
+        ],
+        [
+          "white_52",
+          "guide_envelope_0",
+          87.360584
+        ],
+        [
+          "white_53",
+          "guide_envelope_0",
+          87.360584
+        ],
+        [
+          "white_55",
+          "guide_envelope_0",
+          69.268584
+        ],
+        [
+          "white_57",
+          "guide_envelope_1",
+          69.812584
+        ],
+        [
+          "white_59",
+          "guide_envelope_1",
+          87.360584
+        ],
+        [
+          "white_60",
+          "guide_envelope_1",
+          87.360584
+        ],
+        [
+          "white_62",
+          "guide_envelope_1",
+          69.812584
+        ],
+        [
+          "white_64",
+          "guide_envelope_1",
+          86.160584
+        ],
+        [
+          "white_65",
+          "guide_envelope_2",
+          87.360584
+        ],
+        [
+          "white_67",
+          "guide_envelope_2",
+          69.812584
+        ],
+        [
+          "white_69",
+          "guide_envelope_2",
+          69.812584
+        ],
+        [
+          "white_71",
+          "guide_envelope_2",
+          87.360584
+        ],
+        [
+          "white_72",
+          "side_1",
+          0.6
+        ],
+        [
+          "white_72",
+          "guide_envelope_2",
+          103.708584
+        ]
+      ]
+    },
+    {
+      "key_displacement_z_mm": -1.3,
+      "hits": [
+        [
+          "white_48",
+          "guide_envelope_0",
+          262.081753
+        ],
+        [
+          "white_50",
+          "guide_envelope_0",
+          209.437753
+        ],
+        [
+          "white_52",
+          "guide_envelope_0",
+          262.081753
+        ],
+        [
+          "white_53",
+          "guide_envelope_0",
+          262.081753
+        ],
+        [
+          "white_55",
+          "guide_envelope_0",
+          207.805753
+        ],
+        [
+          "white_57",
+          "guide_envelope_1",
+          209.437753
+        ],
+        [
+          "white_59",
+          "guide_envelope_1",
+          262.081753
+        ],
+        [
+          "white_60",
+          "guide_envelope_1",
+          262.081753
+        ],
+        [
+          "white_62",
+          "guide_envelope_1",
+          209.437753
+        ],
+        [
+          "white_64",
+          "guide_envelope_1",
+          258.481753
+        ],
+        [
+          "white_65",
+          "guide_envelope_2",
+          262.081753
+        ],
+        [
+          "white_67",
+          "guide_envelope_2",
+          209.437753
+        ],
+        [
+          "white_69",
+          "guide_envelope_2",
+          209.437753
+        ],
+        [
+          "white_71",
+          "guide_envelope_2",
+          262.081753
+        ],
+        [
+          "white_72",
+          "side_1",
+          1.8
+        ],
+        [
+          "white_72",
+          "guide_envelope_2",
+          311.125753
+        ],
+        [
+          "black_49",
+          "guide_envelope_0",
+          9.624
+        ],
+        [
+          "black_51",
+          "guide_envelope_0",
+          9.624
+        ],
+        [
+          "black_54",
+          "guide_envelope_0",
+          9.624
+        ],
+        [
+          "black_56",
+          "guide_envelope_0",
+          4.668
+        ],
+        [
+          "black_56",
+          "guide_envelope_1",
+          4.812
+        ],
+        [
+          "black_58",
+          "guide_envelope_1",
+          9.624
+        ],
+        [
+          "black_61",
+          "guide_envelope_1",
+          9.624
+        ],
+        [
+          "black_63",
+          "guide_envelope_1",
+          9.624
+        ],
+        [
+          "black_66",
+          "guide_envelope_2",
+          9.624
+        ],
+        [
+          "black_68",
+          "guide_envelope_2",
+          9.624
+        ],
+        [
+          "black_70",
+          "guide_envelope_2",
+          9.624
+        ]
+      ]
+    },
+    {
+      "key_displacement_z_mm": 1,
+      "hits": []
+    },
+    {
+      "key_displacement_z_mm": 3,
+      "hits": []
+    },
+    {
+      "key_displacement_z_mm": 6,
+      "hits": []
+    },
+    {
+      "key_displacement_z_mm": 10,
+      "hits": []
+    }
+  ],
+  "scenario_limitations": [
+    "all 25 keys moved separately against fixed geometry; switch internals excluded",
+    "upward samples do not prove full continuous removal path; no modeled positive retention exists",
+    "downward overtravel scenarios are diagnostic geometry, not permitted switch travel",
+    "friction, force, tolerances, fasteners and cables are not modeled"
+  ],
+  "missing_design": [
+    "positive key retention",
+    "validated guide fit",
+    "switch travel and overtravel specification",
+    "switch protection stop",
+    "PCB and guide mounts",
+    "case fasteners",
+    "connector and wiring",
+    "PCB copper/holes"
+  ],
+  "pcb_edge_example_assumptions": {
+    "right_black_slot_center_x_mm": 90.25,
+    "board_width_mm": 94.5,
+    "pin_half_pitch_x_mm": 3.25,
+    "assumed_pad_diameter_mm": 1.7,
+    "calculated_copper_edge_mm": 0.15,
+    "status": "conditional estimate only; rotate footprint or revise layout before DRC"
+  },
+  "budget_status": "conditional allowances, not confirmed complete quote"
+}

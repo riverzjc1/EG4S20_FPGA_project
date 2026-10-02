@@ -1,0 +1,11 @@
+{
+  "checked_at":"2026-09-29T21:24:49+08:00",
+  "scope":["SLDWORKS.exe","swCefSubProc.exe","sldProcMon.exe","sldworks_fs.exe"],
+  "remaining_count":0,
+  "processes":[],
+  "named_documents_saved_as_copy":32,
+  "backup_directory":"E:/FPGA_CAD/Piano25_system_v3/backups/pre_shutdown_20260929",
+  "original_files_overwritten":false,
+  "user_manual_click_required":false,
+  "do_not_automatically_restart_solidworks":true
+}

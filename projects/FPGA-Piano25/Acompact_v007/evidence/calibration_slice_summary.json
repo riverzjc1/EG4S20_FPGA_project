@@ -1,0 +1,145 @@
+{
+  "status": "SLICED_LOCAL_REFERENCE_ONLY",
+  "printed_pieces": 4,
+  "total_g": 11.94,
+  "parts": [
+    {
+      "part": "fit_tail_sample",
+      "quantity": 1,
+      "material": "PLA",
+      "exit_code": 0,
+      "command": [
+        "E:/Program Files/Bambu Studio/bambu-studio.exe",
+        "--arrange",
+        "1",
+        "--load-settings",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\machine_full.json;E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\process_current.json",
+        "--load-filaments",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\filament_PLA_full.json",
+        "--curr-bed-type",
+        "Textured PEI Plate",
+        "--slice",
+        "0",
+        "--debug",
+        "2",
+        "--outputdir",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\fit_tail_sample",
+        "--export-3mf",
+        "reference.3mf",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\print_packet\\fit_tail_sample.stl"
+      ],
+      "status": "SLICED_LOCAL_REFERENCE",
+      "filament_density": [
+        "1.26"
+      ],
+      "single_piece_g": 1.4010555744171143,
+      "estimated_seconds": 692.7573852539062,
+      "slice_warnings": "",
+      "result_parameters_confirmed": true
+    },
+    {
+      "part": "fit_cassette_sample",
+      "quantity": 1,
+      "material": "PLA",
+      "exit_code": 0,
+      "command": [
+        "E:/Program Files/Bambu Studio/bambu-studio.exe",
+        "--arrange",
+        "1",
+        "--load-settings",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\machine_full.json;E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\process_current.json",
+        "--load-filaments",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\filament_PLA_full.json",
+        "--curr-bed-type",
+        "Textured PEI Plate",
+        "--slice",
+        "0",
+        "--debug",
+        "2",
+        "--outputdir",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\fit_cassette_sample",
+        "--export-3mf",
+        "reference.3mf",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\print_packet\\fit_cassette_sample.stl"
+      ],
+      "status": "SLICED_LOCAL_REFERENCE",
+      "filament_density": [
+        "1.26"
+      ],
+      "single_piece_g": 10.195870399475098,
+      "estimated_seconds": 2352.80908203125,
+      "slice_warnings": "",
+      "result_parameters_confirmed": true
+    },
+    {
+      "part": "shim_strip_0p4",
+      "quantity": 1,
+      "material": "PLA",
+      "exit_code": 0,
+      "command": [
+        "E:/Program Files/Bambu Studio/bambu-studio.exe",
+        "--arrange",
+        "1",
+        "--load-settings",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\machine_full.json;E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\process_current.json",
+        "--load-filaments",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\filament_PLA_full.json",
+        "--curr-bed-type",
+        "Textured PEI Plate",
+        "--slice",
+        "0",
+        "--debug",
+        "2",
+        "--outputdir",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\shim_strip_0p4",
+        "--export-3mf",
+        "reference.3mf",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\print_packet\\shim_strip_0p4.stl"
+      ],
+      "status": "SLICED_LOCAL_REFERENCE",
+      "filament_density": [
+        "1.26"
+      ],
+      "single_piece_g": 0.1423969715833664,
+      "estimated_seconds": 415.6929016113281,
+      "slice_warnings": "",
+      "result_parameters_confirmed": true
+    },
+    {
+      "part": "shim_strip_1p0",
+      "quantity": 1,
+      "material": "PLA",
+      "exit_code": 0,
+      "command": [
+        "E:/Program Files/Bambu Studio/bambu-studio.exe",
+        "--arrange",
+        "1",
+        "--load-settings",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\machine_full.json;E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\process_current.json",
+        "--load-filaments",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\filament_PLA_full.json",
+        "--curr-bed-type",
+        "Textured PEI Plate",
+        "--slice",
+        "0",
+        "--debug",
+        "2",
+        "--outputdir",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\slice_reference\\shim_strip_1p0",
+        "--export-3mf",
+        "reference.3mf",
+        "E:\\FPGA_CAD\\Piano25_Acompact_v007\\calibration\\print_packet\\shim_strip_1p0.stl"
+      ],
+      "status": "SLICED_LOCAL_REFERENCE",
+      "filament_density": [
+        "1.26"
+      ],
+      "single_piece_g": 0.20081894099712372,
+      "estimated_seconds": 437.7994079589844,
+      "slice_warnings": "",
+      "result_parameters_confirmed": true
+    }
+  ],
+  "includes": "single-piece brim/support estimates; not vendor batching or measured mass",
+  "not_validated": "printer execution, physical strength/fit, actual vendor price"
+}

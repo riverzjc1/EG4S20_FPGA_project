@@ -1,0 +1,33 @@
+{
+  "status": "VISUAL_ARTWORK_SCREENING_NOT_FAB_CAM_ACCEPTANCE",
+  "source_zip": "pcb/Piano25_v2_DRC0_ARTWORK_DRAFT.zip",
+  "sha256": "E07359B154BBB95BE57F81031B5153EA12938E18BE51D90366F8D67187F98AEB",
+  "date": "2026-09-29",
+  "rendered_layers": [
+    "GTL",
+    "GBL",
+    "GTS",
+    "GBS",
+    "GTO",
+    "GBO",
+    "GKO",
+    "PTH DRL",
+    "NPTH DRL"
+  ],
+  "renderer": "tools/audit_gerber.mjs; supports C/R/known RoundRect flash and linear filled regions; rejects arcs/unknown macro/polarity",
+  "view_basis": "world XY; bottom deliberately NOT mirrored",
+  "checked": [
+    "closed cutouts and drills remain correct",
+    "white diode designators no longer hidden in cutouts",
+    "diode cathode stripe visible",
+    "J1 pin1 square pad and labels1/12 visible",
+    "key names shifted inside bottom edge",
+    "copper/drill/native dimensional audit re-passed"
+  ],
+  "physical_or_vendor_cam_tested": false,
+  "remaining": [
+    "silkscreen-to-mask exact clearance, fab auto-clipping",
+    "manufacturer routed corner radius",
+    "physical connector numbering and actual assembly"
+  ]
+}

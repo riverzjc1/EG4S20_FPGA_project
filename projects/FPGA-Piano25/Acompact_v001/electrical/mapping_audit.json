@@ -1,0 +1,10 @@
+{
+  "status": "PASS_ARCHITECTURE_MODEL_ONLY",
+  "cases": 527,
+  "single_key_cases": 25,
+  "all_pairs": 300,
+  "random_cases": 200,
+  "negative_controls": 2,
+  "unused_slots_high": true,
+  "not_rtl_simulation": true
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "file": "01_black_v2_QTY10.stl",
+    "part": "black_v2",
+    "quantity": 10,
+    "unit": "mm",
+    "size_mm": [
+      35.0,
+      100.0,
+      11.5
+    ],
+    "material": "PLA",
+    "orientation": "cap side on bed; bed-only support beneath raised lever",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 20,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "228ed00460ff725e2a41b7d50e121579b39ceb2302b462d6d1383243e8795acf",
+    "source_sha256": "151e3169d66f0c0420ca4a8938accbb916825cf5599b860d2963edab0c2c0e0d"
+  },
+  {
+    "file": "02_frame_common_v2_QTY3.stl",
+    "part": "frame_common_v2",
+    "quantity": 3,
+    "unit": "mm",
+    "size_mm": [
+      66.0,
+      212.0,
+      44.0
+    ],
+    "material": "PETG",
+    "orientation": "frame feet down",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 25,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "65993c49501a6303501610e7cde8c0f0428c338f6eda60c110925c2e10f9c829",
+    "source_sha256": "729676f88efc4c78019c33f445a4d85407eb7decb5a7fb2b46c6d878931c119c"
+  },
+  {
+    "file": "03_frame_first_v2_QTY1.stl",
+    "part": "frame_first_v2",
+    "quantity": 1,
+    "unit": "mm",
+    "size_mm": [
+      69.0,
+      212.0,
+      44.0
+    ],
+    "material": "PETG",
+    "orientation": "frame feet down",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 25,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "6c0ef6bb456396300636276f7bdfb70a06f151ca85e8bbfd9cd0468630f3aaac",
+    "source_sha256": "d0bc7f38e48bfe2d0218d795cdb3eab384b3e409d5df907feea443bf00da6f2c"
+  },
+  {
+    "file": "04_frame_last_v2_QTY1.stl",
+    "part": "frame_last_v2",
+    "quantity": 1,
+    "unit": "mm",
+    "size_mm": [
+      69.0,
+      212.0,
+      44.0
+    ],
+    "material": "PETG",
+    "orientation": "frame feet down",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 25,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "442223fe24124168c8ff0dd1f1be6e949927c234b211a8fe3aaa20bde34acd9b",
+    "source_sha256": "ca4c5daa19567421a055392c57331d8063135aadfd951e9ef427c15129be5936"
+  },
+  {
+    "file": "05_keeper_QTY5.stl",
+    "part": "keeper",
+    "quantity": 5,
+    "unit": "mm",
+    "size_mm": [
+      66.0,
+      43.0,
+      8.0
+    ],
+    "material": "PETG",
+    "orientation": "top face on bed",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 25,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "30bec6bd59e8f750c5e9491860f30c66f659eeb938452e4485722b41ad370307",
+    "source_sha256": "b7e8b8a1da6f5a212afa436554d0bb81f70c597bf715d84ab53b4d958a48e090"
+  },
+  {
+    "file": "06_white_LR_v2_QTY6.stl",
+    "part": "white_LR_v2",
+    "quantity": 6,
+    "unit": "mm",
+    "size_mm": [
+      21.5,
+      185.0,
+      23.0
+    ],
+    "material": "PLA",
+    "orientation": "top face on bed",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 20,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "899e5ad30779bbdcf1d93608543bddc76c7362b5187114467bbccd31ce854044",
+    "source_sha256": "b3bc394fc3b01e4b56007a09156716477e1557a4906a82d030e551fd4470a36f"
+  },
+  {
+    "file": "07_white_L_v2_QTY4.stl",
+    "part": "white_L_v2",
+    "quantity": 4,
+    "unit": "mm",
+    "size_mm": [
+      21.5,
+      185.0,
+      23.0
+    ],
+    "material": "PLA",
+    "orientation": "top face on bed",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 20,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "029b89123cdef0fed09c15c026aca3e12dac32e474448a189b9b15deafd3bd88",
+    "source_sha256": "0bd71eff304e22f80d3900dd201716b4226abcf84111199a06553a3015f4e148"
+  },
+  {
+    "file": "08_white_R_v2_QTY4.stl",
+    "part": "white_R_v2",
+    "quantity": 4,
+    "unit": "mm",
+    "size_mm": [
+      21.5,
+      185.0,
+      23.0
+    ],
+    "material": "PLA",
+    "orientation": "top face on bed",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 20,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "0e6f3bdd1a470f379e330a9c2f52ec89339bc225714f84c2400a58afb5bfa64d",
+    "source_sha256": "1c88885637be1b11c698101de75e7614bfca4d66a739c6fa4473e95d35e2c069"
+  },
+  {
+    "file": "09_white_end_v2_QTY1.stl",
+    "part": "white_end_v2",
+    "quantity": 1,
+    "unit": "mm",
+    "size_mm": [
+      21.5,
+      185.0,
+      23.0
+    ],
+    "material": "PLA",
+    "orientation": "top face on bed",
+    "wall_loops": 4,
+    "top_bottom_layers": 5,
+    "infill_percent": 20,
+    "closed_single_shell": true,
+    "volume_matches_native_STL": true,
+    "sha256": "c9789fedf77aedcc08416ef9f72d4ce4cad70136d4ae5d339972e09de7f43bdb",
+    "source_sha256": "8402deed8f539c6d404e4365c93deeb173bfe5372d22dd1c1eb50876c422c555"
+  }
+]

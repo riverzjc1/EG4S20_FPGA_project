@@ -1,0 +1,3 @@
+set_pin_assignment	{ CLK_50M }	{ LOCATION = T8; }
+set_pin_assignment	{ LED1 	}	{ location = P4; }
+set_pin_assignment	{ RST_N }	{ LOCATION = C3; }

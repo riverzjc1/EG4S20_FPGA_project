@@ -1,0 +1,116 @@
+{
+  "status": "EXPORTED_GEOMETRY_AND_DRILL_CHECK_PASS_NOT_FAB_RELEASE",
+  "geometryChecks": {
+    "unitsMm": true,
+    "format26": true,
+    "outlineMatches": true,
+    "npthMounts": true,
+    "npthSwitchCenters": true,
+    "viaCount18": true,
+    "pthCount70": true
+  },
+  "outline": [
+    [
+      0,
+      0
+    ],
+    [
+      66,
+      0
+    ],
+    [
+      66,
+      -70
+    ],
+    [
+      0,
+      -70
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "drillCountsByDiameter": {
+    "0.3048": 18,
+    "0.729996": 10,
+    "0.799998": 10,
+    "0.900024": 10,
+    "1.100023": 12,
+    "1.599997": 10
+  },
+  "viaSubsetIsNotAdditionalHoles": true,
+  "files": [
+    {
+      "name": "Drill_NPTH_Through.DRL",
+      "bytes": 357,
+      "sha256": "80838fc5ba87b27f03548b2d222d592d565954c79980305ecb208c3bdbc42a8f"
+    },
+    {
+      "name": "Drill_PTH_Through.DRL",
+      "bytes": 1417,
+      "sha256": "2b7f2dc0076021540b06e8b62161d6aba21ad7a0165a7eededb7ba419a104261"
+    },
+    {
+      "name": "Drill_PTH_Through_Via.DRL",
+      "bytes": 419,
+      "sha256": "bac890b77f15e28a71f5feed002bca31f53f25468f73cebe677d4c49733f814f"
+    },
+    {
+      "name": "FlyingProbeTesting.json",
+      "bytes": 28019,
+      "sha256": "3db6ce358e365808927faa7a078a1e43d965e5f088491d15737e8b9c87c96b6f"
+    },
+    {
+      "name": "Gerber_BoardOutlineLayer.GKO",
+      "bytes": 758,
+      "sha256": "771920f97e46f762a8e35198323ed22c9818e152f68da744cf0812f721ed9acd"
+    },
+    {
+      "name": "Gerber_BottomLayer.GBL",
+      "bytes": 6771,
+      "sha256": "887b35f28f4acf0a564f7bce9fe172426cfca2aeb2f49832c40dd30ef98fdb5a"
+    },
+    {
+      "name": "Gerber_BottomSilkscreenLayer.GBO",
+      "bytes": 641,
+      "sha256": "461f158b5c110b5e55d608c5a0ff224444a84400b10dc1bad0e681b8cfc2c91f"
+    },
+    {
+      "name": "Gerber_BottomSolderMaskLayer.GBS",
+      "bytes": 2636,
+      "sha256": "3040e2fde3df86dd37ec785d6d65e715999d31479ff5d0c11f3038f5e8ac481a"
+    },
+    {
+      "name": "Gerber_DocumentLayer.GDL",
+      "bytes": 3882,
+      "sha256": "dfac1fd486b3f788f264e203cc86c567cc3216b7211125201ab5c709d0e9b806"
+    },
+    {
+      "name": "Gerber_TopLayer.GTL",
+      "bytes": 8266,
+      "sha256": "c1e1e41c7011765d57fbc982f8cf47b3d7c517792f6078cdccd72381a8dd621d"
+    },
+    {
+      "name": "Gerber_TopSilkscreenLayer.GTO",
+      "bytes": 41096,
+      "sha256": "58251bf132ca03580c381661edfd173039e8fcc8db4475bf7a4d9aa9ce0e1ea4"
+    },
+    {
+      "name": "Gerber_TopSolderMaskLayer.GTS",
+      "bytes": 2633,
+      "sha256": "bca2ba41d28bb9370dbf2e59cafd45af000cef7b9a01d8ebb7181ca6843312d8"
+    },
+    {
+      "name": "PCB下单必读.txt",
+      "bytes": 94,
+      "sha256": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59"
+    }
+  ],
+  "limitations": [
+    "Only these EasyEDA linear C/R-aperture copper and silkscreen files are rendered; no general Gerber parser claim.",
+    "Soldermask/paste macros are not generally rendered or fully accepted.",
+    "Do not release stencil or assembly order.",
+    "Connector mating/height, dry contacts, board stackup selection and physical bring-up remain open."
+  ]
+}

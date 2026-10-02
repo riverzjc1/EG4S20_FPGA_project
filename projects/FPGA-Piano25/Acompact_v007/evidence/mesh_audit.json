@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "types": 12,
+  "pieces": 48,
+  "parts": [
+    {
+      "part": "white_L0_R0",
+      "file": "white_L0_R0.stl",
+      "quantity": 1,
+      "facets": 382,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 11343.119232169774,
+      "bounds_mm": [
+        17.600000381469727,
+        142.0,
+        8.599999904632568
+      ],
+      "orientation": "top_face_down",
+      "support_candidate": false
+    },
+    {
+      "part": "white_L0_R1",
+      "file": "white_L0_R1.stl",
+      "quantity": 4,
+      "facets": 390,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 8917.61912702718,
+      "bounds_mm": [
+        17.600000381469727,
+        142.0,
+        8.599999904632568
+      ],
+      "orientation": "top_face_down",
+      "support_candidate": false
+    },
+    {
+      "part": "white_L1_R0",
+      "file": "white_L1_R0.stl",
+      "quantity": 4,
+      "facets": 390,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 8608.91910599866,
+      "bounds_mm": [
+        17.600000381469727,
+        142.0,
+        8.599999904632568
+      ],
+      "orientation": "top_face_down",
+      "support_candidate": false
+    },
+    {
+      "part": "white_L1_R1",
+      "file": "white_L1_R1.stl",
+      "quantity": 6,
+      "facets": 398,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 6183.419000856066,
+      "bounds_mm": [
+        17.600000381469727,
+        142.0,
+        8.599999904632568
+      ],
+      "orientation": "top_face_down",
+      "support_candidate": false
+    },
+    {
+      "part": "black_offset0",
+      "file": "black_offset0.stl",
+      "quantity": 7,
+      "facets": 524,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 6707.198746866183,
+      "bounds_mm": [
+        9.199999809265137,
+        95.5,
+        17.200000047683716
+      ],
+      "orientation": "top_face_down",
+      "support_candidate": true
+    },
+    {
+      "part": "black_offset3",
+      "file": "black_offset3.stl",
+      "quantity": 3,
+      "facets": 532,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 6707.201249416271,
+      "bounds_mm": [
+        9.799999713897705,
+        95.5,
+        17.200000047683716
+      ],
+      "orientation": "top_face_down",
+      "support_candidate": true
+    },
+    {
+      "part": "base_left",
+      "file": "base_left.stl",
+      "quantity": 1,
+      "facets": 2338,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 23924.835988990468,
+      "bounds_mm": [
+        62.0,
+        152.0,
+        21.0
+      ],
+      "orientation": "base_down",
+      "support_candidate": false
+    },
+    {
+      "part": "base_middle",
+      "file": "base_middle.stl",
+      "quantity": 3,
+      "facets": 2316,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 16244.84284197103,
+      "bounds_mm": [
+        58.0,
+        152.0,
+        8.0
+      ],
+      "orientation": "base_down",
+      "support_candidate": false
+    },
+    {
+      "part": "base_right",
+      "file": "base_right.stl",
+      "quantity": 1,
+      "facets": 2332,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 26084.84284197103,
+      "bounds_mm": [
+        63.0,
+        152.0,
+        21.0
+      ],
+      "orientation": "base_down",
+      "support_candidate": false
+    },
+    {
+      "part": "rear_cassette",
+      "file": "rear_cassette.stl",
+      "quantity": 5,
+      "facets": 4434,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 19429.19575575674,
+      "bounds_mm": [
+        35.5,
+        30.0,
+        57.0
+      ],
+      "orientation": "x_end_down; local support for far bearing and guide starts",
+      "support_candidate": true
+    },
+    {
+      "part": "rear_cover",
+      "file": "rear_cover.stl",
+      "quantity": 5,
+      "facets": 184,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 7097.576675482946,
+      "bounds_mm": [
+        56.799997717142105,
+        44.0,
+        19.0
+      ],
+      "orientation": "top_face_down",
+      "support_candidate": false
+    },
+    {
+      "part": "join_strap",
+      "file": "join_strap.stl",
+      "quantity": 8,
+      "facets": 308,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "volume_mm3": 264.8632289108139,
+      "bounds_mm": [
+        20.0,
+        8.0,
+        2.0
+      ],
+      "orientation": "base_down",
+      "support_candidate": false
+    }
+  ],
+  "solid_equivalent_g_at_PLA_1p24": 519.7072580477006,
+  "note": "Solid equivalent is not sliced weight, price or physical fit approval."
+}

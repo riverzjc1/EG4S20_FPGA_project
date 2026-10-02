@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<style>text{font-family:Arial,sans-serif;font-size:4px}.line{fill:none;stroke:#222;stroke-width:.25}</style>
+<text x="20" y="13">Piano25 SYSTEM V2 - QUOTE DRAFT - WOOD 350 x 212 x 6 mm - print 100%, no scaling</text>
+<g transform="translate(20,25)"><rect class="line" width="350" height="212"/>
+<text x="140" y="7">FRONT / white key noses</text><text x="145" y="208">REAR / keeper</text>
+<circle class="line" cx="43" cy="8" r="1.7"/>
+<path class="line" d="M40,8 h6 M43,5 v6"/>
+<text x="47" y="10">H1: (43, 8)</text>
+<circle class="line" cx="43" cy="202" r="1.7"/>
+<path class="line" d="M40,202 h6 M43,199 v6"/>
+<text x="47" y="199">H2: (43, 202)</text>
+<circle class="line" cx="109" cy="8" r="1.7"/>
+<path class="line" d="M106,8 h6 M109,5 v6"/>
+<text x="113" y="10">H3: (109, 8)</text>
+<circle class="line" cx="109" cy="202" r="1.7"/>
+<path class="line" d="M106,202 h6 M109,199 v6"/>
+<text x="113" y="199">H4: (109, 202)</text>
+<circle class="line" cx="175" cy="8" r="1.7"/>
+<path class="line" d="M172,8 h6 M175,5 v6"/>
+<text x="179" y="10">H5: (175, 8)</text>
+<circle class="line" cx="175" cy="202" r="1.7"/>
+<path class="line" d="M172,202 h6 M175,199 v6"/>
+<text x="179" y="199">H6: (175, 202)</text>
+<circle class="line" cx="241" cy="8" r="1.7"/>
+<path class="line" d="M238,8 h6 M241,5 v6"/>
+<text x="245" y="10">H7: (241, 8)</text>
+<circle class="line" cx="241" cy="202" r="1.7"/>
+<path class="line" d="M238,202 h6 M241,199 v6"/>
+<text x="245" y="199">H8: (241, 202)</text>
+<circle class="line" cx="307" cy="8" r="1.7"/>
+<path class="line" d="M304,8 h6 M307,5 v6"/>
+<text x="311" y="10">H9: (307, 8)</text>
+<circle class="line" cx="307" cy="202" r="1.7"/>
+<path class="line" d="M304,202 h6 M307,199 v6"/>
+<text x="311" y="199">H10: (307, 202)</text>
+</g><text x="20" y="249">Coordinates in mm from wood FRONT-LEFT corner; nominal drill D3.4.</text>
+<text x="20" y="256">Dry-align five frames on steel rod before tightening; washers on both sides of wood.</text>
+<path class="line" d="M20,270 h100 M20,267 v6 M120,267 v6"/>
+<text x="35" y="280">Measure this calibration bar: exactly 100 mm</text></svg>

@@ -1,0 +1,148 @@
+{
+  "version": "system_v3_digital_prototype_20260929",
+  "status": "DIGITAL_PROTOTYPE_CHECKED_NOT_PRODUCTION_RELEASE",
+  "requirements": {
+    "keys": 25,
+    "standard_black_white_pattern": true,
+    "piano_action_required": false,
+    "every_pcb_max_mm": [
+      100,
+      100
+    ],
+    "whole_first_build_target_cny": 100,
+    "no_external_mcu": true,
+    "original_four_key_project_read_only": true
+  },
+  "switch": {
+    "manufacturer": "Kailh",
+    "mpn": "CPG1511F01S04",
+    "supplier": "C400226",
+    "purchased_for_piano_quantity_confirmed": false,
+    "reference_project": "E:/AI_codex_workspace/AI_CAD/Projects/FPGA-Keypad/working",
+    "mounting_plate_thickness_mm": 1.5,
+    "plate_top_to_pcb_top_mm": 5,
+    "pretravel_max_mm": 2.2,
+    "total_travel_min_mm": 3.3,
+    "source": "v009/sources/kailh_page_10.png and kailh_page_11.png"
+  },
+  "board_candidate": {
+    "quantity_installed": 5,
+    "same_design": true,
+    "size_mm": [
+      66,
+      70
+    ],
+    "thickness_mm": 1.6,
+    "switch_centers_mm": [
+      [
+        11,
+        22
+      ],
+      [
+        33,
+        22
+      ],
+      [
+        55,
+        22
+      ],
+      [
+        11,
+        48
+      ],
+      [
+        33,
+        48
+      ]
+    ],
+    "body_envelope_mm": [
+      15.6,
+      15.6
+    ],
+    "full_native_fit_validated": false,
+    "max_black_key_cap_to_axis_offset_mm": 11,
+    "offset_torque_validated": false
+  },
+  "matrix": {
+    "rows": 5,
+    "columns": 5,
+    "gpio_count": 10,
+    "selected_row": "low",
+    "unselected_rows": "high_z",
+    "global_column_pullups_installed_once": true,
+    "local_column_order": "white0 white1 white2 black0 black1",
+    "chromatic_offsets_by_row": [
+      [
+        0,
+        2,
+        4,
+        1,
+        3
+      ],
+      [
+        5,
+        7,
+        9,
+        6,
+        8
+      ],
+      [
+        11,
+        12,
+        14,
+        10,
+        13
+      ],
+      [
+        16,
+        17,
+        19,
+        15,
+        18
+      ],
+      [
+        21,
+        23,
+        24,
+        20,
+        22
+      ]
+    ],
+    "first_note_midi": 48,
+    "diode_substitution_approved": false
+  },
+  "mechanical_candidate": {
+    "short_light_keys": true,
+    "remove_long_metal_rod": true,
+    "reduce_old_frame_and_fasteners": true,
+    "external_piano_appearance_preserved": true,
+    "final_outer_dimensions_confirmed": true,
+    "nominal_outer_dimensions_mm": [330,78,50.6],
+    "native_components": 200,
+    "printed_pieces": 60,
+    "two_point_torque_support_required": true,
+    "native_nominal_action": {
+      "white_compression_at_stem_edge_mm": 2.666690931944216,
+      "black_compression_at_stem_edge_mm": 2.7078835897560225,
+      "stack_tolerance_proven_mm": null
+    }
+  },
+  "historical_budget_caps_superseded_not_prices_cny": {
+    "switches": 30,
+    "printed_parts": 25,
+    "diodes_resistors": 5,
+    "all_connectors_harness": 7,
+    "base": 5,
+    "fasteners_pads": 5,
+    "pcb_bare": 5,
+    "all_shipping": 10,
+    "first_build_reserve": 8
+  },
+  "budget_verified": false,
+  "quote_obtained": false,
+  "cost_model": "cost_estimate.json",
+  "electrical_revision": {"diode":"BAT43 C2969830", "pullup":"47k 1% C173021", "pullups_installed_total":5},
+  "native_cad_built": true,
+  "native_pcb_built": true,
+  "physical_tested": false
+}

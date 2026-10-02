@@ -1,0 +1,58 @@
+[
+  {
+    "part": "white_short",
+    "quantity": 15,
+    "file": "white_short_print.stl",
+    "material": "PLA",
+    "support_candidate": false,
+    "physical_fit_verified": false
+  },
+  {
+    "part": "black_left",
+    "quantity": 4,
+    "file": "black_left_print.stl",
+    "material": "PLA",
+    "support_candidate": true,
+    "physical_fit_verified": false
+  },
+  {
+    "part": "black_right",
+    "quantity": 6,
+    "file": "black_right_print.stl",
+    "material": "PLA",
+    "support_candidate": true,
+    "physical_fit_verified": false
+  },
+  {
+    "part": "module_frame_r2",
+    "quantity": 5,
+    "file": "module_frame_r2_print.stl",
+    "material": "PLA",
+    "support_candidate": true,
+    "physical_fit_verified": false
+  },
+  {
+    "part": "white_keeper",
+    "quantity": 5,
+    "file": "white_keeper_print.stl",
+    "material": "PLA",
+    "support_candidate": false,
+    "physical_fit_verified": false
+  },
+  {
+    "part": "black_keeper",
+    "quantity": 5,
+    "file": "black_keeper_print.stl",
+    "material": "PLA",
+    "support_candidate": false,
+    "physical_fit_verified": false
+  },
+  {
+    "part": "lower_spacer",
+    "quantity": 20,
+    "file": "lower_spacer_print.stl",
+    "material": "PLA",
+    "support_candidate": false,
+    "physical_fit_verified": false
+  }
+]

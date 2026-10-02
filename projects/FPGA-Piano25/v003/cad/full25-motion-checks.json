@@ -1,0 +1,1747 @@
+[
+  {
+    "case": "all_half",
+    "fractions": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "native_count": 0,
+    "expected_compliant_contacts": [],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "all_down",
+    "fractions": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "native_count": 25,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-4",
+          "black_felt-4"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-8",
+          "black_felt-8"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-7",
+          "black_felt-7"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-10",
+          "black_felt-10"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-3",
+          "black_felt-3"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-5",
+          "black_felt-5"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-9",
+          "black_felt-9"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-6",
+          "black_felt-6"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-2",
+          "black_felt-2"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-1",
+          "black_felt-1"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-4",
+          "white_felt-11"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_end-1",
+          "white_felt-15"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-2",
+          "white_felt-4"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-6",
+          "white_felt-13"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-3",
+          "white_felt-6"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-3",
+          "white_felt-10"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-2",
+          "white_felt-5"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-2",
+          "white_felt-7"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-4",
+          "white_felt-14"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-5",
+          "white_felt-12"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-4",
+          "white_felt-9"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-3",
+          "white_felt-8"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-1",
+          "white_felt-2"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-1",
+          "white_felt-1"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-1",
+          "white_felt-3"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "white_down",
+    "fractions": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "native_count": 15,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-5",
+          "white_felt-12"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_end-1",
+          "white_felt-15"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-2",
+          "white_felt-4"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-2",
+          "white_felt-7"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-3",
+          "white_felt-8"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-4",
+          "white_felt-9"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-3",
+          "white_felt-6"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-6",
+          "white_felt-13"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-3",
+          "white_felt-10"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-4",
+          "white_felt-11"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-2",
+          "white_felt-5"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-4",
+          "white_felt-14"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-1",
+          "white_felt-2"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-1",
+          "white_felt-1"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-1",
+          "white_felt-3"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "black_down",
+    "fractions": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "native_count": 10,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-6",
+          "black_felt-6"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-7",
+          "black_felt-7"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-8",
+          "black_felt-8"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-2",
+          "black_felt-2"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-4",
+          "black_felt-4"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-9",
+          "black_felt-9"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-3",
+          "black_felt-3"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-10",
+          "black_felt-10"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-5",
+          "black_felt-5"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-1",
+          "black_felt-1"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "alternating",
+    "fractions": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "native_count": 12,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-7",
+          "black_felt-7"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-2",
+          "black_felt-2"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-6",
+          "black_felt-6"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "black-1",
+          "black_felt-1"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-2",
+          "white_felt-7"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-6",
+          "white_felt-13"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_L-4",
+          "white_felt-14"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-5",
+          "white_felt-12"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-4",
+          "white_felt-11"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_R-2",
+          "white_felt-4"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-2",
+          "white_felt-5"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      },
+      {
+        "components": [
+          "white_LR-3",
+          "white_felt-6"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_0_alone",
+    "fractions": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_R-1",
+          "white_felt-1"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_1_alone",
+    "fractions": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-1",
+          "black_felt-1"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_2_alone",
+    "fractions": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-1",
+          "white_felt-2"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_3_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-2",
+          "black_felt-2"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_4_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_L-1",
+          "white_felt-3"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_5_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_R-2",
+          "white_felt-4"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_6_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-3",
+          "black_felt-3"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_7_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-2",
+          "white_felt-5"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_8_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-4",
+          "black_felt-4"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_9_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-3",
+          "white_felt-6"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_10_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-5",
+          "black_felt-5"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_11_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_L-2",
+          "white_felt-7"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_12_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_R-3",
+          "white_felt-8"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_13_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-6",
+          "black_felt-6"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_14_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-4",
+          "white_felt-9"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_15_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-7",
+          "black_felt-7"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_16_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_L-3",
+          "white_felt-10"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_17_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_R-4",
+          "white_felt-11"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_18_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-8",
+          "black_felt-8"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_19_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-5",
+          "white_felt-12"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_20_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-9",
+          "black_felt-9"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_21_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_LR-6",
+          "white_felt-13"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_22_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "black-10",
+          "black_felt-10"
+        ],
+        "volume_mm3": 0.0196,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_23_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_L-4",
+          "white_felt-14"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  },
+  {
+    "case": "pitch_24_alone",
+    "fractions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "native_count": 1,
+    "expected_compliant_contacts": [
+      {
+        "components": [
+          "white_end-1",
+          "white_felt-15"
+        ],
+        "volume_mm3": 0.0002,
+        "regions": 1
+      }
+    ],
+    "unexpected_count": 0,
+    "unexpected_interferences": []
+  }
+]
