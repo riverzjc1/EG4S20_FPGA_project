@@ -27,3 +27,27 @@
 本机 TD 安装包同时有 `driver\dl-cable\win10\cyusb.inf`（`VID_0547&PID_1002`，Anlogic USB Cable）与 `driver\al-link\win10\x64\anlocyusb.inf`（`VID_336C&PID_1001`～`1004`，AL-Link 系列）。板子尚未到手，**不能预判其 USB 硬件 ID 或先装某一种驱动**。接板后在 Windows 设备管理器查 USB-B 下载口的硬件 ID，再选匹配的 INF；板上的 USB-UART Type-C 是另一接口。若采用虚拟机，先把该 USB-B 设备独占直通到虚拟机，在虚拟机里核对同一硬件 ID 后再装驱动与运行 TD。
 
 官样 `bmp_read` 虽支持逐扇区扫描 BMP 头，但当前 S4 核没有接通该入口，而且扫描方式仍假定 BMP 文件的扇区连续；它不是 FAT 文件系统解析器。为避免改动已验收的媒体核心，本轮板级冒烟先使用独立测试卡与固定 LBA。正常格式化卡上“复制一个 BMP 文件”目前不能保证被这份位流找到。
+
+## 2026-10-03：50 MHz 时序修正与四键慢速练习
+
+- 10月2日媒体排障版已由用户确认 TF 背景图、HDMI、111101 状态、菜单/暂停/结果和声音符合预期。照片：`E:/FPGA_Sim/handoff_20261002/board_media_title_111101_20261002.jpg`。
+- 50 MHz/+8 ns 媒体候选版 setup +1.092 ns、hold +0.003 ns；用户随后反馈“似乎没差别”。这是表现一致的观察，未记为完整新版逐项复验。
+- 已将该修正纳入板级构建：板用 PLL/global_def 固定50 MHz，帧缓存读数据延后一拍、200 ns guard、10 μs刷新触发。默认125 MHz仿真配置保留。
+- 用户选择四个板载按键打音符，并要求简单谱面。本版仅四个单音符，左到右在2/4/6/8秒判定；PERFECT ±100 ms、GOOD ±300 ms，8.4秒结果。沿用四音PCM，单音延长到2秒；不是外部音乐/可编辑谱面验收。
+- KEY1/2/3/4=A2/B2/B1/C1，对应左到右四轨。菜单KEY2开始/重开，KEY4选曲；SW1=C8上拨复位、下拨正常，SW2=C7上拨暂停、下拨继续。SW6上拨显示数码管。引脚据官方手册第18/19页和8_key_sw约束核对。
+- 新位流：`E:/FPGA_Sim/hx4s20c_board_download_20260923_01/04_four_key_practice_TIMING_PASS_CANDIDATE.bit`。SHA256 `678E6B1102EB985A1BCD55B6A7EF02C630D863EB1A9F477EFD0BF964B7279546`。用户手动 PROGRAM_SRAM/5 MHz；现有TF裸BMP镜像不用重写。
+- 当前板级 routed setup WNS **+0.784 ns**、STNS0；hold WNS **+0.011 ns**、HTNS0；覆盖99.91%，8140 LUT/3828 REG/18 BRAM/22 DSP。SDC未新增时序豁免；外部TF/HDMI接口仍需实板确认。新四键位流尚未板测，未写Flash。
+- 50 MHz帧缓存回归：921600写入、2457600像素、8完整帧、8 μs服务暂停和刷新期限核对通过；`E:/FPGA_Sim/s2_sdram50_repo_20261003_01/td_project/framebuffer.log`。125 MHz原配置同量回归也通过：`E:/FPGA_Sim/s2_repo125_20261003_01/td_project/framebuffer.log`。
+- 新练习行为测试通过（四轨显示时刻、消抖、PERFECT/GOOD/错键MISS、暂停/继续、结果/重开）；复跑 `scripts/run_s3_validation.ps1 -Cases practice`。日志 `E:/FPGA_Sim/s3_practice_canonical_20261003_01/practice.log`。A2 39033差分、原S3 render/scene亦通过。没有声称新50 MHz版本已完成S4真实SPI/HDMI整机长测。
+- 构建复跑 `scripts/run_board_smoke.ps1`；本轮完整源码/约束/TD报告/bitgen TCL在 `E:/FPGA_Sim/board_practice_20261003_01`，全部构建输入哈希已核对。未提交/推送Git，未自动下载。
+
+### 2026-10-03 四键练习实板反馈
+
+用户在本对话报告已观察到 GOOD/PERFECT 判定反馈，并明确确认暂停和复位正确；同时描述 MISS 红色反馈并询问结果汇总。源码核对：PERFECT 青蓝色（#6EF5FF）、GOOD 黄色（#FFD055）、MISS 红粉色（#FF728B）；练习窗口分别为±100 ms和±300 ms。结算页现有 RESULT 标题及三类计数长度条，没有判定文字或具体数字。记录为用户实测的四键判定/暂停/复位通过，不扩大为长期稳定性、新S4长测或完整作品验收。本轮仅更新记录，未改RTL、重新生成位流、下载、写Flash或提交Git。
+
+
+### 2026-10-03 GitHub/Notion进度核对与证据归档
+
+同步前GitHub main与本地HEAD均为4559294；GitHub仍只有上一轮备份，Notion顶部技术口径仍为9月22日，末尾有10月2日备份记录。本轮将当前四键练习源码、板用50 MHz PLL/刷新定义、测试台、位流及证据同步归档，保留其他支线与历史状态。当前固定谱面是四音练习，不是完整曲目/可编辑谱面平台；判定文字和结果数字仍未实现。下一步优先完善这两项最小显示，再推进完整简单曲目与载谱，之后验收固化及长期稳定性。
+
+仓库内可复核证据统一在[board-practice-evidence](board-practice-evidence/)，包括当前bit、完整内部STA报告/资源/时序例外、构建输入哈希、回归日志和旧媒体版照片。`sha256.csv`覆盖所有归档文件。照片来自10月2日旧媒体版，不当作新版四键判定截图；暂停/复位与GOOD/PERFECT反馈属于用户口述板测证据。50 MHz测试台在该目录保留，可用已归档板用global_def和官样依赖复跑；125 MHz默认仿真入口保持不变。完整TD数据库与官样依赖仍在本机`E:/FPGA_Sim`，本轮未重跑仿真/实现或操作硬件。

@@ -1,7 +1,7 @@
 // M2-V2: combines the virtual SDRAM pixel with the existing M2 UI renderer.
 // UI coordinates are half-resolution (320x240); a 2x nearest-neighbour map
 // preserves the lightweight scanline renderer while the HDMI path stays 640x480.
-module m2v_ui_compositor (
+module m2v_ui_compositor #(parameter integer PRACTICE=0) (
     input  wire [9:0]  pixel_x,
     input  wire [9:0]  pixel_y,
     input  wire [23:0] background_rgb,
@@ -29,7 +29,7 @@ module m2v_ui_compositor (
     wire [7:0] ui_blue;
     reg ui_opaque;
     wire [7:0] game_red, game_green, game_blue;
-    rhythm_renderer u_game_renderer (
+    rhythm_renderer #(.PRACTICE(PRACTICE)) u_game_renderer (
         .pixel_x(pixel_x >> 1), .pixel_y(pixel_y >> 1), .game_time_ms(ui_time_ms),
         .combo(combo), .note_active(note_active), .judge_type(judge_type),
         .judge_lane(judge_lane), .judge_flash_ms(judge_flash_ms),

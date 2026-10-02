@@ -1,5 +1,8 @@
 # 新对话交接 当前入口
 
+**2026-10-03 最新接续**：TF→SDRAM→HDMI图片、声音及菜单生命周期已由用户在旧媒体版确认；50 MHz时序修正版反馈表现一致。当前板级源码已纳入50 MHz/+8 ns修正，并生成四键慢速练习候选（2/4/6/8秒单音符、±300 ms命中窗口，KEY1～4打四轨，SW1复位、SW2暂停）。用户已实测确认新版GOOD/PERFECT判定反馈、暂停与复位正确，当前反馈采用色块；结算以三类计数条表示，暂无判定文字和具体数字。内部routed setup +0.784 ns、hold +0.011 ns，帧缓存/练习行为/A2/S3回归通过，外部I/O及新S4长测未正式验收。TF卡不用重写，未写Flash或提交Git。位流、操作与证据见 [板级冒烟记录](../projects/rhythm_game_m2_virtual/tests/2026-09-23-board-smoke-prep.md#2026-10-0350-mhz-时序修正与四键慢速练习)。下方旧状态按日期保留。
+
+
 **2026年10月2日 首次实板自检通过**：用户以PROGRAM_SRAM/5MHz下载时序通过的数码管自检位流，TD日志显示Downloading succeeded；SW6上推后，用户确认正面左起第三位至最右位依次显示0～5并循环，每次一位亮、约半秒移位。下载与时钟/显示自检通过；KEY1短按后回到起始位置0也已由用户确认，未写Flash，TF/SDRAM/HDMI/音频与完整游戏尚未板测。详见projects/rhythm_game_m2_virtual/tests/2026-09-23-board-selftest.md的10月2日追加记录。
 
 

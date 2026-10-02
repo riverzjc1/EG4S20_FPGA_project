@@ -3,7 +3,9 @@
 module m2v_system_top #(
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer INTRO_MS=500,
-    parameter integer SPI_LOW_DIV=248
+    parameter integer SPI_LOW_DIV=248,
+    parameter integer SDRAM_CLK_HZ=125_000_000,
+    parameter integer PRACTICE=0
 )(
     input wire rst_n,game_clk,sd_clk,mem_clk,mem_clk_shifted,pix_clk,serial_clk,
     input wire cmd_start,cmd_next,cmd_pause,
@@ -73,7 +75,7 @@ module m2v_system_top #(
     wire [20:0] app_wr_addr,app_rd_addr;
     wire [31:0] app_wr_data,rd_data;
     wire [3:0] app_wr_dm;
-    m2v_sdram_framebuffer framebuffer(.rst_n(rst_n),.write_clk(sd_clk),.mem_clk(mem_clk),.pix_clk(pix_clk),
+    m2v_sdram_framebuffer #(.SDRAM_CLK_HZ(SDRAM_CLK_HZ)) framebuffer(.rst_n(rst_n),.write_clk(sd_clk),.mem_clk(mem_clk),.pix_clk(pix_clk),
         .write_req(write_req),.write_req_ack(write_ack),.write_valid(write_valid),.write_rgb(write_rgb),.write_done(write_done),
         .pix_frame_start(frame_start),.pix_de(de),.manual_next(manual_next),.auto_enable(auto_enable),.auto_tick(auto_tick),
         .pixel_rgb(background_rgb),.pixel_valid(pixel_valid),.display_valid(display_valid),.display_bank(display_bank),
@@ -88,7 +90,7 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS)) scene(
+    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.PRACTICE(PRACTICE)) scene(
         .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.pix_frame_start(frame_start),
         .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(pixel_valid ? background_rgb:24'd0),

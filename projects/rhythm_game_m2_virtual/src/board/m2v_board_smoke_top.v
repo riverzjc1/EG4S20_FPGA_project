@@ -1,11 +1,12 @@
 // HX4S20C board bring-up adapter for the existing S4 core.
 // TF card: one 640x480 RGB888 BMP starting at raw sector 0.
-// KEY1 (A2) resets; KEY2 (B2) starts/pauses; KEY3 (C1) changes selection.
+// KEY1..4 are lanes 0..3 in PLAY; KEY2 starts menus, KEY4 selects.
+// SW1 up resets; SW2 up pauses/down resumes. SW6 still selects the digits.
 module m2v_board_smoke_top (
     input  wire clk,
-    input  wire rst_n,
-    input  wire key1,
-    input  wire key2,
+    input  wire reset_switch,
+    input  wire pause_switch,
+    input  wire [3:0] key_n,
     output wire HDMI_CLK_P,
     output wire HDMI_D2_P,
     output wire HDMI_D1_P,
@@ -19,6 +20,11 @@ module m2v_board_smoke_top (
     output wire [5:0] seg_sel,
     output wire [7:0] seg_data
 );
+    reg [15:0] startup_count=16'd0;
+    always @(posedge clk or posedge reset_switch)
+        if (reset_switch) startup_count<=0;
+        else if (!(&startup_count)) startup_count<=startup_count+1'b1;
+    wire rst_n=(&startup_count) && !reset_switch;
     wire sd_clk, mem_clk, mem_clk_shifted, pix_clk, serial_clk;
     sys_pll sys_pll_m0 (
         .refclk(clk), .reset(!rst_n),
@@ -29,19 +35,22 @@ module m2v_board_smoke_top (
         .clk0_out(pix_clk), .clk1_out(serial_clk)
     );
 
-    wire start_press, select_press;
-    m2v_board_button start_button (
-        .clk(clk), .rst_n(rst_n), .key_n(key1), .press(start_press)
-    );
-    m2v_board_button select_button (
-        .clk(clk), .rst_n(rst_n), .key_n(key2), .press(select_press)
-    );
+    wire [3:0] key_press;
+    genvar k;
+    generate for(k=0;k<4;k=k+1) begin : lane_buttons
+        m2v_board_button button(.clk(clk),.rst_n(rst_n),
+            .key_n(key_n[k]),.press(key_press[k]),.down());
+    end endgenerate
+    wire start_press=key_press[1], select_press=key_press[3];
+    wire pause_down;
+    m2v_board_button pause_button(.clk(clk),.rst_n(rst_n),
+        .key_n(!pause_switch),.press(),.down(pause_down));
     wire [2:0] game_ui_state;
     wire cmd_start = start_press && (game_ui_state == 3'd1 ||
                                      game_ui_state == 3'd2 ||
                                      game_ui_state == 3'd5);
-    wire cmd_pause = start_press && (game_ui_state == 3'd3 ||
-                                     game_ui_state == 3'd4);
+    wire cmd_pause = (game_ui_state==3'd3 && pause_down) ||
+                     (game_ui_state==3'd4 && !pause_down);
     wire cmd_next = select_press && game_ui_state == 3'd2;
 
     wire sd_initialized, load_ready, write_done, display_valid;
@@ -65,12 +74,12 @@ module m2v_board_smoke_top (
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top core (
+    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1)) core (
         .rst_n(rst_n), .game_clk(clk), .sd_clk(sd_clk),
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),
         .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),
-        .key_rise(4'b0000), .load_start(load_start), .load_sector(32'd0),
+        .key_rise(game_ui_state==3'd3 ? key_press : 4'b0000), .load_start(load_start), .load_sector(32'd0),
         .load_ready(load_ready), .write_done(write_done), .sd_initialized(sd_initialized),
         .manual_next(1'b0), .auto_enable(1'b0), .auto_tick(1'b0),
         .sd_cs(sd_ncs), .sd_sck(sd_dclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso),
@@ -120,14 +129,16 @@ module m2v_board_smoke_top (
     );
 endmodule
 
-module m2v_board_button (
+module m2v_board_button #(parameter integer DEBOUNCE_CYCLES=1_000_000) (
     input wire clk, rst_n, key_n,
-    output reg press
+    output reg press,
+    output wire down
 );
-    localparam [19:0] DEBOUNCE_LAST = 20'd999999; // 20 ms at 50 MHz
+    localparam [19:0] DEBOUNCE_LAST = DEBOUNCE_CYCLES-1; // 20 ms at 50 MHz
     reg [1:0] sync_key;
     reg stable_key;
     reg [19:0] stable_count;
+    assign down=!stable_key;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             sync_key <= 2'b11;

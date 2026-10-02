@@ -21,9 +21,10 @@ function Add-Source([string]$Source,[string]$Relative){
     if($Relative -notmatch 'global_def|video_define'){$files.Add('../user_source/hdl_source/'+$Relative)}
 }
 foreach($name in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')){Add-Source (Join-Path $OfficialHdl "include/$name") "include/$name"}
-Add-Source (Join-Path $projects 'official_example_validation/src/hdl/sdram/global_def.v') 'include/global_def.v'
+Add-Source (Join-Path $project 'src/board/global_def.v') 'include/global_def.v'
 foreach($name in @('color_bar.v','video_define.v','bmp_read.v','spi_master.v','sd_card_cmd.v','sd_card_sec_read_write.v','sd_card_top.v')){Add-Source (Join-Path $OfficialHdl "SD/$name") "SD/$name"}
-foreach($name in @('sys_pll.v','video_pll.v','afifo_16_32_256.v','afifo_32_16_256.v')){Add-Source (Join-Path $OfficialHdl "IP/$name") $name}
+Add-Source (Join-Path $project 'src/board/sys_pll.v') 'sys_pll.v'
+foreach($name in @('video_pll.v','afifo_16_32_256.v','afifo_32_16_256.v')){Add-Source (Join-Path $OfficialHdl "IP/$name") $name}
 foreach($name in @('hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.v')){Add-Source (Join-Path $OfficialHdl $name) $name}
 Add-Source (Join-Path $OfficialHdl 'hdmi1.4b_transmitter_core/hdmi_1_4b_transmitter_core_wrapper.enc.v') 'hdmi_1_4b_transmitter_core_wrapper.enc.v'
 foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){Add-Source (Join-Path $projects "rhythm_game_mvp/src/hdl/$name.v") "$name.v"}

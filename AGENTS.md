@@ -8,6 +8,8 @@
 
 ## 1. 项目事实（只准按此，禁止臆造）
 
+> **2026-10-03 当前实板状态**：HX4S20C已到手，CYUSB下载器识别正常，媒体图像/HDMI测试音已由用户实测；四键慢速练习已有GOOD/PERFECT反馈，暂停、复位确认正确。当前板级采用50 MHz/+8 ns SDRAM，读数据延后一拍，内部routed setup WNS=+0.784 ns、hold=+0.011 ns；回归与资源检查通过。完整曲目、UART/MIDI载谱、Auto-Play、Flash固化、长期稳定性及新S4整机长测仍待验收。见`docs/项目总览_当前口径.md`及`projects/rhythm_game_m2_virtual/tests/2026-09-23-board-smoke-prep.md`。下方旧时序和未板测描述均为历史日期状态。
+
 > **同日后续验收更新**：新对话已独立重跑 S4 七项通过；用户确认板卡尚未到手。读 FIFO 已改为官样默认同步读 BRAM 模式，并通过 S2/S3 与 S4 整机真实 SPI 回归；TD routed 实现为 9520 LUT、3595 寄存器、18 BRAM9K，原 5758/4900 MSlice 容量失败已消失。最终 setup WNS=-20.854 ns，最差仍为音符坐标算术像素路径；未形成可下载/板级产物。详见 `projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-read-fifo-bram-fix.md` 和 `projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md`。上文“未综合新顶层”指此前状态，当前仍未完成可下载板级实现。
 
 > **2026-09-23 A2 再更新**：音符坐标算术改写后，TD routed 像素时钟组 WNS=+1.166 ns，读 FIFO 保持 2 BRAM；全设计 WNS=-6.699 ns，剩余违例在 125 MHz SDRAM 时钟组。A2 差分、S2、S3、S4 生命周期回归通过；本轮 S4 真实 SPI 整机长测按用户要求中止，不计为新版本通过。见 `projects/rhythm_game_m2_virtual/tests/2026-09-23-s4-a2-renderer-timing.md`。未完成整体时序、下载或板测。

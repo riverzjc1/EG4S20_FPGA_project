@@ -2,7 +2,8 @@
 module m2v_game_scene #(
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer LIFECYCLE=0,
-    parameter integer INTRO_MS=500
+    parameter integer INTRO_MS=500,
+    parameter integer PRACTICE=0
 ) (
     input wire rst_n, game_clk, pix_clk, enable,
     input wire [3:0] key_rise,
@@ -28,7 +29,7 @@ module m2v_game_scene #(
     wire lifecycle_song;
     rhythm_m2_ui_controller #(.CLK_HZ(GAME_CLK_HZ),.INTRO_MS(INTRO_MS)) u_lifecycle (
         .clk(game_clk),.rst_n(global_reset_n),.cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),
-        .game_finished(game_time_ms>=2600),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
+        .game_finished(game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
     );
     assign game_ui_state=LIFECYCLE ? lifecycle_state : (enable ? 3'd3:3'd4);
     assign selected_song=LIFECYCLE ? lifecycle_song:1'b0;
@@ -45,7 +46,7 @@ module m2v_game_scene #(
     always @(posedge game_clk or negedge game_reset_n)
         if (!game_reset_n) sample_in_ms <= 0;
         else if (sample_tick) sample_in_ms <= tick_ms ? 0 : sample_in_ms+1'b1;
-    m2v_pcm_sequence #(.CLK_FREQ_HZ(GAME_CLK_HZ),.CONTINUOUS(LIFECYCLE)) u_pcm (
+    m2v_pcm_sequence #(.CLK_FREQ_HZ(GAME_CLK_HZ),.CONTINUOUS(LIFECYCLE),.NOTE_HOLD_SAMPLES(PRACTICE ? 96000 : 24000)) u_pcm (
         .clk(game_clk), .rst_n(global_reset_n), .enable(play_enable), .restart(!game_reset_n),
         .sample_tick(sample_tick), .sample_valid(pcm_valid),
         .sample_left(pcm_left), .sample_right(pcm_right)
@@ -53,7 +54,7 @@ module m2v_game_scene #(
     wire [7:0] perfect_count, good_count, miss_count, combo, max_combo, judge_flash_ms;
     wire [3:0] note_active;
     wire [1:0] judge_type, judge_lane;
-    rhythm_game_core #(.CLK_HZ(GAME_CLK_HZ), .EXTERNAL_TICK(1)) u_game (
+    rhythm_game_core #(.CLK_HZ(GAME_CLK_HZ), .EXTERNAL_TICK(1), .PRACTICE(PRACTICE)) u_game (
         .clk(game_clk), .rst_n(game_reset_n), .enable(play_enable), .tick_ms(tick_ms),
         .key_rise(key_rise), .game_time_ms(game_time_ms),
         .perfect_count(perfect_count), .good_count(good_count), .miss_count(miss_count),
@@ -88,7 +89,7 @@ module m2v_game_scene #(
         .pix_combo(pix_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
-    m2v_ui_compositor u_compositor (
+    m2v_ui_compositor #(.PRACTICE(PRACTICE)) u_compositor (
         .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),
         .ui_state(pix_ui_state), .selected_song(pix_selected_song), .ui_time_ms(pix_time_ms),
         .perfect_count(pix_perfect), .good_count(pix_good), .miss_count(pix_miss), .combo(pix_combo),

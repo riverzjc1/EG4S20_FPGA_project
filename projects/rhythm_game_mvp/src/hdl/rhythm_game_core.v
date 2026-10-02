@@ -1,7 +1,8 @@
 // Four-lane, ROM-chart timing and judgement core for the MVP simulation slice.
 module rhythm_game_core #(
     parameter integer CLK_HZ = 50_000_000,
-    parameter integer EXTERNAL_TICK = 0
+    parameter integer EXTERNAL_TICK = 0,
+    parameter integer PRACTICE = 0
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -28,6 +29,12 @@ module rhythm_game_core #(
                      JUDGE_GOOD    = 2'd2,
                      JUDGE_MISS    = 2'd3;
     localparam [7:0] JUDGE_FLASH_MS = 8'd180;
+    localparam [15:0] NOTE0=PRACTICE ? 2000 : 1000,
+                      NOTE1=PRACTICE ? 4000 : 1500,
+                      NOTE2=PRACTICE ? 6000 : 2000,
+                      NOTE3=PRACTICE ? 8000 : 2500;
+    localparam [15:0] PERFECT_WINDOW=PRACTICE ? 100 : 25,
+                      GOOD_WINDOW=PRACTICE ? 300 : 75;
 
     reg [31:0] ms_divider;
     reg [3:0]  note_done;
@@ -50,9 +57,9 @@ module rhythm_game_core #(
         begin
             if (lane_pressed && !note_done[note_index]) begin
                 delta = abs_diff(game_time_ms, note_time);
-                if (delta <= 16'd75) begin
+                if (delta <= GOOD_WINDOW) begin
                     note_done[note_index] <= 1'b1;
-                    if (delta <= 16'd25) begin
+                    if (delta <= PERFECT_WINDOW) begin
                         perfect_count <= perfect_count + 1'b1;
                         judge_type <= JUDGE_PERFECT;
                     end else begin
@@ -95,25 +102,25 @@ module rhythm_game_core #(
                 if (!EXTERNAL_TICK) ms_divider <= ms_divider + 1'b1;
             end
 
-            register_hit(16'd1000, key_rise[0], 2'd0);
-            register_hit(16'd1500, key_rise[1], 2'd1);
-            register_hit(16'd2000, key_rise[2], 2'd2);
-            register_hit(16'd2500, key_rise[3], 2'd3);
+            register_hit(NOTE0, key_rise[0], 2'd0);
+            register_hit(NOTE1, key_rise[1], 2'd1);
+            register_hit(NOTE2, key_rise[2], 2'd2);
+            register_hit(NOTE3, key_rise[3], 2'd3);
 
             // An unhit note becomes a MISS strictly after its GOOD window.
-            if (!note_done[0] && (game_time_ms > 16'd1075)) begin
+            if (!note_done[0] && (game_time_ms > NOTE0+GOOD_WINDOW)) begin
                 note_done[0] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
                 judge_type <= JUDGE_MISS; judge_lane <= 2'd0; judge_flash_ms <= JUDGE_FLASH_MS;
             end
-            if (!note_done[1] && (game_time_ms > 16'd1575)) begin
+            if (!note_done[1] && (game_time_ms > NOTE1+GOOD_WINDOW)) begin
                 note_done[1] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
                 judge_type <= JUDGE_MISS; judge_lane <= 2'd1; judge_flash_ms <= JUDGE_FLASH_MS;
             end
-            if (!note_done[2] && (game_time_ms > 16'd2075)) begin
+            if (!note_done[2] && (game_time_ms > NOTE2+GOOD_WINDOW)) begin
                 note_done[2] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
                 judge_type <= JUDGE_MISS; judge_lane <= 2'd2; judge_flash_ms <= JUDGE_FLASH_MS;
             end
-            if (!note_done[3] && (game_time_ms > 16'd2575)) begin
+            if (!note_done[3] && (game_time_ms > NOTE3+GOOD_WINDOW)) begin
                 note_done[3] <= 1'b1; miss_count <= miss_count + 1'b1; combo <= 0;
                 judge_type <= JUDGE_MISS; judge_lane <= 2'd3; judge_flash_ms <= JUDGE_FLASH_MS;
             end

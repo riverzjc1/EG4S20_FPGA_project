@@ -3,7 +3,8 @@ module rhythm_renderer #(
     parameter integer SCREEN_W = 320,
     parameter integer SCREEN_H = 240,
     parameter integer JUDGE_Y = 198,
-    parameter integer APPROACH_MS = 1200
+    parameter integer APPROACH_MS = 1200,
+    parameter integer PRACTICE = 0
 ) (
     input  wire [9:0]  pixel_x,
     input  wire [9:0]  pixel_y,
@@ -20,6 +21,10 @@ module rhythm_renderer #(
     integer note_y0, note_y1, note_y2, note_y3;
     integer visible0, visible1, visible2, visible3;
     integer lane;
+    localparam [15:0] NOTE0=PRACTICE ? 2000 : 1000,
+                      NOTE1=PRACTICE ? 4000 : 1500,
+                      NOTE2=PRACTICE ? 6000 : 2000,
+                      NOTE3=PRACTICE ? 8000 : 2500;
 
     // The four visible windows limit |hit_time - game_time| to 1200 ms.
     // For 0 <= n <= 1200*198, floor(n/1200) is exactly
@@ -65,14 +70,14 @@ module rhythm_renderer #(
     endfunction
 
     always @(*) begin
-        visible0 = (game_time_ms <= 1100);
-        visible1 = (game_time_ms >= 300)  && (game_time_ms <= 1600);
-        visible2 = (game_time_ms >= 800)  && (game_time_ms <= 2100);
-        visible3 = (game_time_ms >= 1300) && (game_time_ms <= 2600);
-        note_y0 = note_row(game_time_ms, 16'd1000, visible0);
-        note_y1 = note_row(game_time_ms, 16'd1500, visible1);
-        note_y2 = note_row(game_time_ms, 16'd2000, visible2);
-        note_y3 = note_row(game_time_ms, 16'd2500, visible3);
+        visible0 = PRACTICE ? (game_time_ms>=800 && game_time_ms<=2300) : (game_time_ms <= 1100);
+        visible1 = PRACTICE ? (game_time_ms>=2800 && game_time_ms<=4300) : ((game_time_ms >= 300) && (game_time_ms <= 1600));
+        visible2 = PRACTICE ? (game_time_ms>=4800 && game_time_ms<=6300) : ((game_time_ms >= 800) && (game_time_ms <= 2100));
+        visible3 = PRACTICE ? (game_time_ms>=6800 && game_time_ms<=8300) : ((game_time_ms >= 1300) && (game_time_ms <= 2600));
+        note_y0 = note_row(game_time_ms, NOTE0, visible0);
+        note_y1 = note_row(game_time_ms, NOTE1, visible1);
+        note_y2 = note_row(game_time_ms, NOTE2, visible2);
+        note_y3 = note_row(game_time_ms, NOTE3, visible3);
         lane = lane_at(pixel_x);
 
         // Background, HUD stripe, then neutral track surface.

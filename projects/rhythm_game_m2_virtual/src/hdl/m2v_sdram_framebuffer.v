@@ -1,7 +1,10 @@
 // Fixed 640x480 RGB888 double buffer using the official SDRAM application port.
 // Reuses the vendor Gray-pointer asynchronous FIFOs; no frame-sized on-chip RAM.
 // pix_frame_start must occur at the START OF VERTICAL BLANK, before active video.
-module m2v_sdram_framebuffer #(parameter MANAGE_REFRESH=1) (
+module m2v_sdram_framebuffer #(
+    parameter MANAGE_REFRESH=1,
+    parameter integer SDRAM_CLK_HZ=125_000_000
+) (
     input wire rst_n, write_clk, mem_clk, pix_clk,
     input wire write_req, output wire write_req_ack,
     input wire write_valid, input wire [23:0] write_rgb,
@@ -22,8 +25,9 @@ module m2v_sdram_framebuffer #(parameter MANAGE_REFRESH=1) (
     localparam [9:0] LINE_LAST=10'd639;
     localparam [6:0] BURST_WORDS=7'd64;
     localparam [8:0] READ_LOW=9'd256, READ_LIMIT=9'd447;
-    localparam [4:0] GUARD_LAST=5'd23;
-    localparam [11:0] REFRESH_DUE=12'd2499;
+    // Two validated profiles: legacy 125 MHz simulation and 50 MHz board.
+    localparam [4:0] GUARD_LAST=SDRAM_CLK_HZ==50_000_000 ? 5'd9 : 5'd23;
+    localparam [11:0] REFRESH_DUE=SDRAM_CLK_HZ==50_000_000 ? 12'd499 : 12'd2499;
     localparam [2:0] IDLE=3'd0, WRITE=3'd1, READ=3'd2,
                      READ_DRAIN=3'd3, GUARD=3'd4,
                      REF_REQUEST=3'd5, REF_WAIT=3'd6, REF_DRAIN=3'd7;
@@ -93,11 +97,20 @@ module m2v_sdram_framebuffer #(parameter MANAGE_REFRESH=1) (
     wire [31:0] rf_data;
     reg [2:0] state, next_state;
     wire receiving=(state==READ || state==READ_DRAIN);
+    wire [31:0] fifo_read_data;
+    generate if (SDRAM_CLK_HZ==50_000_000) begin : slow_read_alignment
+        // At 50 MHz/+8 ns, the vendor read-valid trails sampled data by a cycle.
+        reg [31:0] read_sample_delayed;
+        always @(posedge mem_clk) read_sample_delayed <= rd_data;
+        assign fifo_read_data=read_sample_delayed;
+    end else begin : legacy_read_alignment
+        assign fifo_read_data=rd_data;
+    end endgenerate
     // Keep the vendor FIFO in its default synchronous-read mode. TD maps
     // this form to BRAM; show-ahead mode expands the RAM into registers.
     rfifo_32_32_512 #(.SHOW_AHEAD_EN(1'b0)) u_read_fifo (
         .rst(~rst_n), .clkw(mem_clk), .clkr(pix_clk),
-        .we(rd_valid && receiving), .di(rd_data),
+        .we(rd_valid && receiving), .di(fifo_read_data),
         .re(pix_de && display_valid), .dout(rf_data),
         .full_flag(rf_full), .empty_flag(rf_empty), .wrusedw(rf_count),
         .rdusedw(), .valid(), .afull(), .aempty()
