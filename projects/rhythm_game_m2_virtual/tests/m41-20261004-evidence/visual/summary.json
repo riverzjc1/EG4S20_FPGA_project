@@ -1,0 +1,10 @@
+{
+  "PreviewMs": 600,
+  "Result": "PASS",
+  "Scope": "RTL automatic regression; physical monitor/listening pending",
+  "Cases": [
+    "music_ui",
+    "ui",
+    "player"
+  ]
+}

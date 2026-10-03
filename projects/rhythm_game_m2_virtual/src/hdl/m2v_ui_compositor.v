@@ -149,12 +149,16 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
 
     localparam integer AUTO_X=452,AUTO_Y=24,AUTO_X1=608,
         COMBO_X0=40,COMBO_X1=240,COMBO_Y0=16,COMBO_Y1=104,COMBO_TEXT_X=52,COMBO_TEXT_Y=24,COMBO_DIGIT_X=160,COMBO_DIGIT_Y=64,
-        POP_P_X=236,POP_GM_X=260,POP_Y=176,BOTTOM_Y=352,IMPACT_P_Y=360,IMPACT_G_Y=372,KEY_DIGIT_Y=416;
+        // Top free space between COMBO [40,240) and AUTO [444,608).
+        // Both sprite sizes share center (336,40); no filled judgement panel.
+        POP_P_X=252,POP_GM_X=288,POP_Y=24,
+        POP_NORMAL_P_X=280,POP_NORMAL_GM_X=304,POP_NORMAL_Y=28,POP_BIG_THRESHOLD=100,BOTTOM_Y=352,IMPACT_P_Y=360,IMPACT_G_Y=372,KEY_DIGIT_Y=416;
     localparam integer KEY_Y0=384,KEY_Y1=472,KEY_HALF=33,
         KEY_CENTER0=128,KEY_PITCH=128,CUE_Y0=394,CUE_Y1=406,CHARGE_Y0=412,CHARGE_Y1=468;
     wire [31:0] cue_lanes=cues[31:0];
     wire [7:0] lane_types=cues[39:32];
     wire [31:0] lane_timers=cues[71:40],press_timers=cues[103:72];
+    wire pop_big=judge_flash_ms>POP_BIG_THRESHOLD;
     wire mode_auto=cues[120];
     wire [7:0] mode_timer=cues[119:112];
     wire [7:0] combo_milestone=cues[111:104];
@@ -256,11 +260,11 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                     label({"COMBO",88'd0},COMBO_TEXT_X,COMBO_TEXT_Y,5,1,CYAN);
                     number(combo_bcd,COMBO_DIGIT_X,COMBO_DIGIT_Y,1,combo_milestone!=0 ? GOLD:WHITE);
                     if(judge_flash_ms!=0)begin
-                        panel(POP_P_X-12,POP_P_X+180,POP_Y-8,POP_Y+40,MUTED,1);
+                        // Bare bold sprites: top background remains visible.
                         case(judge_type)
-                            1:label({"PERFECT",72'd0},POP_P_X,POP_Y,7,1,CYAN);
-                            2:label({"GOOD",96'd0},POP_GM_X,POP_Y,4,1,GOLD);
-                            3:label({"MISS",96'd0},POP_GM_X,POP_Y,4,1,PINK);
+                            1:label({"PERFECT",72'd0},pop_big ? POP_P_X:POP_NORMAL_P_X,pop_big ? POP_Y:POP_NORMAL_Y,7,pop_big,CYAN);
+                            2:label({"GOOD",96'd0},pop_big ? POP_GM_X:POP_NORMAL_GM_X,pop_big ? POP_Y:POP_NORMAL_Y,4,pop_big,GOLD);
+                            3:label({"MISS",96'd0},pop_big ? POP_GM_X:POP_NORMAL_GM_X,pop_big ? POP_Y:POP_NORMAL_Y,4,pop_big,PINK);
                             default:begin end
                         endcase
                     end

@@ -9,6 +9,8 @@ module tb_m2v_m4_music_ui;
     reg [120:0] cues=0;
     reg [31:0] levels=0;
     reg [23:0] bg[0:307199];
+    reg [23:0] core_reference[0:43199];
+    integer core_checks=0;
     wire [23:0] rgb,reference;
     m2v_ui_compositor #(.FORMAL_SONG(1),.MUSIC_VISUAL(1)) dut(.pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
         .pixel_x(x),.pixel_y(y),.background_rgb(bg[y*640+x]),.cues(cues),.ui_state(state),.selected_song(1'b0),
@@ -34,8 +36,14 @@ module tb_m2v_m4_music_ui;
                     changed=changed+1;
                     if(state!=3 && state!=4)$fatal(1,"visual outside PLAY/PAUSE");
                     if(a<232 || a>=412 || b<112 || b>=352)$fatal(1,"M4 overlaps M3/HUD %0d,%0d",a,b);
-                    if(flash!=0 && a>=224 && a<416 && b>=168 && b<216)$fatal(1,"judgement must cover ring");
                     if(state==4 && a>=192 && a<432 && b>=176 && b<256)$fatal(1,"pause must cover ring");
+                end
+                if(a>=232 && a<412 && b>=112 && b<352)begin
+                    if(name=="m4_play_auto")core_reference[(b-112)*180+a-232]=rgb;
+                    if(flash!=0 && state==3)begin
+                        core_checks=core_checks+1;
+                        if(rgb!==core_reference[(b-112)*180+a-232])$fatal(1,"judgement cuts core/ring %0d,%0d",a,b);
+                    end
                 end
                 $fwrite(fd,"%c%c%c",rgb[23:16],rgb[15:8],rgb[7:0]);
             end
@@ -199,11 +207,14 @@ module tb_m2v_m4_music_ui;
         for(i=1;i<=3;i=i+1)begin levels={12'd0,i[1:0],2'b00,16'hffff};commit();$sformat(name,"m4_energy_%0d",i);capture(name);end
         for(i=0;i<4;i=i+1)begin levels=15<<(i*4);commit();check_band(i);$sformat(name,"m4_band_%0d",i);capture(name);band_pixels[i]=changed;end
         levels=32'h000affff;cues[31:0]=32'h16161616;cues[120]=1;commit();capture("m4_play_auto");
-        judge=1;flash=180;cues[33:32]=1;cues[47:40]=180;capture("m4_perfect");
+        judge=1;flash=180;cues[33:32]=1;cues[47:40]=180;capture("m4_perfect");flash=100;capture("m41_perfect_normal");
+        judge=2;flash=180;cues[33:32]=2;capture("m41_good_big");flash=100;capture("m41_good_normal");
+        judge=3;flash=180;cues[33:32]=3;capture("m41_miss_big");flash=100;capture("m41_miss_normal");
+        flash=0;judge=0;cues[33:32]=0;cues[47:40]=0;capture("m41_judgement_gone");
         flash=0;judge=0;cues=0;state=4;capture("m4_pause");state=3;capture("m4_resume");
         state=5;capture("m4_result");if(changed!=0)$fatal(1,"RESULT residual");
         state=1;capture("m4_title");if(changed!=0)$fatal(1,"TITLE residual");
         state=3;levels=0;commit();capture("m4_second_idle");
-        $display("PASS: M4 UI 16 segments four bands core sizes, priority, pause/result/restart; frames=%0d pixels=%0d geometry=%0d",frames,pixels,geometry_checks);$finish;
+        $display("PASS: M4 UI 16 segments four bands core sizes, priority, pause/result/restart; frames=%0d pixels=%0d geometry=%0d core_unoccluded=%0d",frames,pixels,geometry_checks,core_checks);$finish;
     end
 endmodule

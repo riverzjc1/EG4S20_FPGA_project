@@ -1,0 +1,8 @@
+{
+  "RunRoot": "E:\\FPGA_Sim\\m41_s3_visual_20261004_01",
+  "Scope": "RTL simulation only",
+  "Cases": {
+    "ui": "PASS",
+    "render": "PASS"
+  }
+}

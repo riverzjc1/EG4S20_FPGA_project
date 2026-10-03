@@ -1,0 +1,24 @@
+{
+  "baseline_commit": "cf7da33c0572c5040a569162e8092486f638190e",
+  "bit": "E:\\FPGA_Sim\\hx4s20c_board_download_20261004_m41_01\\10_M4_1_top-judgement_V01_TIMING_PASS_CANDIDATE.bit",
+  "bytes": 629640,
+  "sha256": "b5a77716a3814190e8280788bb15d38d938e205869a47d86188557956c922bbd",
+  "retained_M4_sha256": "78cef9b9d24f4a0f2e10b4797d12289e0accbc4cfeff447c1b4699cf41029d70",
+  "mode": "PROGRAM_SRAM / 5 MHz",
+  "area": {
+    "LUT": 12178,
+    "REG": 4524,
+    "BRAM": 20,
+    "DSP": 4
+  },
+  "timing_ns": {
+    "setup": 0.135,
+    "hold": 0.003,
+    "setup_TNS": 0,
+    "hold_TNS": 0
+  },
+  "STA_coverage_percent": 99.91,
+  "verified_routed_inputs": 44,
+  "physical_M4_accepted": true,
+  "physical_M41_layout": "pending after SRAM download"
+}

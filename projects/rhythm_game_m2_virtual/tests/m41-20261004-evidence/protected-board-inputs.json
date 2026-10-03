@@ -1,0 +1,271 @@
+{
+  "baseline_commit": "cf7da33c0572c5040a569162e8092486f638190e",
+  "unchanged_inputs": 43,
+  "only_changed_routed_input": "m2v_ui_compositor.v",
+  "inputs": [
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\include\\sdr_init_ref.enc.v",
+      "M4_sha256": "6da5945f4af793610d0d64c65c7e5d2d1c86ed4c11bc5fdeacd27eb03178b9f6",
+      "M41_sha256": "6da5945f4af793610d0d64c65c7e5d2d1c86ed4c11bc5fdeacd27eb03178b9f6",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\include\\sdr_wrrd.enc.v",
+      "M4_sha256": "c7d7fe07d75f66aa88d9f986b3006319c995162434f104f9990664b374cdfdd2",
+      "M41_sha256": "c7d7fe07d75f66aa88d9f986b3006319c995162434f104f9990664b374cdfdd2",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\include\\sdr_as_ram.enc.v",
+      "M4_sha256": "767dbdfbd83d42223b77dfa7deab42ce8216a8fd6f6cb41b7e7593d9a345ba57",
+      "M41_sha256": "767dbdfbd83d42223b77dfa7deab42ce8216a8fd6f6cb41b7e7593d9a345ba57",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\board\\global_def.v",
+      "M4_sha256": "56181df150904fe80ffb2b9238856da9737a1491f5b3449aafe2d32e3e6ebc33",
+      "M41_sha256": "56181df150904fe80ffb2b9238856da9737a1491f5b3449aafe2d32e3e6ebc33",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\SD\\color_bar.v",
+      "M4_sha256": "afe1f56714ec58d2477ba1717e5a36c5a0da5fe5c07d70d11aa5ace710c4b152",
+      "M41_sha256": "afe1f56714ec58d2477ba1717e5a36c5a0da5fe5c07d70d11aa5ace710c4b152",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\SD\\video_define.v",
+      "M4_sha256": "77748966850a8f5af0d77f2cdb08006088ba5e1a31b98391fba6cc61c5247da2",
+      "M41_sha256": "77748966850a8f5af0d77f2cdb08006088ba5e1a31b98391fba6cc61c5247da2",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\SD\\bmp_read.v",
+      "M4_sha256": "8b81edee7e1ac61e02652c9416c05f6a32768acd5a9639365bc7bf87fa4febaa",
+      "M41_sha256": "8b81edee7e1ac61e02652c9416c05f6a32768acd5a9639365bc7bf87fa4febaa",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\SD\\spi_master.v",
+      "M4_sha256": "37f7a21144fa5cca3cc5c3b5f68a5ad40b3108336b600e45a1367734ac61403c",
+      "M41_sha256": "37f7a21144fa5cca3cc5c3b5f68a5ad40b3108336b600e45a1367734ac61403c",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\SD\\sd_card_cmd.v",
+      "M4_sha256": "a1a50502afd4e8b238b0627cd5f204c04738e761d49ab48f33da35e22ba4a5fa",
+      "M41_sha256": "a1a50502afd4e8b238b0627cd5f204c04738e761d49ab48f33da35e22ba4a5fa",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\SD\\sd_card_sec_read_write.v",
+      "M4_sha256": "c245c07e3b0056808d86e06aad74348494e2a7050d493a3d4141d97ccf115203",
+      "M41_sha256": "c245c07e3b0056808d86e06aad74348494e2a7050d493a3d4141d97ccf115203",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\SD\\sd_card_top.v",
+      "M4_sha256": "d5031b5b809a8df0a2c8cca194a511c5f74236e810cbe5e8436359f9e5f26a39",
+      "M41_sha256": "d5031b5b809a8df0a2c8cca194a511c5f74236e810cbe5e8436359f9e5f26a39",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\board\\sys_pll.v",
+      "M4_sha256": "4225d5ed92703eaa251a135c1c2219dd2f7b3ff78cd210cc751b9191cba65891",
+      "M41_sha256": "4225d5ed92703eaa251a135c1c2219dd2f7b3ff78cd210cc751b9191cba65891",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\IP\\video_pll.v",
+      "M4_sha256": "d5a2b3d3d0618d19619c36af0143f8bf9338415eef2eadd22456510ade9c6092",
+      "M41_sha256": "d5a2b3d3d0618d19619c36af0143f8bf9338415eef2eadd22456510ade9c6092",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\IP\\afifo_16_32_256.v",
+      "M4_sha256": "3d29b06655482184a9ad157b9bd71b79032debe3199168d3b4d9570fdac31835",
+      "M41_sha256": "3d29b06655482184a9ad157b9bd71b79032debe3199168d3b4d9570fdac31835",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\IP\\afifo_32_16_256.v",
+      "M4_sha256": "7c3ee41f30be75ae686c9abff3a840fc5439209cda077e4aa275eac0dab9f564",
+      "M41_sha256": "7c3ee41f30be75ae686c9abff3a840fc5439209cda077e4aa275eac0dab9f564",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\hdmi_phy_warpper.v",
+      "M4_sha256": "416b082b0987001bdbc0a7e20a557cb8fb1dca34e25dc881e6d28a8cb3cf4300",
+      "M41_sha256": "416b082b0987001bdbc0a7e20a557cb8fb1dca34e25dc881e6d28a8cb3cf4300",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\lane_lvds_10_1.v",
+      "M4_sha256": "de9529321354f04837e051d0ec1681cf44783d4be3284703a788e081147500bc",
+      "M41_sha256": "de9529321354f04837e051d0ec1681cf44783d4be3284703a788e081147500bc",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\audio_arc_calculate.v",
+      "M4_sha256": "552d8d86afd237666b30ae08f31247808e89eb024efde5efc670b82eb617a7dc",
+      "M41_sha256": "552d8d86afd237666b30ae08f31247808e89eb024efde5efc670b82eb617a7dc",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\FPGA_Sim\\hx4s20_official_2026\\lab_ex5_i2s\\src\\user_source\\hdl_source\\hdmi1.4b_transmitter_core\\hdmi_1_4b_transmitter_core_wrapper.enc.v",
+      "M4_sha256": "867e0b0bdd874bc383d00918c9e1be3fe01edf41f343b6a0d73e262776596a63",
+      "M41_sha256": "867e0b0bdd874bc383d00918c9e1be3fe01edf41f343b6a0d73e262776596a63",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_mvp\\src\\hdl\\rhythm_game_core.v",
+      "M4_sha256": "88c2369051332435a4c933334430880de3562da17378e2b2568abacf4dd4afa1",
+      "M41_sha256": "88c2369051332435a4c933334430880de3562da17378e2b2568abacf4dd4afa1",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_mvp\\src\\hdl\\rhythm_renderer.v",
+      "M4_sha256": "2ca7d0a475b9c95fc0fa4f097ec45103d78d559b1d7ec1ed1b0c8dd8344a6aa5",
+      "M41_sha256": "2ca7d0a475b9c95fc0fa4f097ec45103d78d559b1d7ec1ed1b0c8dd8344a6aa5",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_mvp\\src\\hdl\\rhythm_m2_ui_controller.v",
+      "M4_sha256": "51b42cbec1d8bbd149580faba853bf94f28c30af38a4ab38f99f99e44ea2f1da",
+      "M41_sha256": "51b42cbec1d8bbd149580faba853bf94f28c30af38a4ab38f99f99e44ea2f1da",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_mvp\\src\\hdl\\rhythm_m2_ui_renderer.v",
+      "M4_sha256": "b1b968204dbaadb7661282df1336241ed1c5fbddbb5bfdad26b8ec7f55f7910c",
+      "M41_sha256": "b1b968204dbaadb7661282df1336241ed1c5fbddbb5bfdad26b8ec7f55f7910c",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\audio_visualizer_prototype\\src\\hdl\\pcm_spectrum_4band.v",
+      "M4_sha256": "119d16a3e13f751d1a905021c7717677f9d762b41a3024b9382fb6537fc800ab",
+      "M41_sha256": "119d16a3e13f751d1a905021c7717677f9d762b41a3024b9382fb6537fc800ab",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_pcm_sequence.v",
+      "M4_sha256": "df4b62bd8dc1972d04fdc4f288f1dfbecddc03cc9352d9b0c431d9f7a820b298",
+      "M41_sha256": "df4b62bd8dc1972d04fdc4f288f1dfbecddc03cc9352d9b0c431d9f7a820b298",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_ui_snapshot.v",
+      "M4_sha256": "b6197c3e80573515d0b4b6cac4470382db136d0e29527d470e8fddef3deee84e",
+      "M41_sha256": "b6197c3e80573515d0b4b6cac4470382db136d0e29527d470e8fddef3deee84e",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_music_energy.v",
+      "M4_sha256": "6131cf3737162a37348c7af0df2d821c622e92b550d67571f10d0b9078d5cca1",
+      "M41_sha256": "6131cf3737162a37348c7af0df2d821c622e92b550d67571f10d0b9078d5cca1",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_music_visual.v",
+      "M4_sha256": "59d8ba4e409a498cfc092b94d8ea727d7a03a9ba1f6327b0f8d8c4eecbf65741",
+      "M41_sha256": "59d8ba4e409a498cfc092b94d8ea727d7a03a9ba1f6327b0f8d8c4eecbf65741",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_ui_compositor.v",
+      "M4_sha256": "96d159c4186bd9e2673d306b6c2661cedebb0cbf0d428226023f1142e187085c",
+      "M41_sha256": "6c014fbbe6688318c09a3a95b70037d636970734557c3e659e0ae704e294d4f9",
+      "unchanged": false
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_chart_rom.v",
+      "M4_sha256": "6b6ff5b61606a160adbecbb46e349cdc62890f9c8acdaf1e85414d65242909f4",
+      "M41_sha256": "6b6ff5b61606a160adbecbb46e349cdc62890f9c8acdaf1e85414d65242909f4",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_song_game.v",
+      "M4_sha256": "0d28e479411afc2255fa09116f90712c3ccf5df8ccd92918017ddb4959c494e4",
+      "M41_sha256": "0d28e479411afc2255fa09116f90712c3ccf5df8ccd92918017ddb4959c494e4",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_game_scene.v",
+      "M4_sha256": "e1b2279e74ea1543da57fd73ea7cbc0b3f2cc9571f1b054a4e0b7449c08de823",
+      "M41_sha256": "e1b2279e74ea1543da57fd73ea7cbc0b3f2cc9571f1b054a4e0b7449c08de823",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_pcm_cdc.v",
+      "M4_sha256": "bb0288eff9009e1a57389afaab6e42f83e3212a28c093dc20f4e9d8b132515c4",
+      "M41_sha256": "bb0288eff9009e1a57389afaab6e42f83e3212a28c093dc20f4e9d8b132515c4",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_video_axis.v",
+      "M4_sha256": "ad82ed7a73098142245ce51b8e214326f87c876ef35ddc0e0a18f38134a560c6",
+      "M41_sha256": "ad82ed7a73098142245ce51b8e214326f87c876ef35ddc0e0a18f38134a560c6",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_hdmi_output.v",
+      "M4_sha256": "82dc589e603aeb62e91b589e9207c06a602769514f83946ae6e2f31b1c1ebff8",
+      "M41_sha256": "82dc589e603aeb62e91b589e9207c06a602769514f83946ae6e2f31b1c1ebff8",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_sdram_framebuffer.v",
+      "M4_sha256": "e70002185c13efa2d99c14a2709a9cddf9efa8246fe392611481184736d26e8f",
+      "M41_sha256": "e70002185c13efa2d99c14a2709a9cddf9efa8246fe392611481184736d26e8f",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_demo_audio.v",
+      "M4_sha256": "bd1cf41065e4ee468803c675ec22e1cf50bc13006feca1b23b3f393b6f05180d",
+      "M41_sha256": "bd1cf41065e4ee468803c675ec22e1cf50bc13006feca1b23b3f393b6f05180d",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\hdl\\m2v_system_top.v",
+      "M4_sha256": "dfb4e1cfe68c4e8888751d2fc8e566ff5dabc8d4677ce251b93a8d8d33a5020e",
+      "M41_sha256": "dfb4e1cfe68c4e8888751d2fc8e566ff5dabc8d4677ce251b93a8d8d33a5020e",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\board\\m2v_board_smoke_top.v",
+      "M4_sha256": "b7cf1e13a8ed45a4f0c73e699f831a3c1484d502ad7baf622edab6f92dea9615",
+      "M41_sha256": "b7cf1e13a8ed45a4f0c73e699f831a3c1484d502ad7baf622edab6f92dea9615",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\board\\m2v_board_status.v",
+      "M4_sha256": "970e5cf709638cce91c2d4c709dc9802c7907ddd3ef35c2c56e02b8006e4e5e5",
+      "M41_sha256": "970e5cf709638cce91c2d4c709dc9802c7907ddd3ef35c2c56e02b8006e4e5e5",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\board\\hx4s20c_smoke.sdc",
+      "M4_sha256": "7aecced2a706aee9d2a3e3e456eb11b9b00620c73ca29087744f5cba22b64d20",
+      "M41_sha256": "7aecced2a706aee9d2a3e3e456eb11b9b00620c73ca29087744f5cba22b64d20",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\src\\board\\hx4s20c_smoke.adc",
+      "M4_sha256": "3e60edfe198f11c7670b2bf2e744efb30cc3dede940d8b5703b4d24c372d1776",
+      "M41_sha256": "3e60edfe198f11c7670b2bf2e744efb30cc3dede940d8b5703b4d24c372d1776",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\scripts\\run_board_smoke.ps1",
+      "M4_sha256": "be7dd62bc9959a3a612da3e9d367eef311d73a47f457dbf48ebdd87c8b8db072",
+      "M41_sha256": "be7dd62bc9959a3a612da3e9d367eef311d73a47f457dbf48ebdd87c8b8db072",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\scripts\\check_ram_inference.ps1",
+      "M4_sha256": "b08a9faf17ca1780d0c95f8788aeeab2fe6103dd1f33bd476c7d958e46a96e1e",
+      "M41_sha256": "b08a9faf17ca1780d0c95f8788aeeab2fe6103dd1f33bd476c7d958e46a96e1e",
+      "unchanged": true
+    }
+  ]
+}

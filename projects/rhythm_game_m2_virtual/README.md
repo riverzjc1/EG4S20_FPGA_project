@@ -1,5 +1,7 @@
 # 当前板级入口：M4 中央音乐核心与环形频谱
 
+当前入口：[M4.1顶部判定布局](../../docs/M4.1_顶部判定提示布局补丁_2026-10-04.md)。顶部P/G/M直接字图，BIG80ms→NORMAL100ms，COMBO/AUTO与底部反馈不变。routed12178 LUT/4524 REG/20 BRAM/4 DSP、setup+0.135/hold+0.003ns、TNS0。M4实板音乐视觉六项已通过；10_M4_1新布局待下载补核。TF无需改写，候选父目录`E:/FPGA_Sim/hx4s20c_board_download_20261004_m41_01/`，PROGRAM_SRAM/5MHz。下方M4原交付说明保留。
+
 正式PLAY默认启用中央能量核心和16方向环，每段一枚暗刻度＋三枚响应刻度。PCM峰值驱动核心呼吸，750/1500/3000/6000Hz四个固定bin对称映射各四段；弱音收敛，强音外扩，Pause冻结。M3底部左右夹逼/蓄力、判定、COMBO/AUTO/RESULT保持原样。
 
 640×480 / 原正式背景 / Demo Song01完整40秒 / 84音符 / Audio Master Timeline / 玩家与AUTO同一判定路径不变。TF无需改写。SW1复位；SW2上暂停下继续；SW3上AUTO下MANUAL；PLAY的KEY1～4为四键，KEY2负责菜单/重开，SELECT的KEY4切槽。

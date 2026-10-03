@@ -26,7 +26,7 @@ module tb_m2v_m3_ui;
         end
     endtask
     task word(input bit big,output integer bright);
-        begin bright=0;for(b=176;b<(big ? 208:200);b=b+1)for(a=236;a<(big ? 404:348);a=a+1)begin x=a;y=b;#1;if(rgb==24'h6ef5ff)bright=bright+1;end end
+        begin bright=0;for(b=(big ? 24:28);b<52;b=b+1)for(a=(big ? 252:280);a<(big ? 420:392);a=a+1)begin x=a;y=b;#1;if(rgb==24'h6ef5ff)bright=bright+1;end end
     endtask
     initial begin
         fd=$fopen("ui_play_bg.bmp","rb");if(!fd)$fatal(1,"background missing");
@@ -50,8 +50,8 @@ module tb_m2v_m3_ui;
         cues=0;cues[79:72]=60;pixel(110,400,24'hff648a);capture("press");
         cues=0;cues[33:32]=1;cues[47:40]=180;judge=1;flash=180;
         pixel(110,400,24'he8faff);pixel(92,381,24'h6ef5ff);pixel(128,362,24'he8faff);pixel(0,100,24'h6ef5ff);
-        word(1,bright_big);capture("perfect_attack");flash=100;word(1,bright_normal);
-        if(bright_big!=bright_normal || bright_normal<300)$fatal(1,"large judgment must stay readable");capture("perfect_hold");
+        word(1,bright_big);capture("perfect_attack");flash=100;word(0,bright_normal);
+        if(bright_big!=2*bright_normal || bright_normal<300)$fatal(1,"BIG/NORMAL top judgement must stay bold/readable");capture("perfect_hold");pixel(256,56,bg[56*640+256]);pixel(300,200,bg[200*640+300]);
         cues[33:32]=2;judge=2;flash=180;pixel(110,400,24'h89702b);pixel(128,374,24'hffd055);pixel(128,362,24'h0b1422);capture("good");
         cues[33:32]=3;judge=3;pixel(110,400,24'h842f49);pixel(128,374,24'h0b1422);pixel(0,100,24'hff728b);capture("miss");
         cues=0;flash=0;judge=0;cues[111:104]=180;pixel(214,64,24'hffd055);pixel(214,76,24'h101a2d);capture("combo_milestone");
