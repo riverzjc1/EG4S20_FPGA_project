@@ -1,0 +1,8 @@
+{
+  "PreviewMs": 600,
+  "Cases": [
+    "song"
+  ],
+  "Result": "PASS",
+  "Scope": "RTL automatic regression; physical monitor/listening pending"
+}

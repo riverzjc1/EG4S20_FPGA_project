@@ -1,0 +1,11 @@
+{
+  "Scope": "S4 RTL simulation only",
+  "RunRoot": "E:\\FPGA_Sim\\m3_s4_20261003_01",
+  "Cases": {
+    "lifecycle": "PASS",
+    "m1_media": "PASS",
+    "pcm_cdc": "PASS"
+  },
+  "HardwareTiming": "OPEN",
+  "Synthesis": "NOT_RUN"
+}

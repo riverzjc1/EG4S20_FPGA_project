@@ -8,7 +8,8 @@ module m2v_system_top #(
     parameter integer PRACTICE=0,
     parameter integer FORMAL_MEDIA=0,
     parameter integer FORMAL_SONG=0,
-    parameter integer AUTO_PLAY=0
+    parameter integer AUTO_PLAY=0,
+    parameter integer PREVIEW_MS=600
 )(
     input wire rst_n,game_clk,sd_clk,mem_clk,mem_clk_shifted,pix_clk,serial_clk,
     input wire cmd_start,cmd_next,cmd_pause,auto_mode,
@@ -113,7 +114,7 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY)) scene(
+    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS)) scene(
         .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),.auto_mode(auto_mode),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.pix_frame_start(frame_start),
         .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(pixel_valid ? background_rgb:24'd0),

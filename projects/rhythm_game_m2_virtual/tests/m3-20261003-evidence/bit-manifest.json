@@ -1,0 +1,32 @@
+{
+  "version": "M3_V01",
+  "status": "AUTOMATED_ENGINEERING_PASS_HUMAN_BOARD_PENDING",
+  "bit_file": "08_M3_converge-charge_V01_TIMING_PASS_CANDIDATE.bit",
+  "bit_sha256": "a80512771994a435f25e35578b524c2bfbdd452c4575ec7ebef8afc5be2b41f0",
+  "bit_bytes": 629640,
+  "routed_database": "E:\\FPGA_Sim\\m3_board_routed_20261003_02\\td_project\\s4_pr.db",
+  "routed_database_sha256": "187ed7f2c752a97b64f2749c33d0afb5a96e0ed413939417936ae9ad13c56cf5",
+  "board_source_list_sha256": "8422b6543ac9e2d86cd2da2404641872571735a0ef4a047df2554bda93099b5d",
+  "STA": {
+    "SWNS": 0.139,
+    "HWNS": 0.003,
+    "STNS": 0.0,
+    "HTNS": 0.0,
+    "lut": 10609,
+    "reg": 3999,
+    "bram": 20,
+    "dsp": 0,
+    "coverage_percent": 99.88,
+    "input_hash_count": 42,
+    "run_root": "E:\\FPGA_Sim\\m3_board_routed_20261003_02",
+    "status": "PASS_INTERNAL_ROUTED_SETUP_AND_HOLD",
+    "no_resolution_or_constraint_change": true
+  },
+  "program_mode": "PROGRAM_SRAM",
+  "cable_MHz": 5,
+  "flash_written": false,
+  "download_performed": false,
+  "media_change": false,
+  "preview_ms": 600,
+  "resolution": "640x480"
+}

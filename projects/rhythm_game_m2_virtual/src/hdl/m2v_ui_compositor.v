@@ -22,7 +22,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                      UI_PLAY=3, UI_PAUSE=4, UI_RESULT=5;
 
     // Authoritative 640x480 layout. All bounds are [start,end), physical pixels.
-    // Fixed glyph cells: 16x16 (2x), large numeric cells: 32x32 (4x).
+    // Legacy glyphs: 16x16 / 32x32. Formal sprites: 16x24 / 24x32, bold.
     localparam integer SCREEN_W=640, SCREEN_H=480,
         CONTENT_X0=40, CONTENT_X1=600, CONTENT_Y0=48, CONTENT_Y1=424,
         HEADER_X=64, HEADER_Y=64,
@@ -117,7 +117,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                 8'd87: glyph_bits=64'h888888a8a8d88800; // W
                 8'd88: glyph_bits=64'h8888502050888800; // X
                 8'd89: glyph_bits=64'h8888502020202000; // Y
-                8'd48: glyph_bits=64'h708898a8c8887000; // 0
+                8'd48: glyph_bits=FORMAL_SONG ? 64'h7088888888887000:64'h708898a8c8887000; // clear open 0 / legacy slashed 0
                 8'd49: glyph_bits=64'h2060202020207000; // 1
                 8'd50: glyph_bits=64'h708808102040f800; // 2
                 8'd51: glyph_bits=64'hf00808700808f000; // 3
@@ -133,12 +133,12 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         end
     endfunction
 
-    localparam integer AUTO_X=460,AUTO_Y=24,AUTO_X1=584,
-        COMBO_X0=40,COMBO_X1=224,COMBO_Y0=24,COMBO_Y1=96,COMBO_TEXT_X=52,COMBO_TEXT_Y=32,COMBO_DIGIT_X=136,COMBO_DIGIT_Y=48,
-        POP_P_X=236,POP_GM_X=260,POP_Y=176,BOTTOM_Y=276,IMPACT_P_Y=328,IMPACT_G_Y=356,KEY_DIGIT_Y=416;
+    localparam integer AUTO_X=452,AUTO_Y=24,AUTO_X1=608,
+        COMBO_X0=40,COMBO_X1=240,COMBO_Y0=16,COMBO_Y1=104,COMBO_TEXT_X=52,COMBO_TEXT_Y=24,COMBO_DIGIT_X=160,COMBO_DIGIT_Y=64,
+        POP_P_X=236,POP_GM_X=260,POP_Y=176,BOTTOM_Y=352,IMPACT_P_Y=360,IMPACT_G_Y=372,KEY_DIGIT_Y=416;
     localparam integer KEY_Y0=384,KEY_Y1=472,KEY_HALF=33,
-        KEY_CENTER0=128,KEY_PITCH=128,CUE_Y0=284,CUE_PITCH=12,CUE_WIDTH=44;
-    wire [31:0] cue_masks=cues[31:0];
+        KEY_CENTER0=128,KEY_PITCH=128,CUE_Y0=394,CUE_Y1=406,CHARGE_Y0=412,CHARGE_Y1=468;
+    wire [31:0] cue_lanes=cues[31:0];
     wire [7:0] lane_types=cues[39:32];
     wire [31:0] lane_timers=cues[71:40],press_timers=cues[103:72];
     wire mode_auto=cues[120];
@@ -147,7 +147,9 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
     reg [23:0] lane_color,flash_color;
     reg [7:0] mask,timer,press;
     reg [1:0] lane_type;
-    integer lane,stage,center,font_cell;
+    integer lane,center,font_cell;
+    reg [5:0] cue_offset,charge_width;
+    reg [23:0] charge_color;
     reg [4:0] font_local;
     reg text_on, large_text;
     reg [127:0] text_line;
@@ -205,7 +207,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         pixel_rgb=background_rgb;
         text_on=0; text_line=0; large_text=0; text_dx=0; text_dy=0; text_color=WHITE;
         cell_index=0; glyph_col=0; glyph_row=0; letter=0; bits=0; bit_index=0;
-        level=0; bar_color=0;lane_color=0;flash_color=0;mask=0;timer=0;press=0;lane_type=0;center=0;font_local=0;
+        level=0; bar_color=0;lane_color=0;flash_color=0;mask=0;timer=0;press=0;lane_type=0;center=0;font_local=0;cue_offset=0;charge_width=0;charge_color=0;
         case(ui_state)
             UI_INTRO: begin
                 panel(TITLE_X0,TITLE_X1,TITLE_Y0,TITLE_Y1,CYAN,!BAKED_LABELS);
@@ -237,46 +239,81 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                     // Upper/central space stays open. Key rectangles are 66x88:
                     // horizontal monitor x3 / vertical x2.25 makes them squares.
                     panel(COMBO_X0,COMBO_X1,COMBO_Y0,COMBO_Y1,MUTED,1);
-                    label({"COMBO",88'd0},COMBO_TEXT_X,COMBO_TEXT_Y,5,0,CYAN);
+                    label({"COMBO",88'd0},COMBO_TEXT_X,COMBO_TEXT_Y,5,1,CYAN);
                     number(combo_bcd,COMBO_DIGIT_X,COMBO_DIGIT_Y,1,combo_milestone!=0 ? GOLD:WHITE);
                     if(judge_flash_ms!=0)begin
+                        panel(POP_P_X-12,POP_P_X+180,POP_Y-8,POP_Y+40,MUTED,1);
                         case(judge_type)
-                            1:label({"PERFECT",72'd0},POP_P_X,POP_Y,7,judge_flash_ms>120,CYAN);
-                            2:label({"GOOD",96'd0},POP_GM_X,POP_Y,4,judge_flash_ms>120,GOLD);
-                            3:label({"MISS",96'd0},POP_GM_X,POP_Y,4,judge_flash_ms>120,PINK);
+                            1:label({"PERFECT",72'd0},POP_P_X,POP_Y,7,1,CYAN);
+                            2:label({"GOOD",96'd0},POP_GM_X,POP_Y,4,1,GOLD);
+                            3:label({"MISS",96'd0},POP_GM_X,POP_Y,4,1,PINK);
                             default:begin end
                         endcase
                     end
                     if(mode_auto || mode_timer!=0)begin
                         panel(AUTO_X-8,AUTO_X1,AUTO_Y-4,AUTO_Y+32,mode_timer!=0 ? GOLD:CYAN,1);
-                        if(mode_auto)label({"AUTO",96'd0},AUTO_X,AUTO_Y,4,0,CYAN);
-                        else label({"MANUAL",80'd0},AUTO_X,AUTO_Y,6,0,GOLD);
+                        if(mode_auto)label({"AUTO",96'd0},AUTO_X,AUTO_Y,4,1,CYAN);
+                        else label({"MANUAL",80'd0},AUTO_X,AUTO_Y,6,1,GOLD);
                     end
                     if(pixel_y>=BOTTOM_Y && pixel_y<SCREEN_H)pixel_rgb=24'h0b1422;
                     for(lane=0;lane<4;lane=lane+1)begin
                         center=KEY_CENTER0+lane*KEY_PITCH;
-                        mask=cue_masks[lane*8+:8];timer=lane_timers[lane*8+:8];press=press_timers[lane*8+:8];
+                        mask=cue_lanes[lane*8+:8];timer=lane_timers[lane*8+:8];press=press_timers[lane*8+:8];
                         lane_type=lane_types[lane*2+:2];
                         case(lane)
                             0:lane_color=24'hff648a;1:lane_color=24'hffb74d;
                             2:lane_color=24'h5ce1e6;default:lane_color=24'haa8cff;
                         endcase
+                        // 16 positions: 54 -> 9px, then exact-time closure.
+                        case(mask[3:0])
+                            4'd0:begin cue_offset=6'd9;charge_width=6'd31;end
+                            4'd1:begin cue_offset=6'd12;charge_width=6'd29;end
+                            4'd2:begin cue_offset=6'd15;charge_width=6'd27;end
+                            4'd3:begin cue_offset=6'd18;charge_width=6'd25;end
+                            4'd4:begin cue_offset=6'd21;charge_width=6'd23;end
+                            4'd5:begin cue_offset=6'd24;charge_width=6'd21;end
+                            4'd6:begin cue_offset=6'd27;charge_width=6'd19;end
+                            4'd7:begin cue_offset=6'd30;charge_width=6'd17;end
+                            4'd8:begin cue_offset=6'd33;charge_width=6'd15;end
+                            4'd9:begin cue_offset=6'd36;charge_width=6'd13;end
+                            4'd10:begin cue_offset=6'd39;charge_width=6'd11;end
+                            4'd11:begin cue_offset=6'd42;charge_width=6'd9;end
+                            4'd12:begin cue_offset=6'd45;charge_width=6'd7;end
+                            4'd13:begin cue_offset=6'd48;charge_width=6'd5;end
+                            4'd14:begin cue_offset=6'd51;charge_width=6'd3;end
+                            4'd15:begin cue_offset=6'd54;charge_width=6'd1;end
+                        endcase
+                        case(lane)
+                            0:charge_color=24'h652c45;1:charge_color=24'h65502c;
+                            2:charge_color=24'h24565f;default:charge_color=24'h46375f;
+                        endcase
                         flash_color=lane_type==1 ? WHITE:lane_type==2 ? GOLD:PINK;
                         panel(center-KEY_HALF,center+KEY_HALF,KEY_Y0,KEY_Y1,lane_color,1);
                         if(pixel_x>=center-KEY_HALF+2 && pixel_x<center+KEY_HALF-2 &&
                            pixel_y>=KEY_Y0+2 && pixel_y<KEY_Y1-2)begin
-                            if(mask[1:0]!=0)pixel_rgb=24'h263753;
+                            // Charge grows from both edges inward; no vertical note travel.
+                            if(mask[4] && pixel_y>=CHARGE_Y0 && pixel_y<CHARGE_Y1 &&
+                               (pixel_x<center-KEY_HALF+2+charge_width || pixel_x>=center+KEY_HALF-2-charge_width))pixel_rgb=charge_color;
                             if(press!=0)pixel_rgb=lane_color;
                             if(timer!=0)pixel_rgb=lane_type==1 ? WHITE:lane_type==2 ? 24'h89702b:24'h842f49;
                         end
-                        if(timer!=0 && lane_type==1)panel(center-KEY_HALF-4,center+KEY_HALF+4,KEY_Y0-4,KEY_Y1+4,CYAN,0);
-                        if(timer!=0 && (lane_type==1 || lane_type==2) &&
+                        if(timer>80 && lane_type==1)panel(center-KEY_HALF-4,center+KEY_HALF+4,KEY_Y0-4,KEY_Y1+4,CYAN,0);
+                        if(timer>120 && (lane_type==1 || lane_type==2) &&
                            pixel_x>=center-10 && pixel_x<center+10 && pixel_y<KEY_Y0 &&
                            pixel_y>=(lane_type==1 ? IMPACT_P_Y:IMPACT_G_Y))pixel_rgb=flash_color;
-                        for(stage=0;stage<8;stage=stage+1)
-                            if(mask[stage] && pixel_x>=center-CUE_WIDTH/2 && pixel_x<center+CUE_WIDTH/2 &&
-                               pixel_y>=CUE_Y0+(7-stage)*CUE_PITCH && pixel_y<CUE_Y0+(7-stage)*CUE_PITCH+7)
-                                pixel_rgb=lane_color;
+                        // Stationary center target plus two inward brackets, local to this key.
+                        if(pixel_x>=center-1 && pixel_x<center+1 && pixel_y>=CUE_Y0 && pixel_y<CUE_Y1)pixel_rgb=MUTED;
+                        if(mask[4] && pixel_y>=CUE_Y0 && pixel_y<CUE_Y1)begin
+                            if(mask[5])begin
+                                if(pixel_x>=center-5 && pixel_x<center+5)pixel_rgb=WHITE;
+                            end else begin
+                                if((pixel_x>=center-cue_offset && pixel_x<center-cue_offset+3) ||
+                                   (pixel_x>=center+cue_offset-3 && pixel_x<center+cue_offset) ||
+                                   ((pixel_y>=CUE_Y0+4 && pixel_y<CUE_Y1-4) &&
+                                    ((pixel_x>=center-cue_offset+3 && pixel_x<center-cue_offset+7) ||
+                                     (pixel_x>=center+cue_offset-7 && pixel_x<center+cue_offset-3))))pixel_rgb=lane_color;
+                            end
+                        end
                         case(lane)
                             0:label({"1",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
                             1:label({"2",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
@@ -284,7 +321,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                             3:label({"4",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
                         endcase
                     end
-                    if(judge_flash_ms>120 && (judge_type==1 || judge_type==3) &&
+                    if(judge_flash_ms>150 && (judge_type==1 || judge_type==3) &&
                        (pixel_x<2 || pixel_x>=638 || pixel_y<2 || pixel_y>=478))
                         pixel_rgb=judge_type==1 ? CYAN:PINK;
                 end else begin

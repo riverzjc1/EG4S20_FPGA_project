@@ -2,7 +2,7 @@
 // TF card: formal 640x480 RGB888 BMP at LBA4096; Demo PCM at LBA8192.
 // KEY1..4 are lanes 0..3 in PLAY; KEY2 starts menus, KEY4 selects.
 // SW1 reset; SW2 pause/resume; SW3 up AUTO/down MANUAL (C6). SW6 digits.
-module m2v_board_smoke_top (
+module m2v_board_smoke_top #(parameter integer PREVIEW_MS=600) (
     input  wire clk,
     input  wire reset_switch,
     input  wire pause_switch,
@@ -77,7 +77,7 @@ module m2v_board_smoke_top (
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(1)) core (
+    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(1),.PREVIEW_MS(PREVIEW_MS)) core (
         .rst_n(rst_n), .game_clk(clk), .sd_clk(sd_clk),
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),

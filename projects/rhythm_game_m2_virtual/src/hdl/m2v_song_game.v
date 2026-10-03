@@ -1,6 +1,6 @@
 // Formal sample-index chart. AUTO_PLAY feeds the same key-event judgement mux.
 // +/-100ms PERFECT, +/-300ms GOOD retained from the board practice baseline.
-module m2v_song_game #(parameter AUTO_PLAY=0)(
+module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600)(
     input wire clk,rst_n,enable,advance,auto_mode,
     input wire [20:0] sample_position,
     input wire [3:0] key_rise,
@@ -13,7 +13,7 @@ module m2v_song_game #(parameter AUTO_PLAY=0)(
 );
     localparam [20:0] PERFECT_SAMPLES=4800,GOOD_SAMPLES=14400;
     reg [4:0] head[0:3];
-    wire [20:0] target[0:3],following[0:3];
+    wire [20:0] target[0:3];
     wire [5:0] count[0:3];
     reg [1:0] lane_judge[0:3];
     reg [7:0] lane_timer[0:3],press_timer[0:3];
@@ -38,25 +38,35 @@ module m2v_song_game #(parameter AUTO_PLAY=0)(
     end
     genvar l;
     generate for(l=0;l<4;l=l+1)begin : lanes
-        wire [4:0] next_index=head[l]+1'b1;
         m2v_chart_rom current_note(.lane(l[1:0]),.index(head[l]),.target(target[l]),.count(count[l]));
-        m2v_chart_rom following_note(.lane(l[1:0]),.index(next_index),.target(following[l]),.count());
         assign auto_keys[l]=auto_requested && auto_previous && enable && advance && head[l]<count[l] && target[l]>auto_floor && sample_position>=target[l];
     end endgenerate
     wire [3:0] player_events=key_rise | auto_keys;
+    // Each lane byte: reserved[7:6], arrived[5], valid[4], approach[3:0].
+    // 16 constant thresholds; only the current head is visible, never following.
+    localparam integer PREVIEW_SAMPLES=PREVIEW_MS*48;
     function [7:0] cue;
         input [20:0] t,pos;
         reg [20:0] d;
         begin
             d=t>=pos ? t-pos:0;cue=0;
-            if(d<=6000)cue=8'b00000001;
-            else if(d<=12000)cue=8'b00000010;
-            else if(d<=18000)cue=8'b00000100;
-            else if(d<=24000)cue=8'b00001000;
-            else if(d<=30000)cue=8'b00010000;
-            else if(d<=36000)cue=8'b00100000;
-            else if(d<=42000)cue=8'b01000000;
-            else if(d<=48000)cue=8'b10000000;
+            if(t<=pos)cue=8'h30;
+            else if(d<=PREVIEW_SAMPLES*1/16)cue=8'h10;
+            else if(d<=PREVIEW_SAMPLES*2/16)cue=8'h11;
+            else if(d<=PREVIEW_SAMPLES*3/16)cue=8'h12;
+            else if(d<=PREVIEW_SAMPLES*4/16)cue=8'h13;
+            else if(d<=PREVIEW_SAMPLES*5/16)cue=8'h14;
+            else if(d<=PREVIEW_SAMPLES*6/16)cue=8'h15;
+            else if(d<=PREVIEW_SAMPLES*7/16)cue=8'h16;
+            else if(d<=PREVIEW_SAMPLES*8/16)cue=8'h17;
+            else if(d<=PREVIEW_SAMPLES*9/16)cue=8'h18;
+            else if(d<=PREVIEW_SAMPLES*10/16)cue=8'h19;
+            else if(d<=PREVIEW_SAMPLES*11/16)cue=8'h1a;
+            else if(d<=PREVIEW_SAMPLES*12/16)cue=8'h1b;
+            else if(d<=PREVIEW_SAMPLES*13/16)cue=8'h1c;
+            else if(d<=PREVIEW_SAMPLES*14/16)cue=8'h1d;
+            else if(d<=PREVIEW_SAMPLES*15/16)cue=8'h1e;
+            else if(d<=PREVIEW_SAMPLES*16/16)cue=8'h1f;
         end
     endfunction
     reg [31:0] preview;
@@ -65,7 +75,6 @@ module m2v_song_game #(parameter AUTO_PLAY=0)(
         preview=0;
         for(k=0;k<4;k=k+1)begin
             if(head[k]<count[k])preview[k*8+:8]=cue(target[k],sample_position);
-            if({1'b0,head[k]}+1<count[k])preview[k*8+:8]=preview[k*8+:8] | cue(following[k],sample_position);
         end
     end
     assign cues={auto_requested,mode_timer,milestone,press_timer[3],press_timer[2],press_timer[1],press_timer[0],

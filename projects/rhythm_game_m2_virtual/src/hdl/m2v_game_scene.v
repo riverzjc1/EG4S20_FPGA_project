@@ -6,7 +6,8 @@ module m2v_game_scene #(
     parameter integer PRACTICE=0,
     parameter integer EXTERNAL_PCM=0,
     parameter integer FORMAL_SONG=0,
-    parameter integer AUTO_PLAY=0
+    parameter integer AUTO_PLAY=0,
+    parameter integer PREVIEW_MS=600
 ) (
     input wire rst_n, game_clk, pix_clk, enable,
     input wire [3:0] key_rise,
@@ -84,7 +85,7 @@ module m2v_game_scene #(
     wire [1:0] judge_type, judge_lane;
     wire [120:0] game_cues;
     generate if(FORMAL_SONG)begin : song_game
-        m2v_song_game #(.AUTO_PLAY(AUTO_PLAY)) engine(.clk(game_clk),.rst_n(game_reset_n),.enable(play_enable),
+        m2v_song_game #(.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS)) engine(.clk(game_clk),.rst_n(game_reset_n),.enable(play_enable),
             .advance(audio_advance),.sample_position(audio_position),.key_rise(key_rise),.auto_mode(auto_mode),
             .game_time_ms(game_time_ms),.perfect_count(perfect_count),.good_count(good_count),.miss_count(miss_count),
             .combo(combo),.max_combo(max_combo),.judge_type(judge_type),.judge_lane(judge_lane),.judge_flash_ms(judge_flash_ms),

@@ -1,0 +1,4 @@
+* -text
+*.log -diff
+*.timing -diff
+*.area -diff

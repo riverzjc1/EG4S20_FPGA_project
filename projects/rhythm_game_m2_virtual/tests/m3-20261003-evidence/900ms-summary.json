@@ -1,0 +1,8 @@
+{
+  "PreviewMs": 900,
+  "Result": "PASS",
+  "Scope": "RTL automatic regression; physical monitor/listening pending",
+  "Cases": [
+    "player"
+  ]
+}
