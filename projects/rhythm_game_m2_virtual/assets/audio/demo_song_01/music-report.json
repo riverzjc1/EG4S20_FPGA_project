@@ -1,0 +1,150 @@
+{
+  "project": "FPGA four-lane rhythm game Demo Song 01",
+  "version": "v01",
+  "created_date_local": "2026-10-03",
+  "timezone": "Asia/Shanghai",
+  "status": "NEEDS HUMAN REVIEW",
+  "actual_api_model": "acemusic/acestep-v15-xl-turbo",
+  "caption": "Original instrumental electronic rhythm-game track, 118 BPM, 4/4, C major, about 40 seconds. Dry punchy kick, crisp snare backbeat and clear regular hi-hats; bright synth pluck lead with a catchy short repeating motif, steady bass pulse and subtle chiptune digital accents. Bright, confident forward motion, technological and game-like but mature. Straight readable quarter and eighth-note rhythms, simple melody suitable for a four-lane chart. First 5 seconds establish the pulse and motif immediately; 5-18 seconds develop melodic A; 18-28 seconds add a counter-pattern and drum density; 28-35 seconds reach a compact energetic climax; final 5 seconds resolve the motif with a definite clean ending and short decay. Light supporting pad only. No vocals, vocal-like leads, speech, dialogue samples, cinematic orchestra, epic drums, free tempo, stop-time breaks, excessive syncopation, long reverb or ambient wash.",
+  "lyrics": "",
+  "instrumental": true,
+  "reference_audio": null,
+  "request": {
+    "model": "acestep-v15-xl-turbo",
+    "task_type": "text2music",
+    "inference_steps": 8,
+    "thinking": false,
+    "use_format": false,
+    "use_cot_caption": false,
+    "use_cot_language": false,
+    "batch_size": 1,
+    "seed": 2026100301,
+    "bpm": 118,
+    "key_scale": "C major",
+    "time_signature": "4",
+    "duration_seconds": 40,
+    "audio_format": "wav"
+  },
+  "returned_metadata": {
+    "api_model": "acemusic/acestep-v15-xl-turbo",
+    "content": "## Metadata\n**Caption:** Original instrumental electronic rhythm-game track, 118 BPM, 4/4, C major, about 40 seconds. Dry punchy kick, crisp snare backbeat and clear regular hi-hats; bright synth pluck lead with a catchy short repeating motif, steady bass pulse and subtle chiptune digital accents. Bright, confident forward motion, technological and game-like but mature. Straight readable quarter and eighth-note rhythms, simple melody suitable for a four-lane chart. First 5 seconds establish the pulse and motif immediately; 5-18 seconds develop melodic A; 18-28 seconds add a counter-pattern and drum density; 28-35 seconds reach a compact energetic climax; final 5 seconds resolve the motif with a definite clean ending and short decay. Light supporting pad only. No vocals, vocal-like leads, speech, dialogue samples, cinematic orchestra, epic drums, free tempo, stop-time breaks, excessive syncopation, long reverb or ambient wash.\n**BPM:** 118\n**Duration:** 40s\n**Key:** C major\n**Time Signature:** 4/4\n**Language:** unknown",
+    "response_file": "/root/autodl-tmp/fpga-demo-song-01-v01/generation-response.json",
+    "bpm": 118,
+    "key_scale": "C major",
+    "time_signature": "4/4",
+    "duration_seconds": 40
+  },
+  "metadata_note": "BPM/key/section timing are conditioning targets; returned fields are service metadata, not independent musical measurements. No LM audio analysis used.",
+  "paths_remote": {
+    "raw": "/root/autodl-tmp/fpga-demo-song-01-v01/fpga-demo-song-01-v01-raw.wav",
+    "master": "/root/autodl-tmp/fpga-demo-song-01-v01/fpga-demo-song-01-v01-master.wav",
+    "preview": "/root/autodl-tmp/fpga-demo-song-01-v01/fpga-demo-song-01-v01-preview.mp3"
+  },
+  "paths_local": {
+    "raw": "E:/AI_codex_workspace/AIGC/fpga-demo-song-01-v01/fpga-demo-song-01-v01-raw.wav",
+    "master": "E:/AI_codex_workspace/AIGC/fpga-demo-song-01-v01/fpga-demo-song-01-v01-master.wav",
+    "preview": "E:/AI_codex_workspace/AIGC/fpga-demo-song-01-v01/fpga-demo-song-01-v01-preview.mp3"
+  },
+  "exports": {
+    "master": "48000 Hz PCM signed 16-bit WAV",
+    "preview": "192 kbps MP3",
+    "processing": "Sample-rate/format conversion only; no trimming, fade, compression or gain adjustment."
+  },
+  "qc": {
+    "technical_status": "PASS",
+    "human_review_status": "NEEDS HUMAN REVIEW",
+    "measurements": {
+      "raw": {
+        "decode": "PASS",
+        "file_bytes": 7680078,
+        "sha256": "e3c1ff9c83b4ef92a68987903974f5e9d49253969ca4b0c125f1e7ab53366395",
+        "duration_seconds_decoded": 40.0,
+        "container_duration_seconds": 40.0,
+        "sample_rate_hz": 48000,
+        "channels": 2,
+        "codec": "pcm_s16le",
+        "bit_depth": 16,
+        "bit_rate_bps": 1536000,
+        "peak_linear": 0.891265869140625,
+        "sample_peak_dbfs": -0.9998544876801003,
+        "full_scale_sample_count": 0,
+        "finite_samples": true,
+        "rms_dbfs": -16.760695218547113,
+        "technical_status": "PASS"
+      },
+      "master": {
+        "decode": "PASS",
+        "file_bytes": 7680078,
+        "sha256": "e3c1ff9c83b4ef92a68987903974f5e9d49253969ca4b0c125f1e7ab53366395",
+        "duration_seconds_decoded": 40.0,
+        "container_duration_seconds": 40.0,
+        "sample_rate_hz": 48000,
+        "channels": 2,
+        "codec": "pcm_s16le",
+        "bit_depth": 16,
+        "bit_rate_bps": 1536000,
+        "peak_linear": 0.891265869140625,
+        "sample_peak_dbfs": -0.9998544876801003,
+        "full_scale_sample_count": 0,
+        "finite_samples": true,
+        "rms_dbfs": -16.760695218547113,
+        "technical_status": "PASS"
+      },
+      "preview": {
+        "decode": "PASS",
+        "file_bytes": 961389,
+        "sha256": "4f9b13303cb83ace5b86db321268b2ba9cb0b76a33b2c42a30125ca12e4f2ad9",
+        "duration_seconds_decoded": 40.0,
+        "container_duration_seconds": 40.032,
+        "sample_rate_hz": 48000,
+        "channels": 2,
+        "codec": "mp3",
+        "bit_depth": 0,
+        "bit_rate_bps": 192000,
+        "peak_linear": 0.8705973625183105,
+        "sample_peak_dbfs": -1.2036530575048452,
+        "full_scale_sample_count": 0,
+        "finite_samples": true,
+        "rms_dbfs": -17.025372693454955,
+        "technical_status": "PASS"
+      }
+    },
+    "listening_performed": false,
+    "musical_structure_vocals_ending": "NEEDS HUMAN REVIEW",
+    "silence_check": {
+      "method": "10 ms RMS windows below -60 dBFS on master",
+      "longest_quiet_run_seconds": 1.8399999999999963,
+      "quiet_intervals_at_least_0_5_seconds": [
+        [
+          38.02,
+          39.86
+        ]
+      ]
+    }
+  },
+  "human_feedback": null,
+  "execution_note": "An unsupported generate --help invocation was mistaken for caption input. Its CLI/curl processes were terminated and output was not selected; only this formal caption candidate is delivered.",
+  "actual_seed": 2026100301,
+  "seed_verification": "2026-10-03 20:19:00.441 | INFO     | acestep.inference:generate_music:720 - LM chunk 1/1 (infer_type=dit) (size: 1, seeds: [2026100301])",
+  "transfer_verification": {
+    "method": "SCP legacy compatibility mode",
+    "status": "PASS",
+    "files": [
+      {
+        "file": "raw",
+        "sha256": "e3c1ff9c83b4ef92a68987903974f5e9d49253969ca4b0c125f1e7ab53366395",
+        "status": "PASS"
+      },
+      {
+        "file": "master",
+        "sha256": "e3c1ff9c83b4ef92a68987903974f5e9d49253969ca4b0c125f1e7ab53366395",
+        "status": "PASS"
+      },
+      {
+        "file": "preview",
+        "sha256": "4f9b13303cb83ace5b86db321268b2ba9cb0b76a33b2c42a30125ca12e4f2ad9",
+        "status": "PASS"
+      }
+    ]
+  }
+}

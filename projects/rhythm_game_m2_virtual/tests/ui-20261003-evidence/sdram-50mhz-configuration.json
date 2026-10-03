@@ -1,0 +1,14 @@
+{
+  "RunRoot": "E:\\FPGA_Sim\\ui_sdram50_20261003_01",
+  "Overstall": false,
+  "ManualRefresh": true,
+  "SdramPhaseNs": 8,
+  "ClockMHz": {
+    "Write": 50,
+    "Memory": 50,
+    "Pixel": 25
+  },
+  "GameTimebaseParameterHz": 960000,
+  "CorrectedRefreshMacro": true,
+  "GameOverlay": true
+}

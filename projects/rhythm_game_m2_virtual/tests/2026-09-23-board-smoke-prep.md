@@ -1,5 +1,13 @@
 # HX4S20C 板级冒烟工程准备｜2026-09-23
 
+## 2026-10-03 UI 基础设施后续更新
+
+本轮仅显示升级：PLAY固定判定字图、combo/三类计数数字、局部暂停；RESULT四组数字与MAX COMBO；TITLE/SELECT边框/箭头与集中布局；单张公共BMP及四页美术参考。生产640×480、50MHz/+8ns媒体配置、四键窗口/计时/状态机及玩家路径未改。snapshot原mailbox补max_combo，108bit压力测试通过。A2 39033、S3七项、UI约395万golden像素、S4生命周期及50/125MHz官方SDRAM/OSD回归通过。
+
+最终运行 `E:/FPGA_Sim/ui_board_20261003_02`：post-route **7809 LUT、3871 REG、18 BRAM9K、20 DSP**；setup **+0.581ns**、hold **+0.003ns**、STNS/HTNS0、STA覆盖99.91%，读FIFO仍2BRAM；SDC/引脚未改。新UI未生成bit、下载、写TF/Flash、commit/push，也未宣称新版已实板或完成S4真实SPI整机长测。前一四键实板+0.784/+0.011ns及候选bit继续保留，不能与本轮源码混称同一版本。
+
+本轮说明：[UI报告](../../../docs/UI_视觉基础设施_640x480_2026-10-03.md)；[资源规范](../assets/ui/README.md)；证据：[ui-20261003-evidence](ui-20261003-evidence/)。
+
 ## 已准备
 
 - 顶层：`src/board/m2v_board_smoke_top.v`，把 S4 核接到官样 PLL、片上 `EG_PHY_SDRAM_2M_32`、TF SPI、HDMI。板载 KEY1（A2）复位；KEY2（B2）进入游戏/暂停；KEY3（C1）在选曲界面切换。KEY2/KEY3 做 20 ms 消抖。
@@ -51,3 +59,8 @@
 同步前GitHub main与本地HEAD均为4559294；GitHub仍只有上一轮备份，Notion顶部技术口径仍为9月22日，末尾有10月2日备份记录。本轮将当前四键练习源码、板用50 MHz PLL/刷新定义、测试台、位流及证据同步归档，保留其他支线与历史状态。当前固定谱面是四音练习，不是完整曲目/可编辑谱面平台；判定文字和结果数字仍未实现。下一步优先完善这两项最小显示，再推进完整简单曲目与载谱，之后验收固化及长期稳定性。
 
 仓库内可复核证据统一在[board-practice-evidence](board-practice-evidence/)，包括当前bit、完整内部STA报告/资源/时序例外、构建输入哈希、回归日志和旧媒体版照片。`sha256.csv`覆盖所有归档文件。照片来自10月2日旧媒体版，不当作新版四键判定截图；暂停/复位与GOOD/PERFECT反馈属于用户口述板测证据。50 MHz测试台在该目录保留，可用已归档板用global_def和官样依赖复跑；125 MHz默认仿真入口保持不变。完整TD数据库与官样依赖仍在本机`E:/FPGA_Sim`，本轮未重跑仿真/实现或操作硬件。
+
+
+### 2026-10-03 M1正式视听候选
+
+正式资源/TF写卡/回归/内部STA及06候选位流已核对，实际SRAM下载与画面比例/试听待人工；正式背景LBA4096、Demo PCM LBA8192，旧LBA0测试图保留。游戏仍640×480四音练习，8.4秒RESULT，窗口/时基/Auto-Play路径不变。最终setup +1.092ns、hold +0.003ns、7948 LUT/4021 REG/20 BRAM/20 DSP，TNS0。下载父目录`E:/FPGA_Sim/hx4s20c_board_download_20261003_m1_01/`，PROGRAM_SRAM/5MHz，不写Flash。详见[M1报告](../../../docs/M1_正式视听基线_2026-10-03.md)与[m1证据](m1-20261003-evidence/acceptance.json)。

@@ -1,0 +1,6 @@
+"Path","Hash"
+"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\hdl\m2v_demo_audio.v","03A8BBAFA7433C51E0D708FCBFCFE2114151CDC67B468E780D51ABDBC8D8CCF9"
+"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\hdl\m2v_pcm_sequence.v","DF4B62BD8DC1972D04FDC4F288F1DFBECDDC03CC9352D9B0C431D9F7A820B298"
+"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\sim\tb_m2v_demo_audio.sv","BD73FB0C21E860979E2092A29D8BEE71684A40970AB9340DB47F4B2D969F5EDC"
+"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\assets\audio\demo_song_01\demo_song_01_48k_mono_s16le.pcm","7BFA0842D5EAADBF2E60CC04820FD357FA86601321AABEACFA00AA5037539397"
+"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\scripts\run_m1_audio.ps1","44DF42A97548251EBD85FABCC79909EE64788436926261791E4C34B49EA65AD4"

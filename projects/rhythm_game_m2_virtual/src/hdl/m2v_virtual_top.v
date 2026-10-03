@@ -26,7 +26,8 @@ module m2v_virtual_top #(
     wire [2:0] pix_ui_state;
     wire pix_selected_song;
     wire [15:0] pix_time_ms;
-    wire [7:0] pix_perfect_count, pix_good_count, pix_miss_count, pix_combo;
+    wire [7:0] pix_perfect_count, pix_good_count, pix_miss_count, pix_combo, pix_max_combo;
+    wire pix_update;
     wire [18:0] pixel_addr = pixel_y * 640 + pixel_x;
     wire [23:0] background_rgb;
     wire pcm_source_valid;
@@ -64,14 +65,15 @@ module m2v_virtual_top #(
     m2v_ui_snapshot u_snapshot (
         .src_clk(game_clk), .src_rst_n(game_rst_n), .src_ui_state(game_ui_state), .src_selected_song(selected_song),
         .src_time_ms(game_time_ms), .src_perfect_count(perfect_count), .src_good_count(good_count),
-        .src_miss_count(miss_count), .src_combo(combo), .src_note_active(note_active), .src_judge_type(judge_type), .src_judge_lane(judge_lane), .src_judge_flash_ms(judge_flash_ms), .src_spectrum(32'd0), .pix_clk(pix_clk), .pix_rst_n(pix_rst_n),
-        .pix_snapshot_request(pix_frame_start), .pix_snapshot_update(), .pix_ui_state(pix_ui_state),
+        .src_miss_count(miss_count), .src_combo(combo), .src_max_combo(max_combo), .src_note_active(note_active), .src_judge_type(judge_type), .src_judge_lane(judge_lane), .src_judge_flash_ms(judge_flash_ms), .src_spectrum(32'd0), .pix_clk(pix_clk), .pix_rst_n(pix_rst_n),
+        .pix_snapshot_request(pix_frame_start), .pix_snapshot_update(pix_update), .pix_ui_state(pix_ui_state),
         .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms), .pix_perfect_count(pix_perfect_count),
-        .pix_good_count(pix_good_count), .pix_miss_count(pix_miss_count), .pix_combo(pix_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type), .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_judge_flash_ms), .pix_spectrum(pix_spectrum)
+        .pix_good_count(pix_good_count), .pix_miss_count(pix_miss_count), .pix_combo(pix_combo), .pix_max_combo(pix_max_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type), .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_judge_flash_ms), .pix_spectrum(pix_spectrum)
     );
     m2v_ui_compositor u_compositor (
+        .pix_clk(pix_clk), .pix_rst_n(pix_rst_n), .snapshot_update(pix_update),
         .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb), .ui_state(pix_ui_state),
         .selected_song(pix_selected_song), .ui_time_ms(pix_time_ms), .perfect_count(pix_perfect_count),
-        .good_count(pix_good_count), .miss_count(pix_miss_count), .combo(pix_combo), .note_active(pix_note_active), .judge_type(pix_judge_type), .judge_lane(pix_judge_lane), .judge_flash_ms(pix_judge_flash_ms), .spectrum(pix_spectrum), .pixel_rgb(pixel_rgb)
+        .good_count(pix_good_count), .miss_count(pix_miss_count), .combo(pix_combo), .max_combo(pix_max_combo), .note_active(pix_note_active), .judge_type(pix_judge_type), .judge_lane(pix_judge_lane), .judge_flash_ms(pix_judge_flash_ms), .spectrum(pix_spectrum), .pixel_rgb(pixel_rgb)
     );
 endmodule

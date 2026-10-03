@@ -38,7 +38,7 @@ module tb_m2v_s4_system;
     integer loading_image=0,offset,index,commits=0,refreshes=0;
     reg prev_bank=0,prev_valid=0;
     reg [23:0] expected_rgb;
-    reg [99:0] previous_snapshot=0;
+    reg [107:0] previous_snapshot=0;
     reg boundary;
     time last_refresh=0;
     reg [47:0] pcm_queue[0:31];integer pcm_sent=0,pcm_received=0,silent_samples=0,sounding_samples=0;

@@ -1,0 +1,9 @@
+﻿{
+    "SerialNumber":  "121220160204",
+    "Lba":  4096,
+    "Bytes":  5937152,
+    "Sha256":  "B8D40D1D56F44D895754D12E4C217E0AAC0D6716B933F81DE31DCED661AD4EFE",
+    "DiskNumber":  2,
+    "CompletedAt":  "2026-10-03T21:08:26.0251123+08:00",
+    "Status":  "PASS_WRITE_AND_FULL_READBACK"
+}

@@ -5,7 +5,8 @@ param(
     [string]$ReferenceModel = 'E:\FPGA_Sim\vendor_reference\APUG011_v1_2\source_code\model\IS42s32200.v',
     [switch]$Overstall,
     [switch]$ControllerAutoRefresh,
-    [switch]$GameOverlay
+    [switch]$GameOverlay,
+    [switch]$Board50
 )
 $ErrorActionPreference = 'Stop'
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)
@@ -28,6 +29,7 @@ foreach ($file in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')) {
     $sources += Get-FileHash -LiteralPath $source
 }
 $overlay=Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'
+if($Board50){$overlay=Join-Path $project 'src/board/global_def.v'}
 Copy-Item -LiteralPath $overlay -Destination $inc
 $sources += Get-FileHash -LiteralPath $overlay
 foreach ($file in @('src\hdl\m2v_sdram_framebuffer.v','src\sim\tb_m2v_sdram_framebuffer.sv','src\sim\run_m2v_sdram_framebuffer.do')) {
@@ -53,7 +55,7 @@ if($GameOverlay){
 $sources += Get-FileHash -LiteralPath $ReferenceModel
 $sources += Get-ChildItem -LiteralPath (Join-Path $project 'assets') -File | Get-FileHash
 $sources | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $RunRoot 'sources-sha256.csv') -NoTypeInformation
-@{ClockMHz=@{Write=50;Memory=125;Pixel=25}; SdramPhaseNs=6; CorrectedRefreshMacro=$true; ManualRefresh=(!$ControllerAutoRefresh); Overstall=[bool]$Overstall; GameOverlay=[bool]$GameOverlay; GameTimebaseParameterHz=960000; RunRoot=$RunRoot} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $RunRoot 'configuration.json') -Encoding utf8
+@{ClockMHz=@{Write=50;Memory=$(if($Board50){50}else{125});Pixel=25}; SdramPhaseNs=$(if($Board50){8}else{6}); CorrectedRefreshMacro=$true; ManualRefresh=(!$ControllerAutoRefresh); Overstall=[bool]$Overstall; GameOverlay=[bool]$GameOverlay; GameTimebaseParameterHz=960000; RunRoot=$RunRoot} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $RunRoot 'configuration.json') -Encoding utf8
 $oldOfficial=$env:S2_OFFICIAL_HDL
 $oldModel=$env:SDRAM_REFERENCE_MODEL
 $oldArgs=$env:S2_EXTRA_ARGS
@@ -63,6 +65,7 @@ $env:S3_GAME_OVERLAY=if($GameOverlay){'1'}else{'0'}
 $env:S2_OFFICIAL_HDL=$OfficialHdl.Replace('\','/')
 $env:SDRAM_REFERENCE_MODEL=$ReferenceModel.Replace('\','/')
 $env:S2_EXTRA_ARGS=if($Overstall){'+overstall'}else{''}
+if($Board50){$env:S2_EXTRA_ARGS+=' -gSDRAM_CLK_HZ=50000000'}
 $env:S2_MANUAL_REFRESH=if($ControllerAutoRefresh){'0'}else{'1'}
 Push-Location $sim
 try {

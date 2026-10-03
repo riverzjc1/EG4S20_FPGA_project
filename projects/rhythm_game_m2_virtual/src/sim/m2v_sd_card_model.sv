@@ -1,8 +1,9 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter FORMAL_MEDIA=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     localparam IMAGE_BYTES=54+640*480*3;
+    reg [7:0] pcm[0:3839999];
     reg [7:0] image[0:2*IMAGE_BYTES-1];
     string image0="../assets/card_image_0.bmp",image1="../assets/card_image_1.bmp";
     reg [7:0] rx=0,tx=255,command[0:5],queue[0:2047];
@@ -29,10 +30,15 @@ module m2v_sd_card_model(input wire cs,sck,mosi,output reg miso=1,output integer
                     if(init_mask!=31)$fatal(1,"SD_READ_BEFORE_INIT");
                     read_commands=read_commands+1;
                     base=argument>=4096 ? IMAGE_BYTES:0;
+                    if(FORMAL_MEDIA)base=0;
                     offset=(argument>=4096 ? argument-4096:argument)*512;
-                    if(offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
+                    if(FORMAL_MEDIA && argument>=8192)offset=(argument-8192)*512;
+                    if((!FORMAL_MEDIA || argument<8192) && offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
+                    if(FORMAL_MEDIA && argument>=8192 && offset+512>3840000)$fatal(1,"SD_PCM_ADDRESS");
                     enqueue(0);repeat(5+argument%7)enqueue(255);enqueue(8'hfe);
-                    for(i=0;i<512;i=i+1)enqueue(offset+i<IMAGE_BYTES ? image[base+offset+i]:8'hff);
+                    for(i=0;i<512;i=i+1)
+                        if(FORMAL_MEDIA && argument>=8192)enqueue(pcm[offset+i]);
+                        else enqueue(offset+i<IMAGE_BYTES ? image[base+offset+i]:8'hff);
                     enqueue(255);enqueue(255);
                 end
                 default:$fatal(1,"SD_UNEXPECTED_CMD %0d",command[0]&63);
@@ -55,6 +61,12 @@ module m2v_sd_card_model(input wire cs,sck,mosi,output reg miso=1,output integer
         end else bitpos=bitpos+1;
     end
     initial begin
+        if(FORMAL_MEDIA)begin
+            image0="../assets/ui/current_640x480/ui_play_bg.bmp";
+            fd=$fopen("../assets/audio/demo_song_01/demo_song_01_48k_mono_s16le.pcm","rb");
+            if(!fd)$fatal(1,"SD_PCM_MISSING");count=$fread(pcm,fd);$fclose(fd);
+            if(count!=3840000)$fatal(1,"SD_PCM_SHORT");
+        end
         if($value$plusargs("image0=%s",image0))begin end
         if($value$plusargs("image1=%s",image1))begin end
         fd=$fopen(image0,"rb");if(!fd)$fatal(1,"SD_IMAGE0_MISSING");

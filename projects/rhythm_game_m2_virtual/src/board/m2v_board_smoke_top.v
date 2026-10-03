@@ -1,5 +1,5 @@
 // HX4S20C board bring-up adapter for the existing S4 core.
-// TF card: one 640x480 RGB888 BMP starting at raw sector 0.
+// TF card: formal 640x480 RGB888 BMP at LBA4096; Demo PCM at LBA8192.
 // KEY1..4 are lanes 0..3 in PLAY; KEY2 starts menus, KEY4 selects.
 // SW1 up resets; SW2 up pauses/down resumes. SW6 still selects the digits.
 module m2v_board_smoke_top (
@@ -74,12 +74,12 @@ module m2v_board_smoke_top (
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1)) core (
+    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1)) core (
         .rst_n(rst_n), .game_clk(clk), .sd_clk(sd_clk),
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),
         .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),
-        .key_rise(game_ui_state==3'd3 ? key_press : 4'b0000), .load_start(load_start), .load_sector(32'd0),
+        .key_rise(game_ui_state==3'd3 ? key_press : 4'b0000), .load_start(load_start), .load_sector(32'd4096),
         .load_ready(load_ready), .write_done(write_done), .sd_initialized(sd_initialized),
         .manual_next(1'b0), .auto_enable(1'b0), .auto_tick(1'b0),
         .sd_cs(sd_ncs), .sd_sck(sd_dclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso),

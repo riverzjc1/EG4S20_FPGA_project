@@ -3,7 +3,8 @@ module m2v_game_scene #(
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer LIFECYCLE=0,
     parameter integer INTRO_MS=500,
-    parameter integer PRACTICE=0
+    parameter integer PRACTICE=0,
+    parameter integer EXTERNAL_PCM=0
 ) (
     input wire rst_n, game_clk, pix_clk, enable,
     input wire [3:0] key_rise,
@@ -11,6 +12,8 @@ module m2v_game_scene #(
     input wire pix_frame_start,
     input wire [9:0] pixel_x, pixel_y,
     input wire [23:0] background_rgb,
+    input wire signed [23:0] demo_pcm,
+    output wire audio_take,audio_session_live,
     output wire [23:0] pixel_rgb,
     output wire pcm_valid,
     output wire signed [23:0] pcm_left, pcm_right,
@@ -46,10 +49,30 @@ module m2v_game_scene #(
     always @(posedge game_clk or negedge game_reset_n)
         if (!game_reset_n) sample_in_ms <= 0;
         else if (sample_tick) sample_in_ms <= tick_ms ? 0 : sample_in_ms+1'b1;
+    // TEST synthesis remains the timing reference. Formal audio replaces only
+    // its sample values; fractional accumulator and sample_tick are untouched.
+    wire signed [23:0] test_left,test_right;
+    assign audio_take=sample_tick;
+    // A registered session flag avoids decode glitches during PLAY -> PAUSE.
+    reg audio_live;
+    always @(posedge game_clk or negedge global_reset_n)
+        if(!global_reset_n)audio_live<=0;
+        else audio_live<=lifecycle_state>=2 && lifecycle_state<=4;
+    assign audio_session_live=audio_live;
+    generate if(EXTERNAL_PCM)begin : formal_audio
+        reg signed [23:0] held;
+        always @(posedge game_clk or negedge global_reset_n)
+            if(!global_reset_n)held<=0;
+            else if(!play_enable)held<=0;
+            else if(sample_tick)held<=demo_pcm;
+        assign pcm_left=held;assign pcm_right=held;
+    end else begin : test_audio
+        assign pcm_left=test_left;assign pcm_right=test_right;
+    end endgenerate
     m2v_pcm_sequence #(.CLK_FREQ_HZ(GAME_CLK_HZ),.CONTINUOUS(LIFECYCLE),.NOTE_HOLD_SAMPLES(PRACTICE ? 96000 : 24000)) u_pcm (
         .clk(game_clk), .rst_n(global_reset_n), .enable(play_enable), .restart(!game_reset_n),
         .sample_tick(sample_tick), .sample_valid(pcm_valid),
-        .sample_left(pcm_left), .sample_right(pcm_right)
+        .sample_left(test_left), .sample_right(test_right)
     );
     wire [7:0] perfect_count, good_count, miss_count, combo, max_combo, judge_flash_ms;
     wire [3:0] note_active;
@@ -71,7 +94,7 @@ module m2v_game_scene #(
     wire [2:0] pix_ui_state;
     wire pix_selected_song, pix_update;
     wire [15:0] pix_time_ms;
-    wire [7:0] pix_perfect, pix_good, pix_miss, pix_combo, pix_flash;
+    wire [7:0] pix_perfect, pix_good, pix_miss, pix_combo, pix_max_combo, pix_flash;
     wire [3:0] pix_note_active;
     wire [1:0] pix_judge_type, pix_judge_lane;
     wire [31:0] pix_spectrum;
@@ -79,20 +102,21 @@ module m2v_game_scene #(
         .src_clk(game_clk), .src_rst_n(rst_n), .src_ui_state(game_ui_state),
         .src_selected_song(selected_song), .src_time_ms(LIFECYCLE && game_ui_state<3 ? menu_time:game_time_ms),
         .src_perfect_count(perfect_count), .src_good_count(good_count),
-        .src_miss_count(miss_count), .src_combo(combo), .src_note_active(note_active),
+        .src_miss_count(miss_count), .src_combo(combo), .src_max_combo(max_combo), .src_note_active(note_active),
         .src_judge_type(judge_type), .src_judge_lane(judge_lane),
         .src_judge_flash_ms(judge_flash_ms), .src_spectrum(spectrum),
         .pix_clk(pix_clk), .pix_rst_n(rst_n), .pix_snapshot_request(pix_frame_start),
         .pix_snapshot_update(pix_update), .pix_ui_state(pix_ui_state),
         .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms),
         .pix_perfect_count(pix_perfect), .pix_good_count(pix_good), .pix_miss_count(pix_miss),
-        .pix_combo(pix_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
+        .pix_combo(pix_combo), .pix_max_combo(pix_max_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
     m2v_ui_compositor #(.PRACTICE(PRACTICE)) u_compositor (
+        .pix_clk(pix_clk), .pix_rst_n(rst_n), .snapshot_update(pix_update),
         .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),
         .ui_state(pix_ui_state), .selected_song(pix_selected_song), .ui_time_ms(pix_time_ms),
-        .perfect_count(pix_perfect), .good_count(pix_good), .miss_count(pix_miss), .combo(pix_combo),
+        .perfect_count(pix_perfect), .good_count(pix_good), .miss_count(pix_miss), .combo(pix_combo), .max_combo(pix_max_combo),
         .note_active(pix_note_active), .judge_type(pix_judge_type), .judge_lane(pix_judge_lane),
         .judge_flash_ms(pix_flash), .spectrum(pix_spectrum), .pixel_rgb(pixel_rgb)
     );

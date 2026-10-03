@@ -1,0 +1,14 @@
+{
+  "purpose": "Dedicated test TF card, raw LBA 0 BMP for m2v_board_smoke_top",
+  "inputBmp": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\assets\\ui\\ui_common_bg.bmp",
+  "inputSha256": "DB540511523082DCB2B4161F0D0AC143E07CF7BD6E065105BE5A3BFD11865B49",
+  "outputImage": "E:\\FPGA_Sim\\ui_media_20261003_01\\hx4s20c_lba0_bmp_test.img",
+  "outputSha256": "55E28BE73D3B4C4B9C29C33A01AC14FE6649D28FC5779FFF881D1214EF1DCD60",
+  "lba": 0,
+  "bytes": 922112,
+  "sectors": 1801,
+  "width": 640,
+  "height": 480,
+  "bitsPerPixel": 24,
+  "warning": "Writing this raw image to a whole TF card overwrites its partition table and existing data; never use a card containing files to keep."
+}

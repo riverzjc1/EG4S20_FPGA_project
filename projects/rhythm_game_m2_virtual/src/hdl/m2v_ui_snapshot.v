@@ -6,7 +6,7 @@ module m2v_ui_snapshot (
     input wire [2:0] src_ui_state,
     input wire src_selected_song,
     input wire [15:0] src_time_ms,
-    input wire [7:0] src_perfect_count, src_good_count, src_miss_count, src_combo,
+    input wire [7:0] src_perfect_count, src_good_count, src_miss_count, src_combo, src_max_combo,
     input wire [3:0] src_note_active,
     input wire [1:0] src_judge_type, src_judge_lane,
     input wire [7:0] src_judge_flash_ms,
@@ -16,7 +16,7 @@ module m2v_ui_snapshot (
     output wire [2:0] pix_ui_state,
     output wire pix_selected_song,
     output wire [15:0] pix_time_ms,
-    output wire [7:0] pix_perfect_count, pix_good_count, pix_miss_count, pix_combo,
+    output wire [7:0] pix_perfect_count, pix_good_count, pix_miss_count, pix_combo, pix_max_combo,
     output wire [3:0] pix_note_active,
     output wire [1:0] pix_judge_type, pix_judge_lane,
     output wire [7:0] pix_judge_flash_ms,
@@ -32,11 +32,12 @@ module m2v_ui_snapshot (
         else pix_release <= {pix_release[0],1'b1};
     reg req_toggle_pix, ack_toggle_src, busy_pix;
     reg [2:0] req_sync_src, ack_sync_pix;
-    reg [99:0] held_bundle, visible_bundle;
-    wire [99:0] source_bundle = {src_ui_state,src_selected_song,src_time_ms,
+    reg [107:0] held_bundle, visible_bundle;
+    // Append the new field: existing field offsets stay unchanged.
+    wire [107:0] source_bundle = {src_max_combo,src_ui_state,src_selected_song,src_time_ms,
         src_perfect_count,src_good_count,src_miss_count,src_combo,
         src_note_active,src_judge_type,src_judge_lane,src_judge_flash_ms,src_spectrum};
-    assign {pix_ui_state,pix_selected_song,pix_time_ms,pix_perfect_count,
+    assign {pix_max_combo,pix_ui_state,pix_selected_song,pix_time_ms,pix_perfect_count,
         pix_good_count,pix_miss_count,pix_combo,pix_note_active,pix_judge_type,
         pix_judge_lane,pix_judge_flash_ms,pix_spectrum} = visible_bundle;
     always @(posedge src_clk or negedge common_rst_n) begin

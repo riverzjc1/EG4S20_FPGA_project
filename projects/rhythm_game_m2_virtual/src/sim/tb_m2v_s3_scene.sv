@@ -13,11 +13,11 @@ module tb_m2v_s3_scene;
     always @(negedge pix_clk) begin fp=(fp+1)%100; frame=(fp==0); end
     m2v_game_scene #(.GAME_CLK_HZ(480000)) dut (
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(enable),.key_rise(keys),
-        .cmd_start(1'b0),.cmd_next(1'b0),.cmd_pause(1'b0),.game_ui_state(),.selected_song(),.pix_frame_start(frame),.pixel_x(x),.pixel_y(y),.background_rgb(24'h123456),
+        .cmd_start(1'b0),.cmd_next(1'b0),.cmd_pause(1'b0),.game_ui_state(),.selected_song(),.pix_frame_start(frame),.pixel_x(x),.pixel_y(y),.audio_take(),.audio_session_live(),.demo_pcm(24'sd0),.background_rgb(24'h123456),
         .pixel_rgb(rgb),.pcm_valid(valid),.pcm_left(left),.pcm_right(right),.game_time_ms(game_ms)
     );
     integer samples=0, blocks=0, consumed=0, updates=0;
-    reg [99:0] prev_bundle=0;
+    reg [107:0] prev_bundle=0;
     reg was_frame;
     always @(posedge clk) begin
         if (!dut.game_reset_n) begin samples=0; consumed=0; blocks=0; end

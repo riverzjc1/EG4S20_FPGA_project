@@ -3,18 +3,18 @@
 // unmodified APUG011 model -> asynchronous pixel FIFO -> official raster.
 // Sector delivery is accelerated and modelled; SPI/TMDS and routed timing are
 // separate validation layers. No memory-model array is read or preloaded here.
-module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_OSD=0);
+module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_OSD=0,
+                                parameter SDRAM_CLK_HZ=125_000_000);
     localparam integer WIDTH=640, HEIGHT=480, PIXELS=WIDTH*HEIGHT;
     localparam integer IMAGE_BYTES=54+PIXELS*3;
 
     reg write_clk=0, mem_clk=0, pix_clk=0, sdr_clk_shifted=0;
     reg rst_n=0;
     always #10 write_clk=~write_clk;
-    always #4 mem_clk=~mem_clk;
+    always #(1_000_000_000/(2*SDRAM_CLK_HZ)) mem_clk=~mem_clk;
     initial begin #3; forever #20 pix_clk=~pix_clk; end
-    // Nonblocking delayed assignment is a transport delay, preserving edges
-    // even though the candidate 6 ns phase exceeds half the 8 ns period.
-    always @(mem_clk) sdr_clk_shifted <= #6 mem_clk;
+    // Same two profiles as production: legacy 125 MHz/+6 ns and board 50 MHz/+8 ns.
+    always @(mem_clk) sdr_clk_shifted <= #(SDRAM_CLK_HZ==50_000_000 ? 8:6) mem_clk;
 
     reg load_start=0;
     reg [31:0] load_sector=0;
@@ -85,7 +85,7 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
         m2v_game_scene #(.GAME_CLK_HZ(960000)) scene (
             .rst_n(rst_n),.game_clk(write_clk),.pix_clk(pix_clk),.enable(enable),.key_rise(keys),
             .cmd_start(1'b0),.cmd_next(1'b0),.cmd_pause(1'b0),.game_ui_state(),.selected_song(),.pix_frame_start(pix_frame_start),.pixel_x(scene_x),.pixel_y(scene_y),
-            .background_rgb(pixel_rgb),.pixel_rgb(rgb),.pcm_valid(),.pcm_left(),.pcm_right(),.game_time_ms(game_ms)
+            .audio_take(),.audio_session_live(),.demo_pcm(24'sd0),.background_rgb(pixel_rgb),.pixel_rgb(rgb),.pcm_valid(),.pcm_left(),.pcm_right(),.game_time_ms(game_ms)
         );
         task hit(input integer at_ms,input integer lane);
             begin
@@ -104,7 +104,7 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
                 $fatal(1,"S3 real framebuffer game outcome");
             scene_done=1;
         end
-        reg [99:0] previous=0;
+        reg [107:0] previous=0;
         reg boundary;
         reg [23:0] feedback_color,bar_color;
         reg [7:0] level;
@@ -175,7 +175,7 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
         if (!rst_n) vs_delayed<=1'b1;
         else vs_delayed<=vs;
 
-    m2v_sdram_framebuffer #(.MANAGE_REFRESH(MANUAL_REFRESH)) framebuffer (
+    m2v_sdram_framebuffer #(.MANAGE_REFRESH(MANUAL_REFRESH),.SDRAM_CLK_HZ(SDRAM_CLK_HZ)) framebuffer (
         .rst_n(rst_n), .write_clk(write_clk), .mem_clk(mem_clk),
         .pix_clk(pix_clk), .write_req(write_req),
         .write_req_ack(write_req_ack), .write_valid(write_valid),
@@ -397,7 +397,7 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
                 #92_000;
                 @(negedge mem_clk); service_stall=1;
                 stall_count=stall_count+1;
-                repeat(1000) @(negedge mem_clk);
+                repeat(SDRAM_CLK_HZ/125_000) @(negedge mem_clk); // 8 us in either profile
                 service_stall=0;
             end
         end

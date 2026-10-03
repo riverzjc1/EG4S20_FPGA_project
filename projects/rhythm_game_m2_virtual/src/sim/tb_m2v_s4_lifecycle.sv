@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module tb_m2v_s4_lifecycle;
+module tb_m2v_s4_lifecycle #(parameter EXTERNAL_PCM=0);
     reg clk=0,pix_clk=0,rst_n=0,start=0,next_song=0,pause=0,frame=0;
     reg [3:0] keys=0;
     always #10 clk=~clk;
@@ -8,11 +8,11 @@ module tb_m2v_s4_lifecycle;
     always @(negedge pix_clk)begin fp=(fp+1)%100;frame=(fp==0);end
     wire [2:0] state;wire [15:0] game_ms;wire song,valid;
     wire signed [23:0] left,right;
-    m2v_game_scene #(.GAME_CLK_HZ(480000),.LIFECYCLE(1),.INTRO_MS(4)) dut(
+    m2v_game_scene #(.GAME_CLK_HZ(480000),.LIFECYCLE(1),.INTRO_MS(4),.EXTERNAL_PCM(EXTERNAL_PCM)) dut(
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(keys),
         .cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.pix_frame_start(frame),
-        .pixel_x(10'd20),.pixel_y(10'd240),.background_rgb(24'h123456),.pixel_rgb(),
-        .pcm_valid(valid),.pcm_left(left),.pcm_right(right),.game_time_ms(game_ms),.game_ui_state(state),.selected_song(song));
+        .pixel_x(10'd20),.pixel_y(10'd240),.audio_take(),.audio_session_live(),.background_rgb(24'h123456),.pixel_rgb(),
+        .demo_pcm(24'sh012300),.pcm_valid(valid),.pcm_left(left),.pcm_right(right),.game_time_ms(game_ms),.game_ui_state(state),.selected_song(song));
     integer all_samples=0,live_samples=0,silent=0,last_sample_cycle=0,cycle=0,started=0;
     reg sample_play;
     always @(posedge clk)begin
@@ -53,11 +53,16 @@ module tb_m2v_s4_lifecycle;
         command(2);wait(state==3);hit(2050,2);wait(state==5);
         repeat(350)@(negedge pix_clk);
         if(dut.perfect_count!=1 || dut.good_count!=2 || dut.miss_count!=1 || dut.pix_ui_state!=5 || dut.pix_note_active!=0)$fatal(1,"S4_RESULT");
+        if(dut.pix_max_combo!=3 || dut.u_compositor.perfect_bcd!=12'h001 ||
+           dut.u_compositor.good_bcd!=12'h002 || dut.u_compositor.miss_bcd!=12'h001 ||
+           dut.u_compositor.max_bcd!=12'h003)$fatal(1,"S4_RESULT_DISPLAY_COUNTERS");
         command(0);wait(state==2);repeat(10)@(negedge clk);
         if(game_ms!=0 || dut.note_active!=15 || dut.perfect_count!=0 || dut.good_count!=0 || dut.miss_count!=0)$fatal(1,"S4_RESTART_CLEAR");
         command(1);if(song)$fatal(1,"S4_SELECT_SECOND_SESSION");command(0);wait(state==3);hit(1000,0);
         if(dut.perfect_count!=1 || dut.good_count!=0 || dut.miss_count!=0)$fatal(1,"S4_SECOND_SESSION");
         if(silent<1000 || all_samples<170000)$fatal(1,"S4_LIFECYCLE_COVERAGE");
+        @(negedge clk);rst_n=0;repeat(5)@(negedge pix_clk);
+        if(dut.pix_max_combo!=0 || dut.u_compositor.max_bcd!=0 || game_ms!=0)$fatal(1,"S4_UI_RESET");
         $display("PASS: S4 lifecycle INTRO/TITLE/SELECT/PLAY/PAUSE/RESULT/restart samples=%0d silent=%0d",all_samples,silent);$finish;
     end
     initial begin #50_000_000;$fatal(1,"S4_LIFECYCLE_TIMEOUT");end

@@ -1,10 +1,11 @@
-param(
+﻿param(
     [string]$RunRoot=('E:\FPGA_Sim\s4_' + (Get-Date -Format 'yyyyMMdd_HHmmss')),
     [string]$ModelSim='E:\modeltech64_10.4\win64\vsim.exe',
     [string]$OfficialHdl='E:\FPGA_Sim\hx4s20_official_2026\lab_ex5_i2s\src\user_source\hdl_source',
     [string]$EgLibrary='E:\Anlogic\TD_6.2.1_Engineer_6.2.168.116\sim_release\eg4',
     [string]$SdramModel='E:\FPGA_Sim\vendor_reference\APUG011_v1_2\source_code\model\IS42s32200.v',
-    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')]
+    [switch]$FormalAudio,
+    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media')]
     [string[]]$Cases=@('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')
 )
 $ErrorActionPreference='Stop'
@@ -34,14 +35,14 @@ foreach($case in $Cases){
     foreach($name in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')){
         $source=Join-Path $OfficialHdl ('include\'+$name);Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     }
-    $source=Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'
+    $source=if($case -eq 'm1_media'){Join-Path $project 'src/board/global_def.v'}else{Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'}
     Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){
         $source=Join-Path $projects "rhythm_game_mvp\src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $source=Join-Path $projects 'audio_visualizer_prototype\src\hdl\pcm_spectrum_4band.v'
     Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
-    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_system_top')){
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){
         $source=Join-Path $project "src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $top=if($case -in @('sof_negative','pixel_negative','packet_negative')){'hdmi'}else{$case}
@@ -54,7 +55,7 @@ foreach($case in $Cases){
     $sources+=Get-ChildItem -LiteralPath (Join-Path $project 'assets') -File | Select-Object -ExpandProperty FullName
     $sources | ForEach-Object{Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $root 'sources-sha256.csv') -NoTypeInformation
     $env:S4_TEST_TOP="tb_m2v_s4_$top"
-    $env:S4_EXTRA_ARGS=switch($case){'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} default{''}}
+    $env:S4_EXTRA_ARGS=switch($case){'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} 'lifecycle'{if($FormalAudio){'-gEXTERNAL_PCM=1'}else{''}} default{''}}
     Push-Location $sim
     try{
         Write-Output "RUN S4 $case : $sim"
@@ -74,6 +75,7 @@ foreach($case in $Cases){
                 'lifecycle'{'PASS: S4 lifecycle INTRO/TITLE/SELECT/PLAY/PAUSE/RESULT/restart'}
                 'pcm_cdc'{'PASS: S4 stereo CDC 251 samples'}
                 'system'{'PASS: S4 system SPI sectors='}
+                'm1_media'{'PASS: M1 real SPI formal BMP/SDRAM/PCM'}
             }
             if($exitCode -ne 0 -or !$log.Contains($finishMarker) -or $log -match '\*\* (Fatal|Error)|ERROR:|violation' -or $unexpected.Count){throw "S4 failed: $sim"}
             $results.Cases[$case]='PASS'

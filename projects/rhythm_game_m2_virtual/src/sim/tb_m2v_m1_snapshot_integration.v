@@ -19,7 +19,7 @@ module tb_m2v_m1_snapshot_integration;
     wire [2:0] pix_ui_state;
     wire pix_selected_song;
     wire [15:0] pix_time_ms;
-    wire [7:0] pix_perfect_count, pix_good_count, pix_miss_count, pix_combo;
+    wire [7:0] pix_perfect_count, pix_good_count, pix_miss_count, pix_combo, pix_max_combo;
 
     always #1 game_clk = ~game_clk;
     always #20 pix_clk = ~pix_clk;
@@ -33,11 +33,11 @@ module tb_m2v_m1_snapshot_integration;
     m2v_ui_snapshot u_snapshot (
         .src_clk(game_clk), .src_rst_n(rst_n), .src_ui_state(src_ui_state), .src_selected_song(1'b0),
         .src_time_ms(game_time_ms), .src_perfect_count(perfect_count), .src_good_count(good_count),
-        .src_miss_count(miss_count), .src_combo(combo), .src_note_active(note_active), .src_judge_type(judge_type), .src_judge_lane(judge_lane), .src_judge_flash_ms(judge_flash_ms), .src_spectrum(32'd0), .pix_clk(pix_clk), .pix_rst_n(rst_n),
+        .src_miss_count(miss_count), .src_combo(combo), .src_max_combo(max_combo), .src_note_active(note_active), .src_judge_type(judge_type), .src_judge_lane(judge_lane), .src_judge_flash_ms(judge_flash_ms), .src_spectrum(32'd0), .pix_clk(pix_clk), .pix_rst_n(rst_n),
         .pix_snapshot_request(pix_snapshot_request), .pix_snapshot_update(pix_snapshot_update),
         .pix_ui_state(pix_ui_state), .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms),
         .pix_perfect_count(pix_perfect_count), .pix_good_count(pix_good_count),
-        .pix_miss_count(pix_miss_count), .pix_combo(pix_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type), .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_judge_flash_ms), .pix_spectrum(pix_spectrum)
+        .pix_miss_count(pix_miss_count), .pix_combo(pix_combo), .pix_max_combo(pix_max_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type), .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_judge_flash_ms), .pix_spectrum(pix_spectrum)
     );
 
     task pulse_key;
@@ -70,7 +70,7 @@ module tb_m2v_m1_snapshot_integration;
         if ((perfect_count !== 8'd2) || (good_count !== 8'd1) || (miss_count !== 8'd1) || (max_combo !== 8'd3))
             $fatal(1, "M1 judgement result changed before snapshot");
         if ((pix_ui_state !== UI_RESULT) || (pix_perfect_count !== 8'd2) || (pix_good_count !== 8'd1) ||
-            (pix_miss_count !== 8'd1) || (pix_combo !== 8'd0))
+            (pix_miss_count !== 8'd1) || (pix_combo !== 8'd0) || (pix_max_combo !== 8'd3))
             $fatal(1, "M1 to M2 pixel snapshot integration mismatch");
         $display("PASS: M2-V4 M1 judgement -> coherent pixel snapshot: P=%0d G=%0d M=%0d", pix_perfect_count, pix_good_count, pix_miss_count);
         $finish;

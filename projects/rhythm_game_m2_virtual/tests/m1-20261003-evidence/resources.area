@@ -1,0 +1,232 @@
+standard
+***Report Model: m2v_board_smoke_top Device: EG4S20BG256***
+
+IO Statistics
+#IO                        31   out of    188   16.49%
+  #input                    8
+  #output                  22
+  #inout                    1
+
+Utilization Statistics
+#lut                     7948   out of  19600   40.55%
+#reg                     4021   out of  19600   20.52%
+#le                      8769
+  #lut only              4748   out of   8769   54.15%
+  #reg only               821   out of   8769    9.36%
+  #lut&reg               3200   out of   8769   36.49%
+#bram                      20   out of     64   31.25%
+  #bram9k                  20
+  #fifo9k                   0
+#bram32k                    0   out of     16    0.00%
+#dsp                       20   out of     29   68.97%
+#pad                       35   out of    188   18.62%
+  #ireg                     4
+  #oreg                     7
+  #treg                     0
+#pll                        2   out of      4   50.00%
+#gclk                       2   out of     16   12.50%
+
+
+Detailed IO Report
+
+      Name         Direction    Location    IOStandard    IOType    DriveStrength    PullType     PackReg   
+       clk           INPUT         R7        LVCMOS33      PAD           N/A           NONE        NONE     
+    key_n[3]         INPUT         C1        LVCMOS33      PAD           N/A           NONE        IREG     
+    key_n[2]         INPUT         B1        LVCMOS33      PAD           N/A           NONE        IREG     
+    key_n[1]         INPUT         B2        LVCMOS33      PAD           N/A           NONE        IREG     
+    key_n[0]         INPUT         A2        LVCMOS33      PAD           N/A           NONE        IREG     
+  pause_switch       INPUT         C7        LVCMOS33      PAD           N/A           NONE        NONE     
+  reset_switch       INPUT         C8        LVCMOS33      PAD           N/A           NONE        NONE     
+     sd_miso         INPUT        B14        LVCMOS33      PAD           N/A           NONE        NONE     
+   HDMI_CLK_P       OUTPUT         C3         LVDS33       PAD           NA            NONE        DDRX1    
+  HDMI_CLK_P(n)     OUTPUT         C2         LVDS33       PAD           NA            NONE        NONE     
+    HDMI_D0_P       OUTPUT         G5         LVDS33       PAD           NA            NONE        DDRX1    
+  HDMI_D0_P(n)      OUTPUT         G6         LVDS33       PAD           NA            NONE        NONE     
+    HDMI_D1_P       OUTPUT         F1         LVDS33       PAD           NA            NONE        DDRX1    
+  HDMI_D1_P(n)      OUTPUT         F2         LVDS33       PAD           NA            NONE        NONE     
+    HDMI_D2_P       OUTPUT         E1         LVDS33       PAD           NA            NONE        DDRX1    
+  HDMI_D2_P(n)      OUTPUT         D1         LVDS33       PAD           NA            NONE        NONE     
+  HDMI_DDC_SCL      OUTPUT         P2        LVCMOS33      PAD            8           PULLUP       NONE     
+     sd_dclk        OUTPUT        A14        LVCMOS33      PAD            8            NONE        OREG     
+     sd_mosi        OUTPUT        A13        LVCMOS33      PAD            8            NONE        OREG     
+     sd_ncs         OUTPUT        A12        LVCMOS33      PAD            8            NONE        OREG     
+   seg_data[7]      OUTPUT         A6        LVCMOS33      PAD            8            NONE        NONE     
+   seg_data[6]      OUTPUT         A7        LVCMOS33      PAD            8            NONE        NONE     
+   seg_data[5]      OUTPUT         A8        LVCMOS33      PAD            8            NONE        NONE     
+   seg_data[4]      OUTPUT         B5        LVCMOS33      PAD            8            NONE        NONE     
+   seg_data[3]      OUTPUT         A5        LVCMOS33      PAD            8            NONE        NONE     
+   seg_data[2]      OUTPUT         B6        LVCMOS33      PAD            8            NONE        NONE     
+   seg_data[1]      OUTPUT        C16        LVCMOS33      PAD            8            NONE        NONE     
+   seg_data[0]      OUTPUT        C15        LVCMOS33      PAD            8            NONE        NONE     
+   seg_sel[5]       OUTPUT        D11        LVCMOS33      PAD            8            NONE        NONE     
+   seg_sel[4]       OUTPUT        E11        LVCMOS33      PAD            8            NONE        NONE     
+   seg_sel[3]       OUTPUT        F10        LVCMOS33      PAD            8            NONE        NONE     
+   seg_sel[2]       OUTPUT        C13        LVCMOS33      PAD            8            NONE        NONE     
+   seg_sel[1]       OUTPUT        E10        LVCMOS33      PAD            8            NONE        NONE     
+   seg_sel[0]       OUTPUT        E12        LVCMOS33      PAD            8            NONE        NONE     
+  HDMI_DDC_SDA       INOUT         R2        LVCMOS33      PAD            8           PULLUP       NONE     
+       dm0          OUTPUT        S14        LVCMOS25      PAD            8            NONE        OREG     
+       cke          OUTPUT        S18        LVCMOS25      PAD            8            NONE        NONE     
+      we_n          OUTPUT        S19        LVCMOS25      PAD            8            NONE        OREG     
+      cas_n         OUTPUT        S20        LVCMOS25      PAD            8            NONE        OREG     
+      ras_n         OUTPUT        S21        LVCMOS25      PAD            8            NONE        OREG     
+      cs_n          OUTPUT        S22        LVCMOS25      PAD            8            NONE        NONE     
+     addr[9]        OUTPUT        S23        LVCMOS25      PAD            8            NONE        OREG     
+     addr[8]        OUTPUT        S24        LVCMOS25      PAD            8            NONE        OREG     
+     addr[7]        OUTPUT        S25        LVCMOS25      PAD            8            NONE        OREG     
+     addr[6]        OUTPUT        S26        LVCMOS25      PAD            8            NONE        OREG     
+     addr[5]        OUTPUT        S27        LVCMOS25      PAD            8            NONE        OREG     
+     addr[4]        OUTPUT        S28        LVCMOS25      PAD            8            NONE        OREG     
+       dm2          OUTPUT        S29        LVCMOS25      PAD            8            NONE        OREG     
+       dm3          OUTPUT        S61        LVCMOS25      PAD            8            NONE        OREG     
+     addr[3]        OUTPUT        S64        LVCMOS25      PAD            8            NONE        OREG     
+     addr[2]        OUTPUT        S65        LVCMOS25      PAD            8            NONE        OREG     
+     addr[1]        OUTPUT        S66        LVCMOS25      PAD            8            NONE        OREG     
+     addr[0]        OUTPUT        S67        LVCMOS25      PAD            8            NONE        OREG     
+    addr[10]        OUTPUT        S68        LVCMOS25      PAD            8            NONE        OREG     
+      ba[0]         OUTPUT        S69        LVCMOS25      PAD            8            NONE        OREG     
+      ba[1]         OUTPUT        S70        LVCMOS25      PAD            8            NONE        OREG     
+       clk          OUTPUT        S73        LVCMOS25      PAD            8            NONE        NONE     
+       dm1          OUTPUT        S76        LVCMOS25      PAD            8            NONE        OREG     
+      dq[0]          INOUT         S1        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[6]          INOUT        S11        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[7]          INOUT        S12        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[1]          INOUT         S2        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[23]          INOUT        S31        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[22]          INOUT        S32        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[21]          INOUT        S35        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[20]          INOUT        S36        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[19]          INOUT        S37        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[18]          INOUT        S38        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[17]          INOUT        S41        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[16]          INOUT        S42        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[31]          INOUT        S48        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[30]          INOUT        S49        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[2]          INOUT         S5        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[29]          INOUT        S52        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[28]          INOUT        S53        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[27]          INOUT        S54        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[26]          INOUT        S55        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[25]          INOUT        S58        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[24]          INOUT        S59        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[3]          INOUT         S6        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[4]          INOUT         S7        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[8]          INOUT        S78        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[9]          INOUT        S79        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+      dq[5]          INOUT         S8        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[10]          INOUT        S82        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[11]          INOUT        S83        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[12]          INOUT        S84        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[13]          INOUT        S85        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[14]          INOUT        S88        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+     dq[15]          INOUT        S89        LVCMOS25      PAD            8           PULLUP     IREG;OREG  
+
+Report Clock Domain Luts:
+
+------------------------------------------------------------------------------------------------------------------
+  Index   |  Name         |  Frequency   |  LUT As Logic   |  LUT As Shifter   |  LUT As Dram   |  BRAM   |  DSP
+------------------------------------------------------------------------------------------------------------------
+  #1      |  game_clk     |  50MHz       |  1155           |  0                |  0             |  2      |  8
+  #2      |  mem_clk      |  50MHz       |  303            |  0                |  0             |  4      |  0
+  #3      |  mem_shifted  |  50MHz       |  1              |  0                |  0             |  0      |  0
+  #4      |  pix_clk      |  25MHz       |  1805           |  0                |  0             |  16     |  12
+  #5      |  sd_clk       |  100MHz      |  383            |  0                |  0             |  4      |  0
+  #6      |  serial_clk   |  125MHz      |  45             |  0                |  0             |  0      |  0
+------------------------------------------------------------------------------------------------------------------
+
+Clock Resource Statistics
+Index     ClockNet                                       Type               DriverType         Driver                         Fanout
+#1        video_pll_m0/clk0_buf                          Global             pll                video_pll_m0/pll_inst.clkc0    1066
+#2        core/controller/u1_init_ref/Sdr_clk            Global             pll                sys_pll_m0/pll_inst.clkc1      523
+#3        clk_dup_1                                      Global             io                 clk_syn_2.di                   504
+#4        sys_pll_m0/clk0_buf                            Global             pll                sys_pll_m0/pll_inst.clkc0      373
+#5        core/hdmi/phy/u0_lane_lvds_8_1/I_serial_clk    Global             pll                video_pll_m0/pll_inst.clkc1    32
+#6        core/controller/SDRAM_CLK                      Global             pll                sys_pll_m0/pll_inst.clkc2      0
+
+Report Hierarchy Area:
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|Instance                                      |Module                                            |le      |lut     |ripple  |seq     |bram    |dsp     |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|top                                           |m2v_board_smoke_top                               |8769    |6244    |1704    |4032    |20      |20      |
+|  core                                        |m2v_system_top                                    |8469    |6007    |1665    |3858    |20      |20      |
+|    audio_cdc                                 |m2v_pcm_cdc                                       |64      |47      |0       |52      |0       |0       |
+|    controller                                |sdr_as_ram                                        |361     |162     |5       |352     |0       |0       |
+|      u1_init_ref                             |sdr_init_ref                                      |79      |31      |5       |71      |0       |0       |
+|      u2_wrrd                                 |sdr_wrrd                                          |282     |131     |0       |281     |0       |0       |
+|    decoder                                   |bmp_read                                          |373     |220     |55      |265     |0       |0       |
+|    formal_media$audio                        |m2v_demo_audio                                    |273     |177     |40      |136     |2       |0       |
+|    framebuffer                               |m2v_sdram_framebuffer                             |622     |438     |97      |408     |4       |0       |
+|      u_read_fifo                             |rfifo_32_32_512                                   |116     |60      |18      |87      |2       |0       |
+|        ram_inst                              |ram_infer_rfifo_32_32_512                         |0       |0       |0       |0       |2       |0       |
+|        rd_to_wr_cross_inst                   |fifo_cross_domain_addr_process_al_rfifo_32_32_512 |29      |15      |0       |29      |0       |0       |
+|        wr_to_rd_cross_inst                   |fifo_cross_domain_addr_process_al_rfifo_32_32_512 |36      |21      |0       |36      |0       |0       |
+|      u_write_fifo                            |wfifo_32_32_512                                   |119     |70      |18      |91      |2       |0       |
+|        ram_inst                              |ram_infer_wfifo_32_32_512                         |0       |0       |0       |0       |2       |0       |
+|        rd_to_wr_cross_inst                   |fifo_cross_domain_addr_process_al_wfifo_32_32_512 |32      |26      |0       |32      |0       |0       |
+|        wr_to_rd_cross_inst                   |fifo_cross_domain_addr_process_al_wfifo_32_32_512 |30      |20      |0       |30      |0       |0       |
+|    hdmi                                      |m2v_hdmi_output                                   |1808    |1288    |202     |1438    |14      |0       |
+|      acr                                     |audio_arc_calculate                               |75      |42      |14      |51      |0       |0       |
+|      axis                                    |m2v_video_axis                                    |13      |12      |0       |13      |0       |0       |
+|      phy                                     |hdmi_phy_wrapper                                  |45      |40      |0       |45      |0       |0       |
+|        u0_lane_lvds_8_1                      |lane_lvds_10_1                                    |18      |15      |0       |18      |0       |0       |
+|        u1_lane_lvds_8_1                      |lane_lvds_10_1                                    |12      |11      |0       |12      |0       |0       |
+|        u2_lane_lvds_8_1                      |lane_lvds_10_1                                    |11      |11      |0       |11      |0       |0       |
+|        u3_lane_lvds_8_1                      |lane_lvds_10_1                                    |4       |3       |0       |4       |0       |0       |
+|      tx                                      |hdmi_1_4b_transmitter_core_wrapper                |1675    |1194    |188     |1329    |14      |0       |
+|        u0_reset_sync                         |hdmi_1_4b_tx_reset_sync                           |11      |1       |0       |11      |0       |0       |
+|        u_hdmi_edid_wrapper                   |hdmi_edid_wrapper                                 |4       |4       |0       |0       |0       |0       |
+|          u_iic_master_wrapper                |iic_master_wrapper                                |4       |4       |0       |0       |0       |0       |
+|            u_iic_receiver_controller         |iic_receiver_controller                           |4       |4       |0       |0       |0       |0       |
+|        u_hdmi_tx_controller_wrapper          |hdmi_tx_controller_wrapper                        |1660    |1189    |188     |1318    |14      |0       |
+|          u0_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |221     |122     |30      |166     |0       |0       |
+|          u1_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |180     |132     |30      |125     |0       |0       |
+|          u2_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |151     |110     |30      |106     |0       |0       |
+|          u_hdmi_data_distribution            |hdmi_data_distribution                            |30      |10      |0       |30      |0       |0       |
+|          u_hdmi_island_data_assemble         |hdmi_island_data_assemble                         |399     |337     |0       |398     |0       |0       |
+|          u_hdmi_island_data_gen              |hdmi_island_data_gen                              |365     |303     |3       |356     |11      |0       |
+|            U_audio_sample_packet_2_channel   |audio_sample_packet_2_channel                     |170     |143     |3       |162     |11      |0       |
+|              u_w96_d1024_fifo                |w96_d1024_fifo                                    |57      |44      |0       |53      |11      |0       |
+|              u_BCH_32_24_encode              |BCH_32_24_encode                                  |1       |1       |0       |1       |0       |0       |
+|              u_BCH_64_56_encode              |BCH_64_56_encode                                  |6       |6       |0       |6       |0       |0       |
+|            u_audio_clock_regeneration_packet |audio_clock_regeneration_packet                   |63      |28      |0       |63      |0       |0       |
+|              u_BCH_64_56_encode              |BCH_64_56_encode                                  |8       |8       |0       |8       |0       |0       |
+|          u_hdmi_video_data_assemble          |hdmi_video_data_assemble                          |30      |6       |0       |30      |0       |0       |
+|          u_hdmi_video_source                 |hdmi_video_source                                 |225     |126     |95      |49      |0       |0       |
+|          u_video_axi_stream_receiver         |video_axi_stream_receiver                         |59      |43      |0       |58      |3       |0       |
+|            u_w24_d1024_fifo                  |w24_d1024_fifo                                    |56      |40      |0       |56      |3       |0       |
+|    scene                                     |m2v_game_scene                                    |4499    |3250    |1228    |901     |0       |20      |
+|      u_compositor                            |m2v_ui_compositor                                 |2423    |1744    |679     |130     |0       |12      |
+|        u_game_renderer                       |rhythm_renderer                                   |685     |377     |308     |46      |0       |12      |
+|      u_game                                  |rhythm_game_core                                  |502     |287     |200     |114     |0       |0       |
+|      u_lifecycle                             |rhythm_m2_ui_controller                           |97      |68      |23      |57      |0       |0       |
+|      u_pcm                                   |m2v_pcm_sequence                                  |64      |42      |22      |20      |0       |0       |
+|      u_snapshot                              |m2v_ui_snapshot                                   |201     |201     |0       |192     |0       |0       |
+|      u_spectrum                              |pcm_spectrum_4band                                |1165    |872     |293     |360     |0       |8       |
+|    sd                                        |sd_card_top                                       |318     |294     |24      |195     |0       |0       |
+|      sd_card_cmd_m0                          |sd_card_cmd                                       |160     |141     |19      |59      |0       |0       |
+|      sd_card_sec_read_write_m0               |sd_card_sec_read_write                            |92      |92      |0       |85      |0       |0       |
+|      spi_master_m0                           |spi_master                                        |66      |61      |5       |51      |0       |0       |
+|    timing                                    |color_bar                                         |48      |40      |8       |23      |0       |0       |
+|  lane_buttons[0]$button                      |m2v_board_button                                  |44      |37      |6       |24      |0       |0       |
+|  lane_buttons[1]$button                      |m2v_board_button                                  |42      |35      |6       |22      |0       |0       |
+|  lane_buttons[2]$button                      |m2v_board_button                                  |43      |36      |6       |23      |0       |0       |
+|  lane_buttons[3]$button                      |m2v_board_button                                  |43      |36      |6       |23      |0       |0       |
+|  pause_button                                |m2v_board_button                                  |41      |35      |6       |21      |0       |0       |
+|  status_display                              |m2v_board_status                                  |25      |15      |4       |18      |0       |0       |
+|  sys_pll_m0                                  |sys_pll                                           |0       |0       |0       |0       |0       |0       |
+|  video_pll_m0                                |video_pll                                         |0       |0       |0       |0       |0       |0       |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+DataNet Average Fanout:
+
+   Index     Fanout     Nets  
+    #1          1       7444  
+    #2          2       1113  
+    #3          3       778   
+    #4          4       300   
+    #5        5-10      475   
+    #6        11-50     328   
+    #7       51-100      29   
+    #8       101-500     1    
+  Average     2.39            
