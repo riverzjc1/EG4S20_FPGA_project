@@ -1,0 +1,68 @@
+{
+  "song_id": 1,
+  "format": "BMP24 bottom-up uncompressed, offset54, 640x480",
+  "adaptation": "center 16:9 crop then inverse monitor stretch to 640x480; 640x480 inputs already adapted",
+  "animation_scope": "TITLE",
+  "fps": 2,
+  "frames": [
+    {
+      "frame": 0,
+      "file": "frame_0000.bmp",
+      "lba": 16384,
+      "bytes": 921654,
+      "sha256": "d1941407f021e398b4a14fdc48d2fb36111253a98e25c55605fad6b0f0a93d57"
+    },
+    {
+      "frame": 1,
+      "file": "frame_0001.bmp",
+      "lba": 18185,
+      "bytes": 921654,
+      "sha256": "dc5c97c97e0602d7af07b80fb70f777c19ddae6b491e4013884258633880057e"
+    },
+    {
+      "frame": 2,
+      "file": "frame_0002.bmp",
+      "lba": 19986,
+      "bytes": 921654,
+      "sha256": "ee8085bba4c2e9a92c6c0d2b30fb58d793e5e042e7bc60fd19222c767847b6a4"
+    },
+    {
+      "frame": 3,
+      "file": "frame_0003.bmp",
+      "lba": 21787,
+      "bytes": 921654,
+      "sha256": "47c761fe49dbb8a9beb0e623c6f572824b4ea8302395b3e23c926e18e49a7f5b"
+    }
+  ],
+  "payload": {
+    "file": "animation_lba16384.bin",
+    "offset_bytes": 8388608,
+    "bytes": 3688448,
+    "sha256": "c541154ebb21f27ee45dcb9c8c11c2f7ec8f6416b2ddcefd27c31e425dad3da2"
+  },
+  "inputs": {
+    "package": "fd1ac97159c43556716b329c5c03af2c13d16e1a52b316f4d53f07a61719b6d0",
+    "converter": "adf8c228640e15e2d24061384929fbbe0112c1f37f46b3f7284330963e31f2c4",
+    "audio_master": "e3c1ff9c83b4ef92a68987903974f5e9d49253969ca4b0c125f1e7ab53366395",
+    "audio": "7bfa0842d5eaadbf2e60cc04820fd357fa86601321aabeacfa00aa5037539397",
+    "chart": "91c97a0fa05296c7e5474301f473d0c9a76acbdea43cc3c04710af5f353a06b6",
+    "chart_mem": "c127886f52d24be1fa2feb4f99eb23ee21d3bd64db8d77cd34eae95c70543baa",
+    "play_background": "d1941407f021e398b4a14fdc48d2fb36111253a98e25c55605fad6b0f0a93d57",
+    "cover_source": "92198cdad8dfa8be0f4ab955271470d2062cac3573a38eb79af4a23d5ce19032"
+  },
+  "static_payload": {
+    "file": "background_lba4096.bin",
+    "offset_bytes": 2097152,
+    "bytes": 922112,
+    "sha256": "7b323e954f374dafdfcd6c0510cade459fe3abdaf919ce418c3e55288768414e"
+  },
+  "audio_payload": {
+    "file": "audio_lba8192.bin",
+    "offset_bytes": 4194304,
+    "bytes": 3840000,
+    "sha256": "7bfa0842d5eaadbf2e60cc04820fd357fa86601321aabeacfa00aa5037539397"
+  },
+  "source": "offline deterministic brightness sweep of existing approved background",
+  "FPGA_video_decode": false,
+  "RGB565_experiment_bytes_per_frame": 614400
+}

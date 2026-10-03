@@ -1,0 +1,12 @@
+{
+  "projects/rhythm_game_m2_virtual/src/hdl/m2v_song_game.v": "0d28e479411afc2255fa09116f90712c3ccf5df8ccd92918017ddb4959c494e4",
+  "projects/rhythm_game_m2_virtual/src/hdl/m2v_chart_rom.v": "6b6ff5b61606a160adbecbb46e349cdc62890f9c8acdaf1e85414d65242909f4",
+  "projects/rhythm_game_m2_virtual/src/hdl/m2v_ui_snapshot.v": "b6197c3e80573515d0b4b6cac4470382db136d0e29527d470e8fddef3deee84e",
+  "projects/rhythm_game_m2_virtual/src/hdl/m2v_music_visual.v": "59d8ba4e409a498cfc092b94d8ea727d7a03a9ba1f6327b0f8d8c4eecbf65741",
+  "projects/rhythm_game_m2_virtual/src/hdl/m2v_sdram_framebuffer.v": "e70002185c13efa2d99c14a2709a9cddf9efa8246fe392611481184736d26e8f",
+  "projects/rhythm_game_m2_virtual/src/board/hx4s20c_smoke.adc": "3e60edfe198f11c7670b2bf2e744efb30cc3dede940d8b5703b4d24c372d1776",
+  "projects/rhythm_game_m2_virtual/src/board/hx4s20c_smoke.sdc": "7aecced2a706aee9d2a3e3e456eb11b9b00620c73ca29087744f5cba22b64d20",
+  "projects/rhythm_game_m2_virtual/src/hdl/m2v_ui_compositor.v": "6c014fbbe6688318c09a3a95b70037d636970734557c3e659e0ae704e294d4f9",
+  "projects/rhythm_game_mvp/src/hdl/rhythm_renderer.v": "2ca7d0a475b9c95fc0fa4f097ec45103d78d559b1d7ec1ed1b0c8dd8344a6aa5",
+  "projects/rhythm_game_mvp/src/hdl/rhythm_m2_ui_controller.v": "51b42cbec1d8bbd149580faba853bf94f28c30af38a4ab38f99f99e44ea2f1da"
+}

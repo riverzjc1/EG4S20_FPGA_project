@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "song_id": 1,
+  "title": "Demo Song 01",
+  "bpm": 118,
+  "key": "C major",
+  "time_signature": "4/4",
+  "audio_samples": 1920000,
+  "sample_rate": 48000,
+  "audio_format": "s16le mono",
+  "chart_notes": 84,
+  "approach_ms": 600,
+  "assets": {
+    "audio_master": "../../audio/demo_song_01/fpga-demo-song-01-v01-master.wav",
+    "audio": "../../audio/demo_song_01/demo_song_01_48k_mono_s16le.pcm",
+    "chart": "../../chart/demo_song_01/chart.csv",
+    "chart_mem": "../../chart/demo_song_01/chart.mem",
+    "play_background": "visual/play_background.bmp",
+    "cover_source": "../../ui/master/ui_play_master_v02_1280x720.png"
+  },
+  "visual": {
+    "enabled": true,
+    "theme_color": "26b8cc",
+    "core_color": "26b8cc",
+    "spectrum_color": "6ef5ff",
+    "band_shift": [
+      18,
+      16,
+      14,
+      12
+    ],
+    "peak_shift": 11,
+    "attack": 2,
+    "background_darkening": "baked offline; no alpha"
+  },
+  "animation": {
+    "scope": "TITLE",
+    "fps": 2,
+    "frame_count": 4,
+    "loop": true,
+    "first_lba": 16384,
+    "format": "bmp24",
+    "frame_sectors": 1801,
+    "play_timeline_mode": "reserved sample-deadline interface, not enabled in production"
+  },
+  "optional_visuals": {
+    "title": "animation",
+    "select": null,
+    "result": null
+  },
+  "tf": {
+    "background_lba": 4096,
+    "audio_lba": 8192,
+    "dynamic_metadata_lba": null,
+    "runtime_mode": "compile-time selected package; no FAT/UART parser"
+  },
+  "cover": {
+    "master": "../../ui/master/ui_play_master_v02_1280x720.png",
+    "thumbnail": "generated/thumbnail.png"
+  }
+}

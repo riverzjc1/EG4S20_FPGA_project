@@ -1,0 +1,264 @@
+# do run_m2v_s4.do
+# E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source
+# E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4
+# ../user_source/hdl_source/include
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:51 on Oct 04,2026
+# vlog E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_phy_glbl.v E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_io.v E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_bram.v E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_phy_bram.v E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v 
+# -- Compiling module glbl
+# -- Compiling module EG_LOGIC_IDELAY
+# -- Compiling module EG_LOGIC_IDDR
+# -- Compiling module EG_LOGIC_ODDR
+# -- Compiling module EG_LOGIC_IDDRx2
+# -- Compiling module EG_LOGIC_ODELAY
+# -- Compiling module EG_LOGIC_ODDRx2
+# -- Compiling module EG_LOGIC_ODDRx2l
+# -- Compiling module EG_PHY_BRAM
+# -- Compiling module EG_LOGIC_RAMFIFO
+# -- Compiling module gray2bin
+# -- Compiling module gray_count
+# -- Compiling module showahead_buffer
+# 
+# Top level modules:
+# 	glbl
+# 	EG_LOGIC_IDELAY
+# 	EG_LOGIC_IDDR
+# 	EG_LOGIC_IDDRx2
+# 	EG_LOGIC_ODELAY
+# 	EG_LOGIC_ODDRx2
+# 	EG_LOGIC_ODDRx2l
+# 	EG_PHY_BRAM
+# 	EG_LOGIC_RAMFIFO
+# End time: 01:29:52 on Oct 04,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:52 on Oct 04,2026
+# vlog -permissive E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/hdmi1.4b_transmitter_core/hdmi_1_4b_transmitter_core_wrapper.enc.v 
+# -- Compiling module hdmi_1_4b_transmitter_core_wrapper
+# 
+# Top level modules:
+# 	hdmi_1_4b_transmitter_core_wrapper
+# End time: 01:29:52 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:52 on Oct 04,2026
+# vlog E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/hdmi_phy_warpper.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/lane_lvds_10_1.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/audio_arc_calculate.v 
+# -- Compiling module hdmi_phy_wrapper
+# -- Compiling module lane_lvds_10_1
+# -- Compiling module audio_arc_calculate
+# 
+# Top level modules:
+# 	hdmi_phy_wrapper
+# 	audio_arc_calculate
+# End time: 01:29:52 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:52 on Oct 04,2026
+# vlog "+incdir+E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD" E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/color_bar.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/bmp_read.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/spi_master.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/sd_card_cmd.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/sd_card_sec_read_write.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/SD/sd_card_top.v 
+# -- Compiling module color_bar
+# -- Compiling module bmp_read
+# -- Compiling module spi_master
+# -- Compiling module sd_card_cmd
+# -- Compiling module sd_card_sec_read_write
+# -- Compiling module sd_card_top
+# 
+# Top level modules:
+# 	color_bar
+# 	bmp_read
+# 	sd_card_top
+# End time: 01:29:52 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:52 on Oct 04,2026
+# vlog E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v 
+# -- Compiling module wfifo_32_32_512
+# -- Compiling module fifo_cross_domain_addr_process_al_wfifo_32_32_512
+# -- Compiling module ram_infer_wfifo_32_32_512
+# -- Compiling module rfifo_32_32_512
+# -- Compiling module fifo_cross_domain_addr_process_al_rfifo_32_32_512
+# -- Compiling module ram_infer_rfifo_32_32_512
+# 
+# Top level modules:
+# 	wfifo_32_32_512
+# 	rfifo_32_32_512
+# End time: 01:29:52 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:53 on Oct 04,2026
+# vlog -permissive "+incdir+../user_source/hdl_source/include" ../user_source/hdl_source/include/sdr_init_ref.enc.v ../user_source/hdl_source/include/sdr_wrrd.enc.v ../user_source/hdl_source/include/sdr_as_ram.enc.v 
+# -- Compiling module sdr_init_ref
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vlog-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# -- Compiling module sdr_as_ram
+# 
+# Top level modules:
+# 	sdr_as_ram
+# End time: 01:29:53 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:53 on Oct 04,2026
+# vlog E:/FPGA_Sim/vendor_reference/APUG011_v1_2/source_code/model/IS42s32200.v 
+# -- Compiling module IS42s32200
+# 
+# Top level modules:
+# 	IS42s32200
+# End time: 01:29:53 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:53 on Oct 04,2026
+# vlog rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v 
+# -- Compiling module rhythm_game_core
+# -- Compiling module rhythm_renderer
+# -- Compiling module rhythm_m2_ui_controller
+# -- Compiling module rhythm_m2_ui_renderer
+# -- Compiling module pcm_spectrum_4band
+# 
+# Top level modules:
+# 	rhythm_game_core
+# 	rhythm_renderer
+# 	rhythm_m2_ui_controller
+# 	rhythm_m2_ui_renderer
+# 	pcm_spectrum_4band
+# End time: 01:29:53 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:53 on Oct 04,2026
+# vlog m2v_pcm_sequence.v m2v_ui_snapshot.v m2v_music_energy.v m2v_music_visual.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song_game.v m2v_game_scene.v m2v_pcm_cdc.v m2v_video_axis.v m2v_hdmi_output.v m2v_sdram_framebuffer.v m2v_demo_audio.v m2v_animation_clock.v m2v_animation_loader.v m2v_system_top.v 
+# -- Compiling module m2v_pcm_sequence
+# -- Compiling module m2v_ui_snapshot
+# -- Compiling module m2v_music_energy
+# -- Compiling module m2v_music_visual
+# -- Compiling module m2v_ui_compositor
+# -- Compiling module m2v_chart_rom
+# -- Compiling module m2v_song_game
+# -- Compiling module m2v_game_scene
+# -- Compiling module m2v_pcm_cdc
+# -- Compiling module m2v_video_axis
+# -- Compiling module m2v_hdmi_output
+# -- Compiling module m2v_sdram_framebuffer
+# -- Compiling module m2v_demo_audio
+# -- Compiling module m2v_animation_clock
+# -- Compiling module m2v_animation_loader
+# -- Compiling module m2v_system_top
+# 
+# Top level modules:
+# 	m2v_system_top
+# End time: 01:29:53 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 01:29:53 on Oct 04,2026
+# vlog -sv m2v_hdmi_sink.sv m2v_hdmi_serial_check.sv m2v_sd_card_model.sv tb_m2v_s4_m1_media.sv 
+# -- Compiling module m2v_hdmi_sink
+# -- Compiling module m2v_hdmi_serial_check
+# -- Compiling module m2v_sd_card_model
+# -- Compiling module tb_m2v_s4_m1_media
+# 
+# Top level modules:
+# 	m2v_hdmi_sink
+# 	m2v_hdmi_serial_check
+# 	tb_m2v_s4_m1_media
+# End time: 01:29:54 on Oct 04,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -c -l simulation.log -do "run_m2v_s4.do" 
+# Start time: 01:29:54 on Oct 04,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'bea'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'dib'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'beb'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'bea'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'dib'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'beb'. The port definition is at: nofile(59).
+# 
+# ** Warning: nofile(130): in protected region
+# ** Warning: nofile(130): in protected region
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'bea'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'dib'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'beb'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'bea'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'dib'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): (vopt-2241) Connection width does not match width of port 'beb'. The port definition is at: nofile(59).
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v(231): (vopt-2685) [TFMPC] - Too few port connections for 'ram_inst'.  Expected 16, found 14.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'dib'.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_16_32_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'doa'.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v(231): (vopt-2685) [TFMPC] - Too few port connections for 'ram_inst'.  Expected 16, found 14.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'dib'.
+# 
+# ** Warning: E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source/IP/afifo_32_16_256.v(231): (vopt-2718) [TFMPC] - Missing connection for port 'doa'.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(83): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# ** Warning: ../user_source/hdl_source/include/sdr_init_ref.enc.v(213): (vopt-2121) Illegal concatenation of an unsized constant. Will treat it as a 32-bit value.
+# 
+# //  ModelSim SE-64 10.4 Dec  3 2014 
+# //
+# //  Copyright 1991-2014 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+# //  WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION OR ITS
+# //  LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+# //  THIS DOCUMENT CONTAINS TRADE SECRETS AND COMMERCIAL OR FINANCIAL
+# //  INFORMATION THAT ARE PRIVILEGED, CONFIDENTIAL, AND EXEMPT FROM
+# //  DISCLOSURE UNDER THE FREEDOM OF INFORMATION ACT, 5 U.S.C. SECTION 552.
+# //  FURTHERMORE, THIS INFORMATION IS PROHIBITED FROM DISCLOSURE UNDER
+# //  THE TRADE SECRETS ACT, 18 U.S.C. SECTION 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_m2v_s4_m1_media(fast)
+# Loading work.m2v_system_top(fast)
+# Loading work.IS42s32200(fast)
+# Loading work.glbl(fast)
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'bea'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (11) does not match connection size (32) for port 'dib'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'beb'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'bea'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (9) does not match connection size (32) for port 'dib'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'beb'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'bea'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (96) does not match connection size (32) for port 'dib'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'beb'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'bea'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (24) does not match connection size (32) for port 'dib'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# ** Warning: (vsim-3015) E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116/sim_release/eg4/eg_logic_ramfifo.v(159): [PCDPC] - Port size (1) does not match connection size (32) for port 'beb'. The port definition is at: nofile(59).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_m2v_s4_m1_media/dut/hdmi/tx/<protected>/<protected>/<protected>/<protected>/<protected>/u5 File: nofile
+# INFO: formal_song=1 fullscreen=1
+# PASS: M1 real SPI formal BMP/SDRAM/PCM writes=307200 pixels=467840 samples=1200 sectors=1809 pause/resume
+# ** Note: $finish    : tb_m2v_s4_m1_media.sv(65)
+#    Time: 379041910 ns  Iteration: 2  Instance: /tb_m2v_s4_m1_media
+# End time: 01:34:23 on Oct 04,2026, Elapsed time: 0:04:29
+# Errors: 0, Warnings: 38

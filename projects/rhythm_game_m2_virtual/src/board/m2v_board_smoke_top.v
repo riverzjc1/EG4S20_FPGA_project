@@ -1,12 +1,14 @@
+`include "m2v_song_package.vh"
 // HX4S20C board bring-up adapter for the existing S4 core.
 // TF card: formal 640x480 RGB888 BMP at LBA4096; Demo PCM at LBA8192.
 // KEY1..4 are lanes 0..3 in PLAY; KEY2 starts menus, KEY4 selects.
 // SW1 reset; SW2 pause/resume; SW3 up AUTO/down MANUAL (C6). SW6 digits.
-module m2v_board_smoke_top #(parameter integer PREVIEW_MS=600,
-    parameter integer MUSIC_VISUAL=1,
-    parameter [23:0] CORE_COLOR=24'h26b8cc,SPECTRUM_COLOR=24'h6ef5ff,
-    parameter integer BAND0_SHIFT=18,BAND1_SHIFT=16,BAND2_SHIFT=14,BAND3_SHIFT=12,
-    parameter integer PEAK_SHIFT=11,VISUAL_ATTACK=2) (
+module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=1,
+    parameter integer PREVIEW_MS=`M5_SONG_PREVIEW_MS,
+    parameter integer MUSIC_VISUAL=`M5_SONG_MUSIC_VISUAL,
+    parameter [23:0] CORE_COLOR=`M5_SONG_CORE_COLOR,SPECTRUM_COLOR=`M5_SONG_SPECTRUM_COLOR,
+    parameter integer BAND0_SHIFT=`M5_SONG_BAND0_SHIFT,BAND1_SHIFT=`M5_SONG_BAND1_SHIFT,BAND2_SHIFT=`M5_SONG_BAND2_SHIFT,BAND3_SHIFT=`M5_SONG_BAND3_SHIFT,
+    parameter integer PEAK_SHIFT=`M5_SONG_PEAK_SHIFT,VISUAL_ATTACK=`M5_SONG_VISUAL_ATTACK) (
     input  wire clk,
     input  wire reset_switch,
     input  wire pause_switch,
@@ -81,7 +83,10 @@ module m2v_board_smoke_top #(parameter integer PREVIEW_MS=600,
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(1),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_system_top #(.BACKGROUND_ANIMATION(BACKGROUND_ANIMATION),
+        .ANIMATION_FPS(`M5_SONG_ANIMATION_FPS),.ANIMATION_FRAMES(`M5_SONG_ANIMATION_FRAMES),.ANIMATION_LOOP(`M5_SONG_ANIMATION_LOOP),
+        .ANIMATION_LBA(`M5_SONG_ANIMATION_LBA),.STATIC_LBA(`M5_SONG_BG_LBA),
+        .AUDIO_LBA(`M5_SONG_AUDIO_LBA),.AUDIO_SAMPLES(`M5_SONG_AUDIO_SAMPLES),.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(1),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) core (
@@ -89,7 +94,7 @@ module m2v_board_smoke_top #(parameter integer PREVIEW_MS=600,
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),
         .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),.auto_mode(auto_down),
-        .key_rise(game_ui_state==3'd3 ? key_press : 4'b0000), .load_start(load_start), .load_sector(32'd4096),
+        .key_rise(game_ui_state==3'd3 ? key_press : 4'b0000), .load_start(load_start), .load_sector(`M5_SONG_BG_LBA),
         .load_ready(load_ready), .write_done(write_done), .sd_initialized(sd_initialized),
         .manual_next(1'b0), .auto_enable(1'b0), .auto_tick(1'b0),
         .sd_cs(sd_ncs), .sd_sck(sd_dclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso),

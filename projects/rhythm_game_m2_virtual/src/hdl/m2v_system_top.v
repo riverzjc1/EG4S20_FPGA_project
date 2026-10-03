@@ -3,6 +3,9 @@
 module m2v_system_top #(
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer INTRO_MS=500,
+    parameter integer BACKGROUND_ANIMATION=0,ANIMATION_FPS=2,ANIMATION_FRAMES=4,ANIMATION_LOOP=1,
+    parameter [31:0] ANIMATION_LBA=16384,STATIC_LBA=4096,AUDIO_LBA=8192,
+    parameter integer AUDIO_SAMPLES=1920000,
     parameter integer SPI_LOW_DIV=248,
     parameter integer SDRAM_CLK_HZ=125_000_000,
     parameter integer PRACTICE=0,
@@ -55,17 +58,18 @@ module m2v_system_top #(
     reg image_loaded;
     always @(posedge sd_clk or negedge sd_rst_n)
         if(!sd_rst_n)image_loaded<=0;else if(write_done)image_loaded<=1;
+    wire animation_idle,demo_primed;
     assign sector_req=demo_busy ? demo_sector_req:bmp_sector_req;
     assign sector_addr=demo_busy ? demo_sector_addr:bmp_sector_addr;
     generate if(FORMAL_MEDIA)begin : formal_media
-        m2v_demo_audio audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),
-            .session_live(audio_session_live),.media_ready(image_loaded && load_ready),.take(audio_take),
+        m2v_demo_audio #(.FIRST_SECTOR(AUDIO_LBA),.SAMPLE_COUNT(AUDIO_SAMPLES)) audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),
+            .session_live(audio_session_live),.media_ready(image_loaded && load_ready && animation_idle),.take(audio_take && (!BACKGROUND_ANIMATION || demo_primed)),.primed(demo_primed),
             .sector_req(demo_sector_req),.sector_addr(demo_sector_addr),
             .sector_data(sector_data),.sector_valid(sector_valid && demo_busy),.sector_end(sector_end && demo_busy),
             .busy(demo_busy),.pcm(demo_pcm),.sample_position(audio_position),.sample_advance(audio_advance),.underflow(demo_underflow));
     end else begin : test_media
         assign demo_sector_req=0;assign demo_sector_addr=0;assign demo_busy=0;
-        assign demo_pcm=0;assign demo_underflow=0;assign audio_position=0;assign audio_advance=0;
+        assign demo_primed=1;assign demo_pcm=0;assign demo_underflow=0;assign audio_position=0;assign audio_advance=0;
     end endgenerate
     sd_card_top #(.SPI_LOW_SPEED_DIV(SPI_LOW_DIV),.SPI_HIGH_SPEED_DIV(0)) sd (
         .clk(sd_clk),.rst(!sd_rst_n),.SD_nCS(sd_cs),.SD_DCLK(sd_sck),.SD_MOSI(sd_mosi),.SD_MISO(sd_miso),
@@ -74,10 +78,46 @@ module m2v_system_top #(
         .sd_sec_write(1'b0),.sd_sec_write_addr(32'd0),.sd_sec_write_data(8'd0),.sd_sec_write_data_req(),.sd_sec_write_end());
     wire write_req,write_ack,write_valid;
     wire [23:0] write_rgb;
+    wire animation_load;
+    wire [31:0] animation_sector;
+    wire animation_switch;
+    generate if(BACKGROUND_ANIMATION)begin : animated_background
+        // Cross registered mode flags; no multi-bit ui_state sampling across CDC.
+        reg title_mode;
+        always @(posedge game_clk or negedge rst_n)
+            if(!rst_n)title_mode<=0;else title_mode<=game_ui_state==1;
+        reg [2:0] title_sync,bank_sync,valid_sync,live_sync;
+        always @(posedge sd_clk or negedge sd_rst_n)
+            if(!sd_rst_n)begin title_sync<=0;bank_sync<=0;valid_sync<=0;live_sync<=0;end
+            else begin
+                title_sync<={title_sync[1:0],title_mode};
+                live_sync<={live_sync[1:0],audio_session_live};
+                bank_sync<={bank_sync[1:0],display_bank};valid_sync<={valid_sync[1:0],display_valid};
+            end
+        wire active=title_sync[2] && !live_sync[2];
+        wire tick,request_toggle;
+        m2v_animation_clock #(.CLK_HZ(100000000),.FPS(ANIMATION_FPS)) deadlines(
+            .clk(sd_clk),.rst_n(sd_rst_n),.enable(active && valid_sync[2]),.paused(1'b0),.sample_position(21'd0),.tick(tick));
+        m2v_animation_loader #(.STATIC_SECTOR(STATIC_LBA),.FIRST_SECTOR(ANIMATION_LBA),
+            .FRAME_COUNT(ANIMATION_FRAMES),.LOOP(ANIMATION_LOOP)) u_sequence(
+            .clk(sd_clk),.rst_n(sd_rst_n),.enable(active),.paused(1'b0),.tick(tick),
+            .decoder_ready(load_ready),.write_started(write_req),.write_done(write_done),
+            .display_valid(valid_sync[2]),.display_bank(bank_sync[2]),
+            .load_start(animation_load),.load_sector(animation_sector),.switch_toggle(request_toggle),
+            .idle(animation_idle),.current_frame(),.late_ticks(),.failed(),.state_debug());
+        reg [2:0] request_sync;
+        reg request_seen;
+        always @(posedge pix_clk or negedge pix_rst_n)
+            if(!pix_rst_n)begin request_sync<=0;request_seen<=0;end
+            else begin request_sync<={request_sync[1:0],request_toggle};request_seen<=request_sync[2];end
+        assign animation_switch=request_sync[2]!=request_seen;
+    end else begin : static_background
+        assign animation_load=0;assign animation_sector=0;assign animation_switch=0;assign animation_idle=1;
+    end endgenerate
     bmp_read decoder(.clk(sd_clk),.rst(!sd_rst_n),.ready(load_ready),
         .scan_start(1'b0),.scan_start_sector(32'd0),.scan_max_sector(32'd0),.scan_target_count(3'd1),
         .scan_done(),.scan_found_valid(),.scan_found_sector(),.scan_found_total(),.state_code(),
-        .load_start(load_start),.load_sector(load_sector),.sd_init_done(sd_initialized),.bmp_width(16'd640),.bmp_height(16'd480),
+        .load_start(load_start || animation_load),.load_sector(animation_load ? animation_sector:load_sector),.sd_init_done(sd_initialized),.bmp_width(16'd640),.bmp_height(16'd480),
         .write_req(write_req),.write_req_ack(write_ack),.sd_sec_read(bmp_sector_req),.sd_sec_read_addr(bmp_sector_addr),
         .sd_sec_read_data(sector_data),.sd_sec_read_data_valid(sector_valid && !demo_busy),.sd_sec_read_end(sector_end && !demo_busy),
         .bmp_data_wr_en(write_valid),.bmp_data(write_rgb));
@@ -105,7 +145,7 @@ module m2v_system_top #(
     wire [3:0] app_wr_dm;
     m2v_sdram_framebuffer #(.SDRAM_CLK_HZ(SDRAM_CLK_HZ)) framebuffer(.rst_n(rst_n),.write_clk(sd_clk),.mem_clk(mem_clk),.pix_clk(pix_clk),
         .write_req(write_req),.write_req_ack(write_ack),.write_valid(write_valid),.write_rgb(write_rgb),.write_done(write_done),
-        .pix_frame_start(frame_start),.pix_de(de),.manual_next(manual_next),.auto_enable(auto_enable),.auto_tick(auto_tick),
+        .pix_frame_start(frame_start),.pix_de(de),.manual_next(manual_next || animation_switch),.auto_enable(auto_enable),.auto_tick(auto_tick),
         .pixel_rgb(background_rgb),.pixel_valid(pixel_valid),.display_valid(display_valid),.display_bank(display_bank),
         .init_done(init_done),.refresh_busy(refresh_busy),.sdr_busy(controller_busy),
         .app_wr_en(app_wr_en),.app_wr_addr(app_wr_addr),.app_wr_data(app_wr_data),.app_wr_dm(app_wr_dm),
@@ -118,7 +158,7 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) scene(

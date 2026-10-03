@@ -15,7 +15,7 @@ module m2v_demo_audio #(
     output wire signed [23:0] pcm,
     output wire [20:0] sample_position,
     output wire sample_advance,
-    output reg underflow
+    output reg primed,underflow
 );
     wire session_rst_n=rst_n && session_live;
     reg [1:0] sd_release,game_release;
@@ -45,7 +45,10 @@ module m2v_demo_audio #(
             for(k=9;k>=0;k=k-1)gray_to_bin[k]=gray_to_bin[k+1]^g[k];
         end
     endfunction
-    wire [10:0] used=wbin-gray_to_bin(rgray_s2);
+    // Registered Gray decode removes the 100MHz decode/subtract/admit chain.
+    // Older read pointer is conservative: it can delay a sector, never overfill.
+    reg [10:0] read_bin_sd;
+    wire [10:0] used=wbin-read_bin_sd;
     wire empty=(rgray==wgray_s2);
     wire push=sd_run && inflight && !aborted && sector_valid && byte_count[0];
     wire pop=game_run && take && !empty && played<SAMPLE_COUNT;
@@ -56,16 +59,17 @@ module m2v_demo_audio #(
     always @(posedge sd_clk)if(push)memory[wbin[9:0]]<={sector_data,low_byte};
     always @(posedge game_clk)read_sample<=memory[rbin[9:0]];
     always @(posedge sd_clk or negedge session_rst_n)begin
-        if(!session_rst_n)begin wbin<=0;wgray<=0;rgray_s1<=0;rgray_s2<=0;end
+        if(!session_rst_n)begin wbin<=0;wgray<=0;rgray_s1<=0;rgray_s2<=0;read_bin_sd<=0;end
         else if(sd_run)begin
-            rgray_s1<=rgray;rgray_s2<=rgray_s1;
+            rgray_s1<=rgray;rgray_s2<=rgray_s1;read_bin_sd<=gray_to_bin(rgray_s2);
             if(push)begin wbin<=wbin+1'b1;wgray<=((wbin+1'b1)>>1)^(wbin+1'b1);end
         end
     end
     always @(posedge game_clk or negedge session_rst_n)begin
-        if(!session_rst_n)begin rbin<=0;rgray<=0;wgray_s1<=0;wgray_s2<=0;played<=0;underflow<=0;end
+        if(!session_rst_n)begin rbin<=0;rgray<=0;wgray_s1<=0;wgray_s2<=0;played<=0;underflow<=0;primed<=0;end
         else if(game_run)begin
             wgray_s1<=wgray;wgray_s2<=wgray_s1;
+            if((gray_to_bin(wgray_s2)-rbin)>=11'd768)primed<=1;
             if(take && played<SAMPLE_COUNT)begin
                 if(empty)underflow<=1;
                 else begin

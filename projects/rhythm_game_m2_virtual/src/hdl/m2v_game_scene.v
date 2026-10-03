@@ -3,6 +3,7 @@ module m2v_game_scene #(
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer LIFECYCLE=0,
     parameter integer INTRO_MS=500,
+    parameter integer AUDIO_SAMPLES=1920000,
     parameter integer PRACTICE=0,
     parameter integer EXTERNAL_PCM=0,
     parameter integer FORMAL_SONG=0,
@@ -41,7 +42,7 @@ module m2v_game_scene #(
     wire lifecycle_song;
     rhythm_m2_ui_controller #(.CLK_HZ(GAME_CLK_HZ),.INTRO_MS(INTRO_MS)) u_lifecycle (
         .clk(game_clk),.rst_n(global_reset_n),.cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),
-        .game_finished(FORMAL_SONG ? audio_position>=1920000:game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
+        .game_finished(FORMAL_SONG ? audio_position>=AUDIO_SAMPLES:game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
     );
     assign game_ui_state=LIFECYCLE ? lifecycle_state : (enable ? 3'd3:3'd4);
     assign selected_song=LIFECYCLE ? lifecycle_song:1'b0;

@@ -1,0 +1,25 @@
+{
+  "baseline": "122d9f3843f6a52876c4cf1b70c9514c2258922b",
+  "M41_physical": "user accepted at M5 kickoff",
+  "M5_physical": "pending SRAM download",
+  "formal_animation": "TITLE 4 frames 2FPS, static PLAY",
+  "final_regression": "PASS loop/nonloop and final actual SPI media/audio; full-song and M4 regressions archived separately",
+  "timing": {
+    "setup_ns": 0.121,
+    "hold_ns": 0.003,
+    "setup_TNS": 0,
+    "hold_TNS": 0,
+    "coverage_percent": 99.92
+  },
+  "area": {
+    "LUT": 12261,
+    "REG": 4617,
+    "BRAM": 20,
+    "DSP": 4
+  },
+  "TF": "PASS write/full readback first8MiB unchanged",
+  "30FPS": "capacity simulation only; full-screen impossible at current SPI bandwidth",
+  "bit_sha256": "77f1199700425c1089aadb54d40d906719e6a78c041dc8d194e72d309c422360",
+  "final_original_spi_pixels": 23201040,
+  "serializer": "not clocked in M5 media fixture; production serializer unchanged"
+}

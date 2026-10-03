@@ -1,14 +1,17 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     localparam IMAGE_BYTES=54+640*480*3;
     reg [7:0] pcm[0:3839999];
-    reg [7:0] image[0:2*IMAGE_BYTES-1];
+    reg [7:0] image[0:(ANIMATION ? 5:2)*IMAGE_BYTES-1];
     string image0="../assets/card_image_0.bmp",image1="../assets/card_image_1.bmp";
     reg [7:0] rx=0,tx=255,command[0:5],queue[0:2047];
     integer bitpos=0,cmd_bytes=0,head=0,tail=0,attempts=0,init_mask=0;
-    integer fd,count,i,base,offset;
+    integer fd,count,i,base,offset,frame;
+    realtime first_read,last_read;
+    integer bytes_read=0;
+    string frame_path;
     reg [31:0] argument;
     task enqueue(input [7:0] value);
         begin if(tail>=2048)$fatal(1,"SD_MODEL_QUEUE");queue[tail]=value;tail=tail+1;end
@@ -29,15 +32,21 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0)(inpu
                 17:begin
                     if(init_mask!=31)$fatal(1,"SD_READ_BEFORE_INIT");
                     read_commands=read_commands+1;
+                    if(read_commands==1)first_read=$realtime;last_read=$realtime;bytes_read=bytes_read+512;
                     base=argument>=4096 ? IMAGE_BYTES:0;
                     if(FORMAL_MEDIA)base=0;
                     offset=(argument>=4096 ? argument-4096:argument)*512;
-                    if(FORMAL_MEDIA && argument>=8192)offset=(argument-8192)*512;
-                    if((!FORMAL_MEDIA || argument<8192) && offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
-                    if(FORMAL_MEDIA && argument>=8192 && offset+512>3840000)$fatal(1,"SD_PCM_ADDRESS");
-                    enqueue(0);repeat(5+argument%7)enqueue(255);enqueue(8'hfe);
+                    if(FORMAL_MEDIA && argument>=8192 && argument<16384)offset=(argument-8192)*512;
+                    if(ANIMATION && argument>=16384)begin
+                        frame=(argument-16384)/1801;
+                        if(frame>=4)$fatal(1,"SD_ANIMATION_FRAME");
+                        base=(frame+1)*IMAGE_BYTES;offset=((argument-16384)%1801)*512;
+                    end
+                    if((!FORMAL_MEDIA || argument<8192 || (ANIMATION && argument>=16384)) && offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
+                    if(FORMAL_MEDIA && argument>=8192 && argument<16384 && offset+512>3840000)$fatal(1,"SD_PCM_ADDRESS");
+                    enqueue(0);repeat(5+argument%7+TOKEN_DELAY)enqueue(255);enqueue(8'hfe);
                     for(i=0;i<512;i=i+1)
-                        if(FORMAL_MEDIA && argument>=8192)enqueue(pcm[offset+i]);
+                        if(FORMAL_MEDIA && argument>=8192 && argument<16384)enqueue(pcm[offset+i]);
                         else enqueue(offset+i<IMAGE_BYTES ? image[base+offset+i]:8'hff);
                     enqueue(255);enqueue(255);
                 end
@@ -71,7 +80,16 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0)(inpu
         if($value$plusargs("image1=%s",image1))begin end
         fd=$fopen(image0,"rb");if(!fd)$fatal(1,"SD_IMAGE0_MISSING");
         count=$fread(image,fd,0,IMAGE_BYTES);$fclose(fd);if(count!=IMAGE_BYTES)$fatal(1,"SD_IMAGE0_SHORT");
+        if(ANIMATION)begin
+            for(frame=0;frame<4;frame=frame+1)begin
+                frame_path=$sformatf("../assets/songs/demo_song_01/generated/frames/frame_%04d.bmp",frame);
+                fd=$fopen(frame_path,"rb");if(!fd)$fatal(1,"SD_ANIMATION_MISSING");
+                count=$fread(image,fd,(frame+1)*IMAGE_BYTES,IMAGE_BYTES);$fclose(fd);
+                if(count!=IMAGE_BYTES)$fatal(1,"SD_ANIMATION_SHORT");
+            end
+        end
+        if(!ANIMATION)begin
         fd=$fopen(image1,"rb");if(!fd)$fatal(1,"SD_IMAGE1_MISSING");
-        count=$fread(image,fd,IMAGE_BYTES,IMAGE_BYTES);$fclose(fd);if(count!=IMAGE_BYTES)$fatal(1,"SD_IMAGE1_SHORT");
+        count=$fread(image,fd,IMAGE_BYTES,IMAGE_BYTES);$fclose(fd);if(count!=IMAGE_BYTES)$fatal(1,"SD_IMAGE1_SHORT");end
     end
 endmodule

@@ -23,13 +23,15 @@ function Add-Source([string]$Source,[string]$Relative){
 foreach($name in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')){Add-Source (Join-Path $OfficialHdl "include/$name") "include/$name"}
 Add-Source (Join-Path $project 'src/board/global_def.v') 'include/global_def.v'
 foreach($name in @('color_bar.v','video_define.v','bmp_read.v','spi_master.v','sd_card_cmd.v','sd_card_sec_read_write.v','sd_card_top.v')){Add-Source (Join-Path $OfficialHdl "SD/$name") "SD/$name"}
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_song_package.vh') -Destination $hdl
+$inputs.Add((Join-Path $project 'src/board/m2v_song_package.vh'))
 Add-Source (Join-Path $project 'src/board/sys_pll.v') 'sys_pll.v'
 foreach($name in @('video_pll.v','afifo_16_32_256.v','afifo_32_16_256.v')){Add-Source (Join-Path $OfficialHdl "IP/$name") $name}
 foreach($name in @('hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.v')){Add-Source (Join-Path $OfficialHdl $name) $name}
 Add-Source (Join-Path $OfficialHdl 'hdmi1.4b_transmitter_core/hdmi_1_4b_transmitter_core_wrapper.enc.v') 'hdmi_1_4b_transmitter_core_wrapper.enc.v'
 foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){Add-Source (Join-Path $projects "rhythm_game_mvp/src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v') 'pcm_spectrum_4band.v'
-foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
+foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $project 'src/board/m2v_board_smoke_top.v') 'm2v_board_smoke_top.v'
 Add-Source (Join-Path $project 'src/board/m2v_board_status.v') 'm2v_board_status.v'
 Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.sdc') -Destination $work
@@ -120,7 +122,7 @@ puts "S4_IMPLEMENTATION_FINISHED_NOT_TIMING_ACCEPTANCE"
 $lib=(Join-Path $TdRoot 'sim_release/eg4').Replace('\','/')
 $compile=@('onerror {quit -code 1 -force}','onbreak {quit -code 1 -force}','vlib work')
 $compile+='vlog '+((@('eg_phy_glbl','eg_logic_io','eg_logic_clk','eg_phy_clk','eg_logic_bram','eg_phy_bram','eg_logic_ramfifo','eg_phy_pll','eg_phy_sdram_2m_32') | ForEach-Object {"$lib/$_.v"}) -join ' ')
-$compile+='vlog -permissive +incdir+../user_source/hdl_source/SD '+($files -join ' ')
+$compile+='vlog -permissive +incdir+../user_source/hdl_source/SD+../user_source/hdl_source '+($files -join ' ')
 $compile+='vsim -t ps -voptargs=-permissive work.m2v_board_smoke_top work.glbl'
 $compile+='echo "PASS: S4 STA harness compiled and bound"'
 $compile+='quit -code 0 -force'

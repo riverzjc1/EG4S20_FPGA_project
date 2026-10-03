@@ -1,0 +1,59 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261004013629
+用户名: DESKTOP-BQ9OS13\sanduo
+RunAs 用户: DESKTOP-BQ9OS13\sanduo
+配置名称: 
+计算机: DESKTOP-BQ9OS13 (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\scripts\write_m5_card_once.ps1
+进程 ID: 24660
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 E:\FPGA_Sim\m5_card_media_20261004_01/tf_m5_write_v01.log
+
+
+Number       : 2
+BusType      : USB
+SerialNumber : 121220160204
+Size         : 15931539456
+IsBoot       : False
+IsSystem     : False
+
+
+
+
+
+Name  : SerialNumber
+Value : 121220160204
+
+Name  : Lba
+Value : 16384
+
+Name  : Bytes
+Value : 3688448
+
+Name  : Sha256
+Value : C541154EBB21F27EE45DCB9C8C11C2F7EC8F6416B2DDCEFD27C31E425DAD3DA2
+
+Name  : DiskNumber
+Value : 2
+
+Name  : CompletedAt
+Value : 2026-10-04T01:36:32.6518067+08:00
+
+Name  : Status
+Value : PASS_WRITE_AND_FULL_READBACK
+
+
+
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261004013632
+**********************
