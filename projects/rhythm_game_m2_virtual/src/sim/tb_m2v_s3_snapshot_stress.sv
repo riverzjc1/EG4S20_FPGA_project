@@ -1,27 +1,29 @@
 `timescale 1ns/1ps
-module tb_m2v_s3_snapshot_stress;
+module tb_m2v_s3_snapshot_stress #(parameter FORMAL_CUES=0);
     reg src_clk=0,pix_clk=0,rst_n=0,request=0,run_src=1;
     integer src_half=13,pix_half=20;
     always begin #(src_half); if(run_src) src_clk=~src_clk; end
     initial begin #7;forever begin #(pix_half);pix_clk=~pix_clk;end end
     reg [15:0] serial=0;
-    wire [107:0] source={serial[7:0]^8'ha5,serial[2:0],serial[0],serial,serial[7:0],~serial[7:0],
+    wire [120:0] source_cues={serial,~serial,serial,~serial,serial,~serial,serial,serial[8:0]};
+    wire [107:0] base_source={serial[7:0]^8'ha5,serial[2:0],serial[0],serial,serial[7:0],~serial[7:0],
         serial[15:8],serial[7:0]^8'h5a,serial[3:0],serial[1:0],~serial[1:0],
         serial[7:0]+8'd7,serial,~serial};
-    wire [107:0] visible;
+    wire [228:0] source={(FORMAL_CUES ? source_cues:121'd0),base_source};
+    wire [228:0] visible;
     wire update;
-    m2v_ui_snapshot dut(
+    m2v_ui_snapshot #(.FORMAL_CUES(FORMAL_CUES)) dut(
         .src_clk(src_clk),.src_rst_n(rst_n),.src_ui_state(source[99:97]),.src_selected_song(source[96]),
         .src_time_ms(source[95:80]),.src_perfect_count(source[79:72]),.src_good_count(source[71:64]),
         .src_miss_count(source[63:56]),.src_combo(source[55:48]),.src_max_combo(source[107:100]),.src_note_active(source[47:44]),
         .src_judge_type(source[43:42]),.src_judge_lane(source[41:40]),.src_judge_flash_ms(source[39:32]),
-        .src_spectrum(source[31:0]),.pix_clk(pix_clk),.pix_rst_n(rst_n),.pix_snapshot_request(request),
+        .src_cues(source_cues),.pix_cues(visible[228:108]),.src_spectrum(source[31:0]),.pix_clk(pix_clk),.pix_rst_n(rst_n),.pix_snapshot_request(request),
         .pix_snapshot_update(update),.pix_ui_state(visible[99:97]),.pix_selected_song(visible[96]),
         .pix_time_ms(visible[95:80]),.pix_perfect_count(visible[79:72]),.pix_good_count(visible[71:64]),
         .pix_miss_count(visible[63:56]),.pix_combo(visible[55:48]),.pix_max_combo(visible[107:100]),.pix_note_active(visible[47:44]),
         .pix_judge_type(visible[43:42]),.pix_judge_lane(visible[41:40]),.pix_judge_flash_ms(visible[39:32]),
         .pix_spectrum(visible[31:0]));
-    reg [107:0] sampled_source, expected, previous=0;
+    reg [228:0] sampled_source, expected, previous=0;
     reg old_ack, sampled_request;
     integer captures=0,commits=0,total_commits=0,busy_requests=0;
     always @(negedge src_clk) if(rst_n) serial<=serial+1'b1;
@@ -63,7 +65,7 @@ module tb_m2v_s3_snapshot_stress;
             rst_n=1;
         end
         if(total_commits<100 || busy_requests<100) $fatal(1,"insufficient CDC pressure");
-        $display("PASS: S3 coherent 108-bit CDC commits=%0d busy_requests=%0d, three ratios, stopped source, in-flight reset",total_commits,busy_requests);$finish;
+        $display("PASS: S3 coherent CDC (108 legacy / 229 formal bits) commits=%0d busy_requests=%0d, three ratios, stopped source, in-flight reset",total_commits,busy_requests);$finish;
     end
     initial begin #1_000_000;$fatal(1,"CDC timeout");end
 endmodule

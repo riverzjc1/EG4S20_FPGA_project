@@ -31,7 +31,7 @@ module m2v_sta_top (
     m2v_system_top core (
         .rst_n(rst_n),.game_clk(clk),.sd_clk(sd_clk),.mem_clk(mem_clk),
         .mem_clk_shifted(mem_clk_shifted),.pix_clk(pix_clk),.serial_clk(serial_clk),
-        .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.key_rise(key_rise),
+        .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.auto_mode(1'b0),.key_rise(key_rise),
         .load_start(load_start),.load_sector(load_sector),.load_ready(load_ready),
         .write_done(write_done),.sd_initialized(sd_initialized),
         .manual_next(manual_next),.auto_enable(auto_enable),.auto_tick(auto_tick),

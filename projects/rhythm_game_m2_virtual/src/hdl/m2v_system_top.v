@@ -6,10 +6,12 @@ module m2v_system_top #(
     parameter integer SPI_LOW_DIV=248,
     parameter integer SDRAM_CLK_HZ=125_000_000,
     parameter integer PRACTICE=0,
-    parameter integer FORMAL_MEDIA=0
+    parameter integer FORMAL_MEDIA=0,
+    parameter integer FORMAL_SONG=0,
+    parameter integer AUTO_PLAY=0
 )(
     input wire rst_n,game_clk,sd_clk,mem_clk,mem_clk_shifted,pix_clk,serial_clk,
-    input wire cmd_start,cmd_next,cmd_pause,
+    input wire cmd_start,cmd_next,cmd_pause,auto_mode,
     input wire [3:0] key_rise,
     input wire load_start,
     input wire [31:0] load_sector,
@@ -43,7 +45,8 @@ module m2v_system_top #(
     wire bmp_sector_req,demo_sector_req,demo_busy;
     wire [31:0] bmp_sector_addr,demo_sector_addr;
     wire signed [23:0] demo_pcm;
-    wire audio_take,audio_session_live,demo_underflow;
+    wire audio_take,audio_session_live,demo_underflow,audio_advance;
+    wire [20:0] audio_position;
     reg image_loaded;
     always @(posedge sd_clk or negedge sd_rst_n)
         if(!sd_rst_n)image_loaded<=0;else if(write_done)image_loaded<=1;
@@ -54,10 +57,10 @@ module m2v_system_top #(
             .session_live(audio_session_live),.media_ready(image_loaded && load_ready),.take(audio_take),
             .sector_req(demo_sector_req),.sector_addr(demo_sector_addr),
             .sector_data(sector_data),.sector_valid(sector_valid && demo_busy),.sector_end(sector_end && demo_busy),
-            .busy(demo_busy),.pcm(demo_pcm),.underflow(demo_underflow));
+            .busy(demo_busy),.pcm(demo_pcm),.sample_position(audio_position),.sample_advance(audio_advance),.underflow(demo_underflow));
     end else begin : test_media
         assign demo_sector_req=0;assign demo_sector_addr=0;assign demo_busy=0;
-        assign demo_pcm=0;assign demo_underflow=0;
+        assign demo_pcm=0;assign demo_underflow=0;assign audio_position=0;assign audio_advance=0;
     end endgenerate
     sd_card_top #(.SPI_LOW_SPEED_DIV(SPI_LOW_DIV),.SPI_HIGH_SPEED_DIV(0)) sd (
         .clk(sd_clk),.rst(!sd_rst_n),.SD_nCS(sd_cs),.SD_DCLK(sd_sck),.SD_MOSI(sd_mosi),.SD_MISO(sd_miso),
@@ -110,11 +113,11 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA)) scene(
-        .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),
+    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY)) scene(
+        .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),.auto_mode(auto_mode),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.pix_frame_start(frame_start),
         .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(pixel_valid ? background_rgb:24'd0),
-        .demo_pcm(demo_pcm),.audio_take(audio_take),.audio_session_live(audio_session_live),
+        .audio_position(audio_position),.audio_advance(audio_advance),.demo_pcm(demo_pcm),.audio_take(audio_take),.audio_session_live(audio_session_live),
         .pixel_rgb(rgb),.pcm_valid(pcm_valid),.pcm_left(pcm_left),.pcm_right(pcm_right),
         .game_time_ms(game_time_ms),.game_ui_state(game_ui_state),.selected_song());
     wire audio_valid;

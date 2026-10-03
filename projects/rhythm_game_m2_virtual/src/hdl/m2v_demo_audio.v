@@ -13,6 +13,8 @@ module m2v_demo_audio #(
     input wire sector_valid,sector_end,
     output wire busy,
     output wire signed [23:0] pcm,
+    output wire [20:0] sample_position,
+    output wire sample_advance,
     output reg underflow
 );
     wire session_rst_n=rst_n && session_live;
@@ -47,6 +49,8 @@ module m2v_demo_audio #(
     wire empty=(rgray==wgray_s2);
     wire push=sd_run && inflight && !aborted && sector_valid && byte_count[0];
     wire pop=game_run && take && !empty && played<SAMPLE_COUNT;
+    assign sample_position=played;
+    assign sample_advance=pop;
     assign busy=inflight;
     assign pcm=(!game_run || empty || played>=SAMPLE_COUNT) ? 24'sd0 : {read_sample,8'b0};
     always @(posedge sd_clk)if(push)memory[wbin[9:0]]<={sector_data,low_byte};

@@ -8,11 +8,11 @@ module tb_m2v_s4_lifecycle #(parameter EXTERNAL_PCM=0);
     always @(negedge pix_clk)begin fp=(fp+1)%100;frame=(fp==0);end
     wire [2:0] state;wire [15:0] game_ms;wire song,valid;
     wire signed [23:0] left,right;
-    m2v_game_scene #(.GAME_CLK_HZ(480000),.LIFECYCLE(1),.INTRO_MS(4),.EXTERNAL_PCM(EXTERNAL_PCM)) dut(
+    m2v_game_scene #(.GAME_CLK_HZ(480000),.LIFECYCLE(1),.INTRO_MS(4),.EXTERNAL_PCM(EXTERNAL_PCM)) dut(.auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(keys),
         .cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.pix_frame_start(frame),
         .pixel_x(10'd20),.pixel_y(10'd240),.audio_take(),.audio_session_live(),.background_rgb(24'h123456),.pixel_rgb(),
-        .demo_pcm(24'sh012300),.pcm_valid(valid),.pcm_left(left),.pcm_right(right),.game_time_ms(game_ms),.game_ui_state(state),.selected_song(song));
+        .audio_position(21'd0),.audio_advance(1'b0),.demo_pcm(24'sh012300),.pcm_valid(valid),.pcm_left(left),.pcm_right(right),.game_time_ms(game_ms),.game_ui_state(state),.selected_song(song));
     integer all_samples=0,live_samples=0,silent=0,last_sample_cycle=0,cycle=0,started=0;
     reg sample_play;
     always @(posedge clk)begin

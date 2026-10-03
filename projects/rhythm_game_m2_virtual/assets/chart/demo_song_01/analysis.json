@@ -1,0 +1,44 @@
+{
+  "pcmSha256": "7bfa0842d5eaadbf2e60cc04820fd357fa86601321aabeacfa00aa5037539397",
+  "sampleRate": 48000,
+  "duration": 40.0,
+  "method": "Actual PCM log spectral positive flux; 2048 FFT/Hann, 480 hop; local maxima, >=270ms total gap; lane gaps >=650ms; selected stronger section-local transients, no BPM grid",
+  "notes": 84,
+  "perLane": [
+    28,
+    26,
+    14,
+    16
+  ],
+  "firstSeconds": 1.4413333333333334,
+  "lastSeconds": 37.17133333333334,
+  "twoLaneAccents": 8,
+  "sections": [
+    {
+      "from": 1.2,
+      "to": 8,
+      "rmsMean": 0.09465258020028809,
+      "onsets": 14
+    },
+    {
+      "from": 8,
+      "to": 16,
+      "rmsMean": 0.1205381071794653,
+      "onsets": 17
+    },
+    {
+      "from": 16,
+      "to": 28,
+      "rmsMean": 0.13435942777875862,
+      "onsets": 29
+    },
+    {
+      "from": 28,
+      "to": 37.7,
+      "rmsMean": 0.10217567940432135,
+      "onsets": 24
+    }
+  ],
+  "confidence": "Audio-derived chart candidate; physical sound-to-cue latency and musical interpretation NEEDS HUMAN REVIEW; no claimed listening",
+  "chartSha256": "91c97a0fa05296c7e5474301f473d0c9a76acbdea43cc3c04710af5f353a06b6"
+}

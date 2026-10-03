@@ -5,6 +5,7 @@
     [string]$EgLibrary='E:\Anlogic\TD_6.2.1_Engineer_6.2.168.116\sim_release\eg4',
     [string]$SdramModel='E:\FPGA_Sim\vendor_reference\APUG011_v1_2\source_code\model\IS42s32200.v',
     [switch]$FormalAudio,
+    [switch]$M2Song,
     [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media')]
     [string[]]$Cases=@('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')
 )
@@ -42,7 +43,7 @@ foreach($case in $Cases){
     }
     $source=Join-Path $projects 'audio_visualizer_prototype\src\hdl\pcm_spectrum_4band.v'
     Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
-    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){
         $source=Join-Path $project "src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $top=if($case -in @('sof_negative','pixel_negative','packet_negative')){'hdmi'}else{$case}
@@ -55,7 +56,7 @@ foreach($case in $Cases){
     $sources+=Get-ChildItem -LiteralPath (Join-Path $project 'assets') -File | Select-Object -ExpandProperty FullName
     $sources | ForEach-Object{Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $root 'sources-sha256.csv') -NoTypeInformation
     $env:S4_TEST_TOP="tb_m2v_s4_$top"
-    $env:S4_EXTRA_ARGS=switch($case){'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} 'lifecycle'{if($FormalAudio){'-gEXTERNAL_PCM=1'}else{''}} default{''}}
+    $env:S4_EXTRA_ARGS=switch($case){'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} 'm1_media'{if($M2Song){'-gFORMAL_SONG=1 -gFULLSCREEN=1'}else{''}} 'lifecycle'{if($FormalAudio){'-gEXTERNAL_PCM=1'}else{''}} default{''}}
     Push-Location $sim
     try{
         Write-Output "RUN S4 $case : $sim"

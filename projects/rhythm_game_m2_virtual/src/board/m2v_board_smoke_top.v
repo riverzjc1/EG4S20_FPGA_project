@@ -1,11 +1,12 @@
 // HX4S20C board bring-up adapter for the existing S4 core.
 // TF card: formal 640x480 RGB888 BMP at LBA4096; Demo PCM at LBA8192.
 // KEY1..4 are lanes 0..3 in PLAY; KEY2 starts menus, KEY4 selects.
-// SW1 up resets; SW2 up pauses/down resumes. SW6 still selects the digits.
+// SW1 reset; SW2 pause/resume; SW3 up AUTO/down MANUAL (C6). SW6 digits.
 module m2v_board_smoke_top (
     input  wire clk,
     input  wire reset_switch,
     input  wire pause_switch,
+    input  wire auto_switch,
     input  wire [3:0] key_n,
     output wire HDMI_CLK_P,
     output wire HDMI_D2_P,
@@ -42,7 +43,9 @@ module m2v_board_smoke_top (
             .key_n(key_n[k]),.press(key_press[k]),.down());
     end endgenerate
     wire start_press=key_press[1], select_press=key_press[3];
-    wire pause_down;
+    wire pause_down,auto_down;
+    m2v_board_button auto_button(.clk(clk),.rst_n(rst_n),
+        .key_n(!auto_switch),.press(),.down(auto_down));
     m2v_board_button pause_button(.clk(clk),.rst_n(rst_n),
         .key_n(!pause_switch),.press(),.down(pause_down));
     wire [2:0] game_ui_state;
@@ -74,11 +77,11 @@ module m2v_board_smoke_top (
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1)) core (
+    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(1)) core (
         .rst_n(rst_n), .game_clk(clk), .sd_clk(sd_clk),
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),
-        .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),
+        .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),.auto_mode(auto_down),
         .key_rise(game_ui_state==3'd3 ? key_press : 4'b0000), .load_start(load_start), .load_sector(32'd4096),
         .load_ready(load_ready), .write_done(write_done), .sd_initialized(sd_initialized),
         .manual_next(1'b0), .auto_enable(1'b0), .auto_tick(1'b0),

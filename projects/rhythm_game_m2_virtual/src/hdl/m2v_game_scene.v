@@ -4,15 +4,19 @@ module m2v_game_scene #(
     parameter integer LIFECYCLE=0,
     parameter integer INTRO_MS=500,
     parameter integer PRACTICE=0,
-    parameter integer EXTERNAL_PCM=0
+    parameter integer EXTERNAL_PCM=0,
+    parameter integer FORMAL_SONG=0,
+    parameter integer AUTO_PLAY=0
 ) (
     input wire rst_n, game_clk, pix_clk, enable,
     input wire [3:0] key_rise,
-    input wire cmd_start,cmd_next,cmd_pause,
+    input wire cmd_start,cmd_next,cmd_pause,auto_mode,
     input wire pix_frame_start,
     input wire [9:0] pixel_x, pixel_y,
     input wire [23:0] background_rgb,
     input wire signed [23:0] demo_pcm,
+    input wire [20:0] audio_position,
+    input wire audio_advance,
     output wire audio_take,audio_session_live,
     output wire [23:0] pixel_rgb,
     output wire pcm_valid,
@@ -32,7 +36,7 @@ module m2v_game_scene #(
     wire lifecycle_song;
     rhythm_m2_ui_controller #(.CLK_HZ(GAME_CLK_HZ),.INTRO_MS(INTRO_MS)) u_lifecycle (
         .clk(game_clk),.rst_n(global_reset_n),.cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),
-        .game_finished(game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
+        .game_finished(FORMAL_SONG ? audio_position>=1920000:game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
     );
     assign game_ui_state=LIFECYCLE ? lifecycle_state : (enable ? 3'd3:3'd4);
     assign selected_song=LIFECYCLE ? lifecycle_song:1'b0;
@@ -49,15 +53,16 @@ module m2v_game_scene #(
     always @(posedge game_clk or negedge game_reset_n)
         if (!game_reset_n) sample_in_ms <= 0;
         else if (sample_tick) sample_in_ms <= tick_ms ? 0 : sample_in_ms+1'b1;
-    // TEST synthesis remains the timing reference. Formal audio replaces only
-    // its sample values; fractional accumulator and sample_tick are untouched.
+    // The fractional sample clock supplies output demand; only a successful
+    // FIFO consume advances the formal chart and its derived milliseconds.
     wire signed [23:0] test_left,test_right;
     assign audio_take=sample_tick;
     // A registered session flag avoids decode glitches during PLAY -> PAUSE.
     reg audio_live;
     always @(posedge game_clk or negedge global_reset_n)
         if(!global_reset_n)audio_live<=0;
-        else audio_live<=lifecycle_state>=2 && lifecycle_state<=4;
+        else if(FORMAL_SONG && lifecycle_state==5 && cmd_start)audio_live<=0;
+        else audio_live<=lifecycle_state>=2 && lifecycle_state<=(FORMAL_SONG ? 5:4);
     assign audio_session_live=audio_live;
     generate if(EXTERNAL_PCM)begin : formal_audio
         reg signed [23:0] held;
@@ -77,6 +82,15 @@ module m2v_game_scene #(
     wire [7:0] perfect_count, good_count, miss_count, combo, max_combo, judge_flash_ms;
     wire [3:0] note_active;
     wire [1:0] judge_type, judge_lane;
+    wire [120:0] game_cues;
+    generate if(FORMAL_SONG)begin : song_game
+        m2v_song_game #(.AUTO_PLAY(AUTO_PLAY)) engine(.clk(game_clk),.rst_n(game_reset_n),.enable(play_enable),
+            .advance(audio_advance),.sample_position(audio_position),.key_rise(key_rise),.auto_mode(auto_mode),
+            .game_time_ms(game_time_ms),.perfect_count(perfect_count),.good_count(good_count),.miss_count(miss_count),
+            .combo(combo),.max_combo(max_combo),.judge_type(judge_type),.judge_lane(judge_lane),.judge_flash_ms(judge_flash_ms),
+            .cues(game_cues),.auto_keys());
+        assign note_active=0;
+    end else begin : legacy_game
     rhythm_game_core #(.CLK_HZ(GAME_CLK_HZ), .EXTERNAL_TICK(1), .PRACTICE(PRACTICE)) u_game (
         .clk(game_clk), .rst_n(game_reset_n), .enable(play_enable), .tick_ms(tick_ms),
         .key_rise(key_rise), .game_time_ms(game_time_ms),
@@ -84,6 +98,8 @@ module m2v_game_scene #(
         .combo(combo), .max_combo(max_combo), .note_active(note_active),
         .judge_type(judge_type), .judge_lane(judge_lane), .judge_flash_ms(judge_flash_ms)
     );
+        assign game_cues=0;
+    end endgenerate
     wire [31:0] spectrum;
     wire spectrum_valid;
     pcm_spectrum_4band u_spectrum (
@@ -98,13 +114,14 @@ module m2v_game_scene #(
     wire [3:0] pix_note_active;
     wire [1:0] pix_judge_type, pix_judge_lane;
     wire [31:0] pix_spectrum;
-    m2v_ui_snapshot u_snapshot (
+    wire [120:0] pix_cues;
+    m2v_ui_snapshot #(.FORMAL_CUES(FORMAL_SONG)) u_snapshot (
         .src_clk(game_clk), .src_rst_n(rst_n), .src_ui_state(game_ui_state),
         .src_selected_song(selected_song), .src_time_ms(LIFECYCLE && game_ui_state<3 ? menu_time:game_time_ms),
         .src_perfect_count(perfect_count), .src_good_count(good_count),
         .src_miss_count(miss_count), .src_combo(combo), .src_max_combo(max_combo), .src_note_active(note_active),
         .src_judge_type(judge_type), .src_judge_lane(judge_lane),
-        .src_judge_flash_ms(judge_flash_ms), .src_spectrum(spectrum),
+        .src_judge_flash_ms(judge_flash_ms), .src_spectrum(spectrum),.src_cues(game_cues),.pix_cues(pix_cues),
         .pix_clk(pix_clk), .pix_rst_n(rst_n), .pix_snapshot_request(pix_frame_start),
         .pix_snapshot_update(pix_update), .pix_ui_state(pix_ui_state),
         .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms),
@@ -112,9 +129,9 @@ module m2v_game_scene #(
         .pix_combo(pix_combo), .pix_max_combo(pix_max_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
-    m2v_ui_compositor #(.PRACTICE(PRACTICE)) u_compositor (
+    m2v_ui_compositor #(.PRACTICE(PRACTICE),.FORMAL_SONG(FORMAL_SONG)) u_compositor (
         .pix_clk(pix_clk), .pix_rst_n(rst_n), .snapshot_update(pix_update),
-        .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),
+        .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),.cues(pix_cues),
         .ui_state(pix_ui_state), .selected_song(pix_selected_song), .ui_time_ms(pix_time_ms),
         .perfect_count(pix_perfect), .good_count(pix_good), .miss_count(pix_miss), .combo(pix_combo), .max_combo(pix_max_combo),
         .note_active(pix_note_active), .judge_type(pix_judge_type), .judge_lane(pix_judge_lane),

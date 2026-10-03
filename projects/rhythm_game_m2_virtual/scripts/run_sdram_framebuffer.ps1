@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$RunRoot = ('E:\FPGA_Sim\sdram_framebuffer_' + (Get-Date -Format 'yyyyMMdd_HHmmss')),
     [string]$ModelSim = 'E:\modeltech64_10.4\win64\vsim.exe',
     [string]$OfficialHdl = 'E:\FPGA_Sim\hx4s20_official_2026\lab_ex5_i2s\src\user_source\hdl_source',
@@ -46,7 +46,7 @@ if($GameOverlay){
         Copy-Item -LiteralPath $source -Destination $sim
         $sources+=Get-FileHash -LiteralPath $source
     }
-    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_game_scene')){
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene')){
         $source=Join-Path $project "src\hdl\$name.v"
         Copy-Item -LiteralPath $source -Destination $sim
         $sources+=Get-FileHash -LiteralPath $source

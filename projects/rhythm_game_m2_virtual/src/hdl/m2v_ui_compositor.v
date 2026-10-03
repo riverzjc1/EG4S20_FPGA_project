@@ -2,10 +2,12 @@
 // A2 note renderer and gameplay time/feedback are unchanged. No framebuffer,
 // Unicode decoder, per-pixel decimal divide or new image loading path.
 module m2v_ui_compositor #(parameter integer PRACTICE=0,
-                          parameter integer BAKED_LABELS=0) (
+                          parameter integer BAKED_LABELS=0,
+                          parameter integer FORMAL_SONG=0) (
     input wire pix_clk, pix_rst_n, snapshot_update,
     input wire [9:0] pixel_x, pixel_y,
     input wire [23:0] background_rgb,
+    input wire [120:0] cues,
     input wire [2:0] ui_state,
     input wire selected_song,
     input wire [15:0] ui_time_ms,
@@ -88,7 +90,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         end
     end
 
-    // Fixed ASCII subset only. Each glyph is 5x7 in an 8x8 cell; MSB is left.
+    // Fixed ASCII subset only. Each glyph is 5x7 in an 8x8 font_cell; MSB is left.
     function [63:0] glyph_bits;
         input [7:0] letter;
         begin
@@ -131,6 +133,22 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         end
     endfunction
 
+    localparam integer AUTO_X=460,AUTO_Y=24,AUTO_X1=584,
+        COMBO_X0=40,COMBO_X1=224,COMBO_Y0=24,COMBO_Y1=96,COMBO_TEXT_X=52,COMBO_TEXT_Y=32,COMBO_DIGIT_X=136,COMBO_DIGIT_Y=48,
+        POP_P_X=236,POP_GM_X=260,POP_Y=176,BOTTOM_Y=276,IMPACT_P_Y=328,IMPACT_G_Y=356,KEY_DIGIT_Y=416;
+    localparam integer KEY_Y0=384,KEY_Y1=472,KEY_HALF=33,
+        KEY_CENTER0=128,KEY_PITCH=128,CUE_Y0=284,CUE_PITCH=12,CUE_WIDTH=44;
+    wire [31:0] cue_masks=cues[31:0];
+    wire [7:0] lane_types=cues[39:32];
+    wire [31:0] lane_timers=cues[71:40],press_timers=cues[103:72];
+    wire mode_auto=cues[120];
+    wire [7:0] mode_timer=cues[119:112];
+    wire [7:0] combo_milestone=cues[111:104];
+    reg [23:0] lane_color,flash_color;
+    reg [7:0] mask,timer,press;
+    reg [1:0] lane_type;
+    integer lane,stage,center,font_cell;
+    reg [4:0] font_local;
     reg text_on, large_text;
     reg [127:0] text_line;
     reg [9:0] text_dx, text_dy;
@@ -150,8 +168,8 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         input big;
         input [23:0] color;
         begin
-            if(pixel_x>=ox && pixel_x<ox+(cells*(big ? 32:16)) &&
-               pixel_y>=oy && pixel_y<oy+(big ? 32:16)) begin
+            if(pixel_x>=ox && pixel_x<ox+(cells*(FORMAL_SONG ? (big ? 24:16):(big ? 32:16))) &&
+               pixel_y>=oy && pixel_y<oy+(FORMAL_SONG ? (big ? 32:24):(big ? 32:16))) begin
                 text_on=1; text_line=line; large_text=big;
                 text_dx=pixel_x-ox; text_dy=pixel_y-oy; text_color=color;
             end
@@ -187,7 +205,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         pixel_rgb=background_rgb;
         text_on=0; text_line=0; large_text=0; text_dx=0; text_dy=0; text_color=WHITE;
         cell_index=0; glyph_col=0; glyph_row=0; letter=0; bits=0; bit_index=0;
-        level=0; bar_color=0;
+        level=0; bar_color=0;lane_color=0;flash_color=0;mask=0;timer=0;press=0;lane_type=0;center=0;font_local=0;
         case(ui_state)
             UI_INTRO: begin
                 panel(TITLE_X0,TITLE_X1,TITLE_Y0,TITLE_Y1,CYAN,!BAKED_LABELS);
@@ -215,6 +233,61 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                 label({">",120'd0},selected_song ? SONG_B_TEXT_X:SONG_A_TEXT_X,SONG_CURSOR_Y,1,1,CYAN);
             end
             UI_PLAY,UI_PAUSE: begin
+                if(FORMAL_SONG)begin
+                    // Upper/central space stays open. Key rectangles are 66x88:
+                    // horizontal monitor x3 / vertical x2.25 makes them squares.
+                    panel(COMBO_X0,COMBO_X1,COMBO_Y0,COMBO_Y1,MUTED,1);
+                    label({"COMBO",88'd0},COMBO_TEXT_X,COMBO_TEXT_Y,5,0,CYAN);
+                    number(combo_bcd,COMBO_DIGIT_X,COMBO_DIGIT_Y,1,combo_milestone!=0 ? GOLD:WHITE);
+                    if(judge_flash_ms!=0)begin
+                        case(judge_type)
+                            1:label({"PERFECT",72'd0},POP_P_X,POP_Y,7,judge_flash_ms>120,CYAN);
+                            2:label({"GOOD",96'd0},POP_GM_X,POP_Y,4,judge_flash_ms>120,GOLD);
+                            3:label({"MISS",96'd0},POP_GM_X,POP_Y,4,judge_flash_ms>120,PINK);
+                            default:begin end
+                        endcase
+                    end
+                    if(mode_auto || mode_timer!=0)begin
+                        panel(AUTO_X-8,AUTO_X1,AUTO_Y-4,AUTO_Y+32,mode_timer!=0 ? GOLD:CYAN,1);
+                        if(mode_auto)label({"AUTO",96'd0},AUTO_X,AUTO_Y,4,0,CYAN);
+                        else label({"MANUAL",80'd0},AUTO_X,AUTO_Y,6,0,GOLD);
+                    end
+                    if(pixel_y>=BOTTOM_Y && pixel_y<SCREEN_H)pixel_rgb=24'h0b1422;
+                    for(lane=0;lane<4;lane=lane+1)begin
+                        center=KEY_CENTER0+lane*KEY_PITCH;
+                        mask=cue_masks[lane*8+:8];timer=lane_timers[lane*8+:8];press=press_timers[lane*8+:8];
+                        lane_type=lane_types[lane*2+:2];
+                        case(lane)
+                            0:lane_color=24'hff648a;1:lane_color=24'hffb74d;
+                            2:lane_color=24'h5ce1e6;default:lane_color=24'haa8cff;
+                        endcase
+                        flash_color=lane_type==1 ? WHITE:lane_type==2 ? GOLD:PINK;
+                        panel(center-KEY_HALF,center+KEY_HALF,KEY_Y0,KEY_Y1,lane_color,1);
+                        if(pixel_x>=center-KEY_HALF+2 && pixel_x<center+KEY_HALF-2 &&
+                           pixel_y>=KEY_Y0+2 && pixel_y<KEY_Y1-2)begin
+                            if(mask[1:0]!=0)pixel_rgb=24'h263753;
+                            if(press!=0)pixel_rgb=lane_color;
+                            if(timer!=0)pixel_rgb=lane_type==1 ? WHITE:lane_type==2 ? 24'h89702b:24'h842f49;
+                        end
+                        if(timer!=0 && lane_type==1)panel(center-KEY_HALF-4,center+KEY_HALF+4,KEY_Y0-4,KEY_Y1+4,CYAN,0);
+                        if(timer!=0 && (lane_type==1 || lane_type==2) &&
+                           pixel_x>=center-10 && pixel_x<center+10 && pixel_y<KEY_Y0 &&
+                           pixel_y>=(lane_type==1 ? IMPACT_P_Y:IMPACT_G_Y))pixel_rgb=flash_color;
+                        for(stage=0;stage<8;stage=stage+1)
+                            if(mask[stage] && pixel_x>=center-CUE_WIDTH/2 && pixel_x<center+CUE_WIDTH/2 &&
+                               pixel_y>=CUE_Y0+(7-stage)*CUE_PITCH && pixel_y<CUE_Y0+(7-stage)*CUE_PITCH+7)
+                                pixel_rgb=lane_color;
+                        case(lane)
+                            0:label({"1",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
+                            1:label({"2",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
+                            2:label({"3",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
+                            3:label({"4",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
+                        endcase
+                    end
+                    if(judge_flash_ms>120 && (judge_type==1 || judge_type==3) &&
+                       (pixel_x<2 || pixel_x>=638 || pixel_y<2 || pixel_y>=478))
+                        pixel_rgb=judge_type==1 ? CYAN:PINK;
+                end else begin
                 // Same A2 coordinates, note windows, judge line and lane flashes.
                 if((pixel_y<PLAY_Y0 && !BAKED_LABELS) ||
                    (pixel_x>=PLAY_X0 && pixel_x<PLAY_X1 && pixel_y>=PLAY_Y0 && pixel_y<PLAY_Y1))
@@ -242,6 +315,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                 if(pixel_x>=SPECTRUM_X0+2*SPECTRUM_PITCH && pixel_x<SPECTRUM_X0+2*SPECTRUM_PITCH+SPECTRUM_WIDTH) begin level=spectrum[23:16];bar_color=24'h5ce1e6;end
                 if(pixel_x>=SPECTRUM_X0+3*SPECTRUM_PITCH && pixel_x<SPECTRUM_X0+3*SPECTRUM_PITCH+SPECTRUM_WIDTH) begin level=spectrum[31:24];bar_color=24'haa8cff;end
                 if(pixel_y>=SPECTRUM_Y0 && pixel_y<SPECTRUM_Y1 && (SPECTRUM_Y1-pixel_y)<=(level>>3)) pixel_rgb=bar_color;
+                end
                 if(ui_state==UI_PAUSE) begin
                     panel(PAUSE_X0,PAUSE_X1,PAUSE_Y0,PAUSE_Y1,GOLD,1);
                     label({"PAUSE",88'd0},PAUSE_TEXT_X,PAUSE_TEXT_Y,5,1,GOLD);
@@ -267,11 +341,34 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         endcase
         // A single fixed glyph decoder is shared by every label and digit.
         if(text_on) begin
-            cell_index=large_text ? text_dx[8:5]:text_dx[7:4];
-            glyph_col=large_text ? text_dx[4:2]:text_dx[3:1];
-            glyph_row=large_text ? text_dy[4:2]:text_dy[3:1];
+            if(FORMAL_SONG)begin
+                // Constant bounds replace divide/modulo in the pixel path.
+                if(large_text)begin
+                    for(font_cell=0;font_cell<8;font_cell=font_cell+1)
+                        if(text_dx>=font_cell*24 && text_dx<font_cell*24+24)begin
+                            cell_index=font_cell;font_local=text_dx-font_cell*24;
+                        end
+                    if(font_local<3)glyph_col=0;else if(font_local<6)glyph_col=1;
+                    else if(font_local<9)glyph_col=2;else if(font_local<12)glyph_col=3;
+                    else if(font_local<15)glyph_col=4;else if(font_local<18)glyph_col=5;
+                    else if(font_local<21)glyph_col=6;else glyph_col=7;
+                    glyph_row=text_dy[4:2];
+                end else begin
+                    cell_index=text_dx[7:4];glyph_col=text_dx[3:1];
+                    if(text_dy<3)glyph_row=0;else if(text_dy<6)glyph_row=1;
+                    else if(text_dy<9)glyph_row=2;else if(text_dy<12)glyph_row=3;
+                    else if(text_dy<15)glyph_row=4;else if(text_dy<18)glyph_row=5;
+                    else if(text_dy<21)glyph_row=6;else glyph_row=7;
+                end
+            end else begin
+                cell_index=large_text ? text_dx[8:5]:text_dx[7:4];
+                glyph_col=large_text ? text_dx[4:2]:text_dx[3:1];
+            end
+            if(!FORMAL_SONG)glyph_row=large_text ? text_dy[4:2]:text_dy[3:1];
             letter=text_line[127-(cell_index*8) -: 8];
             bits=glyph_bits(letter);
+            // Fixed bold sprites: add one column to the right, no blending.
+            if(FORMAL_SONG)bits=bits | ((bits>>1) & 64'h7f7f7f7f7f7f7f7f);
             bit_index={~glyph_row,~glyph_col};
             if(bits[bit_index]) pixel_rgb=text_color;
         end

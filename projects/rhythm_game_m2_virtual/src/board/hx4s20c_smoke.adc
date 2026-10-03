@@ -31,3 +31,6 @@ set_pin_assignment { seg_sel[2] } { LOCATION = C13; IOSTANDARD = LVCMOS33; DRIVE
 set_pin_assignment { seg_sel[3] } { LOCATION = F10; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 8; PULLTYPE = NONE; }
 set_pin_assignment { seg_sel[4] } { LOCATION = E11; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 8; PULLTYPE = NONE; }
 set_pin_assignment { seg_sel[5] } { LOCATION = D11; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 8; PULLTYPE = NONE; }
+
+# SW3 C6: HX4S20C manual switch table + official DEMO/8_key_sw/key_sw.adc key[2].
+set_pin_assignment { auto_switch } { LOCATION = C6; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; }

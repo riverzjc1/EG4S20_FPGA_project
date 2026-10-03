@@ -64,3 +64,12 @@
 ### 2026-10-03 M1正式视听候选
 
 正式资源/TF写卡/回归/内部STA及06候选位流已核对，实际SRAM下载与画面比例/试听待人工；正式背景LBA4096、Demo PCM LBA8192，旧LBA0测试图保留。游戏仍640×480四音练习，8.4秒RESULT，窗口/时基/Auto-Play路径不变。最终setup +1.092ns、hold +0.003ns、7948 LUT/4021 REG/20 BRAM/20 DSP，TNS0。下载父目录`E:/FPGA_Sim/hx4s20c_board_download_20261003_m1_01/`，PROGRAM_SRAM/5MHz，不写Flash。详见[M1报告](../../../docs/M1_正式视听基线_2026-10-03.md)与[m1证据](m1-20261003-evidence/acceptance.json)。
+
+
+## 2026-10-03 M2完整歌曲候选
+
+正式40秒/84颗实际PCM起音谱面、sample消费主时基、固定四键/1秒8档预读与强化反馈已接入。SW3=C6（官方手册印刷18页/合并PDF35页及8_key_sw约束核对），下MANUAL/上AUTO可实时切换，125ms保护窗，不重启音乐/谱面/计数。640×480保持；用户已确认显示器全屏拉伸，新背景以完整16:9母版压入640×480进行反向补偿，M1 crop留档。
+
+两局逐样本/输出CDC、全部谱面预读、P/G/M与SW3、像素/229bit快照、最终A2/S3、真实SPI/BMP/SDRAM/PCM前缀通过。最终routed10290 LUT/4006 REG/20 BRAM/0 DSP，setup+0.336ns、hold+0.003ns、TNS0、coverage99.88%，无新增SDC例外。
+
+候选父目录：`E:/FPGA_Sim/hx4s20c_board_download_20261003_m2_01/`，Add `07_M2_complete-song_rhythm-cue_SW3_V01_TIMING_PASS_CANDIDATE.bit`，PROGRAM_SRAM/5MHz；M1文件未覆盖、未写Flash。TF已备份首8MiB并更新LBA4096媒体，全量读回匹配。M2 SRAM下载、实际音乐节奏/字体/比例与第二局人工核收仍待做。完整说明见[交付报告](../../../docs/M2_完整歌曲节奏闭环交付报告_2026-10-03.md)，回归见[M2索引](2026-10-03-m2-complete-song.md)。

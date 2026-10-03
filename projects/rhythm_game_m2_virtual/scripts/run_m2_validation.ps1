@@ -1,0 +1,50 @@
+param(
+    [string]$RunRoot=('E:/FPGA_Sim/m2_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),
+    [string]$ModelSim='E:/modeltech64_10.4/win64/vsim.exe',
+    [string[]]$Cases=@('player','ui','snapshot','song')
+)
+$ErrorActionPreference='Stop'
+$RunRoot=[IO.Path]::GetFullPath($RunRoot)
+if($RunRoot -match '[^\x00-\x7F]' -or $RunRoot.Contains(' ')){throw 'ASCII path required'}
+if(Test-Path -LiteralPath $RunRoot){throw 'Choose a fresh run directory'}
+New-Item -ItemType Directory -Path $RunRoot | Out-Null
+$project=Split-Path $PSScriptRoot -Parent
+$projects=Split-Path $project -Parent
+$inputs=@()
+foreach($rel in @('rhythm_game_core.v','rhythm_renderer.v','rhythm_m2_ui_controller.v','rhythm_m2_ui_renderer.v')){
+    $src=Join-Path $projects "rhythm_game_mvp/src/hdl/$rel"
+    Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
+}
+$src=Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v'
+Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
+foreach($name in @('m2v_pcm_cdc','m2v_pcm_sequence','m2v_demo_audio','m2v_ui_snapshot','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene')){
+    $src=Join-Path $project "src/hdl/$name.v"
+    Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
+}
+foreach($entry in @(@('assets/audio/demo_song_01/demo_song_01_48k_mono_s16le.pcm','demo.pcm'),@('assets/chart/demo_song_01/chart.mem','chart.mem'),@('assets/ui/fullscreen_640x480_m2/ui_play_bg.bmp','ui_play_bg.bmp'))){
+    $src=Join-Path $project $entry[0];Copy-Item -LiteralPath $src -Destination (Join-Path $RunRoot $entry[1]);$inputs+=$src
+}
+$src=Join-Path $project 'src/sim/tb_m2v_s3_snapshot_stress.sv'
+Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
+foreach($case in $Cases){if($case -ne 'snapshot'){
+    $src=Join-Path $project "src/sim/tb_m2v_m2_$case.sv"
+    Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
+}}
+$inputs+=$PSCommandPath
+$inputs | ForEach-Object {Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv (Join-Path $RunRoot 'sources-sha256.csv') -NoTypeInformation
+Push-Location $RunRoot
+try {
+    $compile=@('onerror {quit -code 1 -force}','onbreak {quit -code 1 -force}','if {[file exists work]} {vdel -lib work -all}','vlib work',
+        'vlog m2v_pcm_cdc.v rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v m2v_pcm_sequence.v m2v_demo_audio.v m2v_ui_snapshot.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song_game.v m2v_game_scene.v')
+    foreach($case in $Cases){
+        $top=if($case -eq 'snapshot'){'tb_m2v_s3_snapshot_stress'}else{"tb_m2v_m2_$case"}
+        $extra=if($case -eq 'snapshot'){' -gFORMAL_CUES=1'}else{''}
+        ($compile+@("vlog -sv $top.sv","vsim -t ps$extra work.$top",'run -all','quit -code 0 -force')) | Set-Content "$case.do" -Encoding ascii
+        & $ModelSim -c -l "$case.log" -do "$case.do" | Out-Null
+        $code=$LASTEXITCODE;$log=Get-Content "$case.log" -Raw
+        Select-String "$case.log" -Pattern 'PASS:|\*\* Warning|\*\* Error|\*\* Fatal' | ForEach-Object {$_.Line}
+        if($code -ne 0 -or $log -notmatch 'PASS: (M2|S3)' -or $log -match '\*\* (Warning|Error|Fatal)'){throw "M2 $case failed"}
+    }
+    @{Scope='RTL automatic regression; physical monitor/listening pending';Cases=$Cases;Result='PASS'} | ConvertTo-Json | Set-Content 'summary.json' -Encoding utf8
+}finally{Pop-Location}
+Write-Output "M2 passed: $RunRoot"

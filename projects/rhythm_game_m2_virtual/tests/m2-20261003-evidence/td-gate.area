@@ -1,0 +1,109 @@
+standard
+***Report Model: m2v_board_smoke_top Device: EG4S20BG256***
+
+IO Statistics
+#IO                        32   out of    188   17.02%
+  #input                    9
+  #output                  22
+  #inout                    1
+
+LUT Statistics
+#Total_luts              4528
+  #lut4                  4027
+  #lut5                   501
+  #lut6                     0
+  #lut5_mx41                0
+  #lut4_alu1b               0
+
+Utilization Statistics
+#lut                    10110   out of  19600   51.58%
+#reg                     3942   out of  19600   20.11%
+#bram                      20   out of     64   31.25%
+  #bram9k                  20
+  #fifo9k                   0
+#bram32k                    0   out of     16    0.00%
+#dsp                        0   out of     29    0.00%
+#pad                       36   out of    188   19.15%
+  #ireg                     4
+  #oreg                     7
+  #treg                     0
+#pll                        2   out of      4   50.00%
+#gclk                       2   out of     16   12.50%
+
+Report Hierarchy Area:
++----------------------------------------------------------------------------------------------------------------------------------------------+
+|Instance                                      |Module                                            |lut     |ripple  |seq     |bram    |dsp     |
++----------------------------------------------------------------------------------------------------------------------------------------------+
+|top                                           |m2v_board_smoke_top                               |7319    |2791    |3953    |20      |0       |
+|  auto_button                                 |m2v_board_button                                  |37      |6       |23      |0       |0       |
+|  core                                        |m2v_system_top                                    |7063    |2746    |3759    |20      |0       |
+|    audio_cdc                                 |m2v_pcm_cdc                                       |12      |0       |46      |0       |0       |
+|    controller                                |sdr_as_ram                                        |92      |5       |470     |0       |0       |
+|      u1_init_ref                             |sdr_init_ref                                      |21      |5       |81      |0       |0       |
+|      u2_wrrd                                 |sdr_wrrd                                          |71      |0       |389     |0       |0       |
+|    decoder                                   |bmp_read                                          |219     |55      |268     |0       |0       |
+|    formal_media$audio                        |m2v_demo_audio                                    |107     |40      |141     |2       |0       |
+|    framebuffer                               |m2v_sdram_framebuffer                             |408     |93      |402     |4       |0       |
+|      u_read_fifo                             |rfifo_32_32_512                                   |57      |18      |94      |2       |0       |
+|        ram_inst                              |ram_infer_rfifo_32_32_512                         |0       |0       |0       |2       |0       |
+|        rd_to_wr_cross_inst                   |fifo_cross_domain_addr_process_al_rfifo_32_32_512 |16      |0       |36      |0       |0       |
+|        wr_to_rd_cross_inst                   |fifo_cross_domain_addr_process_al_rfifo_32_32_512 |16      |0       |36      |0       |0       |
+|      u_write_fifo                            |wfifo_32_32_512                                   |66      |18      |94      |2       |0       |
+|        ram_inst                              |ram_infer_wfifo_32_32_512                         |0       |0       |0       |2       |0       |
+|        rd_to_wr_cross_inst                   |fifo_cross_domain_addr_process_al_wfifo_32_32_512 |16      |0       |36      |0       |0       |
+|        wr_to_rd_cross_inst                   |fifo_cross_domain_addr_process_al_wfifo_32_32_512 |16      |0       |36      |0       |0       |
+|    hdmi                                      |m2v_hdmi_output                                   |1198    |202     |1469    |14      |0       |
+|      acr                                     |audio_arc_calculate                               |43      |14      |47      |0       |0       |
+|      axis                                    |m2v_video_axis                                    |1       |0       |27      |0       |0       |
+|      phy                                     |hdmi_phy_wrapper                                  |34      |0       |47      |0       |0       |
+|        u0_lane_lvds_8_1                      |lane_lvds_10_1                                    |12      |0       |18      |0       |0       |
+|        u1_lane_lvds_8_1                      |lane_lvds_10_1                                    |10      |0       |12      |0       |0       |
+|        u2_lane_lvds_8_1                      |lane_lvds_10_1                                    |10      |0       |12      |0       |0       |
+|        u3_lane_lvds_8_1                      |lane_lvds_10_1                                    |2       |0       |5       |0       |0       |
+|      tx                                      |hdmi_1_4b_transmitter_core_wrapper                |1120    |188     |1348    |14      |0       |
+|        u0_reset_sync                         |hdmi_1_4b_tx_reset_sync                           |0       |0       |2       |0       |0       |
+|        u_hdmi_tx_controller_wrapper          |hdmi_tx_controller_wrapper                        |1120    |188     |1346    |14      |0       |
+|          u0_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |132     |30      |160     |0       |0       |
+|          u1_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |129     |30      |108     |0       |0       |
+|          u2_hdmi_tmds_encode                 |hdmi_tmds_encode                                  |127     |30      |108     |0       |0       |
+|          u_hdmi_data_distribution            |hdmi_data_distribution                            |2       |0       |43      |0       |0       |
+|          u_hdmi_island_data_assemble         |hdmi_island_data_assemble                         |277     |0       |418     |0       |0       |
+|          u_hdmi_island_data_gen              |hdmi_island_data_gen                              |296     |3       |374     |11      |0       |
+|            U_audio_sample_packet_2_channel   |audio_sample_packet_2_channel                     |108     |3       |171     |11      |0       |
+|              u_w96_d1024_fifo                |w96_d1024_fifo                                    |24      |0       |55      |11      |0       |
+|              u_BCH_32_24_encode              |BCH_32_24_encode                                  |0       |0       |1       |0       |0       |
+|              u_BCH_64_56_encode              |BCH_64_56_encode                                  |0       |0       |8       |0       |0       |
+|            u_audio_clock_regeneration_packet |audio_clock_regeneration_packet                   |25      |0       |63      |0       |0       |
+|              u_BCH_64_56_encode              |BCH_64_56_encode                                  |0       |0       |8       |0       |0       |
+|          u_hdmi_video_data_assemble          |hdmi_video_data_assemble                          |0       |0       |40      |0       |0       |
+|          u_hdmi_video_source                 |hdmi_video_source                                 |129     |95      |38      |0       |0       |
+|          u_video_axi_stream_receiver         |video_axi_stream_receiver                         |28      |0       |57      |3       |0       |
+|            u_w24_d1024_fifo                  |w24_d1024_fifo                                    |25      |0       |55      |3       |0       |
+|    scene                                     |m2v_game_scene                                    |4571    |2313    |663     |0       |0       |
+|      song_game$engine                        |m2v_song_game                                     |1859    |1327    |177     |0       |0       |
+|        lanes[0]$current_note                 |m2v_chart_rom                                     |16      |0       |0       |0       |0       |
+|        lanes[0]$following_note               |m2v_chart_rom                                     |17      |0       |0       |0       |0       |
+|        lanes[1]$current_note                 |m2v_chart_rom                                     |16      |0       |0       |0       |0       |
+|        lanes[1]$following_note               |m2v_chart_rom                                     |17      |0       |0       |0       |0       |
+|        lanes[2]$current_note                 |m2v_chart_rom                                     |15      |0       |0       |0       |0       |
+|        lanes[2]$following_note               |m2v_chart_rom                                     |15      |0       |0       |0       |0       |
+|        lanes[3]$current_note                 |m2v_chart_rom                                     |16      |0       |0       |0       |0       |
+|        lanes[3]$following_note               |m2v_chart_rom                                     |16      |0       |0       |0       |0       |
+|      u_compositor                            |m2v_ui_compositor                                 |2194    |941     |50      |0       |0       |
+|      u_lifecycle                             |rhythm_m2_ui_controller                           |75      |23      |53      |0       |0       |
+|      u_pcm                                   |m2v_pcm_sequence                                  |42      |22      |20      |0       |0       |
+|      u_snapshot                              |m2v_ui_snapshot                                   |379     |0       |344     |0       |0       |
+|    sd                                        |sd_card_top                                       |287     |24      |180     |0       |0       |
+|      sd_card_cmd_m0                          |sd_card_cmd                                       |130     |19      |47      |0       |0       |
+|      sd_card_sec_read_write_m0               |sd_card_sec_read_write                            |95      |0       |89      |0       |0       |
+|      spi_master_m0                           |spi_master                                        |62      |5       |44      |0       |0       |
+|    timing                                    |color_bar                                         |34      |8       |28      |0       |0       |
+|  lane_buttons[0]$button                      |m2v_board_button                                  |36      |6       |23      |0       |0       |
+|  lane_buttons[1]$button                      |m2v_board_button                                  |36      |6       |23      |0       |0       |
+|  lane_buttons[2]$button                      |m2v_board_button                                  |36      |6       |23      |0       |0       |
+|  lane_buttons[3]$button                      |m2v_board_button                                  |36      |6       |23      |0       |0       |
+|  pause_button                                |m2v_board_button                                  |36      |6       |23      |0       |0       |
+|  status_display                              |m2v_board_status                                  |18      |4       |16      |0       |0       |
+|  sys_pll_m0                                  |sys_pll                                           |0       |0       |0       |0       |0       |
+|  video_pll_m0                                |video_pll                                         |0       |0       |0       |0       |0       |
++----------------------------------------------------------------------------------------------------------------------------------------------+

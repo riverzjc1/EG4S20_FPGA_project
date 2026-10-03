@@ -15,7 +15,7 @@ module tb_m2v_s4_system;
     wire d0,d1,d2,dc,scl;tri1 sda;
     wire [2:0] state;wire [15:0] game_ms;
     wire display_valid,display_bank,overflow,underflow,protocol_error,audio_overflow;
-    m2v_system_top #(.INTRO_MS(10)) dut(
+    m2v_system_top #(.INTRO_MS(10)) dut(.auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.mem_clk(mem_clk),.mem_clk_shifted(shifted),.pix_clk(pix_clk),.serial_clk(serial_clk),
         .cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.key_rise(keys),
         .load_start(load_start),.load_sector(sector),.load_ready(load_ready),.write_done(write_done),.sd_initialized(initialized),

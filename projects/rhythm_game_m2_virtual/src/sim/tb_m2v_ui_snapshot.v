@@ -26,7 +26,7 @@ module tb_m2v_ui_snapshot;
         .src_clk(src_clk), .src_rst_n(src_rst_n), .src_ui_state(src_ui_state),
         .src_selected_song(src_selected_song), .src_time_ms(src_time_ms),
         .src_perfect_count(src_perfect_count), .src_good_count(src_good_count),
-        .src_miss_count(src_miss_count), .src_combo(src_combo), .src_max_combo(8'd12), .src_note_active(4'b1010), .src_judge_type(2'd2), .src_judge_lane(2'd1), .src_judge_flash_ms(8'd180), .src_spectrum(32'h12345678),
+        .src_miss_count(src_miss_count), .src_combo(src_combo), .src_max_combo(8'd12), .src_note_active(4'b1010), .src_judge_type(2'd2), .src_judge_lane(2'd1), .src_judge_flash_ms(8'd180), .src_cues(121'd0),.pix_cues(),.src_spectrum(32'h12345678),
         .pix_clk(pix_clk), .pix_rst_n(pix_rst_n), .pix_snapshot_request(pix_snapshot_request),
         .pix_snapshot_update(pix_snapshot_update), .pix_ui_state(pix_ui_state),
         .pix_selected_song(pix_selected_song), .pix_time_ms(pix_time_ms),

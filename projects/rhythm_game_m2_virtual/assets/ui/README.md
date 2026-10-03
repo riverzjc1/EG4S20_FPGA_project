@@ -1,5 +1,11 @@
 # 640×480 UI 资源接口
 
+**M2当前正式入口**：`fullscreen_640x480_m2/ui_play_bg.bmp`（同目录common/title/select/result为同图入口）。用户已实板确认640×480会全屏拉伸到16:9，因此保留M1 v02完整1280×720母版，非等比压入640×480，不裁切；实际M2显示比例仍待人工核收。旧M1中央裁切版`current_640x480/`原样保留。TF仍LBA4096、单背景；格式/大小/加载器不变，详见`m2-resource-manifest.json`。
+
+M2 PLAY安全区：底部暗板y≥276，四键中心128/256/384/512、66×88、y384..472；预读y284..368、8档125ms；Combo左上、AUTO右上、判定短时居中。正式上部不再画旧长轨或四条频谱，原renderer测试保留。RESULT数字仍x400，BIG cell改24×32；NORMAL16×24，固定字模增粗一列。`fixed_m2/`是`export_m2_font.py`从RTL字模导出的参考PNG，运行权威仍是compositor常量，不是动态TF sprite。图中中文优先静态烘焙，动态判定/数字/AUTO保留固定英文。
+
+下方布局为M1及更早测试接口的历史说明，不能套用到M2正式PLAY。
+
 M1正式板级改从TF **裸LBA4096**加载`current_640x480/ui_common_bg.bmp`，五个状态共用；`master/`保留原始生成及v01/v02高清母版，`legacy_test/`归档旧卡实际测试图。根目录下方旧BMP是上一轮兼容测试夹具/布局参考，正式打包不使用它们。当前正式四页命名入口在`current_640x480/`，暂时图像相同；不做运行时多图加载。详见`m1-resource-manifest.json`、`master/generation.json`、`qc.json`与`docs/M1_正式视听基线_2026-10-03.md`。
 
 | 文件 | 本轮用途 |

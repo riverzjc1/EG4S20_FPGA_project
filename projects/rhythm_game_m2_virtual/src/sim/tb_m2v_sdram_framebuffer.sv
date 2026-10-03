@@ -82,10 +82,10 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
         reg [3:0] keys=0;
         wire [23:0] rgb;
         wire [15:0] game_ms;
-        m2v_game_scene #(.GAME_CLK_HZ(960000)) scene (
+        m2v_game_scene #(.GAME_CLK_HZ(960000)) scene (.auto_mode(1'b0),
             .rst_n(rst_n),.game_clk(write_clk),.pix_clk(pix_clk),.enable(enable),.key_rise(keys),
             .cmd_start(1'b0),.cmd_next(1'b0),.cmd_pause(1'b0),.game_ui_state(),.selected_song(),.pix_frame_start(pix_frame_start),.pixel_x(scene_x),.pixel_y(scene_y),
-            .audio_take(),.audio_session_live(),.demo_pcm(24'sd0),.background_rgb(pixel_rgb),.pixel_rgb(rgb),.pcm_valid(),.pcm_left(),.pcm_right(),.game_time_ms(game_ms)
+            .audio_take(),.audio_session_live(),.audio_position(21'd0),.audio_advance(1'b0),.demo_pcm(24'sd0),.background_rgb(pixel_rgb),.pixel_rgb(rgb),.pcm_valid(),.pcm_left(),.pcm_right(),.game_time_ms(game_ms)
         );
         task hit(input integer at_ms,input integer lane);
             begin

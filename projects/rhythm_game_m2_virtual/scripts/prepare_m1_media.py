@@ -16,16 +16,17 @@ from PIL import Image
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--version', choices=['m1','m2'], default='m1')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit('Choose a fresh output directory')
     assets = Path(__file__).resolve().parents[1] / 'assets'
     master = assets / 'ui/master/ui_play_master_v02_1280x720.png'
-    bmp = assets / 'ui/current_640x480/ui_play_bg.bmp'
+    bmp = assets / ('ui/fullscreen_640x480_m2/ui_play_bg.bmp' if args.version=='m2' else 'ui/current_640x480/ui_play_bg.bmp')
     with Image.open(master) as image:
         assert image.size == (1280, 720)
-        expected = image.crop((160, 0, 1120, 720)).resize((640, 480), Image.Resampling.LANCZOS).convert('RGB')
+        expected = (image if args.version=='m2' else image.crop((160, 0, 1120, 720))).resize((640, 480), Image.Resampling.LANCZOS).convert('RGB')
     with Image.open(bmp) as image:
         assert np.array_equal(np.asarray(image), np.asarray(expected)), 'Adapted BMP differs from master crop'
     data = bmp.read_bytes()
@@ -44,9 +45,9 @@ def main():
     payload[audio-start:] = pcm
     assert len(payload) % 512 == 0
     args.output.mkdir(parents=True)
-    output = args.output / 'm1_640_demo_v01_lba4096_payload.bin'
+    output = args.output / f'{args.version}_640_demo_v01_lba4096_payload.bin'
     output.write_bytes(payload)
-    manifest = {'version': 'M1-640-DEMO-v01', 'writeOffsetBytes': start,
+    manifest = {'version': args.version.upper()+'-640-DEMO-v01', 'adaptation': 'full 1280x720 compressed to 640x480, inverse monitor fullscreen stretch' if args.version=='m2' else 'central 960x720 crop to 640x480', 'writeOffsetBytes': start,
                 'bytes': len(payload), 'bmpLba': 4096, 'pcmLba': 8192,
                 'pcmSamples': 1920000, 'pcmRateHz': 48000,
                 'sha256': hashlib.sha256(payload).hexdigest(),

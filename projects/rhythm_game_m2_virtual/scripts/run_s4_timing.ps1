@@ -28,7 +28,7 @@ foreach($name in @('hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.
 Add-Source (Join-Path $OfficialHdl 'hdmi1.4b_transmitter_core/hdmi_1_4b_transmitter_core_wrapper.enc.v') 'hdmi_1_4b_transmitter_core_wrapper.enc.v'
 foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){Add-Source (Join-Path $projects "rhythm_game_mvp/src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v') 'pcm_spectrum_4band.v'
-foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
+foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $project 'src/sta/m2v_sta_top.v') 'm2v_sta_top.v'
 Copy-Item -LiteralPath (Join-Path $project 'src/sta/internal_timing.sdc') -Destination $work
 $inputs.Add((Join-Path $project 'src/sta/internal_timing.sdc'))

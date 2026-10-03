@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model #(parameter FORMAL_MEDIA=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     localparam IMAGE_BYTES=54+640*480*3;
     reg [7:0] pcm[0:3839999];
     reg [7:0] image[0:2*IMAGE_BYTES-1];
@@ -62,7 +62,7 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0)(input wire cs,sck,mosi,outp
     end
     initial begin
         if(FORMAL_MEDIA)begin
-            image0="../assets/ui/current_640x480/ui_play_bg.bmp";
+            image0=FULLSCREEN ? "../assets/ui/fullscreen_640x480_m2/ui_play_bg.bmp":"../assets/ui/current_640x480/ui_play_bg.bmp";
             fd=$fopen("../assets/audio/demo_song_01/demo_song_01_48k_mono_s16le.pcm","rb");
             if(!fd)$fatal(1,"SD_PCM_MISSING");count=$fread(pcm,fd);$fclose(fd);
             if(count!=3840000)$fatal(1,"SD_PCM_SHORT");

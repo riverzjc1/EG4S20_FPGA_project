@@ -1,0 +1,133 @@
+// Formal sample-index chart. AUTO_PLAY feeds the same key-event judgement mux.
+// +/-100ms PERFECT, +/-300ms GOOD retained from the board practice baseline.
+module m2v_song_game #(parameter AUTO_PLAY=0)(
+    input wire clk,rst_n,enable,advance,auto_mode,
+    input wire [20:0] sample_position,
+    input wire [3:0] key_rise,
+    output reg [15:0] game_time_ms,
+    output reg [7:0] perfect_count,good_count,miss_count,combo,max_combo,
+    output reg [1:0] judge_type,judge_lane,
+    output reg [7:0] judge_flash_ms,
+    output wire [120:0] cues,
+    output wire [3:0] auto_keys
+);
+    localparam [20:0] PERFECT_SAMPLES=4800,GOOD_SAMPLES=14400;
+    reg [4:0] head[0:3];
+    wire [20:0] target[0:3],following[0:3];
+    wire [5:0] count[0:3];
+    reg [1:0] lane_judge[0:3];
+    reg [7:0] lane_timer[0:3],press_timer[0:3];
+    reg [7:0] milestone;
+    reg [5:0] sub_ms;
+    wire tick_ms=advance && sub_ms==47;
+    localparam [20:0] AUTO_JOIN_GUARD=6000; // 125 ms; skip targets at/before floor
+    wire auto_requested=AUTO_PLAY || auto_mode;
+    reg auto_previous;
+    reg [20:0] auto_floor;
+    reg [7:0] mode_timer;
+    // Also samples a mode change while paused; the musical position is frozen.
+    always @(posedge clk or negedge rst_n)begin
+        if(!rst_n)begin auto_previous<=0;auto_floor<=0;mode_timer<=0;end
+        else begin
+            auto_previous<=auto_requested;
+            if(auto_requested!=auto_previous)begin
+                mode_timer<=240;
+                if(auto_requested)auto_floor<=sample_position+AUTO_JOIN_GUARD;
+            end else if(enable && tick_ms && mode_timer!=0)mode_timer<=mode_timer-1'b1;
+        end
+    end
+    genvar l;
+    generate for(l=0;l<4;l=l+1)begin : lanes
+        wire [4:0] next_index=head[l]+1'b1;
+        m2v_chart_rom current_note(.lane(l[1:0]),.index(head[l]),.target(target[l]),.count(count[l]));
+        m2v_chart_rom following_note(.lane(l[1:0]),.index(next_index),.target(following[l]),.count());
+        assign auto_keys[l]=auto_requested && auto_previous && enable && advance && head[l]<count[l] && target[l]>auto_floor && sample_position>=target[l];
+    end endgenerate
+    wire [3:0] player_events=key_rise | auto_keys;
+    function [7:0] cue;
+        input [20:0] t,pos;
+        reg [20:0] d;
+        begin
+            d=t>=pos ? t-pos:0;cue=0;
+            if(d<=6000)cue=8'b00000001;
+            else if(d<=12000)cue=8'b00000010;
+            else if(d<=18000)cue=8'b00000100;
+            else if(d<=24000)cue=8'b00001000;
+            else if(d<=30000)cue=8'b00010000;
+            else if(d<=36000)cue=8'b00100000;
+            else if(d<=42000)cue=8'b01000000;
+            else if(d<=48000)cue=8'b10000000;
+        end
+    endfunction
+    reg [31:0] preview;
+    integer i,k,j;
+    always @(*)begin
+        preview=0;
+        for(k=0;k<4;k=k+1)begin
+            if(head[k]<count[k])preview[k*8+:8]=cue(target[k],sample_position);
+            if({1'b0,head[k]}+1<count[k])preview[k*8+:8]=preview[k*8+:8] | cue(following[k],sample_position);
+        end
+    end
+    assign cues={auto_requested,mode_timer,milestone,press_timer[3],press_timer[2],press_timer[1],press_timer[0],
+        lane_timer[3],lane_timer[2],lane_timer[1],lane_timer[0],
+        lane_judge[3],lane_judge[2],lane_judge[1],lane_judge[0],preview};
+    // Compute simultaneous hits together; no last nonblocking assignment wins.
+    reg [2:0] p_add,g_add,m_add;
+    reg signed [21:0] distance;
+    reg [3:0] p_hit,g_hit,miss;
+    wire [8:0] next_combo={1'b0,combo}+p_add+g_add;
+    always @(*)begin
+        p_hit=0;g_hit=0;miss=0;distance=0;
+        for(j=0;j<4;j=j+1)begin
+            if(enable && head[j]<count[j])begin
+                distance=$signed({1'b0,sample_position})-$signed({1'b0,target[j]});
+                p_hit[j]=player_events[j] && distance>=-22'sd4800 && distance<=22'sd4800;
+                g_hit[j]=player_events[j] && !p_hit[j] && distance>=-22'sd14400 && distance<=22'sd14400;
+                miss[j]=!p_hit[j] && !g_hit[j] && distance>22'sd14400;
+            end
+        end
+        p_add={2'b0,p_hit[0]}+p_hit[1]+p_hit[2]+p_hit[3];
+        g_add={2'b0,g_hit[0]}+g_hit[1]+g_hit[2]+g_hit[3];
+        m_add={2'b0,miss[0]}+miss[1]+miss[2]+miss[3];
+    end
+    always @(posedge clk or negedge rst_n)begin
+        if(!rst_n)begin
+            game_time_ms<=0;sub_ms<=0;perfect_count<=0;good_count<=0;miss_count<=0;
+            combo<=0;max_combo<=0;judge_type<=0;judge_lane<=0;judge_flash_ms<=0;milestone<=0;
+            for(i=0;i<4;i=i+1)begin head[i]<=0;lane_judge[i]<=0;lane_timer[i]<=0;press_timer[i]<=0;end
+        end else if(enable)begin
+            if(advance)begin
+                sub_ms<=tick_ms ? 0:sub_ms+1'b1;
+                if(tick_ms)begin
+                    game_time_ms<=game_time_ms+1'b1;
+                    if(judge_flash_ms!=0)judge_flash_ms<=judge_flash_ms-1'b1;
+                    if(milestone!=0)milestone<=milestone-1'b1;
+                    for(i=0;i<4;i=i+1)begin
+                        if(lane_timer[i]!=0)lane_timer[i]<=lane_timer[i]-1'b1;
+                        if(press_timer[i]!=0)press_timer[i]<=press_timer[i]-1'b1;
+                    end
+                end
+            end
+            for(i=0;i<4;i=i+1)begin
+                if(player_events[i])press_timer[i]<=60;
+                if(p_hit[i] || g_hit[i])begin
+                    head[i]<=head[i]+1'b1;lane_timer[i]<=180;
+                    judge_lane<=i;judge_flash_ms<=180;
+                    lane_judge[i]<=p_hit[i] ? 1:2;judge_type<=p_hit[i] ? 1:2;
+                end else if(miss[i])begin
+                    head[i]<=head[i]+1'b1;lane_timer[i]<=180;lane_judge[i]<=3;
+                    judge_lane<=i;judge_flash_ms<=180;judge_type<=3;
+                end
+            end
+            if(p_add!=0)perfect_count<=perfect_count+p_add;
+            if(g_add!=0)good_count<=good_count+g_add;
+            if(m_add!=0)begin miss_count<=miss_count+m_add;combo<=0;judge_type<=3;end
+            else if(p_add+g_add!=0)begin
+                combo<=next_combo[7:0];
+                if(next_combo>max_combo)max_combo<=next_combo[7:0];
+                if((combo<10 && next_combo>=10)||(combo<20 && next_combo>=20)||
+                   (combo<30 && next_combo>=30)||(combo<50 && next_combo>=50))milestone<=180;
+            end
+        end
+    end
+endmodule
