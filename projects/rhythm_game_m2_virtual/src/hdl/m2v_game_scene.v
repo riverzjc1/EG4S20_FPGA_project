@@ -7,7 +7,11 @@ module m2v_game_scene #(
     parameter integer EXTERNAL_PCM=0,
     parameter integer FORMAL_SONG=0,
     parameter integer AUTO_PLAY=0,
-    parameter integer PREVIEW_MS=600
+    parameter integer PREVIEW_MS=600,
+    parameter integer MUSIC_VISUAL=1,
+    parameter [23:0] CORE_COLOR=24'h26b8cc, SPECTRUM_COLOR=24'h6ef5ff,
+    parameter integer BAND0_SHIFT=18, BAND1_SHIFT=16, BAND2_SHIFT=14, BAND3_SHIFT=12,
+    parameter integer PEAK_SHIFT=11, VISUAL_ATTACK=2
 ) (
     input wire rst_n, game_clk, pix_clk, enable,
     input wire [3:0] key_rise,
@@ -103,11 +107,19 @@ module m2v_game_scene #(
     end endgenerate
     wire [31:0] spectrum;
     wire spectrum_valid;
+    generate if(FORMAL_SONG && MUSIC_VISUAL)begin : formal_visual
+        m2v_music_energy #(.BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),
+            .BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),.PEAK_SHIFT(PEAK_SHIFT),.ATTACK(VISUAL_ATTACK)) energy(
+            .clk(game_clk),.rst_n(game_reset_n),.enable(play_enable),
+            .sample(demo_pcm[23:8]),.sample_valid(audio_advance),.visual_levels(spectrum));
+        assign spectrum_valid=0;
+    end else begin : legacy_visual
     pcm_spectrum_4band u_spectrum (
         .clk(game_clk), .rst_n(game_reset_n), .pcm_sample(pcm_left[23:8]),
         .sample_valid(pcm_valid && (!LIFECYCLE || play_enable)), .level_0(spectrum[7:0]), .level_1(spectrum[15:8]),
         .level_2(spectrum[23:16]), .level_3(spectrum[31:24]), .frame_valid(spectrum_valid)
     );
+    end endgenerate
     wire [2:0] pix_ui_state;
     wire pix_selected_song, pix_update;
     wire [15:0] pix_time_ms;
@@ -130,7 +142,8 @@ module m2v_game_scene #(
         .pix_combo(pix_combo), .pix_max_combo(pix_max_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
-    m2v_ui_compositor #(.PRACTICE(PRACTICE),.FORMAL_SONG(FORMAL_SONG)) u_compositor (
+    m2v_ui_compositor #(.PRACTICE(PRACTICE),.FORMAL_SONG(FORMAL_SONG),.MUSIC_VISUAL(MUSIC_VISUAL),
+        .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) u_compositor (
         .pix_clk(pix_clk), .pix_rst_n(rst_n), .snapshot_update(pix_update),
         .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),.cues(pix_cues),
         .ui_state(pix_ui_state), .selected_song(pix_selected_song), .ui_time_ms(pix_time_ms),

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "run_root": "E:\\FPGA_Sim\\m4_board_routed_20261004_03",
+  "lut": 12250,
+  "reg": 4538,
+  "bram": 20,
+  "dsp": 4,
+  "setup_wns_ns": 0.355,
+  "setup_tns_ns": 0.0,
+  "hold_wns_ns": 0.003,
+  "hold_tns_ns": 0.0,
+  "coverage": "99.90%",
+  "input_hashes_verified": 44,
+  "constraints": "unchanged M3; no additional false paths",
+  "resource_note": "250 LUT above historic 12K target; 62.50% device use, 7350 LUT remaining"
+}

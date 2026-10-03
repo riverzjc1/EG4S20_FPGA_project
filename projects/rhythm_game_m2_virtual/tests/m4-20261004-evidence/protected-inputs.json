@@ -1,0 +1,97 @@
+{
+  "baseline_commit": "db56b0784093ff1df6949cd5c7d0705fb332bc0a",
+  "files": [
+    {
+      "file": "src/hdl/m2v_song_game.v",
+      "baseline_sha256": "0d28e479411afc2255fa09116f90712c3ccf5df8ccd92918017ddb4959c494e4",
+      "current_sha256": "0d28e479411afc2255fa09116f90712c3ccf5df8ccd92918017ddb4959c494e4",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_chart_rom.v",
+      "baseline_sha256": "6b6ff5b61606a160adbecbb46e349cdc62890f9c8acdaf1e85414d65242909f4",
+      "current_sha256": "6b6ff5b61606a160adbecbb46e349cdc62890f9c8acdaf1e85414d65242909f4",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_demo_audio.v",
+      "baseline_sha256": "bd1cf41065e4ee468803c675ec22e1cf50bc13006feca1b23b3f393b6f05180d",
+      "current_sha256": "bd1cf41065e4ee468803c675ec22e1cf50bc13006feca1b23b3f393b6f05180d",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_pcm_sequence.v",
+      "baseline_sha256": "df4b62bd8dc1972d04fdc4f288f1dfbecddc03cc9352d9b0c431d9f7a820b298",
+      "current_sha256": "df4b62bd8dc1972d04fdc4f288f1dfbecddc03cc9352d9b0c431d9f7a820b298",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_pcm_cdc.v",
+      "baseline_sha256": "bb0288eff9009e1a57389afaab6e42f83e3212a28c093dc20f4e9d8b132515c4",
+      "current_sha256": "bb0288eff9009e1a57389afaab6e42f83e3212a28c093dc20f4e9d8b132515c4",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_ui_snapshot.v",
+      "baseline_sha256": "b6197c3e80573515d0b4b6cac4470382db136d0e29527d470e8fddef3deee84e",
+      "current_sha256": "b6197c3e80573515d0b4b6cac4470382db136d0e29527d470e8fddef3deee84e",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_video_axis.v",
+      "baseline_sha256": "ad82ed7a73098142245ce51b8e214326f87c876ef35ddc0e0a18f38134a560c6",
+      "current_sha256": "ad82ed7a73098142245ce51b8e214326f87c876ef35ddc0e0a18f38134a560c6",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_hdmi_output.v",
+      "baseline_sha256": "82dc589e603aeb62e91b589e9207c06a602769514f83946ae6e2f31b1c1ebff8",
+      "current_sha256": "82dc589e603aeb62e91b589e9207c06a602769514f83946ae6e2f31b1c1ebff8",
+      "unchanged": true
+    },
+    {
+      "file": "src/hdl/m2v_sdram_framebuffer.v",
+      "baseline_sha256": "e70002185c13efa2d99c14a2709a9cddf9efa8246fe392611481184736d26e8f",
+      "current_sha256": "e70002185c13efa2d99c14a2709a9cddf9efa8246fe392611481184736d26e8f",
+      "unchanged": true
+    },
+    {
+      "file": "src/board/hx4s20c_smoke.sdc",
+      "baseline_sha256": "7aecced2a706aee9d2a3e3e456eb11b9b00620c73ca29087744f5cba22b64d20",
+      "current_sha256": "7aecced2a706aee9d2a3e3e456eb11b9b00620c73ca29087744f5cba22b64d20",
+      "unchanged": true
+    },
+    {
+      "file": "src/board/hx4s20c_smoke.adc",
+      "baseline_sha256": "3e60edfe198f11c7670b2bf2e744efb30cc3dede940d8b5703b4d24c372d1776",
+      "current_sha256": "3e60edfe198f11c7670b2bf2e744efb30cc3dede940d8b5703b4d24c372d1776",
+      "unchanged": true
+    },
+    {
+      "file": "assets/audio/demo_song_01/demo_song_01_48k_mono_s16le.pcm",
+      "baseline_sha256": "7bfa0842d5eaadbf2e60cc04820fd357fa86601321aabeacfa00aa5037539397",
+      "current_sha256": "7bfa0842d5eaadbf2e60cc04820fd357fa86601321aabeacfa00aa5037539397",
+      "unchanged": true
+    },
+    {
+      "file": "assets/chart/demo_song_01/chart.mem",
+      "baseline_sha256": "c127886f52d24be1fa2feb4f99eb23ee21d3bd64db8d77cd34eae95c70543baa",
+      "current_sha256": "c127886f52d24be1fa2feb4f99eb23ee21d3bd64db8d77cd34eae95c70543baa",
+      "unchanged": true
+    },
+    {
+      "file": "assets/chart/demo_song_01/chart.csv",
+      "baseline_sha256": "91c97a0fa05296c7e5474301f473d0c9a76acbdea43cc3c04710af5f353a06b6",
+      "current_sha256": "91c97a0fa05296c7e5474301f473d0c9a76acbdea43cc3c04710af5f353a06b6",
+      "unchanged": true
+    },
+    {
+      "file": "assets/ui/fullscreen_640x480_m2/ui_play_bg.bmp",
+      "baseline_sha256": "d1941407f021e398b4a14fdc48d2fb36111253a98e25c55605fad6b0f0a93d57",
+      "current_sha256": "d1941407f021e398b4a14fdc48d2fb36111253a98e25c55605fad6b0f0a93d57",
+      "unchanged": true
+    }
+  ],
+  "M3_bit_sha256": "a80512771994a435f25e35578b524c2bfbdd452c4575ec7ebef8afc5be2b41f0",
+  "TF": "unchanged M2 content; no write required"
+}

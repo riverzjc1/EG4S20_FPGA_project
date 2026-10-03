@@ -46,7 +46,7 @@ if($GameOverlay){
         Copy-Item -LiteralPath $source -Destination $sim
         $sources+=Get-FileHash -LiteralPath $source
     }
-    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene')){
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene')){
         $source=Join-Path $project "src\hdl\$name.v"
         Copy-Item -LiteralPath $source -Destination $sim
         $sources+=Get-FileHash -LiteralPath $source

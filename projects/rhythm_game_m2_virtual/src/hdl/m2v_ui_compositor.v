@@ -3,7 +3,10 @@
 // Unicode decoder, per-pixel decimal divide or new image loading path.
 module m2v_ui_compositor #(parameter integer PRACTICE=0,
                           parameter integer BAKED_LABELS=0,
-                          parameter integer FORMAL_SONG=0) (
+                          parameter integer FORMAL_SONG=0,
+                          parameter integer MUSIC_VISUAL=0,
+                          parameter [23:0] CORE_COLOR=24'h26b8cc,
+                          parameter [23:0] SPECTRUM_COLOR=24'h6ef5ff) (
     input wire pix_clk, pix_rst_n, snapshot_update,
     input wire [9:0] pixel_x, pixel_y,
     input wire [23:0] background_rgb,
@@ -58,6 +61,17 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         .judge_type(judge_type), .judge_lane(judge_lane), .judge_flash_ms(judge_flash_ms),
         .red(game_rgb[23:16]), .green(game_rgb[15:8]), .blue(game_rgb[7:0])
     );
+
+    wire music_visible;
+    wire [23:0] music_rgb;
+    generate if(FORMAL_SONG && MUSIC_VISUAL)begin : music
+        m2v_music_visual #(.CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) layer(
+            .pix_clk(pix_clk),.rst_n(pix_rst_n),.snapshot_update(snapshot_update),
+            .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(spectrum),.ui_state(ui_state),
+            .visible(music_visible),.rgb(music_rgb));
+    end else begin
+        assign music_visible=0;assign music_rgb=0;
+    end endgenerate
 
     // Convert each counter once after a coherent snapshot (in vertical blank).
     // Digits are ready one pixel clock after snapshot_update, well before DE.
@@ -204,7 +218,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
     endtask
 
     always @(*) begin
-        pixel_rgb=background_rgb;
+        pixel_rgb=music_visible ? music_rgb:background_rgb;
         text_on=0; text_line=0; large_text=0; text_dx=0; text_dy=0; text_color=WHITE;
         cell_index=0; glyph_col=0; glyph_row=0; letter=0; bits=0; bit_index=0;
         level=0; bar_color=0;lane_color=0;flash_color=0;mask=0;timer=0;press=0;lane_type=0;center=0;font_local=0;cue_offset=0;charge_width=0;charge_color=0;

@@ -43,7 +43,7 @@ foreach($case in $Cases){
     }
     $source=Join-Path $projects 'audio_visualizer_prototype\src\hdl\pcm_spectrum_4band.v'
     Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
-    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_system_top')){
         $source=Join-Path $project "src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $top=if($case -in @('sof_negative','pixel_negative','packet_negative')){'hdmi'}else{$case}

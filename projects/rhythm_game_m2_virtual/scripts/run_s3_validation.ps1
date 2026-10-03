@@ -17,7 +17,7 @@ foreach($relative in @('rhythm_game_mvp\src\hdl\rhythm_game_core.v','rhythm_game
     Copy-Item -LiteralPath $source -Destination $RunRoot
     $sources+=Get-FileHash -LiteralPath $source
 }
-foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene')){
+foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene')){
     $source=Join-Path $project "src\hdl\$name.v"
     Copy-Item -LiteralPath $source -Destination $RunRoot
     $sources+=Get-FileHash -LiteralPath $source

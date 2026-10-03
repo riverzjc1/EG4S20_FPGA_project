@@ -1,6 +1,8 @@
 # FPGA 项目文档入口
 
-当前正式候选：[M3左右夹逼＋键块蓄力](M3_左右夹逼节奏提示交付报告_2026-10-03.md)。600ms/16档、仅最近音符，完整歌曲/Auto/判定不变；最终routed10609 LUT / 3999 REG / 20 BRAM / 0 DSP，setup+0.139ns / hold+0.003ns、TNS0。实板核收待人工。[M3回归/证据入口](../projects/rhythm_game_m2_virtual/tests/2026-10-03-m3-converge-charge.md)。
+当前正式候选：[M4中央能量核心与16方向环形频谱](M4_中央能量核心与环形频谱交付报告_2026-10-04.md)。默认开启，M3玩法/640×480保留；routed12250 LUT/4538 REG/20 BRAM/4 DSP，setup+0.355/hold+0.003ns、TNS0。[M4回归入口](../projects/rhythm_game_m2_virtual/tests/2026-10-04-m4-energy-ring.md)。M4实机律动待核收；M3工程完成、正式手感待外接控制器补验。下方M3等入口为历史版本。
+
+历史M3候选：[M3左右夹逼＋键块蓄力](M3_左右夹逼节奏提示交付报告_2026-10-03.md)。600ms/16档、仅最近音符，完整歌曲/Auto/判定不变；最终routed10609 LUT / 3999 REG / 20 BRAM / 0 DSP，setup+0.139ns / hold+0.003ns、TNS0。实板核收待人工。[M3回归/证据入口](../projects/rhythm_game_m2_virtual/tests/2026-10-03-m3-converge-charge.md)。
 
 M2历史候选入口：[M2完整歌曲节奏闭环报告（含SW3实时AUTO与粗体反馈）](M2_完整歌曲节奏闭环交付报告_2026-10-03.md)。40秒/84notes/sample主时基，640×480全屏补偿，最终routed+0.336/+0.003ns。07_M2候选、TF与自动回归已准备，M2实机核收待人工；[运行/证据入口](../projects/rhythm_game_m2_virtual/README.md)。下方历史入口保留。
 

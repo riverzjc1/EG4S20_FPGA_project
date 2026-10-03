@@ -1,0 +1,11 @@
+{
+  "Cases": [
+    "energy",
+    "player",
+    "ui",
+    "snapshot"
+  ],
+  "Result": "PASS",
+  "Scope": "RTL automatic regression; physical monitor/listening pending",
+  "PreviewMs": 600
+}

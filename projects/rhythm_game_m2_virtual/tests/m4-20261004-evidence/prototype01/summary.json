@@ -1,0 +1,12 @@
+{
+  "status": "REJECTED_NO_RELEASE_BIT",
+  "lut": 13042,
+  "reg": 4867,
+  "bram": 20,
+  "dsp": 8,
+  "setup_wns_ns": -0.038,
+  "hold_wns_ns": 0.012,
+  "setup_tns_ns": -0.114,
+  "cause": "existing sample_position to judgement milestone path lost placement margin",
+  "next": "26-bit paired shared analysis, gameplay and constraints unchanged"
+}

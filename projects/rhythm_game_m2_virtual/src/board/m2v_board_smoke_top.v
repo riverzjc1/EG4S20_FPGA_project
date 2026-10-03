@@ -2,7 +2,11 @@
 // TF card: formal 640x480 RGB888 BMP at LBA4096; Demo PCM at LBA8192.
 // KEY1..4 are lanes 0..3 in PLAY; KEY2 starts menus, KEY4 selects.
 // SW1 reset; SW2 pause/resume; SW3 up AUTO/down MANUAL (C6). SW6 digits.
-module m2v_board_smoke_top #(parameter integer PREVIEW_MS=600) (
+module m2v_board_smoke_top #(parameter integer PREVIEW_MS=600,
+    parameter integer MUSIC_VISUAL=1,
+    parameter [23:0] CORE_COLOR=24'h26b8cc,SPECTRUM_COLOR=24'h6ef5ff,
+    parameter integer BAND0_SHIFT=18,BAND1_SHIFT=16,BAND2_SHIFT=14,BAND3_SHIFT=12,
+    parameter integer PEAK_SHIFT=11,VISUAL_ATTACK=2) (
     input  wire clk,
     input  wire reset_switch,
     input  wire pause_switch,
@@ -77,7 +81,10 @@ module m2v_board_smoke_top #(parameter integer PREVIEW_MS=600) (
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(1),.PREVIEW_MS(PREVIEW_MS)) core (
+    m2v_system_top #(.SDRAM_CLK_HZ(50_000_000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(1),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+        .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
+        .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
+        .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) core (
         .rst_n(rst_n), .game_clk(clk), .sd_clk(sd_clk),
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),

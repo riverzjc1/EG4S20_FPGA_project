@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Actual complete PCM, two sessions. Accelerated clocks preserve >=2 clocks
 // between RAM reads; gameplay advances solely on FIFO consumption.
-module tb_m2v_m2_song;
+module tb_m2v_m2_song #(parameter integer M4_CHECKS=0);
     reg clk=0,sd_clk=0,pix_clk=0,rst_n=0,start=0,pause=0,frame=0,auto_mode=1;
     always #10 clk=~clk;
     always #2 sd_clk=~sd_clk;
@@ -41,6 +41,12 @@ module tb_m2v_m2_song;
     integer fd,i,n,base,checked=0,sectors=0,expected=0,session=0,saved_pos,saved_ms,saved_p,saved_combo,ak_lane,auto_events=0;
     reg [7:0] lo,hi;
     reg [120:0] saved_cues;
+    reg [31:0] saved_visual;
+    integer visual_changes=0;
+    reg [31:0] previous_visual=0;
+    always @(negedge clk)if(M4_CHECKS && state==3 && scene.spectrum!=previous_visual)begin
+        visual_changes=visual_changes+1;previous_visual=scene.spectrum;
+    end
     reg [23:0] expected_pcm;
     initial begin
         fd=$fopen("demo.pcm","rb");if(!fd)$fatal(1,"actual PCM missing");
@@ -68,6 +74,7 @@ module tb_m2v_m2_song;
             if(pos!==expected || pcm!=={samples[expected],8'd0})$fatal(1,"timeline/PCM session=%0d sample=%0d pos=%0d pcm=%h",session,expected,pos,pcm);
             expected_pcm=pcm;expected=expected+1;checked=checked+1;
             #1;
+            if(M4_CHECKS && scene.formal_visual.energy.samples!==pos[5:0])$fatal(1,"M4 visual sample counter lost alignment");
             if(pos!==expected || ms!==expected/48 || left!==expected_pcm || right!==expected_pcm)$fatal(1,"audio/chart progress mismatch sample=%0d ms=%0d",expected,ms);
         end
         if(fault)$fatal(1,"FIFO underflow");
@@ -87,14 +94,22 @@ module tb_m2v_m2_song;
         for(session=1;session<=2;session=session+1)begin
             expected=0;wait(audio.wbin>=768);command(0);wait(state==3);
             if(session==1)begin
+                if(M4_CHECKS)begin
+                    wait(pos>=9600);saved_p=visual_changes;auto_mode=0;
+                    wait(pos>=24000);
+                    if(visual_changes<=saved_p || state!=3)$fatal(1,"M4 manual visual stopped");
+                    auto_mode=1;
+                end
                 wait(pos>=500000);command(1);wait(state==4);repeat(5)@(negedge clk);
-                saved_pos=pos;saved_ms=ms;saved_p=scene.perfect_count;saved_combo=scene.combo;saved_cues=scene.game_cues;
+                saved_pos=pos;saved_ms=ms;saved_p=scene.perfect_count;saved_combo=scene.combo;saved_cues=scene.game_cues;saved_visual=scene.spectrum;
                 repeat(10000)@(negedge clk);
                 if(pos!=saved_pos || ms!=saved_ms || scene.game_cues!==saved_cues || left!==0)$fatal(1,"pause drift/timer leak");
+                if(M4_CHECKS && scene.spectrum!==saved_visual)$fatal(1,"M4 pause visual drift");
                 auto_mode=0;repeat(10)@(negedge clk);
                 if(pos!=saved_pos || ms!=saved_ms || scene.perfect_count!=saved_p || scene.combo!=saved_combo)$fatal(1,"paused AUTO exit reset");
                 auto_mode=1;repeat(10)@(negedge clk);
                 if(pos!=saved_pos || ms!=saved_ms || scene.perfect_count!=saved_p || scene.combo!=saved_combo)$fatal(1,"paused AUTO join reset");
+                if(M4_CHECKS && scene.spectrum!==saved_visual)$fatal(1,"M4 SW3 affects paused visual");
                 command(1);wait(state==3);
             end
             wait(state==5);repeat(10)@(negedge clk);
@@ -104,6 +119,7 @@ module tb_m2v_m2_song;
             if(left!==0)$fatal(1,"RESULT audio not silent");
             $display("PASS: M2 session=%0d PCM=1920000 chart PERFECT=84 GOOD=0 MISS=0 MAX=84 time=40000ms",session);
             command(0);wait(state==2);repeat(50)@(negedge clk);
+            if(M4_CHECKS && scene.spectrum!==0)$fatal(1,"M4 restart visual residue");
             if(pos!=0 || ms!=0 || scene.perfect_count!=0 || scene.max_combo!=0 || scene.game_cues[111:32]!=0)$fatal(1,"replay residue");
         end
         if(auto_events!=168)$fatal(1,"AUTO event count %0d",auto_events);
@@ -111,6 +127,10 @@ module tb_m2v_m2_song;
         $display("PASS: M2 PCM output CDC source/delivery=%0d/%0d including menu/pause silence",sent,delivered);
         rst_n=0;repeat(5)@(negedge clk);rst_n=1;wait(state==1);
         if(pos!=0 || ms!=0)$fatal(1,"global reset residue");
+        if(M4_CHECKS)begin
+            if(visual_changes<500)$fatal(1,"M4 actual music not responsive changes=%0d",visual_changes);
+            $display("PASS: M4 actual PCM two-song visual changes=%0d pause/SW3 freeze/restart/reset",visual_changes);
+        end
         $display("PASS: M2 complete-song audio master checked=%0d two sessions pause/resume/replay/reset/CDC RESULT",checked);$finish;
     end
     initial begin #1000000000;$fatal(1,"full-song timeout");end
