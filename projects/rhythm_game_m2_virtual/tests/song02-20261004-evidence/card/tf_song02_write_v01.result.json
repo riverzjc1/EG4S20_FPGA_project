@@ -1,0 +1,12 @@
+﻿{
+    "SerialNumber":  "121220160204",
+    "CompletedAt":  "2026-10-04T02:43:36.1846640+08:00",
+    "BackgroundLba":  24576,
+    "Readback26MiBSha256":  "3268E9DE99EFE7498925F33AF3FF61A609EDA56AC73412D97434FE71FAD00444",
+    "DiskNumber":  2,
+    "BackgroundBytes":  922112,
+    "AudioLba":  32768,
+    "AudioBytes":  8640000,
+    "Status":  "PASS_WRITE_AND_FULL_READBACK",
+    "UntouchedRegions":  "PASS byte-for-byte"
+}

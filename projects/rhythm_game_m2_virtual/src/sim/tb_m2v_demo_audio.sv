@@ -9,7 +9,7 @@ module tb_m2v_demo_audio;
     m2v_demo_audio #(.SAMPLE_COUNT(1800)) dut(
         .rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),.session_live(live),.media_ready(1'b1),
         .take(tick),.sector_req(req),.sector_addr(addr),.sector_data(data),
-        .sector_valid(dv),.sector_end(done),.busy(busy),.sample_position(),.sample_advance(),.pcm(pcm),.primed(),.underflow(fault));
+        .sector_valid(dv),.sector_end(done),.busy(busy),.sample_position(),.sample_advance(),.pcm(pcm),.song_select(1'b0),.primed(),.underflow(fault));
     m2v_pcm_sequence #(.CONTINUOUS(1)) clock_source(.clk(game_clk),.rst_n(rst_n),
         .enable(playing),.restart(!live),.sample_tick(tick),.sample_valid(valid),.sample_left(),.sample_right());
     reg [15:0] samples[0:1919999];

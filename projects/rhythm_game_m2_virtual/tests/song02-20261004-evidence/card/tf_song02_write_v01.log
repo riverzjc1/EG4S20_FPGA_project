@@ -1,0 +1,68 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261004024330
+用户名: DESKTOP-BQ9OS13\sanduo
+RunAs 用户: DESKTOP-BQ9OS13\sanduo
+配置名称: 
+计算机: DESKTOP-BQ9OS13 (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\scripts\write_song02_card_once.ps1
+进程 ID: 17964
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 E:\FPGA_Sim\song02_card_media_20261004_01/tf_song02_write_v01.log
+
+
+Number       : 2
+BusType      : USB
+SerialNumber : 121220160204
+Size         : 15931539456
+IsBoot       : False
+IsSystem     : False
+
+
+
+
+
+Name  : SerialNumber
+Value : 121220160204
+
+Name  : CompletedAt
+Value : 2026-10-04T02:43:36.1846640+08:00
+
+Name  : BackgroundLba
+Value : 24576
+
+Name  : Readback26MiBSha256
+Value : 3268E9DE99EFE7498925F33AF3FF61A609EDA56AC73412D97434FE71FAD00444
+
+Name  : DiskNumber
+Value : 2
+
+Name  : BackgroundBytes
+Value : 922112
+
+Name  : AudioLba
+Value : 32768
+
+Name  : AudioBytes
+Value : 8640000
+
+Name  : Status
+Value : PASS_WRITE_AND_FULL_READBACK
+
+Name  : UntouchedRegions
+Value : PASS byte-for-byte
+
+
+
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261004024336
+**********************

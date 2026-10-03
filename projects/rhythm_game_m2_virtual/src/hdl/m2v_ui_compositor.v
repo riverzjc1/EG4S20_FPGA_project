@@ -3,7 +3,7 @@
 // Unicode decoder, per-pixel decimal divide or new image loading path.
 module m2v_ui_compositor #(parameter integer PRACTICE=0,
                           parameter integer BAKED_LABELS=0,
-                          parameter integer FORMAL_SONG=0,
+                          parameter integer FORMAL_SONG=0,SONG2_ENABLE=0,
                           parameter integer MUSIC_VISUAL=0,
                           parameter [23:0] CORE_COLOR=24'h26b8cc,
                           parameter [23:0] SPECTRUM_COLOR=24'h6ef5ff) (
@@ -243,8 +243,15 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
             UI_SELECT: begin
                 if(!BAKED_LABELS) begin
                     label({"SELECT",80'd0},HEADER_X,HEADER_Y,6,1,WHITE);
-                    label({"SONG A",80'd0},SONG_A_TEXT_X,SONG_TEXT_Y,6,0,WHITE);
-                    label({"SONG B",80'd0},SONG_B_TEXT_X,SONG_TEXT_Y,6,0,WHITE);
+                    if(SONG2_ENABLE)begin
+                        label({"SONG 01",72'd0},SONG_A_TEXT_X,SONG_TEXT_Y,7,0,WHITE);
+                        label({"SONG 02",72'd0},SONG_B_TEXT_X,SONG_TEXT_Y,7,0,WHITE);
+                        label({"4 KEYS",80'd0},SONG_A_TEXT_X,SONG_TEXT_Y+32,6,0,MUTED);
+                        label({"2 KEYS",80'd0},SONG_B_TEXT_X,SONG_TEXT_Y+32,6,0,MUTED);
+                    end else begin
+                        label({"SONG A",80'd0},SONG_A_TEXT_X,SONG_TEXT_Y,6,0,WHITE);
+                        label({"SONG B",80'd0},SONG_B_TEXT_X,SONG_TEXT_Y,6,0,WHITE);
+                    end
                     label({"KEY2 START",48'd0},MENU_HINT_X,MENU_HINT_Y,10,0,WHITE);
                     label({"KEY4 NEXT",56'd0},SONG_B_X0,MENU_HINT_Y,9,0,MUTED);
                 end
@@ -275,6 +282,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                     end
                     if(pixel_y>=BOTTOM_Y && pixel_y<SCREEN_H)pixel_rgb=24'h0b1422;
                     for(lane=0;lane<4;lane=lane+1)begin
+                      if(!(SONG2_ENABLE && selected_song && (lane==1 || lane==2)))begin
                         center=KEY_CENTER0+lane*KEY_PITCH;
                         mask=cue_lanes[lane*8+:8];timer=lane_timers[lane*8+:8];press=press_timers[lane*8+:8];
                         lane_type=lane_types[lane*2+:2];
@@ -338,6 +346,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                             2:label({"3",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
                             3:label({"4",120'd0},center-12,KEY_DIGIT_Y,1,1,(timer!=0 || press!=0) ? PANEL:WHITE);
                         endcase
+                    end
                     end
                     if(judge_flash_ms>150 && (judge_type==1 || judge_type==3) &&
                        (pixel_x<2 || pixel_x>=638 || pixel_y<2 || pixel_y>=478))

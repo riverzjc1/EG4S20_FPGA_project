@@ -1,5 +1,6 @@
 // Generated from Song Package; regenerate, do not edit.
 `define M5_SONG_ID 1
+`define M5_SONG_SAMPLE_BITS 21
 `define M5_SONG_PREVIEW_MS 600
 `define M5_SONG_AUDIO_LBA 8192
 `define M5_SONG_AUDIO_SAMPLES 1920000

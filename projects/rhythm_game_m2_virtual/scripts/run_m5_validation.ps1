@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$RunRoot=('E:/FPGA_Sim/m5_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),
     [string]$ModelSim='E:/modeltech64_10.4/win64/vsim.exe',
     [switch]$SkipSpi
@@ -15,6 +15,8 @@ foreach($name in @('m2v_animation_clock','m2v_animation_loader')){
 }
 $src=Join-Path $project 'src/sim/tb_m2v_m5_sequence.sv'
 Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
+$src=Join-Path $project 'src/sim/tb_m2v_song02_loader.sv'
+Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
 $inputs | ForEach-Object {Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv (Join-Path $RunRoot 'sources-sha256.csv') -NoTypeInformation
 Push-Location $RunRoot
 try{
@@ -29,6 +31,13 @@ try{
         if($LASTEXITCODE -ne 0 -or $log -notmatch 'PASS: M5 sequence' -or $log -match '\*\* (Warning|Error|Fatal)'){throw 'M5 sequence failed'}
         Select-String "loop$loop.log" -Pattern 'PASS:' | ForEach-Object {$_.Line}
     }
+    @('onerror {quit -code 1 -force}','onbreak {quit -code 1 -force}',
+      'vlog -sv tb_m2v_song02_loader.sv','vsim -t ps work.tb_m2v_song02_loader',
+      'run -all','quit -code 0 -force') | Set-Content 'song02_loader.do' -Encoding ascii
+    & $ModelSim -c -l 'song02_loader.log' -do 'song02_loader.do' | Out-Null
+    $log=Get-Content 'song02_loader.log' -Raw
+    if($LASTEXITCODE -ne 0 -or $log -notmatch 'PASS: Song02' -or $log -match '\*\* (Warning|Error|Fatal)'){throw 'Song02 dynamic static loader failed'}
+    Select-String 'song02_loader.log' -Pattern 'PASS:' | ForEach-Object {$_.Line}
 }finally{Pop-Location}
 if(!$SkipSpi){& (Join-Path $PSScriptRoot 'run_s4_validation.ps1') -RunRoot (Join-Path $RunRoot 'spi') -Cases m5_media,m5_audio}
 @{Unit='PASS';Spi=if($SkipSpi){'NOT_RUN'}else{'PASS'};Scope='RTL fixtures, physical card throughput/board animation pending'} | ConvertTo-Json | Set-Content (Join-Path $RunRoot 'summary.json') -Encoding utf8

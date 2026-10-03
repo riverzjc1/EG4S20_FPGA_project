@@ -2,7 +2,8 @@
     [string]$RunRoot=('E:\FPGA_Sim\board_smoke_' + (Get-Date -Format 'yyyyMMdd_HHmmss')),
     [string]$TdRoot='E:\Anlogic\TD_6.2.1_Engineer_6.2.168.116',
     [string]$OfficialHdl='E:\FPGA_Sim\hx4s20_official_2026\lab_ex5_i2s\src\user_source\hdl_source',
-    [string]$ModelSim='E:\modeltech64_10.4\win64\vsim.exe'
+    [string]$ModelSim='E:\modeltech64_10.4\win64\vsim.exe',
+    [ValidateSet('off','low','medium','high')][string]$PlaceHoldFix='off'
 )
 $ErrorActionPreference='Stop'
 $RunRoot=[IO.Path]::GetFullPath($RunRoot)
@@ -25,13 +26,15 @@ Add-Source (Join-Path $project 'src/board/global_def.v') 'include/global_def.v'
 foreach($name in @('color_bar.v','video_define.v','bmp_read.v','spi_master.v','sd_card_cmd.v','sd_card_sec_read_write.v','sd_card_top.v')){Add-Source (Join-Path $OfficialHdl "SD/$name") "SD/$name"}
 Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_song_package.vh') -Destination $hdl
 $inputs.Add((Join-Path $project 'src/board/m2v_song_package.vh'))
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_song02_package.vh') -Destination $hdl
+$inputs.Add((Join-Path $project 'src/board/m2v_song02_package.vh'))
 Add-Source (Join-Path $project 'src/board/sys_pll.v') 'sys_pll.v'
 foreach($name in @('video_pll.v','afifo_16_32_256.v','afifo_32_16_256.v')){Add-Source (Join-Path $OfficialHdl "IP/$name") $name}
 foreach($name in @('hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.v')){Add-Source (Join-Path $OfficialHdl $name) $name}
 Add-Source (Join-Path $OfficialHdl 'hdmi1.4b_transmitter_core/hdmi_1_4b_transmitter_core_wrapper.enc.v') 'hdmi_1_4b_transmitter_core_wrapper.enc.v'
 foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){Add-Source (Join-Path $projects "rhythm_game_mvp/src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v') 'pcm_spectrum_4band.v'
-foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
+foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song02_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $project 'src/board/m2v_board_smoke_top.v') 'm2v_board_smoke_top.v'
 Add-Source (Join-Path $project 'src/board/m2v_board_status.v') 'm2v_board_status.v'
 Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.sdc') -Destination $work
@@ -102,6 +105,7 @@ legalize_phy_inst
 update_timing
 report_timing_summary -file s4_gate.timing
 export_db s4_gate.db
+set_param place fix_hold PLACE_HOLD_FIX
 place
 update_timing -mode manhattan
 report_timing_summary -file s4_place.timing
@@ -116,7 +120,7 @@ report_clock_utilization -file s4_clocks.txt
 flow_status -file s4_flow.status
 export_db s4_pr.db
 puts "S4_IMPLEMENTATION_FINISHED_NOT_TIMING_ACCEPTANCE"
-'@ | Set-Content (Join-Path $work 'run.tcl') -Encoding ascii
+'@.Replace('PLACE_HOLD_FIX',$PlaceHoldFix) | Set-Content (Join-Path $work 'run.tcl') -Encoding ascii
 # Compile and bind the wiring-only harness before synthesis. This is NOT a
 # behavioral SDRAM test: the device primitive here has no memory behavior.
 $lib=(Join-Path $TdRoot 'sim_release/eg4').Replace('\','/')

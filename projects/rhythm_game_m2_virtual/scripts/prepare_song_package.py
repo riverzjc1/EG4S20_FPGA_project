@@ -39,9 +39,11 @@ def adapt(image):
     return image.resize((640, 480), Image.Resampling.LANCZOS)
 
 
-def build(package, output, frames=None, video=None):
+def build(package, output, frames=None, video=None, header_prefix="M5_SONG", rom_module="m2v_chart_rom"):
     data = json.loads(package.read_text(encoding='utf-8'))
-    assert data['sample_rate'] == 48000 and 768 <= data['audio_samples'] < 2**21
+    bits = data.get('sample_index_bits', 21)
+    assert bits in (21, 23)
+    assert data['sample_rate'] == 48000 and 768 <= data['audio_samples'] < 2**bits
     assert 200 <= data['approach_ms'] <= 2000
     assert data['animation']['fps'] in (1, 2, 4, 6, 8, 30)
     assert 1 < data['animation']['frame_count'] < 256
@@ -107,7 +109,7 @@ def build(package, output, frames=None, video=None):
     audio_payload.write_bytes(mono.ljust((len(mono) + 511) // 512 * 512, b'\0'))
     image = Image.open(background); image.resize((160, 120), Image.Resampling.LANCZOS).save(output / 'thumbnail.png')
     v = data['visual']; a = data['animation']; t = data['tf']
-    defs = {'ID': data['song_id'], 'PREVIEW_MS': data['approach_ms'], 'AUDIO_LBA': t['audio_lba'],
+    defs = {'ID': data['song_id'], 'SAMPLE_BITS': bits, 'PREVIEW_MS': data['approach_ms'], 'AUDIO_LBA': t['audio_lba'],
             'AUDIO_SAMPLES': data['audio_samples'], 'BG_LBA': t['background_lba'],
             'ANIMATION_LBA': a['first_lba'], 'ANIMATION_FPS': fps, 'ANIMATION_FRAMES': count,
             'ANIMATION_LOOP': int(a['loop']), 'MUSIC_VISUAL': int(v['enabled']),
@@ -117,22 +119,22 @@ def build(package, output, frames=None, video=None):
             'PEAK_SHIFT': v['peak_shift'], 'VISUAL_ATTACK': v['attack']}
     header = '// Generated from Song Package; regenerate, do not edit.\n'
     for key, value in defs.items():
-        header += f'`define M5_SONG_{key} ' + (f"24'h{value}" if isinstance(value, str) else str(value)) + '\n'
+        header += f'`define {header_prefix}_{key} ' + (f"24'h{value}" if isinstance(value, str) else str(value)) + '\n'
     (output / 'm2v_song_package.vh').write_bytes(header.encode())
     notes = list(csv.DictReader(resource('chart').read_text(encoding='utf-8-sig').splitlines()))
     lanes = [[int(n['sample_index']) for n in notes if int(n['lane']) == lane] for lane in range(4)]
     assert sum(map(len, lanes)) == data['chart_notes']
     assert all(len(lane) <= 31 and lane == sorted(lane) for lane in lanes)
     rom = '// Generated from Song Package chart.csv. Samples at 48kHz.\n'
-    rom += 'module m2v_chart_rom(input wire [1:0] lane,input wire [4:0] index,output reg [20:0] target,output reg [5:0] count);\nalways @(*)begin\ncase(lane)\n'
+    rom += f'module {rom_module}(input wire [1:0] lane,input wire [4:0] index,output reg [{bits-1}:0] target,output reg [5:0] count);\nalways @(*)begin\ncase(lane)\n'
     for lane, targets in enumerate(lanes):
         rom += f"2'd{lane}:count=6'd{len(targets)};\n"
-    rom += "endcase\ntarget=21'h1fffff;\ncase({lane,index})\n"
+    rom += f"endcase\ntarget={bits}'h{2**bits-1:x};\ncase({{lane,index}})\n"
     for lane, targets in enumerate(lanes):
         for index, target in enumerate(targets):
             assert 0 <= target < data['audio_samples']
-            rom += f"7'd{lane * 32 + index}:target=21'd{target};\n"
-    rom += "default:target=21'h1fffff;\nendcase\nend\nendmodule\n"
+            rom += f"7'd{lane * 32 + index}:target={bits}'d{target};\n"
+    rom += f"default:target={bits}'h{2**bits-1:x};\nendcase\nend\nendmodule\n"
     (output / 'm2v_chart_rom.v').write_bytes(rom.encode())
     report = {'song_id': data['song_id'], 'format': 'BMP24 bottom-up uncompressed, offset54, 640x480',
               'adaptation': 'center 16:9 crop then inverse monitor stretch to 640x480; 640x480 inputs already adapted',
@@ -156,5 +158,7 @@ if __name__ == '__main__':
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument('--frames', type=Path)
     sources.add_argument('--video', type=Path)
+    parser.add_argument('--header-prefix', default='M5_SONG')
+    parser.add_argument('--rom-module', default='m2v_chart_rom')
     args = parser.parse_args()
-    print(json.dumps(build(args.package, args.output, args.frames, args.video), indent=2))
+    print(json.dumps(build(args.package, args.output, args.frames, args.video, args.header_prefix, args.rom_module), indent=2))

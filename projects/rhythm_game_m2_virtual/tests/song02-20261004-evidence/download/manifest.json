@@ -1,0 +1,17 @@
+{
+  "version": "M5-Song02-dual-V01",
+  "bit": "12_M5_Song02_two-key_V01_TIMING_PASS_CANDIDATE.bit",
+  "bytes": 629640,
+  "sha256": "bbd8543696b0bea2efb06bc6bfc9179f457bb3002b674b7aebc0f3dd2510ca74",
+  "lut": 12646,
+  "reg": 4644,
+  "bram": 20,
+  "dsp": 4,
+  "setup_wns_ns": 0.226,
+  "hold_wns_ns": 0.004,
+  "setup_tns_ns": 0,
+  "hold_tns_ns": 0,
+  "route": "E:\\FPGA_Sim\\song02_board_routed_20261004_03",
+  "download": "PROGRAM_SRAM / 5 MHz; board acceptance pending",
+  "baseline_commit": "0d590bf7197d31c1c6334d49288a260c78db709b"
+}

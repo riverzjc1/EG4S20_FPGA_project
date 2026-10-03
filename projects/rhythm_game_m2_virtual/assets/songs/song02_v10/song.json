@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "song_id": 2,
+  "title": "Song02 Victory v10 - 2 KEY TRIAL",
+  "bpm": 174,
+  "key": "G major",
+  "time_signature": "4/4",
+  "audio_samples": 4320000,
+  "sample_rate": 48000,
+  "audio_format": "s16le mono",
+  "chart_notes": 60,
+  "approach_ms": 600,
+  "assets": {
+    "audio_master": "audio/master.wav",
+    "audio": "audio/song02_48k_mono_s16le.pcm",
+    "chart": "chart/two_key.csv",
+    "chart_original": "chart/original_120.csv",
+    "chart_mem": "chart/chart.mem",
+    "play_background": "visual/play_background.bmp",
+    "cover_source": "../../ui/master/ui_play_master_v02_1280x720.png"
+  },
+  "visual": {
+    "enabled": true,
+    "theme_color": "26b8cc",
+    "core_color": "26b8cc",
+    "spectrum_color": "6ef5ff",
+    "band_shift": [
+      18,
+      16,
+      14,
+      12
+    ],
+    "peak_shift": 11,
+    "attack": 2,
+    "background_darkening": "baked offline; no alpha",
+    "background_note": "Independent asset entry/LBA; identical approved Song01 art for this trial. Dedicated Song02 art remains future work."
+  },
+  "animation": {
+    "scope": "TITLE",
+    "fps": 2,
+    "frame_count": 4,
+    "loop": true,
+    "first_lba": 16384,
+    "format": "bmp24",
+    "frame_sectors": 1801,
+    "play_timeline_mode": "reserved sample-deadline interface, not enabled in production",
+    "source_note": "Reuse verified common M5 TITLE frames; PLAY static background. Runtime PLAY animation not enabled."
+  },
+  "optional_visuals": {
+    "title": "animation",
+    "select": null,
+    "result": null
+  },
+  "tf": {
+    "background_lba": 24576,
+    "audio_lba": 32768,
+    "dynamic_metadata_lba": null,
+    "runtime_mode": "SELECT slot1; runtime dual-song SRAM candidate"
+  },
+  "integration_status": "ENGINEERING_CANDIDATE_BOARD_PENDING",
+  "required_sample_index_bits": 23,
+  "sample_index_bits": 23,
+  "lane_mask": 9,
+  "cover": {
+    "master": "../../ui/master/ui_play_master_v02_1280x720.png",
+    "thumbnail": "generated/thumbnail.png"
+  },
+  "trial_chart": {
+    "parent_notes": 120,
+    "notes": 60,
+    "keys": [
+      "KEY1",
+      "KEY4"
+    ],
+    "minimum_same_key_ms": 1030,
+    "source": "original real onsets; weighted interval selection, no invented note time"
+  }
+}

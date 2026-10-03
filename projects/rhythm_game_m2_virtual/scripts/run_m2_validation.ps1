@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$RunRoot=('E:/FPGA_Sim/m2_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),
     [string]$ModelSim='E:/modeltech64_10.4/win64/vsim.exe',
     [string[]]$Cases=@('player','ui','snapshot','song')
@@ -17,7 +17,7 @@ foreach($rel in @('rhythm_game_core.v','rhythm_renderer.v','rhythm_m2_ui_control
 }
 $src=Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v'
 Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
-foreach($name in @('m2v_pcm_cdc','m2v_pcm_sequence','m2v_demo_audio','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene')){
+foreach($name in @('m2v_pcm_cdc','m2v_pcm_sequence','m2v_demo_audio','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song02_chart_rom','m2v_song_game','m2v_game_scene')){
     $src=Join-Path $project "src/hdl/$name.v"
     Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
 }
@@ -35,7 +35,7 @@ $inputs | ForEach-Object {Get-FileHash -LiteralPath $_} | Select-Object Path,Has
 Push-Location $RunRoot
 try {
     $compile=@('onerror {quit -code 1 -force}','onbreak {quit -code 1 -force}','if {[file exists work]} {vdel -lib work -all}','vlib work',
-        'vlog m2v_pcm_cdc.v rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v m2v_pcm_sequence.v m2v_demo_audio.v m2v_ui_snapshot.v m2v_music_energy.v m2v_music_visual.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song_game.v m2v_game_scene.v')
+        'vlog m2v_pcm_cdc.v rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v m2v_pcm_sequence.v m2v_demo_audio.v m2v_ui_snapshot.v m2v_music_energy.v m2v_music_visual.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song02_chart_rom.v m2v_song_game.v m2v_game_scene.v')
     foreach($case in $Cases){
         $top=if($case -eq 'snapshot'){'tb_m2v_s3_snapshot_stress'}else{"tb_m2v_m2_$case"}
         $extra=if($case -eq 'snapshot'){' -gFORMAL_CUES=1'}else{''}

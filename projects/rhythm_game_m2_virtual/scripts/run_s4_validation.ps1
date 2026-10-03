@@ -6,7 +6,7 @@
     [string]$SdramModel='E:\FPGA_Sim\vendor_reference\APUG011_v1_2\source_code\model\IS42s32200.v',
     [switch]$FormalAudio,
     [switch]$M2Song,
-    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media','m5_media','m5_audio')]
+    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media','m5_media','m5_audio','song02_audio','song02_media')]
     [string[]]$Cases=@('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')
 )
 $ErrorActionPreference='Stop'
@@ -36,14 +36,14 @@ foreach($case in $Cases){
     foreach($name in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')){
         $source=Join-Path $OfficialHdl ('include\'+$name);Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     }
-    $source=if($case -in @('m1_media','m5_media','m5_audio')){Join-Path $project 'src/board/global_def.v'}else{Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'}
+    $source=if($case -in @('m1_media','m5_media','m5_audio','song02_audio','song02_media')){Join-Path $project 'src/board/global_def.v'}else{Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'}
     Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){
         $source=Join-Path $projects "rhythm_game_mvp\src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $source=Join-Path $projects 'audio_visualizer_prototype\src\hdl\pcm_spectrum_4band.v'
     Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
-    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_system_top')){
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song02_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_system_top')){
         $source=Join-Path $project "src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $top=if($case -in @('sof_negative','pixel_negative','packet_negative')){'hdmi'}else{$case}
@@ -79,6 +79,8 @@ foreach($case in $Cases){
                 'm1_media'{'PASS: M1 real SPI formal BMP/SDRAM/PCM'}
                 'm5_media'{'PASS: M5 real SPI animation/BMP/SDRAM/PCM'}
                 'm5_audio'{'PASS: M5 real SPI registered audio FIFO'}
+                'song02_audio'{'PASS: Song02 real SPI runtime-selected audio FIFO'}
+                'song02_media'{'PASS: Song02 real SPI selected background/BMP/SDRAM/PCM'}
             }
             if($exitCode -ne 0 -or !$log.Contains($finishMarker) -or $log -match '\*\* (Fatal|Error)|ERROR:|violation' -or $unexpected.Count){throw "S4 failed: $sim"}
             $results.Cases[$case]='PASS'

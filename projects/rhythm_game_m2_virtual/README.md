@@ -1,5 +1,7 @@
 # 当前板级入口：M4 中央音乐核心与环形频谱
 
+Song02双键选曲补丁：Song01四键40秒/84颗保持；Song02完整90秒、60颗派生试玩谱面、KEY1/KEY4，原120颗存档。SELECT的KEY4换曲、KEY2开始；23-bit样本/17-bit实际时间，背景/PCM独立地址。TF前26MiB已备份，新增两区写入与全部未改区域核对通过。routed12646 LUT/4644 REG/20 BRAM/4 DSP，setup+0.226/hold+0.004ns、TNS0。12号SRAM候选已生成，实板完整90秒/双键核收待人工；下方为历史版本。 [交付报告](../../docs/M5_Song02双键选曲补丁_2026-10-04.md)。
+
 当前M5入口：[歌曲视觉包与序列帧基础设施](../../docs/M5_歌曲视觉包与序列帧基础设施交付报告_2026-10-04.md) · [Song Package](assets/songs/README.md) · [回归与证据](tests/2026-10-04-m5-song-sequence.md)。TITLE四帧2FPS循环，PLAY歌曲专属静态背景＋现有音乐核心/频谱/夹逼；完整歌曲与按键逻辑不变。TF已追加动画区并全量回读，不要格式化显示0MB的原始扇区卡。候选父目录 `E:/FPGA_Sim/hx4s20c_board_download_20261004_m5_01/`，PROGRAM_SRAM/5MHz。routed12261 LUT/4617 REG/20 BRAM/4 DSP，setup+0.121/hold+0.003ns、TNS0；M5实板待核收，M4.1已确认通过。
 
 当前入口：[M4.1顶部判定布局](../../docs/M4.1_顶部判定提示布局补丁_2026-10-04.md)。顶部P/G/M直接字图，BIG80ms→NORMAL100ms，COMBO/AUTO与底部反馈不变。routed12178 LUT/4524 REG/20 BRAM/4 DSP、setup+0.135/hold+0.003ns、TNS0。M4实板音乐视觉六项已通过；10_M4_1新布局待下载补核。TF无需改写，候选父目录`E:/FPGA_Sim/hx4s20c_board_download_20261004_m41_01/`，PROGRAM_SRAM/5MHz。下方M4原交付说明保留。

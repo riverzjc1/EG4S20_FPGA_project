@@ -4,19 +4,26 @@
 // The game owns the sample tick: this module never changes gameplay timing.
 module m2v_demo_audio #(
     parameter [31:0] FIRST_SECTOR=32'd8192,
-    parameter integer SAMPLE_COUNT=1920000
+    parameter integer SAMPLE_COUNT=1920000,SAMPLE_BITS=21,SONG2_ENABLE=0,SONG2_SAMPLES=4320000,
+    parameter [31:0] SONG2_FIRST_SECTOR=32768
 )(
-    input wire rst_n,sd_clk,game_clk,session_live,media_ready,take,
+    input wire rst_n,sd_clk,game_clk,session_live,media_ready,take,song_select,
     output reg sector_req,
     output reg [31:0] sector_addr,
     input wire [7:0] sector_data,
     input wire sector_valid,sector_end,
     output wire busy,
     output wire signed [23:0] pcm,
-    output wire [20:0] sample_position,
+    output wire [SAMPLE_BITS-1:0] sample_position,
     output wire sample_advance,
     output reg primed,underflow
 );
+    reg [2:0] song_sync_sd;
+    always @(posedge sd_clk or negedge rst_n)
+        if(!rst_n)song_sync_sd<=0;else song_sync_sd<={song_sync_sd[1:0],song_select};
+    wire [31:0] first_sector=(SONG2_ENABLE && song_sync_sd[2]) ? SONG2_FIRST_SECTOR:FIRST_SECTOR;
+    wire [SAMPLE_BITS-1:0] sample_count=(SONG2_ENABLE && song_select) ? SONG2_SAMPLES:SAMPLE_COUNT;
+    wire [31:0] last_sector=(SONG2_ENABLE && song_sync_sd[2]) ? SONG2_FIRST_SECTOR+((SONG2_SAMPLES+255)/256):FIRST_SECTOR+((SAMPLE_COUNT+255)/256);
     wire session_rst_n=rst_n && session_live;
     reg [1:0] sd_release,game_release;
     always @(posedge sd_clk or negedge session_rst_n)
@@ -37,7 +44,7 @@ module m2v_demo_audio #(
     reg [10:0] rgray_s1,rgray_s2,wgray_s1,wgray_s2;
     reg [15:0] memory [0:1023];
     reg [15:0] read_sample;
-    reg [20:0] played;
+    reg [SAMPLE_BITS-1:0] played;
     function [10:0] gray_to_bin;
         input [10:0] g;
         integer k;
@@ -51,11 +58,11 @@ module m2v_demo_audio #(
     wire [10:0] used=wbin-read_bin_sd;
     wire empty=(rgray==wgray_s2);
     wire push=sd_run && inflight && !aborted && sector_valid && byte_count[0];
-    wire pop=game_run && take && !empty && played<SAMPLE_COUNT;
+    wire pop=game_run && take && !empty && played<sample_count;
     assign sample_position=played;
     assign sample_advance=pop;
     assign busy=inflight;
-    assign pcm=(!game_run || empty || played>=SAMPLE_COUNT) ? 24'sd0 : {read_sample,8'b0};
+    assign pcm=(!game_run || empty || played>=sample_count) ? 24'sd0 : {read_sample,8'b0};
     always @(posedge sd_clk)if(push)memory[wbin[9:0]]<={sector_data,low_byte};
     always @(posedge game_clk)read_sample<=memory[rbin[9:0]];
     always @(posedge sd_clk or negedge session_rst_n)begin
@@ -70,7 +77,7 @@ module m2v_demo_audio #(
         else if(game_run)begin
             wgray_s1<=wgray;wgray_s2<=wgray_s1;
             if((gray_to_bin(wgray_s2)-rbin)>=11'd768)primed<=1;
-            if(take && played<SAMPLE_COUNT)begin
+            if(take && played<sample_count)begin
                 if(empty)underflow<=1;
                 else begin
                     rbin<=rbin+1'b1;rgray<=((rbin+1'b1)>>1)^(rbin+1'b1);
@@ -85,7 +92,7 @@ module m2v_demo_audio #(
             sector_req<=0;sector_addr<=FIRST_SECTOR;next_sector<=FIRST_SECTOR;
         end else begin
             live_sync<={live_sync[0],session_live};sector_req<=0;
-            if(!session_live)begin aborted<=1;next_sector<=FIRST_SECTOR;end
+            if(!session_live)begin aborted<=1;next_sector<=first_sector;end
             if(inflight)begin
                 if(sector_valid)begin
                     byte_count<=byte_count+1'b1;
@@ -93,7 +100,7 @@ module m2v_demo_audio #(
                 end
                 if(sector_end)begin inflight<=0;byte_count<=0;end
             end else if(sd_run && live_sync[1] && media_ready && used<=11'd512 &&
-                        next_sector<FIRST_SECTOR+((SAMPLE_COUNT+255)/256))begin
+                        next_sector<last_sector)begin
                 sector_req<=1;sector_addr<=next_sector;next_sector<=next_sector+1'b1;
                 inflight<=1;aborted<=0;byte_count<=0;
             end

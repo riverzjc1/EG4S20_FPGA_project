@@ -1,0 +1,47 @@
+{
+  "status": "READY_FOR_AI_INTEGRATION_NOT_BOARD_VALIDATED",
+  "audio_direction": "User accepted v10 for packaging; chart and board integration need review",
+  "sample_rate": 48000,
+  "audio_samples": 4320000,
+  "duration_seconds": 90,
+  "pcm_bytes": 8640000,
+  "pcm_peak_dbfs": -1.5641374756542359,
+  "mono_conversion": "Exact existing prepare_song_package.py rule: np.rint(stereo int32 mean), signed16 little-endian. No resampling/gain/time trim.",
+  "sample_index_bits": 23,
+  "notes": 120,
+  "per_lane": [
+    30,
+    30,
+    30,
+    30
+  ],
+  "min_note_gap_ms": 170.0,
+  "min_same_lane_gap_ms": 1200.0,
+  "preview_ms": 600,
+  "preview_after_previous_miss_ms": 600,
+  "high_confidence_notes": 116,
+  "manual_review_notes": 4,
+  "dense_measured_passage_seconds": [
+    55.5,
+    63.5
+  ],
+  "tf_proposal": {
+    "audio_first_lba": 32768,
+    "audio_sectors": 16875,
+    "audio_last_lba": 49642,
+    "background_first_lba": 4096,
+    "title_animation_first_lba": 16384,
+    "title_animation_last_lba": 23587,
+    "note": "Proposal only. No card writes. Original audioLBA8192 would overlap animationLBA16384 for90s."
+  },
+  "chart_mem_contract": "Each seven-hex-digit line = sample_index shifted left4 OR lane. sample_index0-based48k frame, lane0-3. Keep23-bit target; do not mask21bits.",
+  "musical_pitch_note": "Chart events are judgement onsets, not pitched MIDI or note durations. PCM playback preserves complete music; internal synth transcription is a separate task.",
+  "source_master_sha256": "fb0ab04d5fb8460864b9a584c5c7263a45a7994a1884a329173a287fd5da17f9",
+  "checks": {
+    "mono_frames": 4320000,
+    "payload_matches_pcm": true,
+    "lane_limits": true,
+    "cue_spacing": true,
+    "source_hash_matches": true
+  }
+}
