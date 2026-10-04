@@ -1,0 +1,18 @@
+{
+  "format": "24x80, 4-bit indexed, 15 material colors + transparent0",
+  "table_bits": 7680,
+  "palette_bits": 360,
+  "opaque_pixels": 1330,
+  "source_alpha_bounds": [
+    138,
+    126,
+    607,
+    2014
+  ],
+  "real_black_opaque": true,
+  "runtime_alpha": false,
+  "TF_bytes": 0,
+  "source_sha256": "92e2563d5fc3cb4f0d265c80cf45e157c65620f977accdfc7fee3398d2b77a69",
+  "rom_sha256": "3ae699ed478f465d873b6333b75cdec42729822eda4ad183aad02eb8bd301c56",
+  "implementation": "inline asynchronous palette ROM, no pixel latency change"
+}

@@ -1,0 +1,22 @@
+Location         : E:\FPGA_Sim\m53_sta_14\td_project
+Running with     : Tang Dynasty v6.2.168116
+                   Copyright (c) 2012-2025 Anlogic Inc.
+Top Model        : m2v_board_smoke_top
+Device           : EG4S20BG256
+Speed            : NA
+
+Timing Mode      : final
+Setup            : WNS   179ps  TNS        0ps  NUM_FEPS     0
+Hold             : WNS    11ps  TNS        0ps  NUM_FEPS     0
+
+Flow Statistics  :
+---------------------------------------------------------------------------------------------------
+     command     |  #calls  |  wall time   |  cpu time(s)  |  used memory(mb)  |  peak memory(mb)  
+---------------------------------------------------------------------------------------------------
+      route      |    2     |  1m53s(58%)  |   154(60%)    |        944        |        944        
+      place      |    2     |  1m21s(41%)  |   101(39%)    |        929        |        929        
+    import_db    |    1     |    0s(0%)    |     0(0%)     |        234        |        234        
+  import_device  |    1     |    0s(0%)    |     0(0%)     |        85         |        85         
+---------------------------------------------------------------------------------------------------
+      total      |    6     |    3m14s     |      255      |        944        |        944        
+---------------------------------------------------------------------------------------------------

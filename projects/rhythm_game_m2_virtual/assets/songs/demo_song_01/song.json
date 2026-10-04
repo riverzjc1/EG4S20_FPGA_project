@@ -33,7 +33,9 @@
     "attack": 2,
     "background_darkening": "brightness controlled in generated art; no uniform dark overlay or HUD masks",
     "theme_note": "living turquoise crystal heart",
-    "background_note": "M5.2 imagegen reference-edited living-core candidate; user aesthetic review pending"
+    "background_note": "M5.2 formal background retained; user reported sphere improvement on board; M5.3 secondary layer pending board review",
+    "scene_profile": "indexed_quartz_brightness",
+    "reactive_layer": "six mirrored faceted quartz sprites; 24x80 indexed art, 4 PCM bands change brightness"
   },
   "animation": {
     "scope": "historical TITLE/LISTEN sequence, disabled in M5.1 and M5.2",
@@ -48,7 +50,7 @@
   },
   "optional_visuals": {
     "title": "stable Song01 formal background; no full-screen sequence",
-    "select": null,
+    "select": "hold last entered song background; selecting labels does not reload BMP",
     "result": null
   },
   "tf": {
@@ -59,7 +61,7 @@
   },
   "cover": {
     "master": "../../ui/m52_living_core_v01/song01/imagegen_master.png",
-    "thumbnail": "generated/thumbnail.png"
+    "thumbnail": "generated_m53/thumbnail.png"
   },
   "watch": {
     "entry": "SELECT KEY3",
@@ -67,11 +69,11 @@
     "loop": false,
     "first_lba": 65536,
     "right_core": "song-specific living crystal core; motion inside sphere rather than external orbit alone",
-    "timeline": "Audio Master; continuous sphere-body core64 30FPS plus realtime PCM spectrum; no 2FPS slideshow",
+    "timeline": "Audio Master; sphere body30FPS; real PCM snapshot drives secondary layer at display refresh; Pause freezes snapshot; no slideshow",
     "dynamic_layers": [
       "formal static artwork",
       "sphere body core64 RGB565 local30",
-      "FPGA real-time PCM spectrum"
+      "six mirrored faceted quartz sprites; 24x80 indexed art, 4 PCM bands change brightness"
     ],
     "historical_frames": "../../ui/themes_20261004/song01/frames",
     "historical_frame_count": 4,
@@ -126,10 +128,10 @@
         512,
         86
       ],
-      "core_spectrum_role": "core64 is the core itself, permitted only at fixed [256,160,128,128], rendered below realtime spectrum; HUD/cues are protected"
+      "core_spectrum_role": "CORE64 sphere at [256,160,128,128]; scene accents outside this rectangle and above y350; HUD and cues protected"
     },
     "fpga_realtime": [
-      "M4.1 ring/core",
+      "indexed_quartz_brightness",
       "M3 convergence/charge",
       "hit/edge flash"
     ],

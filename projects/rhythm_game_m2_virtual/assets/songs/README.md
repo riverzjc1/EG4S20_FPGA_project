@@ -1,3 +1,16 @@
+# M5.3 稳定选曲与场景响应
+
+当前板级DEFER_SONG_BACKGROUND=1：SELECT的KEY4只切选曲状态，不读BMP，维持最后已进入曲目的背景（首次Song01）。仅进入PLAY/LISTEN后锁存目标背景；实际消隐提交完成且跨域确认曲号匹配后，才允许歌曲PCM pop和local层。菜单PCM不依赖选曲曲号，不因换曲停止。后台先预取PCM是允许的，但歌曲sample_position不能提前推进。同一背景重复进入复用现有显示bank。
+
+SCENE_VISUAL=1开启两个固定profile：Song01 indexed_quartz_brightness，六枚镜像切面水晶，共用一份24×80、4-bit索引/15色纹理，真实四频带控制亮度。Song02 upturned_pointed_spectral_slats，两条外尾上翘的弯线，每侧九根尖头长条，三面倒角，高度随真实四频带变化，每次重建完整尖端，禁止裁切半根羽毛。轮廓透明处不绘制，无色键抠掉水晶内部黑色、无矩形底板、无运行时alpha、无新增TF数据/DSP。CORE64球体30FPS保留；新层在中央[256,160,128,128]之外且y<350，TITLE/SELECT关闭，INTRO保留原启动细环。SCENE_VISUAL=0保留原M5.1细环兼容回归。Pause冻结PCM快照；不另建动画时钟。
+
+水晶制作入口scripts/build_m53_crystal_rom.py：原生imagegen透明切面素材→alpha阈值裁边→24×80→15色量化→4-bit索引0透明→Verilog行ROM/调色板。alpha只在PC预处理使用，FPGA只判断索引0。当前ROM已嵌入m2v_music_visual.v；重做素材时替换生成函数，重新预览/STA。正式来源assets/ui/m53_crystal_sprite_v01，半根羽毛候选和矩形灯光候选未采用。generated_m53中manifest/header/chart/thumbnail是本轮转换记录，generated_m52保持18号历史不覆盖。
+
+song.json中的visual.scene_profile记录编译期当前主题身份；它不是任意运行时shader。只有两个已有槽位，不为未添加歌曲预建新配置系统。TF沿用18号七区，19号不要求重写卡。以下M5.2资源格式继续有效。
+
+
+本轮generated_m53 chart是正式事件导出记录；Song02生产ROM保留FORMAL_CHART历史分支，禁止直接用此导出覆盖。header逐字节相同，正式事件/计数核对一致。
+
 # M5.2 当前 CORE64 profile
 
 Song01/Song02仍共享既有PCM/判定核心，各自song.json保留audio/chart权威与theme/approach；本轮仅更新背景、hybrid_visual和对应编译header。Song01仍84颗/600ms，Song02正式226颗/400ms，历史60/120保留。完整格式仍为现有schema1，不引入第二套运行时metadata播放器。
@@ -10,7 +23,7 @@ CORE_PROFILE=1启用64×64/F81F；默认0保留既有64×32/0000兼容测试。�
 
 公共资源仍在已有m2v_hybrid_package.vh：INTRO局部102400、PCM116736、192000样本/4秒/non-loop；待机106496、756000样本/15.75秒。MENU/SFX功能复用同一PCM FIFO和输出混音；正式歌曲sample_position只由实际歌曲成功pop推进。菜单FIFO reprime可能短静音，不是无缝播放器。
 
-转换入口scripts/build_m52_living_core.py；静态背景/音频/谱面继续由build_song_package.py输出generated_m52，audio/chart原件不重复制作。公共profile由前者写回现有header，不另建运行时权威。生产记录、actual compositor预览、已写TF manifest和routed验收见[M5.2报告](../../../../docs/M5.2_活体晶核与待机音效返工_2026-10-04.md)。下方为历史格式与说明。
+转换入口scripts/build_m52_living_core.py；静态背景/音频/谱面继续由prepare_song_package.py输出generated_m52，audio/chart原件不重复制作。公共profile由前者写回现有header，不另建运行时权威。生产记录、actual compositor预览、已写TF manifest和routed验收见[M5.2报告](../../../../docs/M5.2_活体晶核与待机音效返工_2026-10-04.md)。下方为历史格式与说明。
 
 ---
 

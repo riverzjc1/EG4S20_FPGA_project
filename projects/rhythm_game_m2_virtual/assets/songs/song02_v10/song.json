@@ -33,8 +33,10 @@
     "peak_shift": 11,
     "attack": 2,
     "background_darkening": "brightness controlled in generated art; no uniform dark overlay or HUD masks",
-    "background_note": "M5.2 imagegen reference-edited living-core candidate; user aesthetic review pending",
-    "theme_note": "living golden solar heart"
+    "background_note": "M5.2 formal background retained; user reported sphere improvement on board; M5.3 secondary layer pending board review",
+    "theme_note": "living golden solar heart",
+    "scene_profile": "upturned_pointed_spectral_slats",
+    "reactive_layer": "two upturned shoulder curves; nine complete pointed bevel slats per side, four PCM bands change length"
   },
   "animation": {
     "scope": "historical TITLE/LISTEN sequence, disabled in M5.1 and M5.2",
@@ -50,7 +52,7 @@
   },
   "optional_visuals": {
     "title": "stable Song01 formal background; no full-screen sequence",
-    "select": null,
+    "select": "hold last entered song background; selecting labels does not reload BMP",
     "result": null
   },
   "tf": {
@@ -65,7 +67,7 @@
   "lane_mask": 15,
   "cover": {
     "master": "../../ui/m52_living_core_v01/song02/imagegen_master.png",
-    "thumbnail": "generated/thumbnail.png"
+    "thumbnail": "generated_m53/thumbnail.png"
   },
   "trial_chart": {
     "parent_notes": 120,
@@ -83,11 +85,11 @@
     "loop": false,
     "first_lba": 73728,
     "right_core": "song-specific living crystal core; motion inside sphere rather than external orbit alone",
-    "timeline": "Audio Master; continuous sphere-body core64 30FPS plus realtime PCM spectrum; no 2FPS slideshow",
+    "timeline": "Audio Master; sphere body30FPS; real PCM snapshot drives secondary layer at display refresh; Pause freezes snapshot; no slideshow",
     "dynamic_layers": [
       "formal static artwork",
       "sphere body core64 RGB565 local30",
-      "FPGA real-time PCM spectrum"
+      "two upturned shoulder curves; nine complete pointed bevel slats per side, four PCM bands change length"
     ],
     "historical_frames": "../../ui/themes_20261004/song02/frames",
     "historical_frame_count": 4,
@@ -128,7 +130,7 @@
         512,
         86
       ],
-      "core_spectrum_role": "core64 is the core itself, permitted only at fixed [256,160,128,128], rendered below realtime spectrum; HUD/cues are protected"
+      "core_spectrum_role": "CORE64 sphere at [256,160,128,128]; scene accents outside this rectangle and above y350; HUD and cues protected"
     },
     "fallback": "formal static background + FPGA real-time music visual",
     "background_static": "../../ui/m52_living_core_v01/song02/background.bmp",
@@ -151,7 +153,12 @@
     "samples_per_frame": 1600,
     "local_animation_role": "central sphere body; static outer shell and orbital artwork; FPGA spectrum overlays above",
     "profile": "core64",
-    "compiled_header": "../../../src/board/m2v_hybrid_package.vh"
+    "compiled_header": "../../../src/board/m2v_hybrid_package.vh",
+    "fpga_realtime": [
+      "upturned_pointed_spectral_slats",
+      "M3 convergence/charge",
+      "hit/edge flash"
+    ]
   },
   "formal_chart": {
     "enabled": true,

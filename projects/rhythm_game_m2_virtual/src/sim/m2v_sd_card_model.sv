@@ -5,6 +5,7 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
     localparam IMAGE_BYTES=54+640*480*3;
     reg [7:0] pcm[0:3839999];
     reg [7:0] local_media[0:(HYBRID_SUPPORT ? (CORE_PROFILE ? 1044480:276480):1)-1];
+    reg [7:0] local_media2[0:(CORE_PROFILE && SONG2_SUPPORT ? 1044480:1)-1];
     reg [7:0] pcm2[0:(SONG2_SUPPORT ? 3840000:1)-1];
     reg [7:0] image[0:(ANIMATION ? 5:2)*IMAGE_BYTES-1];
     string image0="../assets/card_image_0.bmp",image1="../assets/card_image_1.bmp";
@@ -52,11 +53,13 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
                     if((!FORMAL_MEDIA || argument<8192 || (ANIMATION && argument>=16384 && argument<23588) || (SONG2_SUPPORT && argument>=24576 && argument<26377)) && offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
                     if(FORMAL_MEDIA && argument>=8192 && argument<16384 && offset+512>3840000)$fatal(1,"SD_PCM_ADDRESS");
                     if(CORE_PROFILE && argument>=110592 && argument<112393)begin base=0;offset=(argument-110592)*512;end
+                    if(CORE_PROFILE && SONG2_SUPPORT && argument>=112640 && argument<114441)begin base=IMAGE_BYTES;offset=(argument-112640)*512;end
                     enqueue(0);repeat(5+argument%7+TOKEN_DELAY)enqueue(255);enqueue(8'hfe);
                     for(i=0;i<512;i=i+1)
                         // Short M5.1 intro transaction fixture reuses known test
                         // bytes, not a production music/intro asset.
                         if(MENU_FIXTURE && argument>=106496 && argument<106509)enqueue(pcm[(argument-106496)*512+i]);
+                        else if(CORE_PROFILE && SONG2_SUPPORT && argument>=98304 && argument<100344)enqueue(local_media2[(argument-98304)*512+i]);
                         else if(CORE_PROFILE && argument>=94208 && argument<96248)enqueue(local_media[(argument-94208)*512+i]);
                         else if(INTRO_FIXTURE && argument>=90112 && argument<90125)enqueue(pcm[(argument-90112)*512+i]);
                         else if(INTRO_FIXTURE && argument>=86016 && argument<86556)enqueue(local_media[(argument-86016)*512+i]);
@@ -103,6 +106,12 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
             fd=$fopen(CORE_PROFILE ? "../assets/ui/m52_living_core_v01/song01/hybrid/local_animation.bin":"../assets/songs/demo_song_01/hybrid_v02/local_animation.bin","rb");
             if(!fd)$fatal(1,"SD_LOCAL_MISSING");count=$fread(local_media,fd);$fclose(fd);
             if(count!=(CORE_PROFILE ? 1044480:276480))$fatal(1,"SD_LOCAL_SHORT");
+        end
+        if(CORE_PROFILE && SONG2_SUPPORT)begin
+            fd=$fopen("../assets/ui/m52_living_core_v01/song02/hybrid/local_animation.bin","rb");
+            if(!fd)$fatal(1,"SD_LOCAL2_MISSING");count=$fread(local_media2,fd);$fclose(fd);
+            if(count!=1044480)$fatal(1,"SD_LOCAL2_SHORT");
+            image1="../assets/ui/m52_living_core_v01/song02/background.bmp";
         end
         if(WATCH_SUPPORT)image0="../assets/ui/themes_20261004/song01/play_640x480.bmp";
         if(CORE_PROFILE)image0="../assets/ui/m52_living_core_v01/song01/background.bmp";

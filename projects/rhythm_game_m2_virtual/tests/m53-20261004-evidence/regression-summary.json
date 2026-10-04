@@ -1,0 +1,66 @@
+[
+  {
+    "case": "audio",
+    "pass": [
+      "# PASS: M52 actual intro=192000 PCM; menu loops=3; cold source switches/replay=3; actual song excerpts/manual pause/LISTEN no scoring; SFX output samples=10390; all 2136256 PCM pops exact; requests=8351"
+    ],
+    "scope": "unchanged backend; manual/capacity include current cosmetic milestone pipeline",
+    "source": "E:/FPGA_Sim/m53_audio_01/audio.log"
+  },
+  {
+    "case": "manual",
+    "pass": [
+      "# PASS: M51 Formal manual two runs 226 notes 12 doubles; 400ms cues checks=452; signed judgement boundaries; pause/replay"
+    ],
+    "scope": "unchanged backend; manual/capacity include current cosmetic milestone pipeline",
+    "source": "E:/FPGA_Sim/m53_formal_03/formal.log"
+  },
+  {
+    "case": "capacity",
+    "pass": [
+      "# PASS: M51 synthetic 520 notes / 130 per lane twice; 10bit P/combo/max/CDC and 8bit lane cursor"
+    ],
+    "scope": "unchanged backend; manual/capacity include current cosmetic milestone pipeline",
+    "source": "E:/FPGA_Sim/m53_formal_03/capacity.log"
+  },
+  {
+    "case": "core1",
+    "pass": [
+      "# PASS: M52 CORE64 local loop=1 sectors=223 loaded=12 rejected=3 late=2 pixel_checks=229562 visible=60984 pause/resume/replay/slow/missing/checksum/timeout/atomic"
+    ],
+    "scope": "unchanged backend; manual/capacity include current cosmetic milestone pipeline",
+    "source": "E:/FPGA_Sim/m53_local_01/core1.log"
+  },
+  {
+    "case": "core2",
+    "pass": [
+      "# PASS: M52 CORE64 local loop=1 sectors=223 loaded=12 rejected=3 late=2 pixel_checks=229562 visible=60984 pause/resume/replay/slow/missing/checksum/timeout/atomic"
+    ],
+    "scope": "unchanged backend; manual/capacity include current cosmetic milestone pipeline",
+    "source": "E:/FPGA_Sim/m53_local_01/core2.log"
+  },
+  {
+    "case": "intro",
+    "pass": [
+      "# PASS: M52 CORE64 local loop=1 sectors=206 loaded=11 rejected=3 late=2 pixel_checks=223279 visible=56628 pause/resume/replay/slow/missing/checksum/timeout/atomic"
+    ],
+    "scope": "unchanged backend; manual/capacity include current cosmetic milestone pipeline",
+    "source": "E:/FPGA_Sim/m53_local_01/intro.log"
+  },
+  {
+    "case": "compositor",
+    "pass": [
+      "# PASS: M52 actual compositor movie pixels=124416000 / 405 frames; actual intro/song PCM envelopes; stable TITLE; open LISTEN ring_pixels=1409488"
+    ],
+    "scope": "current compositor/selection source",
+    "source": "E:/FPGA_Sim/m53_preview_06/simulation.log"
+  },
+  {
+    "case": "select_spi_sdram",
+    "pass": [
+      "# PASS: M53 SELECT21 changes no BMP/reprime stall menu_pops=9996; enter Song02 commits before sample0; actual SPI/SDRAM pixels=15087360 samples=8000 loads=2 local_checks=56628 pause/resume"
+    ],
+    "scope": "current compositor/selection source",
+    "source": "E:/FPGA_Sim/m53_s4_08/m53_media/td_project/simulation.log"
+  }
+]

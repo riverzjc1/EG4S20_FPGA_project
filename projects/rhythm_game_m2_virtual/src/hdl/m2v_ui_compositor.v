@@ -1,7 +1,7 @@
 // Board UI: one TF/BMP background plus bounded dynamic overlays at 640x480.
 // A2 note renderer and gameplay time/feedback are unchanged. No framebuffer,
 // Unicode decoder, per-pixel decimal divide or new image loading path.
-module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,
+module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,SCENE_VISUAL=0,
                           parameter integer BAKED_LABELS=0,
                           parameter integer FORMAL_SONG=0,SONG2_ENABLE=0,
                           parameter integer MUSIC_VISUAL=0,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
@@ -67,7 +67,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
     wire music_visible;
     wire [23:0] music_rgb;
     generate if(FORMAL_SONG && MUSIC_VISUAL)begin : music
-        m2v_music_visual #(.M51_VISUAL(M51_VISUAL),.THEMED_UI(THEMED_UI),.CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) layer(
+        m2v_music_visual #(.SCENE_VISUAL(SCENE_VISUAL),.M51_VISUAL(M51_VISUAL),.THEMED_UI(THEMED_UI),.CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) layer(
             .pix_clk(pix_clk),.rst_n(pix_rst_n),.snapshot_update(snapshot_update),
             .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(spectrum),.ui_state(ui_state),.selected_song(selected_song),
             .visible(music_visible),.rgb(music_rgb));

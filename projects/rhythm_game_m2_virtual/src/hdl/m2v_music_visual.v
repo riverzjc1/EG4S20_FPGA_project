@@ -2,7 +2,7 @@
 // 4px tile comparisons, no pixel multiplier, trig, rotation or alpha blending.
 // Lower bound ends at y=348, before the M3 bottom plate starts at y=352.
 module m2v_music_visual #(
-    parameter integer THEMED_UI=0,M51_VISUAL=0,
+    parameter integer THEMED_UI=0,M51_VISUAL=0,SCENE_VISUAL=0,
     parameter [23:0] CORE_COLOR=24'h26b8cc,
     parameter [23:0] SPECTRUM_COLOR=24'h6ef5ff
 )(
@@ -283,8 +283,344 @@ module m2v_music_visual #(
     wire music_active=ui_state==3 || ui_state==4 || (M51_VISUAL && (ui_state==0 || ui_state==6 || ui_state==7));
     wire [23:0] ring_color=THEMED_UI ? (selected_song ? 24'hffe097:24'h8bfce3):SPECTRUM_COLOR;
     wire [23:0] halo_color=selected_song ? 24'hb9a268:24'h529c96;
-    assign visible=music_active && (M51_VISUAL ? (halo || fine_spoke):(ring_base || ring_active || core));
-    assign rgb=M51_VISUAL ? (fine_spoke ? ring_color:halo_color):
+    // M5.3: two curved shoulders + downward spectral feathers; six quartz
+    // prisms encode band height as material brightness. No image recoloring,
+    // rectangular mask, free-running effect clock or additional TF traffic.
+    function [7:0] wing_shoulder;
+        input [7:0] x;
+        begin case(x)
+            8'd66:wing_shoulder=8'd228;
+            8'd67:wing_shoulder=8'd229;
+            8'd68:wing_shoulder=8'd230;
+            8'd69:wing_shoulder=8'd231;
+            8'd70:wing_shoulder=8'd232;
+            8'd71:wing_shoulder=8'd233;
+            8'd72:wing_shoulder=8'd234;
+            8'd73:wing_shoulder=8'd235;
+            8'd74:wing_shoulder=8'd235;
+            8'd75:wing_shoulder=8'd236;
+            8'd76:wing_shoulder=8'd237;
+            8'd77:wing_shoulder=8'd238;
+            8'd78:wing_shoulder=8'd238;
+            8'd79:wing_shoulder=8'd239;
+            8'd80:wing_shoulder=8'd239;
+            8'd81:wing_shoulder=8'd240;
+            8'd82:wing_shoulder=8'd240;
+            8'd83:wing_shoulder=8'd241;
+            8'd84:wing_shoulder=8'd241;
+            8'd85:wing_shoulder=8'd241;
+            8'd86:wing_shoulder=8'd242;
+            8'd87:wing_shoulder=8'd242;
+            8'd88:wing_shoulder=8'd242;
+            8'd89:wing_shoulder=8'd243;
+            8'd90:wing_shoulder=8'd243;
+            8'd91:wing_shoulder=8'd243;
+            8'd92:wing_shoulder=8'd243;
+            8'd93:wing_shoulder=8'd244;
+            8'd94:wing_shoulder=8'd244;
+            8'd95:wing_shoulder=8'd244;
+            8'd96:wing_shoulder=8'd244;
+            8'd97:wing_shoulder=8'd244;
+            8'd98:wing_shoulder=8'd244;
+            8'd99:wing_shoulder=8'd244;
+            8'd100:wing_shoulder=8'd244;
+            8'd101:wing_shoulder=8'd244;
+            8'd102:wing_shoulder=8'd244;
+            8'd103:wing_shoulder=8'd244;
+            8'd104:wing_shoulder=8'd244;
+            8'd105:wing_shoulder=8'd244;
+            8'd106:wing_shoulder=8'd244;
+            8'd107:wing_shoulder=8'd244;
+            8'd108:wing_shoulder=8'd244;
+            8'd109:wing_shoulder=8'd244;
+            8'd110:wing_shoulder=8'd244;
+            8'd111:wing_shoulder=8'd243;
+            8'd112:wing_shoulder=8'd243;
+            8'd113:wing_shoulder=8'd243;
+            8'd114:wing_shoulder=8'd243;
+            8'd115:wing_shoulder=8'd243;
+            8'd116:wing_shoulder=8'd242;
+            8'd117:wing_shoulder=8'd242;
+            8'd118:wing_shoulder=8'd242;
+            8'd119:wing_shoulder=8'd242;
+            8'd120:wing_shoulder=8'd241;
+            8'd121:wing_shoulder=8'd241;
+            8'd122:wing_shoulder=8'd241;
+            8'd123:wing_shoulder=8'd240;
+            8'd124:wing_shoulder=8'd240;
+            8'd125:wing_shoulder=8'd240;
+            8'd126:wing_shoulder=8'd239;
+            8'd127:wing_shoulder=8'd239;
+            8'd128:wing_shoulder=8'd238;
+            8'd129:wing_shoulder=8'd238;
+            8'd130:wing_shoulder=8'd238;
+            8'd131:wing_shoulder=8'd237;
+            8'd132:wing_shoulder=8'd237;
+            8'd133:wing_shoulder=8'd236;
+            8'd134:wing_shoulder=8'd236;
+            8'd135:wing_shoulder=8'd235;
+            8'd136:wing_shoulder=8'd235;
+            8'd137:wing_shoulder=8'd234;
+            8'd138:wing_shoulder=8'd234;
+            8'd139:wing_shoulder=8'd233;
+            8'd140:wing_shoulder=8'd233;
+            8'd141:wing_shoulder=8'd232;
+            8'd142:wing_shoulder=8'd232;
+            8'd143:wing_shoulder=8'd231;
+            8'd144:wing_shoulder=8'd231;
+            8'd145:wing_shoulder=8'd230;
+            8'd146:wing_shoulder=8'd230;
+            8'd147:wing_shoulder=8'd229;
+            8'd148:wing_shoulder=8'd228;
+            8'd149:wing_shoulder=8'd228;
+            8'd150:wing_shoulder=8'd227;
+            8'd151:wing_shoulder=8'd227;
+            8'd152:wing_shoulder=8'd226;
+            8'd153:wing_shoulder=8'd225;
+            8'd154:wing_shoulder=8'd225;
+            8'd155:wing_shoulder=8'd224;
+            8'd156:wing_shoulder=8'd223;
+            8'd157:wing_shoulder=8'd223;
+            8'd158:wing_shoulder=8'd222;
+            8'd159:wing_shoulder=8'd221;
+            8'd160:wing_shoulder=8'd221;
+            8'd161:wing_shoulder=8'd220;
+            8'd162:wing_shoulder=8'd219;
+            8'd163:wing_shoulder=8'd219;
+            8'd164:wing_shoulder=8'd218;
+            8'd165:wing_shoulder=8'd217;
+            8'd166:wing_shoulder=8'd216;
+            8'd167:wing_shoulder=8'd216;
+            8'd168:wing_shoulder=8'd215;
+            8'd169:wing_shoulder=8'd214;
+            8'd170:wing_shoulder=8'd213;
+            8'd171:wing_shoulder=8'd213;
+            8'd172:wing_shoulder=8'd212;
+            8'd173:wing_shoulder=8'd211;
+            8'd174:wing_shoulder=8'd210;
+            8'd175:wing_shoulder=8'd209;
+            8'd176:wing_shoulder=8'd209;
+            8'd177:wing_shoulder=8'd208;
+            8'd178:wing_shoulder=8'd207;
+            8'd179:wing_shoulder=8'd206;
+            8'd180:wing_shoulder=8'd205;
+            8'd181:wing_shoulder=8'd205;
+            8'd182:wing_shoulder=8'd204;
+            8'd183:wing_shoulder=8'd203;
+            8'd184:wing_shoulder=8'd202;
+            8'd185:wing_shoulder=8'd201;
+            8'd186:wing_shoulder=8'd200;
+            8'd187:wing_shoulder=8'd199;
+            8'd188:wing_shoulder=8'd199;
+            8'd189:wing_shoulder=8'd198;
+            8'd190:wing_shoulder=8'd197;
+            8'd191:wing_shoulder=8'd196;
+            8'd192:wing_shoulder=8'd195;
+            8'd193:wing_shoulder=8'd194;
+            8'd194:wing_shoulder=8'd193;
+            8'd195:wing_shoulder=8'd192;
+            8'd196:wing_shoulder=8'd191;
+            8'd197:wing_shoulder=8'd191;
+            8'd198:wing_shoulder=8'd190;
+            8'd199:wing_shoulder=8'd189;
+            8'd200:wing_shoulder=8'd188;
+            8'd201:wing_shoulder=8'd187;
+            8'd202:wing_shoulder=8'd186;
+            8'd203:wing_shoulder=8'd185;
+            8'd204:wing_shoulder=8'd184;
+            8'd205:wing_shoulder=8'd183;
+            8'd206:wing_shoulder=8'd182;
+            8'd207:wing_shoulder=8'd181;
+            8'd208:wing_shoulder=8'd180;
+            8'd209:wing_shoulder=8'd179;
+            8'd210:wing_shoulder=8'd178;
+            8'd211:wing_shoulder=8'd177;
+            8'd212:wing_shoulder=8'd176;
+            8'd213:wing_shoulder=8'd175;
+            8'd214:wing_shoulder=8'd174;
+            8'd215:wing_shoulder=8'd173;
+            8'd216:wing_shoulder=8'd172;
+            8'd217:wing_shoulder=8'd171;
+            8'd218:wing_shoulder=8'd170;
+            8'd219:wing_shoulder=8'd169;
+            8'd220:wing_shoulder=8'd168;
+            8'd221:wing_shoulder=8'd167;
+            8'd222:wing_shoulder=8'd166;
+            default:wing_shoulder=8'd255;
+        endcase end
+    endfunction
+    wire [7:0] shoulder_y=wing_shoulder(dx[7:0]);
+    wire [7:0] shoulder_prev=wing_shoulder(dx[7:0]-1'b1);
+    wire [7:0] shoulder_lo=shoulder_y<shoulder_prev ? shoulder_y:shoulder_prev;
+    wire [7:0] shoulder_hi=shoulder_y>shoulder_prev ? shoulder_y:shoulder_prev;
+    wire shoulder=dx>=67 && dx<=222 && pixel_y>=shoulder_lo && pixel_y<=shoulder_hi+1;
+    reg feather_column;
+    reg [3:0] feather_sx,wing_energy;
+    reg [7:0] feather_top;
+    reg [6:0] feather_length;
+    integer feather_slot;
+    always @(*)begin
+        feather_column=0;feather_sx=0;wing_energy=0;feather_top=0;feather_length=0;
+        for(feather_slot=0;feather_slot<9;feather_slot=feather_slot+1)begin
+            if(dx>=76+feather_slot*16 && dx<92+feather_slot*16)begin
+                feather_column=1;
+                feather_sx=pixel_x<320 ? 15-(dx-(76+feather_slot*16)):dx-(76+feather_slot*16);
+                feather_top=wing_shoulder(84+feather_slot*16)+2;
+                wing_energy=feather_slot<2 ? fine_levels[3:0]:feather_slot<4 ? fine_levels[7:4]:feather_slot<7 ? fine_levels[11:8]:fine_levels[15:12];
+                feather_length=13+(feather_slot<5 ? feather_slot:8-feather_slot)*4+{2'b0,wing_energy,1'b0};
+            end
+        end
+    end
+    wire [9:0] feather_y=pixel_y-feather_top;
+    wire feather_window=feather_column && pixel_y>=feather_top && feather_y<feather_length;
+    wire [6:0] feather_remaining=feather_length-feather_y;
+    // Complete pointed slats: changing length reconstructs the tapered tip,
+    // never reveals half of a cropped bitmap. Three bevel faces, no backdrop.
+    wire [3:0] feather_center=4'd8+{3'd0,feather_y[5]};
+    wire [3:0] feather_ax=feather_sx>=feather_center ? feather_sx-feather_center:feather_center-feather_sx;
+    wire [3:0] feather_half=feather_remaining<8 ? {1'b0,feather_remaining[3:1]}:feather_y<2 ? 4'd1:4'd3;
+    wire feather_visible=feather_window && feather_ax<=feather_half;
+    wire feather_spine=feather_ax==0;
+    wire feather_face=feather_sx<feather_center;
+    wire [23:0] feather_bright=wing_energy>=9 ? 24'hfff4d5:wing_energy>=5 ? 24'hecd6a4:24'hc3ab7d;
+    wire [23:0] feather_gold=wing_energy>=9 ? 24'hecc27e:wing_energy>=5 ? 24'hc8a36a:24'h9b8055;
+    wire [23:0] feather_side=wing_energy>=9 ? 24'hac813f:wing_energy>=5 ? 24'h926c36:24'h71542e;
+    wire [23:0] feather_rgb=feather_spine ? feather_bright:feather_face ? feather_gold:feather_side;
+    wire spectral_wing=shoulder || feather_visible;
+    wire [23:0] wing_rgb=shoulder ? (pixel_y==shoulder_hi+1 ? 24'hc99c53:24'hfff0c5):feather_rgb;
+    function [95:0] crystal_row;
+        input [6:0] row;
+        begin case(row)
+            7'd0:crystal_row=96'h00000000000e000000000000;
+            7'd1:crystal_row=96'h000000000006800000000000;
+            7'd2:crystal_row=96'h00000000004dbb0000000000;
+            7'd3:crystal_row=96'h00000000007dbb9000000000;
+            7'd4:crystal_row=96'h00000000047fbb9100000000;
+            7'd5:crystal_row=96'h000000004474bbb100000000;
+            7'd6:crystal_row=96'h000000007774999910000000;
+            7'd7:crystal_row=96'h000000077777999111000000;
+            7'd8:crystal_row=96'h0000000477775b9911900000;
+            7'd9:crystal_row=96'h0000007477746e9911100000;
+            7'd10:crystal_row=96'h000007447774e659999b0000;
+            7'd11:crystal_row=96'h00000744477deee59bbb5000;
+            7'd12:crystal_row=96'h00007744477cee5559bbb000;
+            7'd13:crystal_row=96'h00007444447c55555599bb00;
+            7'd14:crystal_row=96'h00074a4444455555559199b0;
+            7'd15:crystal_row=96'h000774aaa445999959991190;
+            7'd16:crystal_row=96'h0007224aaaf9999999999119;
+            7'd17:crystal_row=96'h00077224aa6b599999b9919c;
+            7'd18:crystal_row=96'h000772224a655595599995b6;
+            7'd19:crystal_row=96'h000772222f555559919cdcb6;
+            7'd20:crystal_row=96'h00074777275b599559cde556;
+            7'd21:crystal_row=96'h0004477777f9956f655ee556;
+            7'd22:crystal_row=96'h0000a777774ee666eb5eeee6;
+            7'd23:crystal_row=96'h0fb564777246feeeb95ee6ef;
+            7'd24:crystal_row=96'h0a556477774f46eeb99e6fef;
+            7'd25:crystal_row=96'h46e44477777f46eeebb566ef;
+            7'd26:crystal_row=96'haebe4447774f4febebee6e6f;
+            7'd27:crystal_row=96'haebbf4f777464f6ebee6f66f;
+            7'd28:crystal_row=96'haa5be4f77746ff6ebb6ff66f;
+            7'd29:crystal_row=96'h0a6b55f77246aa6ebb66f666;
+            7'd30:crystal_row=96'h0aaeeed77246a666eb6fa666;
+            7'd31:crystal_row=96'h0aafe677774e666a6eeaa6e6;
+            7'd32:crystal_row=96'h00aa5477774e66f666efa6ee;
+            7'd33:crystal_row=96'h0063f772274ee6666f6fae8e;
+            7'd34:crystal_row=96'h0058f777224ee66fffff4e8e;
+            7'd35:crystal_row=96'h0008f777724be66f444ffeb5;
+            7'd36:crystal_row=96'h00034777724ee6ff444ff5b5;
+            7'd37:crystal_row=96'h000a4777724ee6ff4444f5bb;
+            7'd38:crystal_row=96'h000a4777724e66f44444f5b0;
+            7'd39:crystal_row=96'h000aa744774e66644444fbb0;
+            7'd40:crystal_row=96'h000aa77777db666f44ff6bb0;
+            7'd41:crystal_row=96'h000aa77777d9e666f4fa6bb0;
+            7'd42:crystal_row=96'h000aa77777dbbe66ffff6bb0;
+            7'd43:crystal_row=96'h000aa77777dbeee66fff6bb0;
+            7'd44:crystal_row=96'h000aa77777dbeebeafff6bb0;
+            7'd45:crystal_row=96'h000aa77777dbeee6ffff69b0;
+            7'd46:crystal_row=96'h000aa77777dbeee6f66a69b0;
+            7'd47:crystal_row=96'h000aa47777dbeeeef6eae9e0;
+            7'd48:crystal_row=96'h000aa47777dbeeee666eb8e0;
+            7'd49:crystal_row=96'h000a377777dbeeeee6f6b8e0;
+            7'd50:crystal_row=96'h000a377777dbeeebe66f6880;
+            7'd51:crystal_row=96'h0006347777dbeebbbeff6880;
+            7'd52:crystal_row=96'h0003344777dbeebbbf4fe880;
+            7'd53:crystal_row=96'h00003a4777dbeeb5644fe830;
+            7'd54:crystal_row=96'h00003a44776beee6444fe880;
+            7'd55:crystal_row=96'h00003aa4776bbb66444fe880;
+            7'd56:crystal_row=96'h00008aa477695e6f44ffe8b0;
+            7'd57:crystal_row=96'h00008aa4476e666f4fffbbb0;
+            7'd58:crystal_row=96'h00008aa44466aff44ff6b880;
+            7'd59:crystal_row=96'h00008aaa4466f6f4fff6e880;
+            7'd60:crystal_row=96'h0000b3aaa46666fffff68880;
+            7'd61:crystal_row=96'h000058aa476f66fff6f68880;
+            7'd62:crystal_row=96'h00006ba47766fffffe66bb00;
+            7'd63:crystal_row=96'h00003664776efffffee5bb00;
+            7'd64:crystal_row=96'h0000866a476effff6ee59900;
+            7'd65:crystal_row=96'h0000e34fa76e6ff6eef6ee00;
+            7'd66:crystal_row=96'h00000aa7faee66fee66e8a00;
+            7'd67:crystal_row=96'h000000a77feeeeeeeee86000;
+            7'd68:crystal_row=96'h000000ff72cbeeef6eb80000;
+            7'd69:crystal_row=96'h0000000a724f44f665b60000;
+            7'd70:crystal_row=96'h0000000aa77f44ffe9b00000;
+            7'd71:crystal_row=96'h00000000a47fafff6be00000;
+            7'd72:crystal_row=96'h000000000a7f666fe8000000;
+            7'd73:crystal_row=96'h0000000006746666b0000000;
+            7'd74:crystal_row=96'h0000000000a4eeebe0000000;
+            7'd75:crystal_row=96'h0000000000ea6eeb00000000;
+            7'd76:crystal_row=96'h00000000000368be00000000;
+            7'd77:crystal_row=96'h0000000000008b8000000000;
+            7'd78:crystal_row=96'h0000000000008b0000000000;
+            7'd79:crystal_row=96'h000000000000050000000000;
+            default:crystal_row=0;
+        endcase end
+    endfunction
+    function [23:0] crystal_palette;
+        input [3:0] index;
+        begin case(index)
+            4'd1:crystal_palette=24'hffffff;
+            4'd2:crystal_palette=24'h002729;
+            4'd3:crystal_palette=24'h0aebf6;
+            4'd4:crystal_palette=24'h258492;
+            4'd5:crystal_palette=24'h88d9de;
+            4'd6:crystal_palette=24'h3dc2c4;
+            4'd7:crystal_palette=24'h005b5f;
+            4'd8:crystal_palette=24'h50ffff;
+            4'd9:crystal_palette=24'hb9ffff;
+            4'd10:crystal_palette=24'h00a9c0;
+            4'd11:crystal_palette=24'h86ffff;
+            4'd12:crystal_palette=24'h7ac7b4;
+            4'd13:crystal_palette=24'h53a2a9;
+            4'd14:crystal_palette=24'h59e6d9;
+            4'd15:crystal_palette=24'h25afa1;
+            default:crystal_palette=0;
+        endcase end
+    endfunction
+    // One palette ROM is shared by six non-overlapping quartz placements.
+    wire [1:0] crystal_id=dx<106 ? 0:dx<146 ? 1:2;
+    wire [9:0] crystal_cx=crystal_id==0 ? 86:crystal_id==1 ? 126:166;
+    wire [9:0] crystal_top=crystal_id==0 ? 180:crystal_id==1 ? 184:181;
+    wire [9:0] crystal_height=crystal_id==0 ? 64:crystal_id==1 ? 80:54;
+    wire crystal_window=dx>=crystal_cx-12 && dx<crystal_cx+12 && pixel_y>=crystal_top && pixel_y<crystal_top+crystal_height;
+    wire [9:0] crystal_x=dx-(crystal_cx-12),crystal_y=pixel_y-crystal_top;
+    wire [6:0] crystal_sy=crystal_id==0 ? crystal_y[6:0]+(crystal_y[6:0]>>2):
+                          crystal_id==1 ? crystal_y[6:0]:crystal_y[6:0]+(crystal_y[6:0]>>1);
+    wire [4:0] crystal_sx=pixel_x<320 ? 5'd23-crystal_x[4:0]:crystal_x[4:0];
+    wire [95:0] crystal_pixels=crystal_row(crystal_sy);
+    wire [3:0] crystal_index=crystal_pixels[{crystal_sx,2'b00}+:4];
+    wire quartz=crystal_window && crystal_index!=0;
+    wire [3:0] quartz_energy=crystal_id==0 ? (pixel_x<320 ? fine_levels[3:0]:fine_levels[7:4]):
+                              crystal_id==1 ? (pixel_x<320 ? fine_levels[11:8]:fine_levels[15:12]):
+                                              (pixel_x<320 ? fine_levels[7:4]:fine_levels[11:8]);
+    wire [23:0] quartz_material=crystal_palette(crystal_index);
+    wire [7:0] qr=quartz_material[23:16],qg=quartz_material[15:8],qb=quartz_material[7:0];
+    wire [23:0] quartz_rgb=quartz_energy>=8 ? quartz_material:quartz_energy>=4 ?
+                           {qr-(qr>>2),qg-(qg>>2),qb-(qb>>2)}:
+                           {(qr>>1)+(qr>>4),(qg>>1)+(qg>>4),(qb>>1)+(qb>>4)};
+    wire scene_active=ui_state==3 || ui_state==4 || ui_state==6 || ui_state==7;
+    wire use_scene=SCENE_VISUAL && M51_VISUAL && ui_state!=0;
+    wire scene_accent=selected_song ? spectral_wing:quartz;
+    assign visible=use_scene ? scene_active && scene_accent:music_active && (M51_VISUAL ? (halo || fine_spoke):(ring_base || ring_active || core));
+    assign rgb=use_scene ? (selected_song ? wing_rgb:quartz_rgb):M51_VISUAL ? (fine_spoke ? ring_color:halo_color):
                ring_active || highlight ? ring_color:
                rim || equator ? CORE_COLOR:
                core ? (inner && core_phase>=2 ? CORE_MID:CORE_DARK):IDLE_COLOR;

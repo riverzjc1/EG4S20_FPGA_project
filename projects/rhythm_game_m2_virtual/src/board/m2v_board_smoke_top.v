@@ -29,8 +29,12 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     output wire [5:0] seg_sel,
     output wire [7:0] seg_data
 );
+    // Keep the existing 50MHz game clock on the dedicated clock network.
+    // Local routing skew otherwise dominates FIFO/snapshot synchronizer hold.
+    wire game_clk;
+    EG_LOGIC_BUFG game_clock_buffer(.i(clk),.o(game_clk));
     reg [15:0] startup_count=16'd0;
-    always @(posedge clk or posedge reset_switch)
+    always @(posedge game_clk or posedge reset_switch)
         if (reset_switch) startup_count<=0;
         else if (!(&startup_count)) startup_count<=startup_count+1'b1;
     wire rst_n=(&startup_count) && !reset_switch;
@@ -47,14 +51,14 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     wire [3:0] key_press;
     genvar k;
     generate for(k=0;k<4;k=k+1) begin : lane_buttons
-        m2v_board_button button(.clk(clk),.rst_n(rst_n),
+        m2v_board_button button(.clk(game_clk),.rst_n(rst_n),
             .key_n(key_n[k]),.press(key_press[k]),.down());
     end endgenerate
     wire start_press=key_press[1], select_press=key_press[3];
     wire pause_down,auto_down;
-    m2v_board_button auto_button(.clk(clk),.rst_n(rst_n),
+    m2v_board_button auto_button(.clk(game_clk),.rst_n(rst_n),
         .key_n(!auto_switch),.press(),.down(auto_down));
-    m2v_board_button pause_button(.clk(clk),.rst_n(rst_n),
+    m2v_board_button pause_button(.clk(game_clk),.rst_n(rst_n),
         .key_n(!pause_switch),.press(),.down(pause_down));
     wire [2:0] game_ui_state;
     wire cmd_start = (start_press || (key_press[2] && game_ui_state==3'd2)) && (game_ui_state == 3'd1 ||
@@ -85,7 +89,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(`HDV_INTRO_SAMPLES),.INTRO_MS(4000),.INTRO_WARMUP_MS(3000),.INTRO_AUDIO_LBA(`HDV_INTRO_AUDIO_LBA),.INTRO_LOCAL_LBA(`HDV_INTRO_LBA),.MENU_AUDIO(1),.MENU_SAMPLES(`HDV_MENU_SAMPLES),.SFX_AUDIO(1),.CORE_ANIMATION(1),.MENU_AUDIO_LBA(`HDV_MENU_AUDIO_LBA),.SONG2_LOCAL_LBA(`HDV_SONG2_LBA),.COUNT_BITS(10),.SONG2_FORMAL(1),.M51_VISUAL(1),.LOCAL_FRAMES(`HDV_FRAMES),.LOCAL_SAMPLES_PER_FRAME(`HDV_SAMPLES_PER_FRAME),.LOCAL_LBA(`HDV_LBA),.JUDGE_BOTTOM(`HDV_JUDGE_BOTTOM),.HYBRID_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1),.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
+    m2v_system_top #(.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(`HDV_INTRO_SAMPLES),.INTRO_MS(4000),.INTRO_WARMUP_MS(3000),.INTRO_AUDIO_LBA(`HDV_INTRO_AUDIO_LBA),.INTRO_LOCAL_LBA(`HDV_INTRO_LBA),.MENU_AUDIO(1),.MENU_SAMPLES(`HDV_MENU_SAMPLES),.SFX_AUDIO(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.CORE_ANIMATION(1),.MENU_AUDIO_LBA(`HDV_MENU_AUDIO_LBA),.SONG2_LOCAL_LBA(`HDV_SONG2_LBA),.COUNT_BITS(10),.SONG2_FORMAL(1),.M51_VISUAL(1),.LOCAL_FRAMES(`HDV_FRAMES),.LOCAL_SAMPLES_PER_FRAME(`HDV_SAMPLES_PER_FRAME),.LOCAL_LBA(`HDV_LBA),.JUDGE_BOTTOM(`HDV_JUDGE_BOTTOM),.HYBRID_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1),.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
         .SONG2_AUDIO_LBA(`M5_SONG2_AUDIO_LBA),.SONG2_STATIC_LBA(`M5_SONG2_BG_LBA),.SONG2_SAMPLES(`M5_SONG2_AUDIO_SAMPLES),.BACKGROUND_ANIMATION(BACKGROUND_ANIMATION),
         .ANIMATION_FPS(`M5_SONG_ANIMATION_FPS),.ANIMATION_FRAMES(`M5_SONG_ANIMATION_FRAMES),.ANIMATION_LOOP(`M5_SONG_ANIMATION_LOOP),
         .ANIMATION_LBA(`M5_SONG_ANIMATION_LBA),.STATIC_LBA(`M5_SONG_BG_LBA),
@@ -93,7 +97,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) core (
-        .rst_n(rst_n), .game_clk(clk), .sd_clk(sd_clk),
+        .rst_n(rst_n), .game_clk(game_clk), .sd_clk(sd_clk),
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),
         .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),.auto_mode(auto_down),
@@ -118,7 +122,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     wire any_fault = write_overflow | read_underflow |
                      protocol_error | audio_overflow;
     reg [1:0] sd_status, load_status, write_status, display_status, fault_status;
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge game_clk or negedge rst_n) begin
         if (!rst_n) begin
             sd_status <= 2'b00;
             load_status <= 2'b00;
@@ -134,7 +138,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
         end
     end
     m2v_board_status status_display (
-        .clk(clk), .rst_n(rst_n),
+        .clk(game_clk), .rst_n(rst_n),
         .sd_ready(sd_status[1]), .load_started(load_status[1]),
         .image_written(write_status[1]), .display_ready(display_status[1]),
         .fault(fault_status[1]), .ui_state(game_ui_state),

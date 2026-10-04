@@ -141,10 +141,26 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
         g_add={2'b0,g_hit[0]}+g_hit[1]+g_hit[2]+g_hit[3];
         m_add={2'b0,miss[0]}+miss[1]+miss[2]+miss[3];
     end
+    // Delay only the cosmetic combo milestone by one game clock. Capture
+    // the old combo threshold with its hit count; score/head judgement stays
+    // on the original edge. The timer no longer receives the ROM-hit chain.
+    reg milestone_pending;
+    reg [2:0] milestone_hit_count,milestone_needed;
+    always @(posedge clk or negedge rst_n)begin
+        if(!rst_n)begin milestone_pending<=0;milestone_hit_count<=0;milestone_needed<=0;milestone<=0;end
+        else begin
+            milestone_pending<=enable && m_add==0 && hit_add!=0;
+            milestone_hit_count<=hit_add;milestone_needed<=milestone_hits_needed;
+            if(enable)begin
+                if(advance && tick_ms && milestone!=0)milestone<=milestone-1'b1;
+                if(milestone_pending && milestone_needed!=0 && milestone_hit_count>=milestone_needed)milestone<=180;
+            end
+        end
+    end
     always @(posedge clk or negedge rst_n)begin
         if(!rst_n)begin
             game_time_ms<=0;sub_ms<=0;perfect_count<=0;good_count<=0;miss_count<=0;
-            combo<=0;max_combo<=0;judge_type<=0;judge_lane<=0;judge_flash_ms<=0;milestone<=0;
+            combo<=0;max_combo<=0;judge_type<=0;judge_lane<=0;judge_flash_ms<=0;
             for(i=0;i<4;i=i+1)begin head[i]<=0;lane_judge[i]<=0;lane_timer[i]<=0;press_timer[i]<=0;end
         end else if(enable)begin
             if(advance)begin
@@ -152,7 +168,6 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
                 if(tick_ms)begin
                     game_time_ms<=game_time_ms+1'b1;
                     if(judge_flash_ms!=0)judge_flash_ms<=judge_flash_ms-1'b1;
-                    if(milestone!=0)milestone<=milestone-1'b1;
                     for(i=0;i<4;i=i+1)begin
                         if(lane_timer[i]!=0)lane_timer[i]<=lane_timer[i]-1'b1;
                         if(press_timer[i]!=0)press_timer[i]<=press_timer[i]-1'b1;
@@ -176,7 +191,6 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
             else if(p_add+g_add!=0)begin
                 combo<=next_combo[COUNT_BITS-1:0];
                 if(max_hits_needed!=0 && hit_add>=max_hits_needed)max_combo<=next_combo[COUNT_BITS-1:0];
-                if(milestone_hits_needed!=0 && hit_add>=milestone_hits_needed)milestone<=180;
             end
         end
     end
