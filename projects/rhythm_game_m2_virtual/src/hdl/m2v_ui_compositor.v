@@ -1,7 +1,7 @@
 // Board UI: one TF/BMP background plus bounded dynamic overlays at 640x480.
 // A2 note renderer and gameplay time/feedback are unchanged. No framebuffer,
 // Unicode decoder, per-pixel decimal divide or new image loading path.
-module m2v_ui_compositor #(parameter integer PRACTICE=0,
+module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,
                           parameter integer BAKED_LABELS=0,
                           parameter integer FORMAL_SONG=0,SONG2_ENABLE=0,
                           parameter integer MUSIC_VISUAL=0,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
@@ -14,7 +14,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
     input wire [2:0] ui_state,
     input wire selected_song,
     input wire [15:0] ui_time_ms,
-    input wire [7:0] perfect_count, good_count, miss_count, combo, max_combo,
+    input wire [COUNT_BITS-1:0] perfect_count, good_count, miss_count, combo, max_combo,
     input wire [3:0] note_active,
     input wire [1:0] judge_type, judge_lane,
     input wire [7:0] judge_flash_ms,
@@ -67,7 +67,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
     wire music_visible;
     wire [23:0] music_rgb;
     generate if(FORMAL_SONG && MUSIC_VISUAL)begin : music
-        m2v_music_visual #(.THEMED_UI(THEMED_UI),.CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) layer(
+        m2v_music_visual #(.M51_VISUAL(M51_VISUAL),.THEMED_UI(THEMED_UI),.CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) layer(
             .pix_clk(pix_clk),.rst_n(pix_rst_n),.snapshot_update(snapshot_update),
             .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(spectrum),.ui_state(ui_state),.selected_song(selected_song),
             .visible(music_visible),.rgb(music_rgb));
@@ -78,22 +78,23 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
     // Convert each counter once after a coherent snapshot (in vertical blank).
     // Digits are ready one pixel clock after snapshot_update, well before DE.
     // Pixel RGB stays combinational: no HDMI/background latency change.
-    function [11:0] decimal_digits;
-        input [7:0] value;
+    function [15:0] decimal_digits;
+        input [COUNT_BITS-1:0] value;
         integer i;
-        reg [11:0] b;
+        reg [15:0] b;
         begin
             b=0;
-            for(i=7;i>=0;i=i-1) begin
+            for(i=COUNT_BITS-1;i>=0;i=i-1) begin
                 if(b[3:0]>=5) b[3:0]=b[3:0]+4'd3;
                 if(b[7:4]>=5) b[7:4]=b[7:4]+4'd3;
                 if(b[11:8]>=5) b[11:8]=b[11:8]+4'd3;
-                b={b[10:0],value[i]};
+                if(b[15:12]>=5) b[15:12]=b[15:12]+4'd3;
+                b={b[14:0],value[i]};
             end
             decimal_digits=b;
         end
     endfunction
-    reg [11:0] perfect_bcd, good_bcd, miss_bcd, combo_bcd, max_bcd;
+    reg [15:0] perfect_bcd, good_bcd, miss_bcd, combo_bcd, max_bcd;
     always @(posedge pix_clk or negedge pix_rst_n) begin
         if(!pix_rst_n) begin
             perfect_bcd<=0; good_bcd<=0; miss_bcd<=0; combo_bcd<=0; max_bcd<=0;
@@ -198,16 +199,17 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         end
     endtask
     task number;
-        input [11:0] bcd;
+        input [15:0] bcd;
         input integer ox,oy;
         input big;
         input [23:0] color;
         reg [7:0] hundreds,tens,ones;
         begin
-            hundreds=bcd[11:8]==0 ? 8'd32 : 8'd48+{4'd0,bcd[11:8]};
-            tens=bcd[11:4]==0 ? 8'd32 : 8'd48+{4'd0,bcd[7:4]};
+            hundreds=bcd[15:8]==0 ? 8'd32 : 8'd48+{4'd0,bcd[11:8]};
+            tens=bcd[15:4]==0 ? 8'd32 : 8'd48+{4'd0,bcd[7:4]};
             ones=8'd48+{4'd0,bcd[3:0]};
-            label({hundreds,tens,ones,104'd0},ox,oy,3,big,color);
+            if(bcd[15:12]!=0)label({(8'd48+{4'd0,bcd[15:12]}),hundreds,tens,ones,96'd0},ox-(FORMAL_SONG && big ? 24:16),oy,4,big,color);
+            else label({hundreds,tens,ones,104'd0},ox,oy,3,big,color);
         end
     endtask
     task panel;
@@ -230,17 +232,17 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         level=0; bar_color=0;lane_color=0;flash_color=0;mask=0;timer=0;press=0;lane_type=0;center=0;font_local=0;cue_offset=0;charge_width=0;charge_color=0;
         case(ui_state)
             UI_INTRO: begin
-                panel(TITLE_X0,TITLE_X1,TITLE_Y0,TITLE_Y1,CYAN,!BAKED_LABELS);
-                if(!BAKED_LABELS) label({"RHYTHM",80'd0},TITLE_NAME_X,TITLE_NAME_Y,6,1,WHITE);
+                if(!M51_VISUAL)panel(TITLE_X0,TITLE_X1,TITLE_Y0,TITLE_Y1,CYAN,!BAKED_LABELS && !M51_VISUAL);
+                if(!BAKED_LABELS && !M51_VISUAL) label({"RHYTHM",80'd0},TITLE_NAME_X,TITLE_NAME_Y,6,1,WHITE);
             end
             UI_TITLE: begin
-                panel(TITLE_X0,TITLE_X1,TITLE_Y0,TITLE_Y1,MUTED,!BAKED_LABELS);
-                panel(TITLE_START_X0,TITLE_START_X1,TITLE_START_Y0,TITLE_START_Y1,CYAN,!BAKED_LABELS);
+                if(!M51_VISUAL)panel(TITLE_X0,TITLE_X1,TITLE_Y0,TITLE_Y1,MUTED,!BAKED_LABELS && !M51_VISUAL);
+                if(!M51_VISUAL)panel(TITLE_START_X0,TITLE_START_X1,TITLE_START_Y0,TITLE_START_Y1,CYAN,!BAKED_LABELS && !M51_VISUAL);
                 if(!BAKED_LABELS) begin
-                    label({"RHYTHM",80'd0},TITLE_NAME_X,TITLE_NAME_Y,6,1,WHITE);
-                    label({"KEY2 START",48'd0},TITLE_START_X,TITLE_START_Y,10,0,CYAN);
+                    label({"RHYTHM",80'd0},M51_VISUAL ? 248:TITLE_NAME_X,M51_VISUAL ? 64:TITLE_NAME_Y,6,1,WHITE);
+                    label({"KEY2 START",48'd0},M51_VISUAL ? 240:TITLE_START_X,M51_VISUAL ? 416:TITLE_START_Y,10,0,CYAN);
                 end
-                label({">",120'd0},TITLE_START_X0+8,TITLE_START_Y,1,0,CYAN);
+                if(!M51_VISUAL)label({">",120'd0},TITLE_START_X0+8,TITLE_START_Y,1,0,CYAN);
             end
             UI_SELECT: begin
                 if(!BAKED_LABELS) begin
@@ -249,7 +251,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                         label({"SONG 01",72'd0},SONG_A_TEXT_X,SONG_TEXT_Y,7,0,WHITE);
                         label({"SONG 02",72'd0},SONG_B_TEXT_X,SONG_TEXT_Y,7,0,WHITE);
                         label({"4 KEYS",80'd0},SONG_A_TEXT_X,SONG_TEXT_Y+32,6,0,MUTED);
-                        label({"2 KEYS",80'd0},SONG_B_TEXT_X,SONG_TEXT_Y+32,6,0,MUTED);
+                        label(SONG2_FORMAL ? {"4 KEYS",80'd0}:{"2 KEYS",80'd0},SONG_B_TEXT_X,SONG_TEXT_Y+32,6,0,MUTED);
                     end else begin
                         label({"SONG A",80'd0},SONG_A_TEXT_X,SONG_TEXT_Y,6,0,WHITE);
                         label({"SONG B",80'd0},SONG_B_TEXT_X,SONG_TEXT_Y,6,0,WHITE);
@@ -258,8 +260,8 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                     label({"KEY4 NEXT",56'd0},SONG_B_X0,MENU_HINT_Y,9,0,MUTED);
                     if(WATCH_ENABLE)label({"KEY3 LISTEN",40'd0},192,424,11,0,WHITE);
                 end
-                panel(SONG_A_X0,SONG_A_X1,SONG_Y0,SONG_Y1,selected_song ? MUTED:CYAN,!BAKED_LABELS);
-                panel(SONG_B_X0,SONG_B_X1,SONG_Y0,SONG_Y1,selected_song ? CYAN:MUTED,!BAKED_LABELS);
+                panel(SONG_A_X0,SONG_A_X1,SONG_Y0,SONG_Y1,selected_song ? MUTED:CYAN,!BAKED_LABELS && !M51_VISUAL);
+                panel(SONG_B_X0,SONG_B_X1,SONG_Y0,SONG_Y1,selected_song ? CYAN:MUTED,!BAKED_LABELS && !M51_VISUAL);
                 label({">",120'd0},selected_song ? SONG_B_TEXT_X:SONG_A_TEXT_X,SONG_CURSOR_Y,1,1,CYAN);
             end
             UI_PLAY,UI_PAUSE: begin
@@ -288,7 +290,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                     if(!THEMED_UI && pixel_y>=BOTTOM_Y && pixel_y<SCREEN_H)pixel_rgb=THEMED_UI && selected_song ? 24'h0e1c32:24'h0b1422;
                     if(THEMED_UI && pixel_y>=BOTTOM_Y && pixel_y<BOTTOM_Y+2)pixel_rgb=theme_accent;
                     for(lane=0;lane<4;lane=lane+1)begin
-                      if(!(SONG2_ENABLE && selected_song && (lane==1 || lane==2)))begin
+                      if(!(SONG2_ENABLE && selected_song && !SONG2_FORMAL && (lane==1 || lane==2)))begin
                         center=KEY_CENTER0+lane*KEY_PITCH;
                         mask=cue_lanes[lane*8+:8];timer=lane_timers[lane*8+:8];press=press_timers[lane*8+:8];
                         lane_type=lane_types[lane*2+:2];
@@ -393,19 +395,19 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                 end
             end
             UI_WATCH,UI_WATCH_PAUSE: begin
-                label({"LISTEN",80'd0},48,40,6,1,theme_accent);
-                label(selected_song ? {"SONG 02",72'd0}:{"SONG 01",72'd0},48,84,7,0,WHITE);
-                label({"SW2 PAUSE",56'd0},48,432,9,0,WHITE);
+                label({"LISTEN",80'd0},40,24,6,0,theme_accent);
+                label(selected_song ? {"SONG 02",72'd0}:{"SONG 01",72'd0},40,52,7,0,WHITE);
+                if(!M51_VISUAL)label({"SW2 PAUSE",56'd0},48,432,9,0,WHITE);
                 // A fixed fine sphere occupies the upper right; no game HUD.
                 if(ui_state==UI_WATCH_PAUSE)label({"PAUSE",88'd0},248,424,5,1,GOLD);
             end
             UI_RESULT: begin
               if(WATCH_ENABLE && note_active[0])begin
-                panel(RESULT_X0,RESULT_X1,RESULT_Y0,RESULT_Y1,theme_accent,1);
+                if(!M51_VISUAL)panel(RESULT_X0,RESULT_X1,RESULT_Y0,RESULT_Y1,theme_accent,1);
                 label({"FINISHED",64'd0},224,168,8,1,theme_accent);
                 label({"KEY2 REPLAY",40'd0},224,256,11,0,WHITE);
               end else begin
-                panel(RESULT_X0,RESULT_X1,RESULT_Y0,RESULT_Y1,MUTED,!BAKED_LABELS);
+                panel(RESULT_X0,RESULT_X1,RESULT_Y0,RESULT_Y1,MUTED,!BAKED_LABELS && !M51_VISUAL);
                 if(!BAKED_LABELS) begin
                     label({"RESULT",80'd0},HEADER_X,HEADER_Y,6,1,WHITE);
                     label({"PERFECT",72'd0},RESULT_LABEL_X,RESULT_P_Y,7,0,CYAN);
@@ -457,3 +459,4 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         end
     end
 endmodule
+

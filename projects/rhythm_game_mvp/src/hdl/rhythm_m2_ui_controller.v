@@ -1,7 +1,7 @@
 // M2 UI state controller. All command inputs are one-clock, debounced events.
 module rhythm_m2_ui_controller #(
     parameter integer CLK_HZ = 50_000_000,
-    parameter integer INTRO_MS = 500
+    parameter integer INTRO_MS = 500, AUDIO_INTRO=0
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -9,6 +9,7 @@ module rhythm_m2_ui_controller #(
     input  wire        cmd_next,
     input  wire        cmd_pause,
     input  wire        game_finished,
+    input  wire        intro_finished,
     output reg  [2:0]  ui_state,
     output reg         selected_song,
     output reg  [15:0] ui_time_ms
@@ -47,7 +48,7 @@ module rhythm_m2_ui_controller #(
 
             case (ui_state)
                 UI_INTRO: begin
-                    if (ui_time_ms >= INTRO_MS - 1) begin
+                    if (AUDIO_INTRO ? intro_finished:(ui_time_ms >= INTRO_MS - 1)) begin
                         ui_state <= UI_TITLE;
                         ui_time_ms <= 0;
                     end

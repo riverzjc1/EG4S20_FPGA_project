@@ -68,6 +68,9 @@ def build(package, output, frames=None, video=None, header_prefix="M5_SONG", rom
     for key in data['assets']:
         inputs[key] = hashlib.sha256(mono).hexdigest() if key == 'audio' and not resource(key).exists() else sha(resource(key))
     count, fps = data['animation']['frame_count'], data['animation']['fps']
+    sequence_enabled = data['animation'].get('runtime_enabled', True)
+    if not sequence_enabled and (frames or video):
+        raise ValueError('Full-screen sequence disabled by this Song Package')
     if video:
         extracted = output / 'extracted'; extracted.mkdir()
         subprocess.run(['ffmpeg', '-nostdin', '-i', str(video), '-vf', f'fps={fps}',
@@ -83,7 +86,7 @@ def build(package, output, frames=None, video=None, header_prefix="M5_SONG", rom
     base = np.asarray(Image.open(background).convert('RGB')).astype(np.int16)
     yy, xx = np.indices((480, 640))
     manifest = []
-    for index in range(count):
+    for index in range(count if sequence_enabled else 0):
         if frames:
             image = adapt(Image.open(source_frames[index]))
         else:
@@ -98,11 +101,13 @@ def build(package, output, frames=None, video=None, header_prefix="M5_SONG", rom
         manifest.append({'frame': index, 'file': p.name, 'lba': data['animation']['first_lba'] + index * 1801,
                          'bytes': p.stat().st_size, 'sha256': sha(p)})
     # Only animation sectors are written; M4.1 static/PCM/legacy remain untouched.
-    payload = bytearray(count * 1801 * 512)
-    for index in range(count):
+    payload = bytearray((count if sequence_enabled else 0) * 1801 * 512)
+    for index in range(count if sequence_enabled else 0):
         raw = (anim / f'frame_{index:04d}.bmp').read_bytes()
         payload[index * 1801 * 512:index * 1801 * 512 + len(raw)] = raw
-    binary = output / f"animation_lba{data['animation']['first_lba']}.bin"; binary.write_bytes(payload)
+    binary = output / f"animation_lba{data['animation']['first_lba']}.bin"
+    if sequence_enabled:
+        binary.write_bytes(payload)
     background_payload = output / f"background_lba{data['tf']['background_lba']}.bin"
     background_payload.write_bytes(background.read_bytes().ljust(1801 * 512, b'\0'))
     audio_payload = output / f"audio_lba{data['tf']['audio_lba']}.bin"
@@ -112,7 +117,7 @@ def build(package, output, frames=None, video=None, header_prefix="M5_SONG", rom
     defs = {'ID': data['song_id'], 'SAMPLE_BITS': bits, 'PREVIEW_MS': data['approach_ms'], 'AUDIO_LBA': t['audio_lba'],
             'AUDIO_SAMPLES': data['audio_samples'], 'BG_LBA': t['background_lba'],
             'ANIMATION_LBA': a['first_lba'], 'ANIMATION_FPS': fps, 'ANIMATION_FRAMES': count,
-            'ANIMATION_LOOP': int(a['loop']), 'MUSIC_VISUAL': int(v['enabled']),
+            'ANIMATION_LOOP': int(a['loop']), 'ANIMATION_ENABLED': int(sequence_enabled), 'MUSIC_VISUAL': int(v['enabled']),
             'CORE_COLOR': v['core_color'], 'SPECTRUM_COLOR': v['spectrum_color'],
             'BAND0_SHIFT': v['band_shift'][0], 'BAND1_SHIFT': v['band_shift'][1],
             'BAND2_SHIFT': v['band_shift'][2], 'BAND3_SHIFT': v['band_shift'][3],
@@ -124,28 +129,30 @@ def build(package, output, frames=None, video=None, header_prefix="M5_SONG", rom
     notes = list(csv.DictReader(resource('chart').read_text(encoding='utf-8-sig').splitlines()))
     lanes = [[int(n['sample_index']) for n in notes if int(n['lane']) == lane] for lane in range(4)]
     assert sum(map(len, lanes)) == data['chart_notes']
-    assert all(len(lane) <= 31 and lane == sorted(lane) for lane in lanes)
+    cursor_bits = 8 if data.get('formal_chart', {}).get('enabled', False) else 5
+    assert all(len(lane) < 2**cursor_bits and lane == sorted(lane) for lane in lanes)
     rom = '// Generated from Song Package chart.csv. Samples at 48kHz.\n'
-    rom += f'module {rom_module}(input wire [1:0] lane,input wire [4:0] index,output reg [{bits-1}:0] target,output reg [5:0] count);\nalways @(*)begin\ncase(lane)\n'
+    rom += f'module {rom_module}(input wire [1:0] lane,input wire [{cursor_bits-1}:0] index,output reg [{bits-1}:0] target,output reg [{cursor_bits}:0] count);\nalways @(*)begin\ncase(lane)\n'
     for lane, targets in enumerate(lanes):
-        rom += f"2'd{lane}:count=6'd{len(targets)};\n"
+        rom += f"2'd{lane}:count={cursor_bits+1}'d{len(targets)};\n"
     rom += f"endcase\ntarget={bits}'h{2**bits-1:x};\ncase({{lane,index}})\n"
     for lane, targets in enumerate(lanes):
         for index, target in enumerate(targets):
             assert 0 <= target < data['audio_samples']
-            rom += f"7'd{lane * 32 + index}:target={bits}'d{target};\n"
+            rom += f"{cursor_bits+2}'d{lane * 2**cursor_bits + index}:target={bits}'d{target};\n"
     rom += f"default:target={bits}'h{2**bits-1:x};\nendcase\nend\nendmodule\n"
     (output / 'm2v_chart_rom.v').write_bytes(rom.encode())
     report = {'song_id': data['song_id'], 'format': 'BMP24 bottom-up uncompressed, offset54, 640x480',
               'adaptation': 'center 16:9 crop then inverse monitor stretch to 640x480; 640x480 inputs already adapted',
-              'animation_scope': a['scope'], 'fps': fps, 'frames': manifest,
+              'animation_scope': a['scope'], 'fps': fps if sequence_enabled else 0, 'frames': manifest,
               'payload': {'file': binary.name, 'offset_bytes': a['first_lba'] * 512,
-                          'bytes': len(payload), 'sha256': sha(binary)}, 'inputs': inputs,
+                          'bytes': len(payload), 'sha256': sha(binary)} if sequence_enabled else None, 'inputs': inputs,
               'static_payload': {'file': background_payload.name, 'offset_bytes': t['background_lba'] * 512,
                                  'bytes': background_payload.stat().st_size, 'sha256': sha(background_payload)},
               'audio_payload': {'file': audio_payload.name, 'offset_bytes': t['audio_lba'] * 512,
                                 'bytes': audio_payload.stat().st_size, 'sha256': sha(audio_payload)},
-              'source': 'offline deterministic brightness sweep of existing approved background' if not frames else str(frames),
+              'source': ('static formal artwork; full-screen sequence disabled' if not sequence_enabled else
+                         'offline deterministic brightness sweep of existing approved background' if not frames else str(frames)),
               'FPGA_video_decode': False, 'RGB565_experiment_bytes_per_frame': 614400}
     (output / 'manifest.json').write_bytes((json.dumps(report, indent=2) + '\n').encode())
     return report

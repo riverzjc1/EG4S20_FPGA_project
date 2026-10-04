@@ -35,17 +35,18 @@
     "theme_note": "technology/mint dawn"
   },
   "animation": {
-    "scope": "TITLE",
+    "scope": "historical TITLE sequence, disabled in M5.1",
     "fps": 2,
     "frame_count": 4,
     "loop": true,
     "first_lba": 16384,
     "format": "bmp24",
     "frame_sectors": 1801,
-    "play_timeline_mode": "reserved sample-deadline interface, not enabled in production"
+    "play_timeline_mode": "reserved sample-deadline interface, not enabled in production",
+    "runtime_enabled": false
   },
   "optional_visuals": {
-    "title": "animation",
+    "title": "stable Song01 formal background; no full-screen sequence",
     "select": null,
     "result": null
   },
@@ -61,13 +62,19 @@
   },
   "watch": {
     "entry": "SELECT KEY3",
-    "frames": "../../ui/themes_20261004/song01/frames",
-    "fps": 2,
-    "loop": true,
+    "fps": 0,
+    "loop": false,
     "first_lba": 65536,
-    "right_core": "AI-integrated glass orb; four pre-rendered breathing phases, not live PCM energy",
-    "frame_count": 4,
-    "timeline": "one frame deadline per 24000 successful 48kHz PCM pops; pause freezes deadline; late frame holds previous complete frame"
+    "right_core": "approved integrated glass orb + live audio energy halo/spokes; historical four-frame sequence disabled",
+    "timeline": "Audio Master sample position; HDV1 local 30fps + FPGA real-time ring, no full-screen sequence",
+    "dynamic_layers": [
+      "formal static background",
+      "HDV1 local30",
+      "FPGA real-time ring"
+    ],
+    "historical_frames": "../../ui/themes_20261004/song01/frames",
+    "historical_frame_count": 4,
+    "frame_count": 0
   },
   "hybrid_visual": {
     "background_static": "visual/play_background.bmp",

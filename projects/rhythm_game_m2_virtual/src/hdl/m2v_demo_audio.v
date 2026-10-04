@@ -5,9 +5,10 @@
 module m2v_demo_audio #(
     parameter [31:0] FIRST_SECTOR=32'd8192,
     parameter integer SAMPLE_COUNT=1920000,SAMPLE_BITS=21,SONG2_ENABLE=0,SONG2_SAMPLES=4320000,
-    parameter [31:0] SONG2_FIRST_SECTOR=32768
+    parameter [31:0] SONG2_FIRST_SECTOR=32768,INTRO_FIRST_SECTOR=90112,
+    parameter integer INTRO_ENABLE=0,INTRO_SAMPLES=96000
 )(
-    input wire rst_n,sd_clk,game_clk,session_live,media_ready,take,song_select,
+    input wire rst_n,sd_clk,game_clk,session_live,media_ready,take,song_select,intro_mode,
     output reg sector_req,
     output reg [31:0] sector_addr,
     input wire [7:0] sector_data,
@@ -19,11 +20,14 @@ module m2v_demo_audio #(
     output reg primed,underflow
 );
     reg [2:0] song_sync_sd;
+    reg [2:0] intro_sync_sd;
+    always @(posedge sd_clk or negedge rst_n)
+        if(!rst_n)intro_sync_sd<=0;else intro_sync_sd<={intro_sync_sd[1:0],INTRO_ENABLE && intro_mode};
     always @(posedge sd_clk or negedge rst_n)
         if(!rst_n)song_sync_sd<=0;else song_sync_sd<={song_sync_sd[1:0],song_select};
-    wire [31:0] first_sector=(SONG2_ENABLE && song_sync_sd[2]) ? SONG2_FIRST_SECTOR:FIRST_SECTOR;
-    wire [SAMPLE_BITS-1:0] sample_count=(SONG2_ENABLE && song_select) ? SONG2_SAMPLES:SAMPLE_COUNT;
-    wire [31:0] last_sector=(SONG2_ENABLE && song_sync_sd[2]) ? SONG2_FIRST_SECTOR+((SONG2_SAMPLES+255)/256):FIRST_SECTOR+((SAMPLE_COUNT+255)/256);
+    wire [31:0] first_sector=intro_sync_sd[2] ? INTRO_FIRST_SECTOR:(SONG2_ENABLE && song_sync_sd[2]) ? SONG2_FIRST_SECTOR:FIRST_SECTOR;
+    wire [SAMPLE_BITS-1:0] sample_count=(INTRO_ENABLE && intro_mode) ? INTRO_SAMPLES:(SONG2_ENABLE && song_select) ? SONG2_SAMPLES:SAMPLE_COUNT;
+    wire [31:0] last_sector=intro_sync_sd[2] ? INTRO_FIRST_SECTOR+((INTRO_SAMPLES+255)/256):(SONG2_ENABLE && song_sync_sd[2]) ? SONG2_FIRST_SECTOR+((SONG2_SAMPLES+255)/256):FIRST_SECTOR+((SAMPLE_COUNT+255)/256);
     wire session_rst_n=rst_n && session_live;
     reg [1:0] sd_release,game_release;
     always @(posedge sd_clk or negedge session_rst_n)
@@ -107,3 +111,4 @@ module m2v_demo_audio #(
         end
     end
 endmodule
+

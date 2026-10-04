@@ -1,0 +1,47 @@
+{
+  "notes": 226,
+  "lane_counts": [
+    49,
+    55,
+    62,
+    60
+  ],
+  "double_key_events": 12,
+  "min_global_interval_ms": 70.0,
+  "min_same_lane_interval_ms": 725.0,
+  "notes_per_10s": [
+    18,
+    24,
+    24,
+    26,
+    23,
+    28,
+    34,
+    31,
+    18
+  ],
+  "densest_10s": [
+    60,
+    34
+  ],
+  "quietest_10s": [
+    0,
+    18
+  ],
+  "climax_range_s": [
+    60,
+    80
+  ],
+  "climax_notes": 65,
+  "approach_ms": 400,
+  "max_visible_future_notes": 1,
+  "manual_good_window_ms": 300,
+  "unreadable_overlap_count": 0,
+  "pcm_sha256": "2bbdd517896eb9a7e9fdb96f0f4a391306154e396dab351bf8e9dc2158e9f30d",
+  "method": "5ms hop, 2048 Hann FFT positive log spectral flux; strongest section-local attacks, >=165ms distinct events within each section (boundary bursts may be shorter), >=720ms same lane; four spectral roles and hand recovery; sparse coincident-band doubles; no BPM interpolation/random lanes",
+  "limitation": "Band roles are acoustic evidence, not separated stems or claimed listening. Section boundaries/density are design choices; human audition/playtest remains required.",
+  "historical_files": {
+    "two_key.csv": "ffb7b372218dd1ab9f8d21343ffc145e74032e56174cc4d306ed085ce11b118d",
+    "original_120.csv": "5706f21a9ce3b0db0505d8d7e74701c4c660be69a824f7a4c25d6527d079c5f7"
+  }
+}

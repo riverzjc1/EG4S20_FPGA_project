@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     localparam IMAGE_BYTES=54+640*480*3;
     reg [7:0] pcm[0:3839999];
     reg [7:0] local_media[0:(HYBRID_SUPPORT ? 276480:1)-1];
@@ -53,7 +53,11 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
                     if(FORMAL_MEDIA && argument>=8192 && argument<16384 && offset+512>3840000)$fatal(1,"SD_PCM_ADDRESS");
                     enqueue(0);repeat(5+argument%7+TOKEN_DELAY)enqueue(255);enqueue(8'hfe);
                     for(i=0;i<512;i=i+1)
-                        if(HYBRID_SUPPORT && argument>=81920 && argument<82460)enqueue(local_media[(argument-81920)*512+i]);
+                        // Short M5.1 intro transaction fixture reuses known test
+                        // bytes, not a production music/intro asset.
+                        if(INTRO_FIXTURE && argument>=90112 && argument<90125)enqueue(pcm[(argument-90112)*512+i]);
+                        else if(INTRO_FIXTURE && argument>=86016 && argument<86556)enqueue(local_media[(argument-86016)*512+i]);
+                        else if(HYBRID_SUPPORT && argument>=81920 && argument<82460)enqueue(local_media[(argument-81920)*512+i]);
                         else if(SONG2_SUPPORT && argument>=32768 && argument<40268)enqueue(pcm2[offset+i]);
                         else if(FORMAL_MEDIA && argument>=8192 && argument<16384)enqueue(pcm[offset+i]);
                         else enqueue(offset+i<IMAGE_BYTES ? image[base+offset+i]:8'hff);

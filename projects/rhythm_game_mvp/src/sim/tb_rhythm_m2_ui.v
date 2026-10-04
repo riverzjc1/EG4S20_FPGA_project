@@ -25,7 +25,7 @@ module tb_rhythm_m2_ui;
 
     // Keep the production 50 MHz millisecond divider.  Capturing one raster
     // frame must not artificially advance game time thousands of milliseconds.
-    rhythm_m2_ui_controller #(.CLK_HZ(50_000_000), .INTRO_MS(4)) u_controller (
+    rhythm_m2_ui_controller #(.CLK_HZ(50_000_000), .INTRO_MS(4)) u_controller (.intro_finished(1'b0),
         .clk(clk), .rst_n(rst_n), .cmd_start(cmd_start), .cmd_next(cmd_next),
         .cmd_pause(cmd_pause), .game_finished(game_finished), .ui_state(ui_state),
         .selected_song(selected_song), .ui_time_ms(ui_time_ms)

@@ -1,0 +1,38 @@
+{
+  "project": "FPGA M5.1 Intro",
+  "version": "v01",
+  "model": "ltxv-2b-0.9.6-distilled-04-25.safetensors + t5xxl_fp8_e4m3fn",
+  "workflow": "source/workflow.json",
+  "prompt": "Elegant music-space activation. Preserve exactly this locked camera, luminous turquoise glass sphere, pedestal, perspective rails and room architecture. The camera is stationary without zoom. A delicate turquoise filament of energy slowly curls inside the sphere, then three restrained light pulses converge at its center and settle into a steady glow. Only the light inside the central sphere moves. All architecture and the sphere outer silhouette stay absolutely still. Smooth graceful motion, polished refined ambient music installation. No text, no logo, no people. Calm beginning, resolved still ending, no flashing.",
+  "negative_prompt": "camera motion, zoom, shaking, warping, morphing sphere, moving architecture, new objects, changing room, text, letters, logo, faces, human, black box, strobe, chaotic cyberpunk, explosive light, harsh flash",
+  "seed": 2026100401,
+  "resolution": [
+    640,
+    480,
+    49
+  ],
+  "sampler": "euler_ancestral",
+  "steps": 8,
+  "guidance": 1,
+  "reference_images": [
+    "../../themes_20261004/song01/play_640x480.bmp"
+  ],
+  "input_files": [
+    "source/acestep_startup_raw.wav"
+  ],
+  "outputs": [
+    "source/ltx_intro_640x480_24fps.mp4",
+    "hybrid/local_animation.bin",
+    "intro.wav",
+    "intro_preview.mp4"
+  ],
+  "visual_notes": [
+    "Chronological contact sheet inspected: stable skyline and sphere silhouette, very restrained motion. Raw candidate not a dramatic activation; only localized light admitted onto immutable plate.",
+    "Output video 49 frames/24fps; hardware60 frames/30fps, no full-screen video decode.",
+    "FPGA realtime audio ring supplies primary high-refresh startup response; final actual compositor animation preview pending.",
+    "Music waveform technical checks PASS, subjective listening pending; no audio-capable tool."
+  ],
+  "qc_result": "ENGINEERING_CANDIDATE: visual contact sheet accepted for restrained core light, actual board/human listening pending",
+  "model_license": "installed model provenance/license not independently reverified; no new model downloaded",
+  "date": "2026-10-04T16:41:45.899541+08:00"
+}

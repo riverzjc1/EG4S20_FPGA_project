@@ -1,21 +1,22 @@
 // Formal sample-index chart. AUTO_PLAY feeds the same key-event judgement mux.
 // +/-100ms PERFECT, +/-300ms GOOD retained from the board practice baseline.
 module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
+    parameter integer COUNT_BITS=8,SONG2_FORMAL=0,SONG2_PREVIEW_MS=400,
     parameter integer SAMPLE_BITS=21,TIME_BITS=(SAMPLE_BITS>21 ? 17:16),SONG2_ENABLE=0)(
     input wire clk,rst_n,enable,advance,auto_mode,song_select,
     input wire [SAMPLE_BITS-1:0] sample_position,
     input wire [3:0] key_rise,
     output reg [TIME_BITS-1:0] game_time_ms,
-    output reg [7:0] perfect_count,good_count,miss_count,combo,max_combo,
+    output reg [COUNT_BITS-1:0] perfect_count,good_count,miss_count,combo,max_combo,
     output reg [1:0] judge_type,judge_lane,
     output reg [7:0] judge_flash_ms,
     output wire [120:0] cues,
     output wire [3:0] auto_keys
 );
     localparam [SAMPLE_BITS-1:0] PERFECT_SAMPLES=4800,GOOD_SAMPLES=14400;
-    reg [4:0] head[0:3];
+    reg [7:0] head[0:3];
     wire [SAMPLE_BITS-1:0] target[0:3];
-    wire [5:0] count[0:3];
+    wire [8:0] count[0:3];
     reg [1:0] lane_judge[0:3];
     reg [7:0] lane_timer[0:3],press_timer[0:3];
     reg [7:0] milestone;
@@ -41,11 +42,11 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     generate for(l=0;l<4;l=l+1)begin : lanes
         wire [20:0] song1_target;
         wire [5:0] song1_count;
-        m2v_chart_rom current_note(.lane(l[1:0]),.index(head[l]),.target(song1_target),.count(song1_count));
+        m2v_chart_rom current_note(.lane(l[1:0]),.index(head[l][4:0]),.target(song1_target),.count(song1_count));
         if(SONG2_ENABLE)begin : second_song
             wire [22:0] song2_target;
-            wire [5:0] song2_count;
-            m2v_song02_chart_rom note2(.lane(l[1:0]),.index(head[l]),.target(song2_target),.count(song2_count));
+            wire [8:0] song2_count;
+            m2v_song02_chart_rom #(.FORMAL_CHART(SONG2_FORMAL)) note2(.lane(l[1:0]),.index(head[l]),.target(song2_target),.count(song2_count));
             assign target[l]=song_select ? song2_target:{{(SAMPLE_BITS-21){1'b0}},song1_target};
             assign count[l]=song_select ? song2_count:song1_count;
         end else begin
@@ -53,32 +54,35 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
         end
         assign auto_keys[l]=auto_requested && auto_previous && enable && advance && head[l]<count[l] && target[l]>auto_floor && sample_position>=target[l];
     end endgenerate
-    wire [3:0] player_events=(key_rise & ((SONG2_ENABLE && song_select) ? 4'b1001:4'b1111)) | auto_keys;
+    wire [3:0] player_events=(key_rise & ((SONG2_ENABLE && song_select && !SONG2_FORMAL) ? 4'b1001:4'b1111)) | auto_keys;
     // Each lane byte: reserved[7:6], arrived[5], valid[4], approach[3:0].
     // 16 constant thresholds; only the current head is visible, never following.
     localparam integer PREVIEW_SAMPLES=PREVIEW_MS*48;
     function [7:0] cue;
         input [SAMPLE_BITS-1:0] t,pos;
+        input short_preview;
+        reg [SAMPLE_BITS-1:0] preview_samples;
         reg [SAMPLE_BITS-1:0] d;
         begin
             d=t>=pos ? t-pos:0;cue=0;
+            preview_samples=short_preview ? SONG2_PREVIEW_MS*48:PREVIEW_SAMPLES;
             if(t<=pos)cue=8'h30;
-            else if(d<=PREVIEW_SAMPLES*1/16)cue=8'h10;
-            else if(d<=PREVIEW_SAMPLES*2/16)cue=8'h11;
-            else if(d<=PREVIEW_SAMPLES*3/16)cue=8'h12;
-            else if(d<=PREVIEW_SAMPLES*4/16)cue=8'h13;
-            else if(d<=PREVIEW_SAMPLES*5/16)cue=8'h14;
-            else if(d<=PREVIEW_SAMPLES*6/16)cue=8'h15;
-            else if(d<=PREVIEW_SAMPLES*7/16)cue=8'h16;
-            else if(d<=PREVIEW_SAMPLES*8/16)cue=8'h17;
-            else if(d<=PREVIEW_SAMPLES*9/16)cue=8'h18;
-            else if(d<=PREVIEW_SAMPLES*10/16)cue=8'h19;
-            else if(d<=PREVIEW_SAMPLES*11/16)cue=8'h1a;
-            else if(d<=PREVIEW_SAMPLES*12/16)cue=8'h1b;
-            else if(d<=PREVIEW_SAMPLES*13/16)cue=8'h1c;
-            else if(d<=PREVIEW_SAMPLES*14/16)cue=8'h1d;
-            else if(d<=PREVIEW_SAMPLES*15/16)cue=8'h1e;
-            else if(d<=PREVIEW_SAMPLES*16/16)cue=8'h1f;
+            else if(d<=preview_samples*1/16)cue=8'h10;
+            else if(d<=preview_samples*2/16)cue=8'h11;
+            else if(d<=preview_samples*3/16)cue=8'h12;
+            else if(d<=preview_samples*4/16)cue=8'h13;
+            else if(d<=preview_samples*5/16)cue=8'h14;
+            else if(d<=preview_samples*6/16)cue=8'h15;
+            else if(d<=preview_samples*7/16)cue=8'h16;
+            else if(d<=preview_samples*8/16)cue=8'h17;
+            else if(d<=preview_samples*9/16)cue=8'h18;
+            else if(d<=preview_samples*10/16)cue=8'h19;
+            else if(d<=preview_samples*11/16)cue=8'h1a;
+            else if(d<=preview_samples*12/16)cue=8'h1b;
+            else if(d<=preview_samples*13/16)cue=8'h1c;
+            else if(d<=preview_samples*14/16)cue=8'h1d;
+            else if(d<=preview_samples*15/16)cue=8'h1e;
+            else if(d<=preview_samples*16/16)cue=8'h1f;
         end
     endfunction
     reg [31:0] preview;
@@ -86,7 +90,7 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     always @(*)begin
         preview=0;
         for(k=0;k<4;k=k+1)begin
-            if(head[k]<count[k])preview[k*8+:8]=cue(target[k],sample_position);
+            if(head[k]<count[k])preview[k*8+:8]=cue(target[k],sample_position,SONG2_FORMAL && song_select);
         end
     end
     assign cues={auto_requested,mode_timer,milestone,press_timer[3],press_timer[2],press_timer[1],press_timer[0],
@@ -109,7 +113,20 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
             default: milestone_hits_needed=0;
         endcase
     end
-    wire [8:0] next_combo={1'b0,combo}+p_add+g_add;
+    wire [COUNT_BITS:0] next_combo={1'b0,combo}+p_add+g_add;
+    // Decode the distance from registered counts before hit calculation.
+    // At most four hits can cross MAX; avoid ROM -> judgement -> combo
+    // carry chain -> wide comparator on the same cycle. No output latency.
+    reg [2:0] max_hits_needed;
+    always @(*)begin
+        case(max_combo-combo)
+            0:max_hits_needed=1;
+            1:max_hits_needed=2;
+            2:max_hits_needed=3;
+            3:max_hits_needed=4;
+            default:max_hits_needed=0;
+        endcase
+    end
     always @(*)begin
         p_hit=0;g_hit=0;miss=0;distance=0;
         for(j=0;j<4;j=j+1)begin
@@ -157,8 +174,8 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
             if(g_add!=0)good_count<=good_count+g_add;
             if(m_add!=0)begin miss_count<=miss_count+m_add;combo<=0;judge_type<=3;end
             else if(p_add+g_add!=0)begin
-                combo<=next_combo[7:0];
-                if(next_combo>max_combo)max_combo<=next_combo[7:0];
+                combo<=next_combo[COUNT_BITS-1:0];
+                if(max_hits_needed!=0 && hit_add>=max_hits_needed)max_combo<=next_combo[COUNT_BITS-1:0];
                 if(milestone_hits_needed!=0 && hit_add>=milestone_hits_needed)milestone<=180;
             end
         end

@@ -14,7 +14,7 @@ module tb_m2v_m2_song #(parameter integer M4_CHECKS=0);
     wire signed [23:0] pcm,left,right;
     reg [7:0] data=0;
     reg dv=0,done=0;
-    m2v_demo_audio audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
+    m2v_demo_audio audio(.intro_mode(1'b0),.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
         .media_ready(1'b1),.take(take),.sector_req(req),.sector_addr(addr),.sector_data(data),
         .sector_valid(dv),.sector_end(done),.busy(busy),.pcm(pcm),.sample_position(pos),.sample_advance(advance),.song_select(1'b0),.primed(),.underflow(fault));
     m2v_game_scene #(.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0)) scene(.auto_mode(auto_mode),

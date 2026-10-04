@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 RECT = [480, 224, 128, 64]
+INTRO_RECT = [256, 200, 128, 64]
 SAFE_ZONES = {
     'core_spectrum': [232, 112, 176, 240],
     'combo': [40, 16, 200, 88],
@@ -37,15 +38,15 @@ def candidate(index, count):
     rgba[:, :, 3] = np.where(light>.22, 255, 0)
     return Image.fromarray(rgba)
 
-def pack(images, out, fps, lba, rect, full_frames=None, full_fps=2, full_lba=82944):
+def pack(images, out, fps, lba, rect, full_frames=None, full_fps=2, full_lba=82944, profile='song'):
     if fps not in (15, 24, 30) or 48000 % fps:
         raise ValueError('15, 24 or 30 FPS supported')
     if len(images)>60 or not images:
         raise ValueError('1..60 frames in current 6-bit board profile')
-    if any(overlaps(rect, zone) for zone in SAFE_ZONES.values()):
+    if profile == 'song' and any(overlaps(rect, zone) for zone in SAFE_ZONES.values()):
         raise ValueError('Local rectangle crosses a protected visual safe zone')
-    if rect != RECT:
-        raise ValueError('Current RTL profile: rect [480,224,128,64], source 64x32')
+    if rect != (INTRO_RECT if profile == 'intro' else RECT):
+        raise ValueError('Rectangle must match a compiled song/intro profile, source 64x32')
     out.mkdir(parents=True, exist_ok=False)
     blob = bytearray()
     previews = []
@@ -53,6 +54,9 @@ def pack(images, out, fps, lba, rect, full_frames=None, full_fps=2, full_lba=829
         a = np.array(image.convert('RGBA').resize((64, 32), Image.Resampling.LANCZOS))
         rgb = a[:, :, :3].astype(np.uint16)
         words = ((rgb[:, :, 0]>>3)<<11) | ((rgb[:, :, 1]>>2)<<5) | (rgb[:, :, 2]>>3)
+        # Reserve zero exclusively for transparency. Keep opaque dark/black
+        # content opaque with the nearest non-key RGB565 value (blue LSB).
+        words[(words == 0) & (a[:, :, 3] >= 128)] = 1
         words[a[:, :, 3]<128] = 0
         payload = words.astype('<u2').tobytes()
         header = bytearray(512)
@@ -82,7 +86,7 @@ def pack(images, out, fps, lba, rect, full_frames=None, full_fps=2, full_lba=829
             sha256=hashlib.sha256(background_blob).hexdigest(),
             runtime='Optional existing BMP sequence profile; not enabled for PLAY in this release')
     manifest = dict(schema='HDV1', rect=rect, source_size=[64,32], fps=fps,
-        samples_per_frame=48000//fps, frame_count=len(images), loop=True,
+        samples_per_frame=48000//fps, frame_count=len(images), loop=profile!='intro',
         chroma_key='0000', format='rgb565-le top-down', frame_sectors=9,
         payload_bytes_per_frame=4096, storage_bytes_per_frame=4608,
         first_lba=lba, bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest(),
@@ -105,6 +109,7 @@ def pack(images, out, fps, lba, rect, full_frames=None, full_fps=2, full_lba=829
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,help='RGBA PNG directory, static image, or video')
+    parser.add_argument('--profile',choices=['song','intro'],default='song')
     parser.add_argument('--package',type=Path,help='Read FPS/count/LBA/safe rectangle from song.json hybrid_visual')
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--fps',type=int,default=30)
@@ -112,7 +117,7 @@ def main():
     parser.add_argument('--lba',type=int,default=81920)
     parser.add_argument('--crop',type=int,nargs=4,help='Input full-frame crop x y w h; precomposed matching patch')
     parser.add_argument('--ffmpeg',help='ffmpeg executable for video extraction')
-    parser.add_argument('--full-fps',type=int,default=2)
+    parser.add_argument('--full-fps',type=int,default=0,help='Optional meaningful scene changes; disabled by default')
     parser.add_argument('--full-lba',type=int,default=82944)
     args=parser.parse_args()
     if args.package:
@@ -133,9 +138,10 @@ def main():
             subprocess.run([args.ffmpeg,'-v','error','-i',str(args.source),'-vf',f'fps={args.fps}',
                 '-frames:v',str(args.frames),str(Path(temp)/'local_%04d.png')],check=True)
             images=[Image.open(f).convert('RGBA') for f in sorted(Path(temp).glob('local_*.png'))]
-            subprocess.run([args.ffmpeg,'-v','error','-i',str(args.source),'-vf',f'fps={args.full_fps}',
-                '-frames:v','4',str(Path(temp)/'full_%04d.png')],check=True)
-            full=[Image.open(f).convert('RGB') for f in sorted(Path(temp).glob('full_*.png'))]
+            if args.full_fps>0:
+                subprocess.run([args.ffmpeg,'-v','error','-i',str(args.source),'-vf',f'fps={args.full_fps}',
+                    '-frames:v','4',str(Path(temp)/'full_%04d.png')],check=True)
+                full=[Image.open(f).convert('RGB') for f in sorted(Path(temp).glob('full_*.png'))]
         if args.crop:
             x,y,w,h=args.crop
             if min(x,y)<0 or min(w,h)<=0 or any(x+w>im.width or y+h>im.height for im in images):
@@ -143,5 +149,5 @@ def main():
             images=[image.crop((x,y,x+w,y+h)) for image in images]
         elif args.source and any(im.size!=(64,32) for im in images):
             parser.error('Full images/video require --crop x y w h; use a registered patch or RGBA sprite')
-        print(json.dumps(pack(images,args.out,args.fps,args.lba,RECT,full,args.full_fps,args.full_lba),indent=2))
+        print(json.dumps(pack(images,args.out,args.fps,args.lba,INTRO_RECT if args.profile=='intro' else RECT,full,args.full_fps,args.full_lba,args.profile),indent=2))
 if __name__=='__main__':main()

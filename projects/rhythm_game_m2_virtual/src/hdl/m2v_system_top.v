@@ -2,7 +2,8 @@
 // board-adapter work; all protocol engines here are real RTL, not TB models.
 module m2v_system_top #(
     parameter integer GAME_CLK_HZ=50_000_000,
-    parameter integer INTRO_MS=500,
+    parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,
+    parameter [31:0] INTRO_AUDIO_LBA=90112,INTRO_LOCAL_LBA=86016,
     parameter integer BACKGROUND_ANIMATION=0,ANIMATION_FPS=2,ANIMATION_FRAMES=4,ANIMATION_LOOP=1,
     parameter [31:0] ANIMATION_LBA=16384,STATIC_LBA=4096,AUDIO_LBA=8192,
     parameter integer AUDIO_SAMPLES=1920000,SAMPLE_BITS=21,TIME_BITS=(SAMPLE_BITS>21 ? 17:16),
@@ -15,6 +16,7 @@ module m2v_system_top #(
     parameter integer FORMAL_SONG=0,
     parameter integer AUTO_PLAY=0,
     parameter integer PREVIEW_MS=600,
+    parameter integer M51_VISUAL=0,SONG2_FORMAL=0,COUNT_BITS=8,
     parameter integer MUSIC_VISUAL=1,THEMED_UI=0,WATCH_ENABLE=0,HYBRID_VISUAL=0,JUDGE_BOTTOM=0,
     parameter [31:0] WATCH1_LBA=65536,WATCH2_LBA=73728,LOCAL_LBA=81920,
     parameter integer LOCAL_FRAMES=60,LOCAL_SAMPLES_PER_FRAME=1600,
@@ -87,7 +89,7 @@ module m2v_system_top #(
     end endgenerate
     wire watch_ready;
     generate if(FORMAL_MEDIA)begin : formal_media
-        m2v_demo_audio #(.FIRST_SECTOR(AUDIO_LBA),.SAMPLE_COUNT(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_FIRST_SECTOR(SONG2_AUDIO_LBA),.SONG2_SAMPLES(SONG2_SAMPLES)) audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),
+        m2v_demo_audio #(.INTRO_ENABLE(INTRO_AUDIO),.INTRO_FIRST_SECTOR(INTRO_AUDIO_LBA),.INTRO_SAMPLES(INTRO_SAMPLES),.FIRST_SECTOR(AUDIO_LBA),.SAMPLE_COUNT(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_FIRST_SECTOR(SONG2_AUDIO_LBA),.SONG2_SAMPLES(SONG2_SAMPLES)) audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),.intro_mode(game_ui_state==0),
             .session_live(audio_session_live),.song_select(song_selected_game),.media_ready(image_loaded && (watch_ready || (load_ready && animation_idle))),.take(audio_take && (!(BACKGROUND_ANIMATION || SONG2_ENABLE) || demo_primed)),.primed(demo_primed),
             .sector_req(demo_sector_req),.sector_addr(demo_sector_addr),
             .sector_data(sector_data),.sector_valid(sector_valid && audio_sector_owner),.sector_end(sector_end && audio_sector_owner),
@@ -137,7 +139,7 @@ module m2v_system_top #(
                 watch_tick_sync<={watch_tick_sync[1:0],watch_tick_toggle};primed_sync<={primed_sync[1:0],demo_primed};
                 bank_sync<={bank_sync[1:0],display_bank};valid_sync<={valid_sync[1:0],display_valid};
             end
-        wire active=(BACKGROUND_ANIMATION && title_sync[2] && !live_sync[2]) || (watch_ready_reg && primed_sync[2]);
+        wire active=!M51_VISUAL && ((BACKGROUND_ANIMATION && title_sync[2] && !live_sync[2]) || (watch_ready_reg && primed_sync[2]));
         wire tick,request_toggle;
         m2v_animation_clock #(.CLK_HZ(100000000),.FPS(ANIMATION_FPS)) deadlines(
             .clk(sd_clk),.rst_n(sd_rst_n),.enable(active && valid_sync[2]),.paused(1'b0),.sample_position(21'd0),.tick(tick));
@@ -186,8 +188,8 @@ module m2v_system_top #(
         reg active,paused;
         always @(posedge game_clk or negedge rst_n)
             if(!rst_n)begin active<=0;paused<=0;end
-            else begin active<=!song_selected_game && (game_ui_state==3 || game_ui_state==4);paused<=game_ui_state==4;end
-        m2v_local_animation #(.FRAMES(LOCAL_FRAMES),.FIRST_LBA(LOCAL_LBA),.SAMPLES_PER_FRAME(LOCAL_SAMPLES_PER_FRAME)) local_layer(.rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.pix_clk(pix_clk),
+            else begin active<=(INTRO_AUDIO && game_ui_state==0) || (!song_selected_game && (game_ui_state==3 || game_ui_state==4 || (M51_VISUAL && (game_ui_state==6 || game_ui_state==7))));paused<=game_ui_state==4 || game_ui_state==7;end
+        m2v_local_animation #(.INTRO_PROFILE(INTRO_AUDIO),.INTRO_LBA(INTRO_LOCAL_LBA),.FRAMES(LOCAL_FRAMES),.FIRST_LBA(LOCAL_LBA),.SAMPLES_PER_FRAME(LOCAL_SAMPLES_PER_FRAME)) local_layer(.rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.pix_clk(pix_clk),.intro_mode(game_ui_state==0),
             .active(active),.paused(paused),.sample_advance(audio_advance),.sample_position({{(23-SAMPLE_BITS){1'b0}},audio_position}),
             .frame_start(frame_start),.scan_x(x),.scan_y(y),
             .sector_req(local_req),.sector_addr(local_addr),.sector_valid(sector_valid && local_owner),
@@ -217,7 +219,7 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_game_scene #(.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(INTRO_SAMPLES),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) scene(

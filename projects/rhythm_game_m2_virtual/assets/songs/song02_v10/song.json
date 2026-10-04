@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
   "song_id": 2,
-  "title": "Song02 Victory v10 - 2 KEY TRIAL",
+  "title": "Song02 Victory v10 - Formal Chart",
   "bpm": 174,
   "key": "G major",
   "time_signature": "4/4",
   "audio_samples": 4320000,
   "sample_rate": 48000,
   "audio_format": "s16le mono",
-  "chart_notes": 60,
-  "approach_ms": 600,
+  "chart_notes": 226,
+  "approach_ms": 400,
   "assets": {
     "audio_master": "audio/master.wav",
     "audio": "audio/song02_48k_mono_s16le.pcm",
-    "chart": "chart/two_key.csv",
+    "chart": "chart/formal/chart.csv",
     "chart_original": "chart/original_120.csv",
-    "chart_mem": "chart/chart.mem",
+    "chart_mem": "chart/formal/chart.mem",
     "play_background": "visual/play_background.bmp",
     "cover_source": "../../ui/themes_20261004/song02/master/play_integrated.png"
   },
   "visual": {
     "enabled": true,
-    "theme_color": "26b8cc",
-    "core_color": "26b8cc",
-    "spectrum_color": "6ef5ff",
+    "theme_color": "ffd978",
+    "core_color": "ffd978",
+    "spectrum_color": "ffe097",
     "band_shift": [
       18,
       16,
@@ -32,12 +32,12 @@
     ],
     "peak_shift": 11,
     "attack": 2,
-    "background_darkening": "uniform 80% luminance offline; no local masks, no alpha",
-    "background_note": "Independent asset entry/LBA; identical approved Song01 art for this trial. Dedicated Song02 art remains future work.",
+    "background_darkening": "approved asset brightness; no runtime full-screen mask",
+    "background_note": "Approved independent Song02 sky/gold artwork",
     "theme_note": "anime running/sky sunshine/gold"
   },
   "animation": {
-    "scope": "TITLE",
+    "scope": "historical TITLE sequence, disabled in M5.1",
     "fps": 2,
     "frame_count": 4,
     "loop": true,
@@ -45,10 +45,11 @@
     "format": "bmp24",
     "frame_sectors": 1801,
     "play_timeline_mode": "reserved sample-deadline interface, not enabled in production",
-    "source_note": "Reuse verified common M5 TITLE frames; PLAY static background. Runtime PLAY animation not enabled."
+    "source_note": "Reuse verified common M5 TITLE frames; PLAY static background. Runtime PLAY animation not enabled.",
+    "runtime_enabled": false
   },
   "optional_visuals": {
-    "title": "animation",
+    "title": "stable Song01 formal background; no full-screen sequence",
     "select": null,
     "result": null
   },
@@ -61,7 +62,7 @@
   "integration_status": "ENGINEERING_CANDIDATE_BOARD_PENDING",
   "required_sample_index_bits": 23,
   "sample_index_bits": 23,
-  "lane_mask": 9,
+  "lane_mask": 15,
   "cover": {
     "master": "../../ui/themes_20261004/song02/master/play_integrated.png",
     "thumbnail": "generated/thumbnail.png"
@@ -78,13 +79,18 @@
   },
   "watch": {
     "entry": "SELECT KEY3",
-    "frames": "../../ui/themes_20261004/song02/frames",
-    "fps": 2,
-    "loop": true,
+    "fps": 0,
+    "loop": false,
     "first_lba": 73728,
-    "right_core": "AI-integrated glass orb; four pre-rendered breathing phases, not live PCM energy",
-    "frame_count": 4,
-    "timeline": "one frame deadline per 24000 successful 48kHz PCM pops; pause freezes deadline; late frame holds previous complete frame"
+    "right_core": "approved integrated glass orb + live audio energy halo/spokes; historical four-frame sequence disabled",
+    "timeline": "Audio Master sample position; full-screen sequence disabled; static fallback",
+    "dynamic_layers": [
+      "formal static background",
+      "FPGA real-time ring"
+    ],
+    "historical_frames": "../../ui/themes_20261004/song02/frames",
+    "historical_frame_count": 4,
+    "frame_count": 0
   },
   "hybrid_visual": {
     "local_animation": null,
@@ -123,5 +129,19 @@
       ]
     },
     "fallback": "existing independent static background; optional animation disabled"
+  },
+  "formal_chart": {
+    "enabled": true,
+    "notes": 226,
+    "profile": "four-key momentum",
+    "counter_bits": 10,
+    "cursor_bits": 8,
+    "approach_window_ms": 400,
+    "max_visible_future_notes": 1,
+    "same_lane_min_ms": 725,
+    "historical_60": "chart/two_key.csv",
+    "historical_120": "chart/original_120.csv",
+    "analysis": "chart/formal/analysis.json",
+    "timeline": "chart/formal/timeline.png"
   }
 }

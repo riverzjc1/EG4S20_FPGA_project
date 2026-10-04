@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-e99216ca831d7595",
+  "object": "chat.completion",
+  "created": 1791102655,
+  "model": "acemusic/acestep-v15-xl-turbo",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Metadata\n**Caption:** Two second instrumental startup sonic logo for an elegant music game. Soft glass synth ignition, three ascending warm harmonious notes, one rounded low pulse, a sparkling resolved major chord tail fading completely to silence. Gentle, polished, spacious, clean. Very short startup sting, no drums pattern, no vocals, no speech, no harsh alarm, no complete song.\n**BPM:** 120\n**Duration:** 2s\n**Key:** F major\n**Time Signature:** 4/4\n**Language:** unknown",
+        "audio": [
+          {
+            "type": "audio_url",
+            "audio_url": {}
+          }
+        ],
+        "audio_codes": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 55,
+    "completion_tokens": 100,
+    "total_tokens": 155
+  }
+}

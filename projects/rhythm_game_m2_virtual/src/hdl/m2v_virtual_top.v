@@ -33,7 +33,7 @@ module m2v_virtual_top #(
     wire pcm_source_valid;
     wire selected_song;
 
-    rhythm_m2_ui_controller #(.CLK_HZ(GAME_CLK_HZ), .INTRO_MS(INTRO_MS)) u_ui (
+    rhythm_m2_ui_controller #(.CLK_HZ(GAME_CLK_HZ), .INTRO_MS(INTRO_MS)) u_ui (.intro_finished(1'b0),
         .clk(game_clk), .rst_n(game_rst_n), .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),
         .game_finished(game_finished), .ui_state(game_ui_state), .selected_song(selected_song), .ui_time_ms()
     );

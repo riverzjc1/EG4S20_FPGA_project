@@ -2,7 +2,7 @@
 // 4px tile comparisons, no pixel multiplier, trig, rotation or alpha blending.
 // Lower bound ends at y=348, before the M3 bottom plate starts at y=352.
 module m2v_music_visual #(
-    parameter integer THEMED_UI=0,
+    parameter integer THEMED_UI=0,M51_VISUAL=0,
     parameter [23:0] CORE_COLOR=24'h26b8cc,
     parameter [23:0] SPECTRUM_COLOR=24'h6ef5ff
 )(
@@ -195,9 +195,97 @@ module m2v_music_visual #(
     wire equator=core && pixel_y>=230 && pixel_y<234;
     localparam [23:0] CORE_DARK={CORE_COLOR[23:16]>>2,CORE_COLOR[15:8]>>2,CORE_COLOR[7:0]>>2};
     localparam [23:0] CORE_MID={CORE_COLOR[23:16]>>1,CORE_COLOR[15:8]>>1,CORE_COLOR[7:0]>>1};
-    assign visible=(ui_state==3 || ui_state==4) && (ring_base || ring_active || core);
+    // M5.1: fine orbital spectrum matched to the approved glass-core plate.
+    // A one-pixel halo plus continuous thin spokes; no dark tile backing.
+    // Four PCM energy bands remain authoritative. Geometry uses only constant
+    // row bounds, comparisons and shifts; no multiplier, alpha or new clock.
+    reg [15:0] fine_levels;
+    always @(posedge pix_clk or negedge rst_n)
+        if(!rst_n)fine_levels<=0;
+        else if(snapshot_update)fine_levels<=levels[15:0];
+    wire [9:0] dy=pixel_y>=CENTER_Y ? pixel_y-CENTER_Y:CENTER_Y-pixel_y;
+    wire [5:0] len0=6'd2+{1'b0,fine_levels[3:0],1'b0};
+    wire [5:0] len1=6'd2+{1'b0,fine_levels[7:4],1'b0};
+    wire [5:0] len2=6'd1+{2'b0,fine_levels[11:8]};
+    wire [5:0] len3=6'd2+{1'b0,fine_levels[15:12],1'b0};
+    function [11:0] halo_bounds;
+        input [5:0] row;
+        begin case(row)
+            6'd0:halo_bounds=12'he79;
+            6'd1:halo_bounds=12'he38;
+            6'd2:halo_bounds=12'he38;
+            6'd3:halo_bounds=12'he38;
+            6'd4:halo_bounds=12'he38;
+            6'd5:halo_bounds=12'he38;
+            6'd6:halo_bounds=12'he38;
+            6'd7:halo_bounds=12'he38;
+            6'd8:halo_bounds=12'he38;
+            6'd9:halo_bounds=12'he38;
+            6'd10:halo_bounds=12'he38;
+            6'd11:halo_bounds=12'hdf7;
+            6'd12:halo_bounds=12'hdf7;
+            6'd13:halo_bounds=12'hdf7;
+            6'd14:halo_bounds=12'hdf7;
+            6'd15:halo_bounds=12'hdb6;
+            6'd16:halo_bounds=12'hdb6;
+            6'd17:halo_bounds=12'hdb6;
+            6'd18:halo_bounds=12'hdb6;
+            6'd19:halo_bounds=12'hd75;
+            6'd20:halo_bounds=12'hd75;
+            6'd21:halo_bounds=12'hd34;
+            6'd22:halo_bounds=12'hd34;
+            6'd23:halo_bounds=12'hd34;
+            6'd24:halo_bounds=12'hcf3;
+            6'd25:halo_bounds=12'hcf3;
+            6'd26:halo_bounds=12'hcb2;
+            6'd27:halo_bounds=12'hcb2;
+            6'd28:halo_bounds=12'hc71;
+            6'd29:halo_bounds=12'hc70;
+            6'd30:halo_bounds=12'hc30;
+            6'd31:halo_bounds=12'hbef;
+            6'd32:halo_bounds=12'hbee;
+            6'd33:halo_bounds=12'hbae;
+            6'd34:halo_bounds=12'hb6d;
+            6'd35:halo_bounds=12'hb2c;
+            6'd36:halo_bounds=12'hb2b;
+            6'd37:halo_bounds=12'haeb;
+            6'd38:halo_bounds=12'haaa;
+            6'd39:halo_bounds=12'ha69;
+            6'd40:halo_bounds=12'ha28;
+            6'd41:halo_bounds=12'h9e7;
+            6'd42:halo_bounds=12'h9a6;
+            6'd43:halo_bounds=12'h964;
+            6'd44:halo_bounds=12'h923;
+            6'd45:halo_bounds=12'h8a2;
+            6'd46:halo_bounds=12'h860;
+            6'd47:halo_bounds=12'h81f;
+            6'd48:halo_bounds=12'h79d;
+            6'd49:halo_bounds=12'h75c;
+            6'd50:halo_bounds=12'h6da;
+            6'd51:halo_bounds=12'h658;
+            6'd52:halo_bounds=12'h5d5;
+            6'd53:halo_bounds=12'h513;
+            6'd54:halo_bounds=12'h48f;
+            6'd55:halo_bounds=12'h38b;
+            6'd56:halo_bounds=12'h281;
+            6'd57:halo_bounds=12'h000;
+            default:halo_bounds=0;
+        endcase end
+    endfunction
+    wire [11:0] halo_limit=halo_bounds(dy[5:0]);
+    wire halo=dy<=57 && dx>=halo_limit[5:0] && dx<=halo_limit[11:6];
+    wire spoke0=dy<=1 && dx>=61 && dx<61+len0;
+    wire spoke3=dx<=1 && dy>=61 && dy<61+len3;
+    wire spoke2=(dx==dy || dx==dy+1) && dx>=44 && dx<44+len2;
+    wire spoke1=((dx=={dy[8:0],1'b0}) || (dx=={dy[8:0],1'b0}+1)) && dx>=56 && dx<56+len1;
+    wire spoke4=((dy=={dx[8:0],1'b0}) || (dy=={dx[8:0],1'b0}+1)) && dy>=56 && dy<56+len1;
+    wire fine_spoke=spoke0 || spoke1 || spoke2 || spoke3 || spoke4;
+    wire music_active=ui_state==3 || ui_state==4 || (M51_VISUAL && (ui_state==0 || ui_state==6 || ui_state==7));
     wire [23:0] ring_color=THEMED_UI ? (selected_song ? 24'hffe097:24'h8bfce3):SPECTRUM_COLOR;
-    assign rgb=ring_active || highlight ? ring_color:
+    wire [23:0] halo_color=selected_song ? 24'hb9a268:24'h529c96;
+    assign visible=music_active && (M51_VISUAL ? (halo || fine_spoke):(ring_base || ring_active || core));
+    assign rgb=M51_VISUAL ? (fine_spoke ? ring_color:halo_color):
+               ring_active || highlight ? ring_color:
                rim || equator ? CORE_COLOR:
                core ? (inner && core_phase>=2 ? CORE_MID:CORE_DARK):IDLE_COLOR;
 endmodule

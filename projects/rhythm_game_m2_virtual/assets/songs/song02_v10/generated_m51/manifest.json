@@ -1,0 +1,35 @@
+{
+  "song_id": 2,
+  "format": "BMP24 bottom-up uncompressed, offset54, 640x480",
+  "adaptation": "center 16:9 crop then inverse monitor stretch to 640x480; 640x480 inputs already adapted",
+  "animation_scope": "historical TITLE sequence, disabled in M5.1",
+  "fps": 0,
+  "frames": [],
+  "payload": null,
+  "inputs": {
+    "package": "22fa6363e17a093eb6b819cc32befff213f661ae1f7b0e73ba33c4e017cab64f",
+    "converter": "4751cc6a0f0f8e615716ca12fb981ebbfbea21e339b073cdb3055408e816906e",
+    "audio_master": "fb0ab04d5fb8460864b9a584c5c7263a45a7994a1884a329173a287fd5da17f9",
+    "audio": "2bbdd517896eb9a7e9fdb96f0f4a391306154e396dab351bf8e9dc2158e9f30d",
+    "chart": "32cceb39b3b80529dd2bc1ee7625882efb2a0c455a67ca5f54c5461a80254852",
+    "chart_original": "5706f21a9ce3b0db0505d8d7e74701c4c660be69a824f7a4c25d6527d079c5f7",
+    "chart_mem": "8ae6692c1aaf9bfa6bfb6122da792dc14b164636ccbc8ea4418b4c6e1de9d1e7",
+    "play_background": "e2518a98bce55cf7650075803c948a39348f6a7884cb3b5644759cc56cff5841",
+    "cover_source": "d43e3cac7fca621028bb3076710fab8cf1f0bd5a207256cc020fffc33f5f7c21"
+  },
+  "static_payload": {
+    "file": "background_lba24576.bin",
+    "offset_bytes": 12582912,
+    "bytes": 922112,
+    "sha256": "48c2cebd1f181e186a95c1cc413bcb065b81c53e766698185c15466b24e2c251"
+  },
+  "audio_payload": {
+    "file": "audio_lba32768.bin",
+    "offset_bytes": 16777216,
+    "bytes": 8640000,
+    "sha256": "2bbdd517896eb9a7e9fdb96f0f4a391306154e396dab351bf8e9dc2158e9f30d"
+  },
+  "source": "static formal artwork; full-screen sequence disabled",
+  "FPGA_video_decode": false,
+  "RGB565_experiment_bytes_per_frame": 614400
+}

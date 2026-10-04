@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 // Final formal-media path, real SD SPI, official SDRAM controller/reference RAM.
-module tb_m2v_s4_hybrid_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1);
+module tb_m2v_s4_hybrid_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,parameter M51_CHECKS=0);
     reg game_clk=0,sd_clk=0,mem_clk=0,pix_clk=0,serial_clk=0,shifted=0,rst_n=0;
     always #10 game_clk=~game_clk;
     always #5 sd_clk=~sd_clk;
@@ -14,7 +14,7 @@ module tb_m2v_s4_hybrid_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1);
     wire sdram_clk,ras,cas,we;wire [1:0] ba;wire [10:0] address;wire [3:0] dqm;wire [31:0] dq;
     wire [2:0] state;wire [16:0] ms;wire displayed,wo,ru,pe,ao;
     tri1 sda;
-    m2v_system_top #(.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(.auto_mode(1'b0),
+    m2v_system_top #(.INTRO_AUDIO(M51_CHECKS),.INTRO_SAMPLES(3200),.M51_VISUAL(M51_CHECKS),.SONG2_FORMAL(M51_CHECKS),.COUNT_BITS(M51_CHECKS ? 10:8),.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(.auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.mem_clk(mem_clk),.mem_clk_shifted(shifted),
         .pix_clk(pix_clk),.serial_clk(serial_clk),.cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.key_rise(keys),
         .load_start(load),.load_sector(32'd4096),.load_ready(ready),.write_done(written),.sd_initialized(initialized),
@@ -22,7 +22,7 @@ module tb_m2v_s4_hybrid_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1);
         .sdram_clk(sdram_clk),.ras_n(ras),.cas_n(cas),.we_n(we),.ba(ba),.address(address),.dqm(dqm),.dq(dq),
         .d0(),.d1(),.d2(),.dc(),.ddc_scl(),.ddc_sda(sda),.game_ui_state(state),.game_time_ms(ms),
         .display_valid(displayed),.display_bank(),.write_overflow(wo),.read_underflow(ru),.protocol_error(pe),.audio_overflow(ao));
-    m2v_sd_card_model #(.FORMAL_MEDIA(1),.FULLSCREEN(FULLSCREEN),.ANIMATION(1),.SONG2_SUPPORT(0),.HYBRID_SUPPORT(1),.WATCH_SUPPORT(1),.TOKEN_DELAY(13)) card(.cs(cs),.sck(sck),.mosi(mosi),.miso(miso),.read_commands());
+    m2v_sd_card_model #(.INTRO_FIXTURE(M51_CHECKS),.FORMAL_MEDIA(1),.FULLSCREEN(FULLSCREEN),.ANIMATION(1),.SONG2_SUPPORT(0),.HYBRID_SUPPORT(1),.WATCH_SUPPORT(1),.TOKEN_DELAY(13)) card(.cs(cs),.sck(sck),.mosi(mosi),.miso(miso),.read_commands());
     IS42s32200 memory(.Dq(dq),.Addr(address),.Ba(ba),.Clk(sdram_clk),.Cke(1'b1),.Cs_n(1'b0),.Ras_n(ras),.Cas_n(cas),.We_n(we),.Dqm(dqm));
     always #100000000 $display("INFO: HYBRID progress t=%t ui=%0d samples=%0d pos=%0d target=%0d desired=%0d local_state=%0d owner=%0d busy=%0d req=%0d",$time,state,samples,dut.audio_position,dut.hybrid_visual.local_layer.target,dut.hybrid_visual.local_layer.desired,dut.hybrid_visual.local_layer.state,dut.hybrid_sectors.owner,dut.hybrid_sectors.arbiter.busy,dut.sector_req);
     initial begin
@@ -40,7 +40,7 @@ module tb_m2v_s4_hybrid_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1);
     always @(posedge pix_clk)begin
         #3;
         if(dut.local_visible && dut.pixel_valid)begin
-            local_offset=dut.hybrid_visual.local_layer.displayed_frame*4608+512+((dut.pixel_y-224)/2*64+(dut.pixel_x-480)/2)*2;
+            local_offset=dut.hybrid_visual.local_layer.displayed_frame*4608+512+((dut.pixel_y-(dut.hybrid_visual.local_layer.intro_rect ? 200:224))/2*64+(dut.pixel_x-(dut.hybrid_visual.local_layer.intro_rect ? 256:480))/2)*2;
             local_expected={card.local_media[local_offset+1],card.local_media[local_offset]};
             if(dut.local_rgb!=={local_expected[15:11],local_expected[15:13],local_expected[10:5],local_expected[10:9],local_expected[4:0],local_expected[4:2]})$fatal(1,"HYBRID integrated pixel alignment");
             patch_checks=patch_checks+1;
@@ -95,14 +95,16 @@ module tb_m2v_s4_hybrid_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1);
         $display("INFO: WATCH SD initialized; initial BMP request");
         load=1;@(negedge sd_clk);load=0;
         wait(written);wait(displayed && state==1);command(0);wait(state==2);
-        @(negedge game_clk);keys=4'b0000;start=1;
+        if(M51_CHECKS && dut.hybrid_visual.local_layer.loaded_frames<1)$fatal(1,"intro sprite not loaded");
+        @(negedge game_clk);keys=M51_CHECKS ? 4'b0100:4'b0000;start=1;
         @(negedge game_clk);keys=0;start=0;monitor_audio=1;
-        wait(state==3 && samples>=3200);command(1);wait(state==4);
+        wait(state==(M51_CHECKS ? 6:3) && samples>=3200);command(1);wait(state==(M51_CHECKS ? 7:4));
         saved=samples;saved_ms=ms;
         repeat(1000000)@(negedge game_clk);
         if(samples!=saved || ms!=saved_ms)$fatal(1,"WATCH pause timeline drift");
-        command(1);wait(state==3);
-        wait(samples>=8000 && dut.hybrid_visual.local_layer.loaded_frames>=5);
+        command(1);wait(state==(M51_CHECKS ? 6:3));
+        wait(samples>=(M51_CHECKS ? 28000:8000) && dut.hybrid_visual.local_layer.loaded_frames>=5);
+        if(M51_CHECKS && (load_count!=1 || dut.scene.perfect_count!=0 || dut.scene.good_count!=0 || dut.scene.miss_count!=0))$fatal(1,"LISTEN slideshow/gameplay leaked");
         if(dut.hybrid_visual.local_layer.rejected_frames!=0)$fatal(1,"HYBRID rejected valid frames");
         if(patch_checks<100)$fatal(1,"HYBRID local not visible");
         $display("INFO: HYBRID patch checks=%0d modeled SPI bytes=%0d span_ms=%0.3f rate_MBps=%0.3f",patch_checks,card.bytes_read,(card.last_read-card.first_read)/1000000.0,card.bytes_read*1000.0/(card.last_read-card.first_read));
@@ -110,3 +112,4 @@ module tb_m2v_s4_hybrid_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1);
     end
     initial begin #(64'd4000000000);$fatal(1,"WATCH media timeout");end
 endmodule
+

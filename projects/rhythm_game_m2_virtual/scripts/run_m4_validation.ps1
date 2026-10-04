@@ -1,7 +1,7 @@
 param(
     [string]$RunRoot=('E:/FPGA_Sim/m4_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),
     [string]$ModelSim='E:/modeltech64_10.4/win64/vsim.exe',
-    [ValidateRange(200,2000)][int]$PreviewMs=600,
+    [ValidateRange(200,2000)][int]$PreviewMs=600,[ValidateRange(0,1)][int]$Song2Formal=0,
     [string[]]$Cases=@('energy','music_ui','player','ui','snapshot','song')
 )
 $ErrorActionPreference='Stop'
@@ -46,7 +46,7 @@ try {
         'vlog m2v_pcm_cdc.v rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v m2v_pcm_sequence.v m2v_demo_audio.v m2v_ui_snapshot.v m2v_music_energy.v m2v_music_visual.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song02_chart_rom.v m2v_song_game.v m2v_game_scene.v')
     foreach($case in $Cases){
         $top=if($case -eq 'themes'){'tb_m2v_theme_watch_ui'}elseif($case -eq 'watch'){'tb_m2v_song02_dual'}elseif($case -eq 'song02_ui'){'tb_m2v_song02_ui'}elseif($case -eq 'wide_player'){'tb_m2v_song02_wide_player'}elseif($case -eq 'dual'){'tb_m2v_song02_dual'}elseif($case -eq 'snapshot'){'tb_m2v_s3_snapshot_stress'}elseif($case -eq 'song'){'tb_m2v_m2_song'}elseif($case -in @('energy','music_ui')){"tb_m2v_m4_$case"}else{"tb_m2v_m3_$case"}
-        $extra=if($case -eq 'watch'){' -gWATCH=1'}elseif($case -eq 'snapshot'){' -gFORMAL_CUES=1'}elseif($case -eq 'song'){' -gM4_CHECKS=1'}elseif($case -eq 'player'){" -gPREVIEW_MS=$PreviewMs"}else{''}
+        $extra=if($case -eq 'watch'){" -gWATCH=1 -gFORMAL_CHART=$Song2Formal"}elseif($case -eq 'dual'){" -gFORMAL_CHART=$Song2Formal"}elseif($case -eq 'snapshot'){' -gFORMAL_CUES=1'}elseif($case -eq 'song'){' -gM4_CHECKS=1'}elseif($case -eq 'player'){" -gPREVIEW_MS=$PreviewMs"}else{''}
         ($compile+@("vlog -sv $top.sv","vsim -t ps$extra work.$top",'run -all','quit -code 0 -force')) | Set-Content "$case.do" -Encoding ascii
         & $ModelSim -c -l "$case.log" -do "$case.do" | Out-Null
         $code=$LASTEXITCODE;$log=Get-Content "$case.log" -Raw
@@ -57,3 +57,4 @@ try {
     @{Scope='RTL automatic regression; physical monitor/listening pending';Cases=$Cases;PreviewMs=$PreviewMs;Result='PASS'} | ConvertTo-Json | Set-Content 'summary.json' -Encoding utf8
 }finally{Pop-Location}
 Write-Output "M4 passed: $RunRoot"
+

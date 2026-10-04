@@ -26,14 +26,14 @@ module tb_m2v_hybrid_spi_rate;
   take<=0;
   if(divider==1041)begin divider<=0;take<=primed && !paused;end else divider<=divider+1;
  end
- m2v_demo_audio #(.SAMPLE_BITS(23)) audio(.rst_n(rst),.sd_clk(sd),.game_clk(game),.session_live(init),.song_select(1'b0),
+ m2v_demo_audio #(.SAMPLE_BITS(23)) audio(.intro_mode(1'b0),.rst_n(rst),.sd_clk(sd),.game_clk(game),.session_live(init),.song_select(1'b0),
  .media_ready(init),.take(take),.sector_req(ar),.sector_addr(aa),.sector_data(data),
  .sector_valid(valid && owner==1),.sector_end(ended && owner==1),.busy(),.pcm(pcm),
  .sample_position(position),.sample_advance(advance),.primed(primed),.underflow(underflow));
  integer display_counter=0;reg fs=0;
  always @(posedge pix)begin fs<=display_counter==0;if(display_counter==419999)display_counter<=0;else display_counter<=display_counter+1;end
  wire [31:0] loaded,rejected,late;wire [5:0] shown;
- m2v_local_animation local_layer(.rst_n(rst),.game_clk(game),.sd_clk(sd),.pix_clk(pix),
+ m2v_local_animation local_layer(.intro_mode(1'b0),.rst_n(rst),.game_clk(game),.sd_clk(sd),.pix_clk(pix),
  .active(init),.paused(paused),.sample_advance(advance),.sample_position(position),.frame_start(fs),
  .scan_x(10'd480),.scan_y(10'd224),.sector_req(lr),.sector_addr(la),.sector_valid(valid && owner==2),
  .sector_end(ended && owner==2),.sector_data(data),.visible(),.rgb(),.loaded_frames(loaded),.rejected_frames(rejected),.late_frames(late),.displayed_frame(shown));

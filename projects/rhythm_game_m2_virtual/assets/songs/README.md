@@ -1,3 +1,5 @@
+> 当前以2026-10-04 M5.1扩展为准：[正式视觉与谱面交付](../../../../docs/M5.1_正式动态视觉与Song02正式谱面_2026-10-04.md)。旧31/lane、TITLE2FPS与60-note说明保留为历史。
+
 # 编译期 Song Package（M5）
 
 每首歌一个目录，`song.json` 是歌曲参数与资源路径的唯一编辑入口。当前板级支持 `demo_song_01` 与 `song02_v10` 两个真实歌曲包；SELECT沿用原两个槽位。系统公共资源不再代表每首歌最终背景。
@@ -62,3 +64,27 @@ python projects/rhythm_game_m2_virtual/scripts/prepare_hybrid_visuals.py --sourc
 `tf-manifest.json`给出文件/LBA/长度/SHA。Local当前81920..82459；可选低FPS背景默认82944起，与现有V03所有区间不重叠。最终素材审查后更新song.json、复制生成header至src/board，再跑local/真实SPI/compositor/routed。资源修改本身也必须通过头/校验/显示检查，不自动覆盖当前TF或Flash。
 
 未来不同主题换素材时先使用preview/contact sheet验证：中央主体与频谱不可被遮挡，底部P/G/M区域和按键清楚，不出现暗色矩形/亮度突变/边缘黑框。safe zones几何检查只是第一层，仍需看实际完整输出。
+
+
+## M5.1 当前编译包规范
+
+`animation.runtime_enabled=false`关闭全屏序列；`prepare_song_package.py`不再默认制造/输出4张亮度轮换图，manifest的fps=0/payload=null。历史源帧/TF扇区不删除。`watch`的historical_frames/historical_frame_count保留出处，正式frame_count=0。TITLE用稳定Song01背景；LISTEN沿各自play_background，隐藏游戏HUD。
+
+`hybrid_visual`沿用HDV1。编译profile共两个：song源64×32/显示[480,224,128,64]，intro源64×32/显示[256,200,128,64]。前者15/24/30FPS、最多60帧，后者本轮固定60帧30FPS/不循环；每帧1头＋8载荷扇区，零键只为透明，不透明RGB565黑自动写0001。游戏safe zones照旧；intro不进入PLAY，只有独立开机状态可用核心区域。无新任意矩形GUI、mask解码或运行时alpha。
+
+Song02 Formal Chart资源为`chart/formal/`，226 notes、lane_mask15、approach_ms400。`formal_chart`记录8bit cursor、10bit counters/max/Combo、1颗/lane预读及历史60/120路径；同lane最短725ms大于400ms approach＋300ms最迟判定，重叠0。Song01保持原84 notes/600ms。当前每lane255、总1020上限，不能编入256/lane。JSON在PC校验/生成，FPGA不解析JSON/FAT。
+
+正式ROM仍以build_song02_formal.py生成的带FORMAL_CHART选择模块为权威，默认0保留历史60回归，板级为1。通用prepare_song_package.py会输出所选chart的独立ROM候选，**不要覆盖该兼容ROM后丢掉历史分支**；生成目录`generated_m51/`保存正式header/manifest/thumbnail。板级参数已经启用SONG2_FORMAL1、COUNT_BITS10、M51_VISUAL1、INTRO_AUDIO1，无需重新建立底层。
+
+新资源入口`assets/ui/m51_intro_v01/`保存source视频/WAV/workflow/seed/环境、hybrid、Intro PCM、预览与manifest。LBA86016..86555为Intro HDV1；90112..90486为96000样本PCM，不能与可选全屏资源冲突。当前物理卡已写这两个窗口，其他字节核回不变。
+
+```powershell
+# 已注册视频转局部：默认不抽全屏低FPS层；需要时显式--full-fps，但当前正式运行禁用。
+python projects/rhythm_game_m2_virtual/scripts/prepare_hybrid_visuals.py --source E:/Media/song.mp4 --ffmpeg E:/Tools/ffmpeg.exe --crop 480 224 128 64 --fps 30 --out E:/FPGA_Sim/new_song_local
+# 本轮固定Intro：只提取核心光流，PC羽化/预合成，末帧透明，声音保留音高对齐2秒。
+python projects/rhythm_game_m2_virtual/scripts/build_m51_intro.py --video <source.mp4> --audio <raw.wav> --background <registered_640x480.bmp> --ffmpeg <ffmpeg.exe> --out E:/FPGA_Sim/new_intro
+# 重新从真实Song02 PCM分析正式谱面，历史CSV不变。
+python projects/rhythm_game_m2_virtual/scripts/build_song02_formal.py
+```
+
+视频输入当前Intro要求注册640×480、至少2秒；模板不能自动纠正AI移动建筑，失败应放弃该动态区域并使用静态＋实时层。未来Seedance/普通视频/图片序列均在PC完成解码/构图/裁切/颜色转换，保留metadata与原素材，禁止直接把MP4放TF。静态ChatGPT图可直接作为play_background，经现有adapt/审图流程，不要求生成轮换图。

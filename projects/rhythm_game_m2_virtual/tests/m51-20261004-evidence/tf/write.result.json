@@ -1,0 +1,26 @@
+﻿{
+    "Disk":  2,
+    "Serial":  "121220160204",
+    "Preserved":  "All other bytes in first48MiB",
+    "Status":  "PASS_WRITE_FULL_READBACK",
+    "Completed":  "2026-10-04T16:49:21.0108339+08:00",
+    "BackupSha256":  "A99479F8A6B5284BE852A5873AA1B514AE233908CA28B9C9CCD6AC88897F5DD1",
+    "ReadbackSha256":  "F9F3AAE7183071D88DC0DE17FABFD0479CEBC6CBB69149AA4604158C2570E7FF",
+    "Regions":  {
+                    "value":  [
+                                  {
+                                      "file":  "intro_visual.bin",
+                                      "lba":  86016,
+                                      "sha256":  "5070BE85207B9EF0BAEE7384B559DFAD508E5CB7ECFB702DFF4E1D9B886C27DC",
+                                      "bytes":  276480
+                                  },
+                                  {
+                                      "file":  "intro_pcm.bin",
+                                      "lba":  90112,
+                                      "sha256":  "92DFDEC960D4F53B1757D1DE66789E4D8F5F5F8451F970598441C9A410A012E5",
+                                      "bytes":  192000
+                                  }
+                              ],
+                    "Count":  2
+                }
+}

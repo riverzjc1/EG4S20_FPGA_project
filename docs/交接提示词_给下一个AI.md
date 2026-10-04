@@ -1,3 +1,5 @@
+**2026-10-04 最新接续：先读 [M5.1交付](M5.1_正式动态视觉与Song02正式谱面_2026-10-04.md)。** 17号工程候选/实卡Intro增量已准备；TITLE稳定、LISTEN细环与local30、Song02正式226颗。V03/16号回退保留，未下载新bit/板测。恢复包 E:/FPGA_Sim/m51_delivery_20261004_01/ 含TF写前/写后和完整routed，最终Git SHA见包内git-revision.json。以下较早“尚未提交”和2FPS/60颗内容为历史，勿混为当前。
+
 **2026-10-04 M5 Hybrid 当前候选：16号。** Song01正式静态底图+RGB565透明局部30 FPS（64×32源/128×64显示）+原实时环形频谱/M3，P/G/M移到底部，未删减Song01的84个音符。整机SPI/SDRAM/PCM/local、压力/暂停/Replay/双曲回归及routed通过：13151 LUT/5006 REG/28 BRAM/4 DSP，setup+0.116ns、hold+0.003ns、TNS0。新媒体在LBA81920；本轮未写卡/下载/板测，V03备份保留。[交付与恢复](M5_混合动态视觉补丁_2026-10-04.md)。本轮按授权精确提交并推送，Git以发布目录git-revision.json核收。下方旧入口保留历史状态。
 
 # 新对话交接 当前入口

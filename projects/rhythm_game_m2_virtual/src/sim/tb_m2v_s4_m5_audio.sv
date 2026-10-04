@@ -6,7 +6,7 @@ module tb_m2v_s4_m5_audio;
     wire req,busy,tick,valid;wire [31:0] addr;wire signed [23:0] pcm;
     wire [7:0] data;wire dv,done,initialized,cs,sck,mosi,miso;
     wire fault;
-    m2v_demo_audio #(.SAMPLE_COUNT(1800)) dut(
+    m2v_demo_audio #(.SAMPLE_COUNT(1800)) dut(.intro_mode(1'b0),
         .rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),.session_live(live),.media_ready(media_ready),
         .take(tick),.sector_req(req),.sector_addr(addr),.sector_data(data),
         .sector_valid(dv),.sector_end(done),.busy(busy),.sample_position(),.sample_advance(),.pcm(pcm),.song_select(1'b0),.primed(),.underflow(fault));

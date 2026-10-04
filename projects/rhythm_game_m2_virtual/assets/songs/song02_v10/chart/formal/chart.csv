@@ -1,0 +1,227 @@
+sample_index,time_ms,lane,onset_score,role,accent
+58144,1211.333,3,5.0968,high percussion attack,False
+108304,2256.333,1,6.4143,body/snare-range attack,False
+108304,2256.333,3,6.4143,coincident low + upper accent,True
+124624,2596.333,2,5.3116,body/snare-range attack,False
+149824,3121.333,0,4.6813,melody/arpeggio attack,False
+241984,5041.333,2,4.5878,melody/arpeggio attack,False
+282304,5881.333,2,4.755,melody/arpeggio attack,False
+323344,6736.333,1,4.6457,coincident low + upper accent,True
+323344,6736.333,3,4.6457,high percussion attack,False
+331264,6901.333,0,4.6051,low/bass attack,False
+357424,7446.333,2,5.1307,low/bass attack,False
+373024,7771.333,3,4.9694,high percussion attack,False
+397504,8281.333,0,4.7799,low/bass attack,False
+406384,8466.333,2,5.394,low/bass attack,False
+422464,8801.333,1,6.7712,body/snare-range attack,False
+447184,9316.333,3,6.651,body/snare-range attack,False
+463984,9666.333,0,5.6468,low/bass attack,False
+472624,9846.333,2,8.6794,low/bass attack,False
+480304,10006.333,1,8.3019,high percussion attack,False
+489184,10191.333,3,6.5571,body/snare-range attack,False
+505504,10531.333,0,9.4866,low/bass attack,False
+513904,10706.333,2,5.8589,high percussion attack,False
+529744,11036.333,3,12.1514,high percussion attack,False
+538384,11216.333,1,8.3027,low/bass attack,False
+562864,11726.333,2,6.6531,body/snare-range attack,False
+595984,12416.333,0,8.1004,melody/arpeggio attack,False
+629104,13106.333,3,5.7064,high percussion attack,False
+645904,13456.333,2,5.6186,melody/arpeggio attack,False
+662224,13796.333,1,6.3928,body/snare-range attack,False
+679024,14146.333,3,5.0322,melody/arpeggio attack,False
+695344,14486.333,0,6.348,high percussion attack,False
+712624,14846.333,2,6.1036,low/bass attack,False
+728464,15176.333,3,6.4965,high percussion attack,False
+761584,15866.333,2,6.8461,melody/arpeggio attack,False
+794464,16551.333,3,6.0156,high percussion attack,False
+819904,17081.333,2,4.8168,melody/arpeggio attack,False
+828064,17251.333,1,7.7252,body/snare-range attack,False
+844624,17596.333,3,5.5507,melody/arpeggio attack,False
+860944,17936.333,0,6.7844,body/snare-range attack,False
+894304,18631.333,1,6.681,body/snare-range attack,False
+926944,19311.333,2,7.9884,body/snare-range attack,False
+943984,19666.333,1,5.1075,body/snare-range attack,False
+960064,20001.333,3,12.6303,high percussion attack,False
+976624,20346.333,0,14.3836,body/snare-range attack,False
+993184,20691.333,2,14.3378,high percussion attack,False
+1010224,21046.333,1,11.1217,body/snare-range attack,False
+1026544,21386.333,3,5.9294,body/snare-range attack,False
+1059664,22076.333,0,7.3005,high percussion attack,False
+1076464,22426.333,2,7.6022,low/bass attack,False
+1076464,22426.333,3,7.6022,coincident low + upper accent,True
+1092784,22766.333,1,6.626,body/snare-range attack,False
+1125904,23456.333,3,7.8145,body/snare-range attack,False
+1142704,23806.333,0,4.8169,low/bass attack,False
+1159024,24146.333,2,7.0495,high percussion attack,False
+1175584,24491.333,1,7.1141,melody/arpeggio attack,False
+1191904,24831.333,3,6.8652,high percussion attack,False
+1208704,25181.333,0,7.6697,low/bass attack,False
+1225024,25521.333,2,8.7068,high percussion attack,False
+1258144,26211.333,3,6.897,high percussion attack,False
+1291264,26901.333,1,8.5833,body/snare-range attack,False
+1324384,27591.333,3,5.8703,high percussion attack,False
+1341184,27941.333,0,9.7171,low/bass attack,False
+1341184,27941.333,1,9.7171,coincident low + upper accent,True
+1357504,28281.333,2,8.0419,high percussion attack,False
+1390384,28966.333,3,7.6345,high percussion attack,False
+1423984,29666.333,1,5.6465,body/snare-range attack,False
+1440544,30011.333,0,6.9128,low/bass attack,False
+1440544,30011.333,2,6.9128,coincident low + upper accent,True
+1456624,30346.333,3,8.5648,high percussion attack,False
+1473664,30701.333,1,7.6557,low/bass attack,False
+1490704,31056.333,2,7.2833,high percussion attack,False
+1507024,31396.333,3,9.9041,high percussion attack,False
+1531744,31911.333,2,7.3292,melody/arpeggio attack,False
+1540144,32086.333,0,7.4305,high percussion attack,False
+1556224,32421.333,3,7.481,melody/arpeggio attack,False
+1564624,32596.333,1,6.762,melody/arpeggio attack,False
+1605904,33456.333,1,7.5979,body/snare-range attack,False
+1688464,35176.333,2,7.5333,melody/arpeggio attack,False
+1713424,35696.333,0,8.9754,melody/arpeggio attack,False
+1721584,35866.333,1,8.1327,body/snare-range attack,False
+1738144,36211.333,3,6.7955,body/snare-range attack,False
+1763344,36736.333,1,7.2119,coincident low + upper accent,True
+1763344,36736.333,2,7.2119,melody/arpeggio attack,False
+1779664,37076.333,0,7.3957,melody/arpeggio attack,False
+1788064,37251.333,3,6.8773,melody/arpeggio attack,False
+1804624,37596.333,1,7.8454,body/snare-range attack,False
+1820944,37936.333,2,9.9442,melody/arpeggio attack,False
+1829344,38111.333,0,7.1243,body/snare-range attack,False
+1845904,38456.333,3,7.9582,melody/arpeggio attack,False
+1854304,38631.333,1,8.7468,body/snare-range attack,False
+1862704,38806.333,2,8.3542,body/snare-range attack,False
+1870624,38971.333,0,7.1271,melody/arpeggio attack,False
+1920304,40006.333,2,8.1644,melody/arpeggio attack,False
+1962064,40876.333,1,8.055,body/snare-range attack,False
+1977904,41206.333,2,11.57,melody/arpeggio attack,False
+1986304,41381.333,0,13.0383,body/snare-range attack,False
+2002864,41726.333,3,10.3772,melody/arpeggio attack,False
+2052544,42761.333,3,7.9261,high percussion attack,False
+2085664,43451.333,1,9.4078,body/snare-range attack,False
+2118784,44141.333,2,8.9094,melody/arpeggio attack,False
+2151664,44826.333,3,8.5438,high percussion attack,False
+2168944,45186.333,0,6.498,low/bass attack,False
+2184784,45516.333,2,7.9451,high percussion attack,False
+2201824,45871.333,1,6.2812,body/snare-range attack,False
+2218144,46211.333,3,7.7277,high percussion attack,False
+2235184,46566.333,0,4.8481,low/bass attack,False
+2251024,46896.333,2,7.8928,melody/arpeggio attack,False
+2267824,47246.333,1,5.1941,melody/arpeggio attack,False
+2284384,47591.333,3,8.4351,melody/arpeggio attack,False
+2301184,47941.333,2,4.7037,melody/arpeggio attack,False
+2317504,48281.333,0,8.9159,melody/arpeggio attack,False
+2334064,48626.333,3,4.8809,melody/arpeggio attack,False
+2350384,48966.333,1,8.7279,high percussion attack,False
+2367184,49316.333,2,4.7809,melody/arpeggio attack,False
+2383744,49661.333,3,8.5497,high percussion attack,False
+2400544,50011.333,0,5.3006,low/bass attack,False
+2400544,50011.333,1,5.3006,coincident low + upper accent,True
+2416864,50351.333,2,7.5924,high percussion attack,False
+2449744,51036.333,3,8.5401,high percussion attack,False
+2482624,51721.333,1,8.0416,body/snare-range attack,False
+2499184,52066.333,2,7.7482,melody/arpeggio attack,False
+2507824,52246.333,0,5.9974,body/snare-range attack,False
+2516224,52421.333,3,5.4683,body/snare-range attack,False
+2524384,52591.333,1,6.8955,high percussion attack,False
+2549344,53111.333,2,5.454,body/snare-range attack,False
+2581984,53791.333,3,7.3741,high percussion attack,False
+2614144,54461.333,0,6.2176,high percussion attack,False
+2614144,54461.333,2,6.2176,coincident low + upper accent,True
+2632144,54836.333,1,5.5766,body/snare-range attack,False
+2648224,55171.333,3,7.4411,high percussion attack,False
+2656864,55351.333,0,5.8266,body/snare-range attack,False
+2665504,55531.333,2,5.0091,high percussion attack,False
+2681344,55861.333,1,7.3708,high percussion attack,False
+2714464,56551.333,3,6.9038,high percussion attack,False
+2730544,56886.333,1,4.9491,coincident low + upper accent,True
+2730544,56886.333,2,4.9491,melody/arpeggio attack,False
+2747584,57241.333,0,9.0739,high percussion attack,False
+2780704,57931.333,3,8.973,high percussion attack,False
+2814064,58626.333,1,8.2888,high percussion attack,False
+2814064,58626.333,2,8.2888,coincident low + upper accent,True
+2830624,58971.333,3,5.4254,high percussion attack,False
+2846944,59311.333,0,7.7708,high percussion attack,False
+2863744,59661.333,2,5.4805,high percussion attack,False
+2880064,60001.333,3,8.2043,high percussion attack,False
+2888704,60181.333,0,5.2011,low/bass attack,False
+2897104,60356.333,1,5.8594,low/bass attack,False
+2913184,60691.333,2,6.9689,high percussion attack,False
+2929744,61036.333,3,5.0622,high percussion attack,False
+2946064,61376.333,0,8.8278,melody/arpeggio attack,False
+2962624,61721.333,2,4.7766,melody/arpeggio attack,False
+2979184,62066.333,3,7.559,high percussion attack,False
+2988064,62251.333,1,5.2089,melody/arpeggio attack,False
+2995984,62416.333,0,8.187,melody/arpeggio attack,False
+3011824,62746.333,2,8.7738,high percussion attack,False
+3028864,63101.333,3,9.5094,high percussion attack,False
+3037264,63276.333,1,4.7452,high percussion attack,False
+3045664,63451.333,0,6.8319,high percussion attack,False
+3056464,63676.333,2,4.9209,body/snare-range attack,False
+3079024,64146.333,1,4.9473,body/snare-range attack,False
+3111904,64831.333,2,6.1603,melody/arpeggio attack,False
+3128704,65181.333,0,5.2128,melody/arpeggio attack,False
+3137104,65356.333,3,5.6681,low/bass attack,False
+3145024,65521.333,1,8.7155,body/snare-range attack,False
+3153424,65696.333,2,5.3359,low/bass attack,False
+3170224,66046.333,0,5.7247,low/bass attack,False
+3186544,66386.333,1,6.8245,coincident low + upper accent,True
+3186544,66386.333,3,6.8245,low/bass attack,False
+3211024,66896.333,2,6.0554,melody/arpeggio attack,False
+3244144,67586.333,1,7.4921,body/snare-range attack,False
+3252064,67751.333,0,3.9271,low/bass attack,False
+3260944,67936.333,2,6.3804,melody/arpeggio attack,False
+3277024,68271.333,3,8.5979,high percussion attack,False
+3285904,68456.333,1,8.0754,low/bass attack,False
+3310384,68966.333,2,7.1522,melody/arpeggio attack,False
+3319024,69146.333,0,6.8369,low/bass attack,False
+3343744,69661.333,3,6.7466,high percussion attack,False
+3352144,69836.333,1,3.8465,low/bass attack,False
+3376384,70341.333,2,7.6202,body/snare-range attack,False
+3393424,70696.333,0,6.9411,melody/arpeggio attack,False
+3409744,71036.333,3,8.8017,melody/arpeggio attack,False
+3418864,71226.333,1,5.3471,low/bass attack,False
+3442624,71721.333,2,6.2061,body/snare-range attack,False
+3451264,71901.333,0,8.4,low/bass attack,False
+3459424,72071.333,3,5.6245,melody/arpeggio attack,False
+3471664,72326.333,1,8.503,body/snare-range attack,False
+3484384,72591.333,2,4.5651,high percussion attack,False
+3492304,72756.333,0,11.1926,melody/arpeggio attack,False
+3500704,72931.333,3,4.7561,high percussion attack,False
+3509104,73106.333,1,7.5404,body/snare-range attack,False
+3525424,73446.333,2,13.7706,melody/arpeggio attack,False
+3541984,73791.333,3,12.8817,high percussion attack,False
+3558544,74136.333,0,10.0147,high percussion attack,False
+3570784,74391.333,2,4.5331,high percussion attack,False
+3579184,74566.333,1,6.4127,melody/arpeggio attack,False
+3608464,75176.333,3,5.5784,body/snare-range attack,False
+3618304,75381.333,0,4.4703,low/bass attack,False
+3641344,75861.333,2,5.2375,melody/arpeggio attack,False
+3658624,76221.333,1,4.1917,coincident low + upper accent,True
+3658624,76221.333,3,4.1917,high percussion attack,False
+3683104,76731.333,0,8.1043,low/bass attack,False
+3707584,77241.333,2,5.178,melody/arpeggio attack,False
+3716224,77421.333,1,6.9701,low/bass attack,False
+3740704,77931.333,3,6.3271,melody/arpeggio attack,False
+3758464,78301.333,0,4.3768,low/bass attack,False
+3774064,78626.333,2,5.4261,melody/arpeggio attack,False
+3806464,79301.333,1,6.7938,melody/arpeggio attack,False
+3815344,79486.333,0,6.368,low/bass attack,False
+3836704,79931.333,3,5.0752,low/bass attack,False
+3840064,80001.333,2,5.434,melody/arpeggio attack,False
+3848224,80171.333,1,5.3938,low/bass attack,False
+3856384,80341.333,0,3.8278,low/bass attack,False
+3873424,80696.333,3,6.2996,melody/arpeggio attack,False
+3889984,81041.333,1,3.6881,high percussion attack,False
+3906064,81376.333,2,5.4563,high percussion attack,False
+3914704,81556.333,0,3.8776,body/snare-range attack,False
+3923584,81741.333,3,4.0905,low/bass attack,False
+3939424,82071.333,1,5.1967,melody/arpeggio attack,False
+3948304,82256.333,2,5.7049,low/bass attack,False
+3972304,82756.333,0,5.1765,melody/arpeggio attack,False
+3980224,82921.333,3,5.6572,low/bass attack,False
+3989104,83106.333,1,6.3785,high percussion attack,False
+4005424,83446.333,2,6.3168,high percussion attack,False
+4013824,83621.333,0,7.0152,high percussion attack,False
+4021984,83791.333,3,8.1778,high percussion attack,False
+4031344,83986.333,1,3.5335,low/bass attack,False
+4040224,84171.333,2,2.6701,low/bass attack,False

@@ -1,17 +1,18 @@
 `timescale 1ns/1ps
-module tb_m2v_local_animation #(parameter LOOP=1);
+module tb_m2v_local_animation #(parameter LOOP=1,INTRO=0);
+ localparam X=INTRO ? 256:480,Y=INTRO ? 200:224,LBA=INTRO ? 86016:81920;
  reg game=0,sd=0,pix=0,rst=0,active=0,pause=0,advance=0;
  always #10 game=~game;always #5 sd=~sd;always #20 pix=~pix;
  reg [22:0] position=0;
  reg fs=0;reg [9:0] x=0,y=0;integer scan=0;
  always @(negedge pix)begin
-  fs=scan==0;x=480+(scan%128);y=224+(scan/128);
+  fs=scan==0;x=X+(scan%128);y=Y+(scan/128);
   if(scan==8191)scan=0;else scan=scan+1;
  end
  wire req,visible;wire [31:0] addr,loaded,rejected,late;
  wire [23:0] rgb;wire [5:0] shown;
  reg valid=0,ended=0;reg [7:0] data=0;
- m2v_local_animation #(.LOOP(LOOP),.SECTOR_TIMEOUT(30000)) dut(.rst_n(rst),.game_clk(game),.sd_clk(sd),.pix_clk(pix),
+ m2v_local_animation #(.LOOP(LOOP),.INTRO_PROFILE(INTRO),.SECTOR_TIMEOUT(30000)) dut(.intro_mode(INTRO!=0),.rst_n(rst),.game_clk(game),.sd_clk(sd),.pix_clk(pix),
  .active(active),.paused(pause),.sample_advance(advance),.sample_position(position),
  .frame_start(fs),.scan_x(x),.scan_y(y),.sector_req(req),.sector_addr(addr),
  .sector_valid(valid),.sector_end(ended),.sector_data(data),.visible(visible),.rgb(rgb),
@@ -24,13 +25,13 @@ module tb_m2v_local_animation #(parameter LOOP=1);
   forever begin
    @(negedge sd);
    if(req)begin
-    base=(addr-81920)*512;frame_id=(addr-81920)/9;
+    base=(addr-LBA)*512;frame_id=(addr-LBA)/9;
     if(base<0 || base+512>276480)$fatal(1,"local LBA range");
     repeat(delay_cycles)@(negedge sd);
     for(i=0;i<512;i=i+1)begin
      @(negedge sd);valid=1;data=media[base+i];
      if(frame_id==missing_frame)data=255;
-     if(frame_id==corrupt_frame && ((addr-81920)%9)==1 && i==0)data=data^1;
+     if(frame_id==corrupt_frame && ((addr-LBA)%9)==1 && i==0)data=data^1;
      @(negedge sd);valid=0;
     end
     @(negedge sd);ended=1;sectors=sectors+1;
@@ -47,7 +48,7 @@ module tb_m2v_local_animation #(parameter LOOP=1);
    old_bank=dut.front_bank;
    if(hold_frame>=0 && shown!=hold_frame)$fatal(1,"partial/missing/pause changed front shown=%0d hold=%0d time=%t",shown,hold_frame,$time);
    if(dut.front_valid && dut.active_sync[2] && !fs)begin
-    pixel_base=shown*4608+512+((y-224)/2*64+(x-480)/2)*2;
+    pixel_base=shown*4608+512+((y-Y)/2*64+(x-X)/2)*2;
     word565={media[pixel_base+1],media[pixel_base]};
     if(visible!==(word565!=0))$fatal(1,"chroma alignment frame=%0d x=%0d y=%0d",shown,x,y);
     expected={word565[15:11],word565[15:13],word565[10:5],word565[10:9],word565[4:0],word565[4:2]};
@@ -77,7 +78,7 @@ module tb_m2v_local_animation #(parameter LOOP=1);
   delay_cycles=10000;target(6);wait(dut.state==2);target(10);
   show(6);delay_cycles=0;show(10);
   target(59);show(59);target(60);
-  if(LOOP)show(0);else begin repeat(10000)@(negedge pix);if(shown!=59)$fatal(1,"nonloop end");end
+  if(LOOP && !INTRO)show(0);else begin repeat(10000)@(negedge pix);if(shown!=59)$fatal(1,"nonloop end");end
   active=0;position=0;repeat(20000)@(negedge pix);
   if(visible || dut.front_valid)$fatal(1,"inactive retained animation");
   active=1;show(0);target(1);show(1);
