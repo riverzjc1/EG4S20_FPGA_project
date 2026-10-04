@@ -1,3 +1,19 @@
+# M5.2 当前 CORE64 profile
+
+Song01/Song02仍共享既有PCM/判定核心，各自song.json保留audio/chart权威与theme/approach；本轮仅更新背景、hybrid_visual和对应编译header。Song01仍84颗/600ms，Song02正式226颗/400ms，历史60/120保留。完整格式仍为现有schema1，不引入第二套运行时metadata播放器。
+
+正式画面：background_static固定640×480 BMP24，background_sequence=null、background_fps=0；local_animation为HDV1 RGB565 little-endian，profile=core64，source64×64，rect[256,160,128,128]，fps30，samples_per_frame1600，frames120，loop=true。Song01局部LBA94208、背景110592；Song02局部98304、背景112640。每帧17扇区（512头＋8192载荷），新动画首帧的header必须标明64×64和F81F色键profile。
+
+核心safe zone允许**球体自身**在固定局部框内动画，实时频谱在上层；顶部Combo/状态和底部P/G/M/夹逼区域禁止视频运动。资源无动画时用正式静态美术＋FPGA实时视觉，不回到2FPS。背景准备完成后才开放下首local，帧尾/校验失败保留上一完整bank；Pause/Resume/Replay沿PCM成功pop，SW3不驱动时间。
+
+CORE_PROFILE=1启用64×64/F81F；默认0保留既有64×32/0000兼容测试。真正黑色0000在CORE64内不透明；PC不透明F81F重映射F81E，输入透明量化F81F，羽化预合成，不做运行时alpha。不要把老HDV1的key flag或9扇区布局当作新17扇区。
+
+公共资源仍在已有m2v_hybrid_package.vh：INTRO局部102400、PCM116736、192000样本/4秒/non-loop；待机106496、756000样本/15.75秒。MENU/SFX功能复用同一PCM FIFO和输出混音；正式歌曲sample_position只由实际歌曲成功pop推进。菜单FIFO reprime可能短静音，不是无缝播放器。
+
+转换入口scripts/build_m52_living_core.py；静态背景/音频/谱面继续由build_song_package.py输出generated_m52，audio/chart原件不重复制作。公共profile由前者写回现有header，不另建运行时权威。生产记录、actual compositor预览、已写TF manifest和routed验收见[M5.2报告](../../../../docs/M5.2_活体晶核与待机音效返工_2026-10-04.md)。下方为历史格式与说明。
+
+---
+
 > 当前以2026-10-04 M5.1扩展为准：[正式视觉与谱面交付](../../../../docs/M5.1_正式动态视觉与Song02正式谱面_2026-10-04.md)。旧31/lane、TITLE2FPS与60-note说明保留为历史。
 
 # 编译期 Song Package（M5）

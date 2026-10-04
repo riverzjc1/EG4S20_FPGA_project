@@ -1,4 +1,4 @@
-param([string]$RunRoot=('E:/FPGA_Sim/hybrid_spi_rate_'+(Get-Date -Format 'yyyyMMdd_HHmmss')))
+param([string]$RunRoot=('E:/FPGA_Sim/hybrid_spi_rate_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),[switch]$Core,[ValidateRange(0,1400)][int]$TokenDelay=160)
 $ErrorActionPreference='Stop'
 if(Test-Path $RunRoot){throw 'Fresh run path required'}
 if($RunRoot -match '[^\x00-\x7F]' -or $RunRoot.Contains(' ')){throw 'ASCII path required'}
@@ -16,7 +16,7 @@ $inputs | ForEach-Object {Get-FileHash $_} | Select-Object Path,Hash | Export-Cs
 "vlog +incdir+$h $h/spi_master.v $h/sd_card_cmd.v $h/sd_card_sec_read_write.v $h/sd_card_top.v",
 'vlog m2v_demo_audio.v m2v_local_animation.v m2v_hybrid_sector_arbiter.v',
 'vlog -sv m2v_sd_card_model.sv tb_m2v_hybrid_spi_rate.sv',
-'vsim -t ps work.tb_m2v_hybrid_spi_rate','run -all','quit -code 0 -force') | Set-Content "$RunRoot/sim/run.do" -Encoding ascii
+"vsim -t ps -gCORE_PROFILE=$([int][bool]$Core) -gTOKEN_DELAY=$TokenDelay work.tb_m2v_hybrid_spi_rate",'run -all','quit -code 0 -force') | Set-Content "$RunRoot/sim/run.do" -Encoding ascii
 Push-Location "$RunRoot/sim"
 try {
  & E:/modeltech64_10.4/win64/vsim.exe -c -l simulation.log -do run.do | Out-Null

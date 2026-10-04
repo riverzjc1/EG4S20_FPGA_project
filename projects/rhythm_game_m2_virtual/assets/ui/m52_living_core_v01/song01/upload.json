@@ -1,0 +1,10 @@
+{
+  "uploads": [
+    {
+      "local_path": "/root/autodl-tmp/fpga-m52-v01/m52_song01.png",
+      "cloud_name": "m52_song01.png",
+      "subfolder": "",
+      "type": "input"
+    }
+  ]
+}

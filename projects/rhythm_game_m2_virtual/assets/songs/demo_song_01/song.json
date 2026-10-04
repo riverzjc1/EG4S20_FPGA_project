@@ -15,8 +15,8 @@
     "audio": "../../audio/demo_song_01/demo_song_01_48k_mono_s16le.pcm",
     "chart": "../../chart/demo_song_01/chart.csv",
     "chart_mem": "../../chart/demo_song_01/chart.mem",
-    "play_background": "visual/play_background.bmp",
-    "cover_source": "../../ui/themes_20261004/song01/master/play_integrated.png"
+    "play_background": "../../ui/m52_living_core_v01/song01/background.bmp",
+    "cover_source": "../../ui/m52_living_core_v01/song01/imagegen_master.png"
   },
   "visual": {
     "enabled": true,
@@ -31,11 +31,12 @@
     ],
     "peak_shift": 11,
     "attack": 2,
-    "background_darkening": "uniform 80% luminance offline; no local masks, no alpha",
-    "theme_note": "technology/mint dawn"
+    "background_darkening": "brightness controlled in generated art; no uniform dark overlay or HUD masks",
+    "theme_note": "living turquoise crystal heart",
+    "background_note": "M5.2 imagegen reference-edited living-core candidate; user aesthetic review pending"
   },
   "animation": {
-    "scope": "historical TITLE sequence, disabled in M5.1",
+    "scope": "historical TITLE/LISTEN sequence, disabled in M5.1 and M5.2",
     "fps": 2,
     "frame_count": 4,
     "loop": true,
@@ -51,13 +52,13 @@
     "result": null
   },
   "tf": {
-    "background_lba": 4096,
+    "background_lba": 110592,
     "audio_lba": 8192,
     "dynamic_metadata_lba": null,
     "runtime_mode": "two compiled packages selected at SELECT; no FAT/UART parser"
   },
   "cover": {
-    "master": "../../ui/themes_20261004/song01/master/play_integrated.png",
+    "master": "../../ui/m52_living_core_v01/song01/imagegen_master.png",
     "thumbnail": "generated/thumbnail.png"
   },
   "watch": {
@@ -65,33 +66,33 @@
     "fps": 0,
     "loop": false,
     "first_lba": 65536,
-    "right_core": "approved integrated glass orb + live audio energy halo/spokes; historical four-frame sequence disabled",
-    "timeline": "Audio Master sample position; HDV1 local 30fps + FPGA real-time ring, no full-screen sequence",
+    "right_core": "song-specific living crystal core; motion inside sphere rather than external orbit alone",
+    "timeline": "Audio Master; continuous sphere-body core64 30FPS plus realtime PCM spectrum; no 2FPS slideshow",
     "dynamic_layers": [
-      "formal static background",
-      "HDV1 local30",
-      "FPGA real-time ring"
+      "formal static artwork",
+      "sphere body core64 RGB565 local30",
+      "FPGA real-time PCM spectrum"
     ],
     "historical_frames": "../../ui/themes_20261004/song01/frames",
     "historical_frame_count": 4,
     "frame_count": 0
   },
   "hybrid_visual": {
-    "background_static": "visual/play_background.bmp",
+    "background_static": "../../ui/m52_living_core_v01/song01/background.bmp",
     "background_sequence": null,
     "background_fps": 0,
-    "local_animation": "hybrid_v02/local_animation.bin",
+    "local_animation": "../../ui/m52_living_core_v01/song01/hybrid/local_animation.bin",
     "local_animation_rect": [
-      480,
-      224,
+      256,
+      160,
       128,
-      64
+      128
     ],
     "local_animation_fps": 30,
-    "local_animation_frames": 60,
+    "local_animation_frames": 120,
     "local_animation_loop": true,
-    "local_animation_first_lba": 81920,
-    "local_animation_format": "HDV1 RGB565 chroma 0000",
+    "local_animation_first_lba": 94208,
+    "local_animation_format": "HDV1 RGB565 chroma F81F (black opaque)",
     "samples_per_frame": 1600,
     "judge_position": "bottom",
     "visual_safe_zones": {
@@ -124,13 +125,21 @@
         394,
         512,
         86
-      ]
+      ],
+      "core_spectrum_role": "core64 is the core itself, permitted only at fixed [256,160,128,128], rendered below realtime spectrum; HUD/cues are protected"
     },
     "fpga_realtime": [
       "M4.1 ring/core",
       "M3 convergence/charge",
       "hit/edge flash"
     ],
-    "compiled_header": "../../../src/board/m2v_hybrid_package.vh"
+    "compiled_header": "../../../src/board/m2v_hybrid_package.vh",
+    "local_animation_source": [
+      64,
+      64
+    ],
+    "local_animation_role": "central sphere body; static outer shell and orbital artwork; FPGA spectrum overlays above",
+    "profile": "core64",
+    "fallback": "formal static background + FPGA real-time music visual"
   }
 }

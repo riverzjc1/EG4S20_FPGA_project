@@ -1,0 +1,14 @@
+{
+  "source": "actual RTL compositor + actual PCM Goertzel + decoded production RGB565; pixel/count/cue fixture, not board capture",
+  "frames": 405,
+  "fps": 30,
+  "seconds": 13.5,
+  "pixel_checks": 124416000,
+  "timeline": "INTRO 0..4 / TITLE 4..4.5 / Song01 LISTEN 4.5..8.5 / Song02 LISTEN 8.5..12.5 / Song02 PLAY 12.5..13.5",
+  "audio": "production intro/menu + real song excerpts; SFX separate preview",
+  "title_static_pixel_check": true,
+  "listen_bottom_background_unchanged": true,
+  "production_refresh_hz": 59.52,
+  "production_local_fps": 30,
+  "warmup": "3 seconds before intro; not included in preview"
+}

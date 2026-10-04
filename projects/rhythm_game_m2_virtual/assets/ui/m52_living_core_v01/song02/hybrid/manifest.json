@@ -1,0 +1,26 @@
+{
+  "profile": "core64",
+  "source": [
+    64,
+    64
+  ],
+  "display_rect": [
+    256,
+    160,
+    128,
+    128
+  ],
+  "fps": 30,
+  "frames": 120,
+  "loop_seconds": 4,
+  "format": "RGB565 little endian",
+  "chroma_key": "F81F",
+  "black_opaque": true,
+  "frame_bytes": 8704,
+  "bytes": 1044480,
+  "sectors": 2040,
+  "lba": 98304,
+  "MB_per_s": 0.26112,
+  "runtime_alpha": false,
+  "sha256": "c8a9ea81bd0c56251d020c4e14cfb99f51c9d000b00552a6b34e7c3d9458dc81"
+}

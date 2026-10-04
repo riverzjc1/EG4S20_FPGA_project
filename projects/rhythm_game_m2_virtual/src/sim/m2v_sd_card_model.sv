@@ -1,10 +1,10 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0,parameter CORE_PROFILE=0,parameter MENU_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     localparam IMAGE_BYTES=54+640*480*3;
     reg [7:0] pcm[0:3839999];
-    reg [7:0] local_media[0:(HYBRID_SUPPORT ? 276480:1)-1];
+    reg [7:0] local_media[0:(HYBRID_SUPPORT ? (CORE_PROFILE ? 1044480:276480):1)-1];
     reg [7:0] pcm2[0:(SONG2_SUPPORT ? 3840000:1)-1];
     reg [7:0] image[0:(ANIMATION ? 5:2)*IMAGE_BYTES-1];
     string image0="../assets/card_image_0.bmp",image1="../assets/card_image_1.bmp";
@@ -51,11 +51,14 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
                     if(SONG2_SUPPORT && argument>=24576 && argument<26377)begin base=0;offset=(argument-24576)*512;end
                     if((!FORMAL_MEDIA || argument<8192 || (ANIMATION && argument>=16384 && argument<23588) || (SONG2_SUPPORT && argument>=24576 && argument<26377)) && offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
                     if(FORMAL_MEDIA && argument>=8192 && argument<16384 && offset+512>3840000)$fatal(1,"SD_PCM_ADDRESS");
+                    if(CORE_PROFILE && argument>=110592 && argument<112393)begin base=0;offset=(argument-110592)*512;end
                     enqueue(0);repeat(5+argument%7+TOKEN_DELAY)enqueue(255);enqueue(8'hfe);
                     for(i=0;i<512;i=i+1)
                         // Short M5.1 intro transaction fixture reuses known test
                         // bytes, not a production music/intro asset.
-                        if(INTRO_FIXTURE && argument>=90112 && argument<90125)enqueue(pcm[(argument-90112)*512+i]);
+                        if(MENU_FIXTURE && argument>=106496 && argument<106509)enqueue(pcm[(argument-106496)*512+i]);
+                        else if(CORE_PROFILE && argument>=94208 && argument<96248)enqueue(local_media[(argument-94208)*512+i]);
+                        else if(INTRO_FIXTURE && argument>=90112 && argument<90125)enqueue(pcm[(argument-90112)*512+i]);
                         else if(INTRO_FIXTURE && argument>=86016 && argument<86556)enqueue(local_media[(argument-86016)*512+i]);
                         else if(HYBRID_SUPPORT && argument>=81920 && argument<82460)enqueue(local_media[(argument-81920)*512+i]);
                         else if(SONG2_SUPPORT && argument>=32768 && argument<40268)enqueue(pcm2[offset+i]);
@@ -97,11 +100,12 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
         if($value$plusargs("image0=%s",image0))begin end
         if($value$plusargs("image1=%s",image1))begin end
         if(HYBRID_SUPPORT)begin
-            fd=$fopen("../assets/songs/demo_song_01/hybrid_v02/local_animation.bin","rb");
+            fd=$fopen(CORE_PROFILE ? "../assets/ui/m52_living_core_v01/song01/hybrid/local_animation.bin":"../assets/songs/demo_song_01/hybrid_v02/local_animation.bin","rb");
             if(!fd)$fatal(1,"SD_LOCAL_MISSING");count=$fread(local_media,fd);$fclose(fd);
-            if(count!=276480)$fatal(1,"SD_LOCAL_SHORT");
+            if(count!=(CORE_PROFILE ? 1044480:276480))$fatal(1,"SD_LOCAL_SHORT");
         end
         if(WATCH_SUPPORT)image0="../assets/ui/themes_20261004/song01/play_640x480.bmp";
+        if(CORE_PROFILE)image0="../assets/ui/m52_living_core_v01/song01/background.bmp";
         fd=$fopen(image0,"rb");if(!fd)$fatal(1,"SD_IMAGE0_MISSING");
         count=$fread(image,fd,0,IMAGE_BYTES);$fclose(fd);if(count!=IMAGE_BYTES)$fatal(1,"SD_IMAGE0_SHORT");
         if(ANIMATION)begin

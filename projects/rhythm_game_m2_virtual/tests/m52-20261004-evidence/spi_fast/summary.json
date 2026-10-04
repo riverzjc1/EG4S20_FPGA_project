@@ -1,0 +1,4 @@
+{
+  "Result": "PASS",
+  "Scope": "Real SD RTL, modeled card; not physical FPGA SPI throughput"
+}

@@ -16,13 +16,13 @@
     "chart": "chart/formal/chart.csv",
     "chart_original": "chart/original_120.csv",
     "chart_mem": "chart/formal/chart.mem",
-    "play_background": "visual/play_background.bmp",
-    "cover_source": "../../ui/themes_20261004/song02/master/play_integrated.png"
+    "play_background": "../../ui/m52_living_core_v01/song02/background.bmp",
+    "cover_source": "../../ui/m52_living_core_v01/song02/imagegen_master.png"
   },
   "visual": {
     "enabled": true,
     "theme_color": "ffd978",
-    "core_color": "ffd978",
+    "core_color": "ffb85a",
     "spectrum_color": "ffe097",
     "band_shift": [
       18,
@@ -32,12 +32,12 @@
     ],
     "peak_shift": 11,
     "attack": 2,
-    "background_darkening": "approved asset brightness; no runtime full-screen mask",
-    "background_note": "Approved independent Song02 sky/gold artwork",
-    "theme_note": "anime running/sky sunshine/gold"
+    "background_darkening": "brightness controlled in generated art; no uniform dark overlay or HUD masks",
+    "background_note": "M5.2 imagegen reference-edited living-core candidate; user aesthetic review pending",
+    "theme_note": "living golden solar heart"
   },
   "animation": {
-    "scope": "historical TITLE sequence, disabled in M5.1",
+    "scope": "historical TITLE/LISTEN sequence, disabled in M5.1 and M5.2",
     "fps": 2,
     "frame_count": 4,
     "loop": true,
@@ -54,7 +54,7 @@
     "result": null
   },
   "tf": {
-    "background_lba": 24576,
+    "background_lba": 112640,
     "audio_lba": 32768,
     "dynamic_metadata_lba": null,
     "runtime_mode": "two compiled packages selected at SELECT; no FAT/UART parser"
@@ -64,7 +64,7 @@
   "sample_index_bits": 23,
   "lane_mask": 15,
   "cover": {
-    "master": "../../ui/themes_20261004/song02/master/play_integrated.png",
+    "master": "../../ui/m52_living_core_v01/song02/imagegen_master.png",
     "thumbnail": "generated/thumbnail.png"
   },
   "trial_chart": {
@@ -82,18 +82,19 @@
     "fps": 0,
     "loop": false,
     "first_lba": 73728,
-    "right_core": "approved integrated glass orb + live audio energy halo/spokes; historical four-frame sequence disabled",
-    "timeline": "Audio Master sample position; full-screen sequence disabled; static fallback",
+    "right_core": "song-specific living crystal core; motion inside sphere rather than external orbit alone",
+    "timeline": "Audio Master; continuous sphere-body core64 30FPS plus realtime PCM spectrum; no 2FPS slideshow",
     "dynamic_layers": [
-      "formal static background",
-      "FPGA real-time ring"
+      "formal static artwork",
+      "sphere body core64 RGB565 local30",
+      "FPGA real-time PCM spectrum"
     ],
     "historical_frames": "../../ui/themes_20261004/song02/frames",
     "historical_frame_count": 4,
     "frame_count": 0
   },
   "hybrid_visual": {
-    "local_animation": null,
+    "local_animation": "../../ui/m52_living_core_v01/song02/hybrid/local_animation.bin",
     "background_fps": 0,
     "judge_position": "bottom",
     "visual_safe_zones": {
@@ -126,9 +127,31 @@
         394,
         512,
         86
-      ]
+      ],
+      "core_spectrum_role": "core64 is the core itself, permitted only at fixed [256,160,128,128], rendered below realtime spectrum; HUD/cues are protected"
     },
-    "fallback": "existing independent static background; optional animation disabled"
+    "fallback": "formal static background + FPGA real-time music visual",
+    "background_static": "../../ui/m52_living_core_v01/song02/background.bmp",
+    "background_sequence": null,
+    "local_animation_rect": [
+      256,
+      160,
+      128,
+      128
+    ],
+    "local_animation_source": [
+      64,
+      64
+    ],
+    "local_animation_fps": 30,
+    "local_animation_frames": 120,
+    "local_animation_loop": true,
+    "local_animation_first_lba": 98304,
+    "local_animation_format": "HDV1 RGB565 chroma F81F (black opaque)",
+    "samples_per_frame": 1600,
+    "local_animation_role": "central sphere body; static outer shell and orbital artwork; FPGA spectrum overlays above",
+    "profile": "core64",
+    "compiled_header": "../../../src/board/m2v_hybrid_package.vh"
   },
   "formal_chart": {
     "enabled": true,

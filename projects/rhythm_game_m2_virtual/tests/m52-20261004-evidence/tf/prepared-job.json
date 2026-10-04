@@ -1,0 +1,44 @@
+[
+  {
+    "file": "song01_core.bin",
+    "lba": 94208,
+    "bytes": 1044480,
+    "sha256": "f807a8f6509fe45642b3d7e6ee01c00fbaec16205cb71c1b4b24b66abf6fe33d"
+  },
+  {
+    "file": "song02_core.bin",
+    "lba": 98304,
+    "bytes": 1044480,
+    "sha256": "c8a9ea81bd0c56251d020c4e14cfb99f51c9d000b00552a6b34e7c3d9458dc81"
+  },
+  {
+    "file": "intro_core.bin",
+    "lba": 102400,
+    "bytes": 1044480,
+    "sha256": "3828d79b2388e26ca17d4fe8f57dcaaed7792783a3a33a71a0c9de766acc49cb"
+  },
+  {
+    "file": "menu_pcm.bin",
+    "lba": 106496,
+    "bytes": 1512448,
+    "sha256": "5154276b3c2f37385793ec60ea5b23fd570df39aad3b146cfd7dfcb9a4a76569"
+  },
+  {
+    "file": "song01_plate.bin",
+    "lba": 110592,
+    "bytes": 922112,
+    "sha256": "d95adb640e6fb504d62976381385c879349018a5a64b0e6db041dc259324277e"
+  },
+  {
+    "file": "song02_plate.bin",
+    "lba": 112640,
+    "bytes": 922112,
+    "sha256": "486ee42ad39d81a49bc20c6f8725c2d1f40e0ae4fbc89b0a9ca983b160737522"
+  },
+  {
+    "file": "intro_pcm.bin",
+    "lba": 116736,
+    "bytes": 384000,
+    "sha256": "80fbb8c24df4f348f36b3a87f6e72b54f0ea98b5bf08be1b029a516ff42633d0"
+  }
+]

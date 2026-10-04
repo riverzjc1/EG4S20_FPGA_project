@@ -12,7 +12,7 @@ module tb_m2v_local_animation #(parameter LOOP=1,INTRO=0);
  wire req,visible;wire [31:0] addr,loaded,rejected,late;
  wire [23:0] rgb;wire [5:0] shown;
  reg valid=0,ended=0;reg [7:0] data=0;
- m2v_local_animation #(.LOOP(LOOP),.INTRO_PROFILE(INTRO),.SECTOR_TIMEOUT(30000)) dut(.intro_mode(INTRO!=0),.rst_n(rst),.game_clk(game),.sd_clk(sd),.pix_clk(pix),
+ m2v_local_animation #(.LOOP(LOOP),.INTRO_PROFILE(INTRO),.SECTOR_TIMEOUT(30000)) dut(.song_select(1'b0),.intro_mode(INTRO!=0),.rst_n(rst),.game_clk(game),.sd_clk(sd),.pix_clk(pix),
  .active(active),.paused(pause),.sample_advance(advance),.sample_position(position),
  .frame_start(fs),.scan_x(x),.scan_y(y),.sector_req(req),.sector_addr(addr),
  .sector_valid(valid),.sector_end(ended),.sector_data(data),.visible(visible),.rgb(rgb),

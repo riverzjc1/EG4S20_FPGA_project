@@ -2,8 +2,8 @@
 // board-adapter work; all protocol engines here are real RTL, not TB models.
 module m2v_system_top #(
     parameter integer GAME_CLK_HZ=50_000_000,
-    parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,
-    parameter [31:0] INTRO_AUDIO_LBA=90112,INTRO_LOCAL_LBA=86016,
+    parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,INTRO_WARMUP_MS=0,MENU_AUDIO=0,MENU_SAMPLES=768000,SFX_AUDIO=0,CORE_ANIMATION=0,
+    parameter [31:0] INTRO_AUDIO_LBA=90112,INTRO_LOCAL_LBA=86016,MENU_AUDIO_LBA=106496,SONG2_LOCAL_LBA=98304,
     parameter integer BACKGROUND_ANIMATION=0,ANIMATION_FPS=2,ANIMATION_FRAMES=4,ANIMATION_LOOP=1,
     parameter [31:0] ANIMATION_LBA=16384,STATIC_LBA=4096,AUDIO_LBA=8192,
     parameter integer AUDIO_SAMPLES=1920000,SAMPLE_BITS=21,TIME_BITS=(SAMPLE_BITS>21 ? 17:16),
@@ -59,9 +59,17 @@ module m2v_system_top #(
     wire bmp_sector_req,demo_sector_req,demo_busy;
     wire [31:0] bmp_sector_addr,demo_sector_addr;
     wire signed [23:0] demo_pcm;
-    wire audio_take,audio_session_live,demo_underflow,audio_advance;
-    wire [SAMPLE_BITS-1:0] audio_position;
+    wire audio_take,audio_session_live,demo_underflow,audio_advance,menu_mode;
     reg image_loaded;
+    reg [2:0] loaded_game_sync;
+    reg [27:0] intro_warmup;
+    always @(posedge game_clk or negedge rst_n)
+        if(!rst_n)begin loaded_game_sync<=0;intro_warmup<=0;end
+        else begin loaded_game_sync<={loaded_game_sync[1:0],image_loaded};
+            if(loaded_game_sync[2] && intro_warmup<(GAME_CLK_HZ/1000)*INTRO_WARMUP_MS)intro_warmup<=intro_warmup+1'b1;
+        end
+    wire intro_ready=INTRO_WARMUP_MS==0 || intro_warmup>=(GAME_CLK_HZ/1000)*INTRO_WARMUP_MS;
+    wire [SAMPLE_BITS-1:0] audio_position;
     always @(posedge sd_clk or negedge sd_rst_n)
         if(!sd_rst_n)image_loaded<=0;else if(write_done)image_loaded<=1;
     wire animation_idle,demo_primed,song_selected_game;
@@ -89,8 +97,8 @@ module m2v_system_top #(
     end endgenerate
     wire watch_ready;
     generate if(FORMAL_MEDIA)begin : formal_media
-        m2v_demo_audio #(.INTRO_ENABLE(INTRO_AUDIO),.INTRO_FIRST_SECTOR(INTRO_AUDIO_LBA),.INTRO_SAMPLES(INTRO_SAMPLES),.FIRST_SECTOR(AUDIO_LBA),.SAMPLE_COUNT(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_FIRST_SECTOR(SONG2_AUDIO_LBA),.SONG2_SAMPLES(SONG2_SAMPLES)) audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),.intro_mode(game_ui_state==0),
-            .session_live(audio_session_live),.song_select(song_selected_game),.media_ready(image_loaded && (watch_ready || (load_ready && animation_idle))),.take(audio_take && (!(BACKGROUND_ANIMATION || SONG2_ENABLE) || demo_primed)),.primed(demo_primed),
+        m2v_demo_audio #(.MENU_ENABLE(MENU_AUDIO),.MENU_SAMPLES(MENU_SAMPLES),.MENU_FIRST_SECTOR(MENU_AUDIO_LBA),.INTRO_ENABLE(INTRO_AUDIO),.INTRO_FIRST_SECTOR(INTRO_AUDIO_LBA),.INTRO_SAMPLES(INTRO_SAMPLES),.FIRST_SECTOR(AUDIO_LBA),.SAMPLE_COUNT(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_FIRST_SECTOR(SONG2_AUDIO_LBA),.SONG2_SAMPLES(SONG2_SAMPLES)) audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),.intro_mode(game_ui_state==0),.menu_mode(menu_mode),
+            .session_live(audio_session_live),.song_select(song_selected_game),.media_ready(image_loaded && (watch_ready || (load_ready && animation_idle))),.take(audio_take && (game_ui_state!=0 || intro_ready) && (!(BACKGROUND_ANIMATION || SONG2_ENABLE) || demo_primed)),.primed(demo_primed),
             .sector_req(demo_sector_req),.sector_addr(demo_sector_addr),
             .sector_data(sector_data),.sector_valid(sector_valid && audio_sector_owner),.sector_end(sector_end && audio_sector_owner),
             .busy(demo_busy),.pcm(demo_pcm),.sample_position(audio_position),.sample_advance(audio_advance),.underflow(demo_underflow));
@@ -186,10 +194,18 @@ module m2v_system_top #(
     end
     generate if(HYBRID_VISUAL)begin : hybrid_visual
         reg active,paused;
+        reg background_ready_sd;
+        reg [2:0] background_ready_game;
+        always @(posedge sd_clk or negedge sd_rst_n)
+            if(!sd_rst_n)background_ready_sd<=0;
+            else background_ready_sd<=image_loaded && load_ready && animation_idle;
+        always @(posedge game_clk or negedge rst_n)
+            if(!rst_n)background_ready_game<=0;
+            else background_ready_game<={background_ready_game[1:0],background_ready_sd};
         always @(posedge game_clk or negedge rst_n)
             if(!rst_n)begin active<=0;paused<=0;end
-            else begin active<=(INTRO_AUDIO && game_ui_state==0) || (!song_selected_game && (game_ui_state==3 || game_ui_state==4 || (M51_VISUAL && (game_ui_state==6 || game_ui_state==7))));paused<=game_ui_state==4 || game_ui_state==7;end
-        m2v_local_animation #(.INTRO_PROFILE(INTRO_AUDIO),.INTRO_LBA(INTRO_LOCAL_LBA),.FRAMES(LOCAL_FRAMES),.FIRST_LBA(LOCAL_LBA),.SAMPLES_PER_FRAME(LOCAL_SAMPLES_PER_FRAME)) local_layer(.rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.pix_clk(pix_clk),.intro_mode(game_ui_state==0),
+            else begin active<=(!CORE_ANIMATION || background_ready_game[2]) && ((INTRO_AUDIO && game_ui_state==0) || ((CORE_ANIMATION || !song_selected_game) && (game_ui_state==3 || game_ui_state==4 || (M51_VISUAL && (game_ui_state==6 || game_ui_state==7)))));paused<=game_ui_state==4 || game_ui_state==7;end
+        m2v_local_animation #(.CORE_PROFILE(CORE_ANIMATION),.SONG2_LBA(SONG2_LOCAL_LBA),.INTRO_PROFILE(INTRO_AUDIO),.INTRO_LBA(INTRO_LOCAL_LBA),.FRAMES(LOCAL_FRAMES),.FIRST_LBA(LOCAL_LBA),.SAMPLES_PER_FRAME(LOCAL_SAMPLES_PER_FRAME)) local_layer(.rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.pix_clk(pix_clk),.intro_mode(game_ui_state==0),.song_select(song_selected_game),
             .active(active),.paused(paused),.sample_advance(audio_advance),.sample_position({{(23-SAMPLE_BITS){1'b0}},audio_position}),
             .frame_start(frame_start),.scan_x(x),.scan_y(y),
             .sector_req(local_req),.sector_addr(local_addr),.sector_valid(sector_valid && local_owner),
@@ -219,14 +235,14 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(INTRO_SAMPLES),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_game_scene #(.MENU_AUDIO(MENU_AUDIO),.MENU_SAMPLES(MENU_SAMPLES),.SFX_AUDIO(SFX_AUDIO),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(INTRO_SAMPLES),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) scene(
         .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),.auto_mode(auto_mode),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.pix_frame_start(frame_start),
         .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(local_visible ? local_rgb:(pixel_valid ? background_rgb:24'd0)),
-        .audio_position(audio_position),.audio_advance(audio_advance),.demo_pcm(demo_pcm),.audio_take(audio_take),.audio_session_live(audio_session_live),
+        .audio_position(audio_position),.audio_advance(audio_advance),.demo_pcm(demo_pcm),.audio_take(audio_take),.audio_session_live(audio_session_live),.menu_mode(menu_mode),
         .pixel_rgb(rgb),.pcm_valid(pcm_valid),.pcm_left(pcm_left),.pcm_right(pcm_right),
         .game_time_ms(game_time_ms),.game_ui_state(game_ui_state),.selected_song(song_selected_game));
     wire audio_valid;

@@ -1,0 +1,12 @@
+{
+  "workflow": "/root/autodl-tmp/fpga-m52-v01/song01-workflow.json",
+  "status": "queued",
+  "prompt_id": "b2824287-e9fb-4da7-9862-66e70618b707",
+  "client_id": "a6450a3e-ad93-4d2b-aa95-dbd73044a8d5",
+  "outputs": [],
+  "elapsed_seconds": null,
+  "host": "127.0.0.1",
+  "port": 6006,
+  "state_file": "/root/.config/comfy-cli/jobs/b2824287-e9fb-4da7-9862-66e70618b707.json",
+  "watcher_spawned": false
+}

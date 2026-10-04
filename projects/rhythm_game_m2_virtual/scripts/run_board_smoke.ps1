@@ -43,6 +43,9 @@ Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.sdc') -Desti
 $inputs.Add((Join-Path $project 'src/board/hx4s20c_smoke.sdc'))
 Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.adc') -Destination $work
 $inputs.Add((Join-Path $project 'src/board/hx4s20c_smoke.adc'))
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $work
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $hdl
+$inputs.Add((Join-Path $project 'src/board/m2v_sfx.hex'))
 $inputs.Add($PSCommandPath)
 $ramCheck=Join-Path $PSScriptRoot 'check_ram_inference.ps1'
 $inputs.Add($ramCheck)

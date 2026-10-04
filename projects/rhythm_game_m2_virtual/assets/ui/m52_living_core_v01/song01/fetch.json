@@ -1,0 +1,11 @@
+{
+  "prompt_id": "b2824287-e9fb-4da7-9862-66e70618b707",
+  "out_dir": "/root/autodl-tmp/fpga-m52-v01/song01-outputs",
+  "files": [
+    {
+      "url": "http://127.0.0.1:6006/view?filename=song01-living-core-v01_00001.mp4&subfolder=fpga-m52&type=output",
+      "path": "/root/autodl-tmp/fpga-m52-v01/song01-outputs/b2824287_000.mp4",
+      "size": 311240
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 module m2v_game_scene #(
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer LIFECYCLE=0,
-    parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,
+    parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,MENU_AUDIO=0,MENU_SAMPLES=768000,SFX_AUDIO=0,
     parameter integer AUDIO_SAMPLES=1920000,SAMPLE_BITS=21,TIME_BITS=(SAMPLE_BITS>21 ? 17:16),
     parameter integer SONG2_ENABLE=0,SONG2_SAMPLES=4320000,
     parameter integer PRACTICE=0,
@@ -24,7 +24,7 @@ module m2v_game_scene #(
     input wire signed [23:0] demo_pcm,
     input wire [SAMPLE_BITS-1:0] audio_position,
     input wire audio_advance,
-    output wire audio_take,audio_session_live,
+    output wire audio_take,audio_session_live,menu_mode,
     output wire [23:0] pixel_rgb,
     output wire pcm_valid,
     output wire signed [23:0] pcm_left, pcm_right,
@@ -32,6 +32,8 @@ module m2v_game_scene #(
     output wire [2:0] game_ui_state,
     output wire selected_song
 );
+    wire [COUNT_BITS-1:0] perfect_count, good_count, miss_count, combo, max_combo;
+    reg audio_live;
     reg [1:0] game_release;
     reg [1:0] session_release;
     always @(posedge game_clk or negedge rst_n)
@@ -62,6 +64,8 @@ module m2v_game_scene #(
     wire game_reset_n=LIFECYCLE ? session_release[1] : global_reset_n;
     wire play_enable=LIFECYCLE ? (lifecycle_state==3 && game_reset_n) : enable;
     wire intro_play=INTRO_AUDIO && lifecycle_state==0;
+    wire menu_play=MENU_AUDIO && (lifecycle_state==1 || lifecycle_state==2 || lifecycle_state==5);
+    assign menu_mode=menu_play;
     wire sample_tick;
     reg [5:0] sample_in_ms;
     wire tick_ms=sample_tick && sample_in_ms==47;
@@ -71,30 +75,73 @@ module m2v_game_scene #(
     // The fractional sample clock supplies output demand; only a successful
     // FIFO consume advances the formal chart and its derived milliseconds.
     wire signed [23:0] test_left,test_right;
-    assign audio_take=sample_tick;
+    assign audio_take=(MENU_AUDIO || SFX_AUDIO) ? (sample_tick && audio_live && (play_enable || intro_play || menu_play)):sample_tick;
     // A registered session flag avoids decode glitches during PLAY -> PAUSE.
-    reg audio_live;
+    generate if(MENU_AUDIO)begin : menu_session
+        reg [1:0] stream_mode;
+        reg [3:0] settle;
+        wire [1:0] requested_mode=intro_play ? 2'd1:menu_play ? 2'd2:session_live ? 2'd3:2'd0;
+        // A source change drops the existing FIFO session while CMD17 drains.
+        // Eight game clocks let the existing SD source synchronizers settle.
+        always @(posedge game_clk or negedge global_reset_n)
+            if(!global_reset_n)begin audio_live<=0;stream_mode<=0;settle<=0;end
+            else if(stream_mode!=requested_mode)begin audio_live<=0;stream_mode<=requested_mode;settle<=8;end
+            else if(settle!=0)begin settle<=settle-1'b1;audio_live<=0;end
+            else if(menu_play && audio_position>=MENU_SAMPLES)begin audio_live<=0;settle<=8;end
+            else audio_live<=requested_mode!=0;
+    end else begin : original_session
     always @(posedge game_clk or negedge global_reset_n)
         if(!global_reset_n)audio_live<=0;
         else if(FORMAL_SONG && lifecycle_state==5 && cmd_start)audio_live<=0;
         else audio_live<=intro_play || (lifecycle_state>=(SONG2_ENABLE ? 3:2) && lifecycle_state<=(FORMAL_SONG ? 5:4));
+    end endgenerate
     assign audio_session_live=audio_live;
     generate if(EXTERNAL_PCM)begin : formal_audio
         reg signed [23:0] held;
         always @(posedge game_clk or negedge global_reset_n)
             if(!global_reset_n)held<=0;
-            else if(!play_enable && !intro_play)held<=0;
+            else if(!play_enable && !intro_play && !menu_play)held<=0;
             else if(sample_tick)held<=demo_pcm;
-        assign pcm_left=held;assign pcm_right=held;
+        if(SFX_AUDIO)begin : feedback_mix
+            reg signed [15:0] effects[0:2047];
+            initial $readmemh("m2v_sfx.hex",effects);
+            reg [10:0] effect_address,effect_end;
+            reg effect_active;
+            reg signed [15:0] effect_sample;
+            reg [COUNT_BITS-1:0] last_perfect,last_good,last_miss;
+            always @(posedge game_clk)effect_sample<=effects[effect_address];
+            always @(posedge game_clk or negedge global_reset_n)
+                if(!global_reset_n)begin effect_address<=0;effect_end<=0;effect_active<=0;last_perfect<=0;last_good<=0;last_miss<=0;end
+                else begin
+                    last_perfect<=perfect_count;last_good<=good_count;last_miss<=miss_count;
+                    if((cmd_start || cmd_next || cmd_pause) && lifecycle_state!=0)begin effect_address<=0;effect_end<=1023;effect_active<=1;end
+                    else if(play_enable && !watching && (perfect_count!=last_perfect || good_count!=last_good || miss_count!=last_miss))begin
+                        effect_address<=(miss_count!=last_miss) ? 1536:1024;
+                        effect_end<=(miss_count!=last_miss) ? 2047:1535;effect_active<=1;
+                    end else if(sample_tick && effect_active)begin
+                        if(effect_address==effect_end)effect_active<=0;
+                        else effect_address<=effect_address+1'b1;
+                    end
+                end
+            wire signed [23:0] base_sample=(audio_advance && (play_enable || intro_play || menu_play)) ? demo_pcm:24'sd0;
+            wire signed [23:0] effect_pcm=effect_active ? {effect_sample,8'd0}:24'sd0;
+            wire signed [24:0] sum_sample={base_sample[23],base_sample}+{effect_pcm[23],effect_pcm};
+            reg signed [23:0] mixed;
+            always @(posedge game_clk or negedge global_reset_n)
+                if(!global_reset_n)mixed<=0;
+                else if(sample_tick)mixed<=sum_sample>25'sd8388607 ? 24'sh7fffff:sum_sample< -25'sd8388608 ? 24'sh800000:sum_sample[23:0];
+            assign pcm_left=mixed;assign pcm_right=mixed;
+        end else begin
+            assign pcm_left=held;assign pcm_right=held;
+        end
     end else begin : test_audio
         assign pcm_left=test_left;assign pcm_right=test_right;
     end endgenerate
     m2v_pcm_sequence #(.CLK_FREQ_HZ(GAME_CLK_HZ),.CONTINUOUS(LIFECYCLE),.NOTE_HOLD_SAMPLES(PRACTICE ? 96000 : 24000)) u_pcm (
-        .clk(game_clk), .rst_n(global_reset_n), .enable(play_enable || intro_play), .restart(!game_reset_n && !intro_play),
+        .clk(game_clk), .rst_n(global_reset_n), .enable(SFX_AUDIO || play_enable || intro_play || menu_play), .restart(!SFX_AUDIO && !game_reset_n && !intro_play && !menu_play),
         .sample_tick(sample_tick), .sample_valid(pcm_valid),
         .sample_left(test_left), .sample_right(test_right)
     );
-    wire [COUNT_BITS-1:0] perfect_count, good_count, miss_count, combo, max_combo;
     wire [7:0] judge_flash_ms;
     wire [3:0] note_active;
     wire [1:0] judge_type, judge_lane;
