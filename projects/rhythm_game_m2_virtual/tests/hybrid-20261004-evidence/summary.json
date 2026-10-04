@@ -1,7 +1,7 @@
 {
   "result": "PASS_ENGINEERING_CANDIDATE",
   "physical_board": "NOT_DOWNLOADED_OR_REVIEWED",
-  "TF_local_region": "NOT_WRITTEN",
+  "TF_local_region": "PASS_WRITE_FULL_READBACK",
   "unit": "PASS",
   "compositor": "PASS",
   "pin_level_stress": "PASS",

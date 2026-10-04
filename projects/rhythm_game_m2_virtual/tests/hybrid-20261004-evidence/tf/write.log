@@ -1,0 +1,43 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261004154456
+用户名: DESKTOP-BQ9OS13\sanduo
+RunAs 用户: DESKTOP-BQ9OS13\sanduo
+配置名称: 
+计算机: DESKTOP-BQ9OS13 (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/FPGA_Sim/hybrid_card_write_20261004_01/write_hybrid_card_once.ps1 -RunRoot E:/FPGA_Sim/hybrid_card_write_20261004_01
+进程 ID: 4280
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 E:\FPGA_Sim\hybrid_card_write_20261004_01\write.log
+{
+    "readback_sha256":  "380675B36402B5B6B64C65F1EF3645EF618A7C46E3D9636B85A3531730555D38",
+    "disk":  2,
+    "serial":  "121220160204",
+    "preserved":  "All other bytes in first42MiB, including both PCM songs and V03 backgrounds",
+    "status":  "PASS_WRITE_FULL_READBACK",
+    "completed":  "2026-10-04T15:45:03.2917452+08:00",
+    "backup_sha256":  "246DA30690AD9240580A697D21BE3568BB55ED7C6C28BC095A15E3E6520F8743",
+    "regions":  {
+                    "value":  [
+                                  {
+                                      "file":  "local_animation.bin",
+                                      "lba":  81920,
+                                      "bytes":  276480,
+                                      "sha256":  "6983c932a959e53c2212384423628efe82670993ddb85f7cf7c0b80e70e3cf5c"
+                                  }
+                              ],
+                    "Count":  1
+                }
+}
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261004154503
+**********************
