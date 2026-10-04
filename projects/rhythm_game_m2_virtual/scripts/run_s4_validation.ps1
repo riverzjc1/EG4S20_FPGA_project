@@ -4,9 +4,10 @@
     [string]$OfficialHdl='E:\FPGA_Sim\hx4s20_official_2026\lab_ex5_i2s\src\user_source\hdl_source',
     [string]$EgLibrary='E:\Anlogic\TD_6.2.1_Engineer_6.2.168.116\sim_release\eg4',
     [string]$SdramModel='E:\FPGA_Sim\vendor_reference\APUG011_v1_2\source_code\model\IS42s32200.v',
+    [string]$Python='E:/FPGA_Sim/m6_venv/Scripts/python.exe',
     [switch]$FormalAudio,
     [switch]$M2Song,
-    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media')]
+    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media','m6_media')]
     [string[]]$Cases=@('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')
 )
 $ErrorActionPreference='Stop'
@@ -36,14 +37,14 @@ foreach($case in $Cases){
     foreach($name in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')){
         $source=Join-Path $OfficialHdl ('include\'+$name);Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     }
-    $source=if($case -in @('m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media')){Join-Path $project 'src/board/global_def.v'}else{Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'}
+    $source=if($case -in @('m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media','m6_media')){Join-Path $project 'src/board/global_def.v'}else{Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'}
     Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){
         $source=Join-Path $projects "rhythm_game_mvp\src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $source=Join-Path $projects 'audio_visualizer_prototype\src\hdl\pcm_spectrum_4band.v'
     Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
-    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song02_chart_rom','m2v_song_game','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_sector_arbiter','m2v_hybrid_sector_arbiter','m2v_local_animation','m2v_system_top')){
+    foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song02_chart_rom','m2v_song_game','m2v_uart','m2v_custom_chart','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_sector_arbiter','m2v_hybrid_sector_arbiter','m2v_local_animation','m2v_system_top')){
         $source=Join-Path $project "src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
     }
     $top=if($case -in @('sof_negative','pixel_negative','packet_negative')){'hdmi'}elseif($case -eq 'm51_media'){'hybrid_media'}else{$case}
@@ -54,10 +55,17 @@ foreach($case in $Cases){
     foreach($name in @('hdmi1.4b_transmitter_core\hdmi_1_4b_transmitter_core_wrapper.enc.v','hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.v','SD\color_bar.v','SD\video_define.v','SD\bmp_read.v','SD\spi_master.v','SD\sd_card_cmd.v','SD\sd_card_sec_read_write.v','SD\sd_card_top.v','IP\afifo_16_32_256.v','IP\afifo_32_16_256.v')){$sources+=Join-Path $OfficialHdl $name}
     $sources+=$SdramModel
     $sources+=Get-ChildItem -LiteralPath (Join-Path $project 'assets') -File | Select-Object -ExpandProperty FullName
-    if($case -in @('m52_media','m53_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_sfx.hex'}
+    if($case -in @('m52_media','m53_media','m6_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_sfx.hex'}
     $sources | ForEach-Object{Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $root 'sources-sha256.csv') -NoTypeInformation
+    if($case -eq 'm6_media'){
+        & $Python (Join-Path $project 'tools/m6_chart/test_chart_cli.py') --vectors $sim
+        if($LASTEXITCODE -ne 0){throw 'M6 vectors failed'}
+        $sources+=Join-Path $project 'tools/m6_chart/chart_cli.py'
+        $sources+=Join-Path $project 'tools/m6_chart/test_chart_cli.py'
+        $sources | ForEach-Object{Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $root 'sources-sha256.csv') -NoTypeInformation
+    }
     $env:S4_TEST_TOP="tb_m2v_s4_$top"
-    $env:S4_EXTRA_ARGS=switch($case){'m51_media'{'-gM51_CHECKS=1'} 'm52_media'{'-gM51_CHECKS=1'} 'm53_media'{'-gM51_CHECKS=1'} 'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} 'm1_media'{if($M2Song){'-gFORMAL_SONG=1 -gFULLSCREEN=1'}else{''}} 'lifecycle'{if($FormalAudio){'-gEXTERNAL_PCM=1'}else{''}} default{''}}
+    $env:S4_EXTRA_ARGS=switch($case){'m51_media'{'-gM51_CHECKS=1'} 'm52_media'{'-gM51_CHECKS=1'} 'm53_media'{'-gM51_CHECKS=1'} 'm6_media'{'-gM51_CHECKS=1'} 'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} 'm1_media'{if($M2Song){'-gFORMAL_SONG=1 -gFULLSCREEN=1'}else{''}} 'lifecycle'{if($FormalAudio){'-gEXTERNAL_PCM=1'}else{''}} default{''}}
     Push-Location $sim
     try{
         Write-Output "RUN S4 $case : $sim"
@@ -86,6 +94,7 @@ foreach($case in $Cases){
                 'm51_media'{'PASS: HYBRID real SPI concurrent BMP/PCM/local'}
                 'm52_media'{'PASS: M52 real SPI concurrent BMP/PCM/core64'}
                 'm53_media'{'PASS: M53 SELECT21 changes'}
+                'm6_media'{'PASS: M6 real UART/SPI/SDRAM/PCM'}
                 'song02_media'{'PASS: Song02 real SPI selected background/BMP/SDRAM/PCM'}
             }
             if($exitCode -ne 0 -or !$log.Contains($finishMarker) -or $log -match '\*\* (Fatal|Error)|ERROR:|violation' -or $unexpected.Count){throw "S4 failed: $sim"}

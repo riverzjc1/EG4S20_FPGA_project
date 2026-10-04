@@ -1,11 +1,12 @@
 // Six active-low seven-segment status digits for HX4S20C bring-up.
 // Electrical digit indices 0..5: SD, load, write, display, error, UI.
 module m2v_board_status #(
-    parameter integer SCAN_TICKS = 8192
+    parameter integer SCAN_TICKS = 8192,CUSTOM_ENABLE=0
 ) (
     input wire clk, rst_n,
     input wire sd_ready, load_started, image_written, display_ready, fault,
     input wire [2:0] ui_state,
+    input wire [2:0] upload_status,
     output reg [5:0] seg_sel,
     output reg [7:0] seg_data
 );
@@ -29,7 +30,7 @@ module m2v_board_status #(
             3'd1: value = {2'b00, load_started};
             3'd2: value = {2'b00, image_written};
             3'd3: value = {2'b00, display_ready};
-            3'd4: value = {2'b00, fault};
+            3'd4: value = (CUSTOM_ENABLE && ui_state==2) ? upload_status:{2'b00, fault};
             3'd5: value = ui_state;
             default: value = 3'd0;
         endcase

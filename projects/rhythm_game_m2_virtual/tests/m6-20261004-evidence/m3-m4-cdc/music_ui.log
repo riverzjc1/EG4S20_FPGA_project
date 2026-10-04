@@ -1,0 +1,66 @@
+# do music_ui.do
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 23:10:21 on Oct 04,2026
+# vlog m2v_uart.v m2v_custom_chart.v m2v_pcm_cdc.v rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v m2v_pcm_sequence.v m2v_demo_audio.v m2v_ui_snapshot.v m2v_music_energy.v m2v_music_visual.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song02_chart_rom.v m2v_song_game.v m2v_game_scene.v 
+# -- Compiling module m2v_uart
+# -- Compiling module m2v_custom_chart
+# -- Compiling module m2v_pcm_cdc
+# -- Compiling module rhythm_game_core
+# -- Compiling module rhythm_renderer
+# -- Compiling module rhythm_m2_ui_controller
+# -- Compiling module rhythm_m2_ui_renderer
+# -- Compiling module pcm_spectrum_4band
+# -- Compiling module m2v_pcm_sequence
+# -- Compiling module m2v_demo_audio
+# -- Compiling module m2v_ui_snapshot
+# -- Compiling module m2v_music_energy
+# -- Compiling module m2v_music_visual
+# -- Compiling module m2v_ui_compositor
+# -- Compiling module m2v_chart_rom
+# -- Compiling module m2v_song02_chart_rom
+# -- Compiling module m2v_song_game
+# -- Compiling module m2v_game_scene
+# 
+# Top level modules:
+# 	m2v_pcm_cdc
+# 	rhythm_m2_ui_renderer
+# 	m2v_demo_audio
+# 	m2v_game_scene
+# End time: 23:10:22 on Oct 04,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 23:10:22 on Oct 04,2026
+# vlog -sv tb_m2v_m4_music_ui.sv 
+# -- Compiling module tb_m2v_m4_music_ui
+# 
+# Top level modules:
+# 	tb_m2v_m4_music_ui
+# End time: 23:10:22 on Oct 04,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -l music_ui.log -do "music_ui.do" 
+# Start time: 23:10:22 on Oct 04,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# 
+# //  ModelSim SE-64 10.4 Dec  3 2014 
+# //
+# //  Copyright 1991-2014 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+# //  WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION OR ITS
+# //  LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+# //  THIS DOCUMENT CONTAINS TRADE SECRETS AND COMMERCIAL OR FINANCIAL
+# //  INFORMATION THAT ARE PRIVILEGED, CONFIDENTIAL, AND EXEMPT FROM
+# //  DISCLOSURE UNDER THE FREEDOM OF INFORMATION ACT, 5 U.S.C. SECTION 552.
+# //  FURTHERMORE, THIS INFORMATION IS PROHIBITED FROM DISCLOSURE UNDER
+# //  THE TRADE SECRETS ACT, 18 U.S.C. SECTION 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_m2v_m4_music_ui(fast)
+# Loading work.m2v_ui_compositor(fast)
+# Loading work.m2v_ui_compositor(fast__1)
+# PASS: M4 UI 16 segments four bands core sizes, priority, pause/result/restart; frames=21 pixels=6451200 geometry=192 core_unoccluded=259200
+# ** Note: $finish    : tb_m2v_m4_music_ui.sv(218)
+#    Time: 6452240 ns  Iteration: 0  Instance: /tb_m2v_m4_music_ui
+# End time: 23:10:42 on Oct 04,2026, Elapsed time: 0:00:20
+# Errors: 0, Warnings: 0

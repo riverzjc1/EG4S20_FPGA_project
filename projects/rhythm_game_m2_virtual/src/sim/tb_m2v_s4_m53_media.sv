@@ -14,7 +14,9 @@ module tb_m2v_s4_m53_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,para
     wire sdram_clk,ras,cas,we;wire [1:0] ba;wire [10:0] address;wire [3:0] dqm;wire [31:0] dq;
     wire [2:0] state;wire [16:0] ms;wire displayed,wo,ru,pe,ao;
     tri1 sda;
-    m2v_system_top #(.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.SONG2_STATIC_LBA(112640),.CORE_ANIMATION(1),.LOCAL_FRAMES(120),.LOCAL_LBA(94208),.INTRO_LOCAL_LBA(94208),.STATIC_LBA(110592),.INTRO_WARMUP_MS(10),.MENU_AUDIO(1),.MENU_SAMPLES(3200),.MENU_AUDIO_LBA(106496),.SFX_AUDIO(1),.INTRO_AUDIO(M51_CHECKS),.INTRO_SAMPLES(3200),.M51_VISUAL(M51_CHECKS),.SONG2_FORMAL(M51_CHECKS),.COUNT_BITS(M51_CHECKS ? 10:8),.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(.auto_mode(1'b0),
+    m2v_system_top #(.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.SONG2_STATIC_LBA(112640),.CORE_ANIMATION(1),.LOCAL_FRAMES(120),.LOCAL_LBA(94208),.INTRO_LOCAL_LBA(94208),.STATIC_LBA(110592),.INTRO_WARMUP_MS(10),.MENU_AUDIO(1),.MENU_SAMPLES(3200),.MENU_AUDIO_LBA(106496),.SFX_AUDIO(1),.INTRO_AUDIO(M51_CHECKS),.INTRO_SAMPLES(3200),.M51_VISUAL(M51_CHECKS),.SONG2_FORMAL(M51_CHECKS),.COUNT_BITS(M51_CHECKS ? 10:8),.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(
+        .uart_rx(1'b1),.uart_tx(),.upload_status(),
+        .auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.mem_clk(mem_clk),.mem_clk_shifted(shifted),
         .pix_clk(pix_clk),.serial_clk(serial_clk),.cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.key_rise(keys),
         .load_start(load),.load_sector(32'd110592),.load_ready(ready),.write_done(written),.sd_initialized(initialized),

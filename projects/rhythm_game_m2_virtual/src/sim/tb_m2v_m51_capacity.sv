@@ -8,6 +8,7 @@ module tb_m2v_m51_capacity;
  reg [22:0] pos=0;wire [9:0] p,g,m,c,mc,pp,pm;
  wire [120:0] cues;wire [3:0] ak;
  m2v_song_game #(.COUNT_BITS(10),.SONG2_ENABLE(1),.SONG2_FORMAL(1),.SAMPLE_BITS(23)) dut(
+        .custom_mode(1'b0),.custom_targets(92'd0),.custom_counts(44'd0),.custom_target_valid(4'd0),.custom_heads(),
  .clk(clk),.rst_n(rst),.enable(1'b1),.advance(advance),.auto_mode(1'b1),.song_select(1'b1),.sample_position(pos),.key_rise(4'd0),
  .perfect_count(p),.good_count(g),.miss_count(m),.combo(c),.max_combo(mc),.game_time_ms(),.judge_type(),.judge_lane(),.judge_flash_ms(),.cues(cues),.auto_keys(ak));
  m2v_ui_snapshot #(.COUNT_BITS(10),.FORMAL_CUES(1)) snap(

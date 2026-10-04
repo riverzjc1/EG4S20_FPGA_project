@@ -9,7 +9,9 @@ module tb_m2v_m2_player;
     wire [1:0] judge,lane;
     wire [120:0] cues;
     wire [3:0] auto_keys;
-    m2v_song_game dut(.clk(clk),.rst_n(rst_n),.enable(enable),.advance(advance),.song_select(1'b0),.auto_mode(auto_mode),
+    m2v_song_game dut(
+        .custom_mode(1'b0),.custom_targets(92'd0),.custom_counts(44'd0),.custom_target_valid(4'd0),.custom_heads(),
+        .clk(clk),.rst_n(rst_n),.enable(enable),.advance(advance),.song_select(1'b0),.auto_mode(auto_mode),
         .sample_position(pos),.key_rise(keys),.game_time_ms(ms),.perfect_count(p),.good_count(g),.miss_count(m),
         .combo(c),.max_combo(max_c),.judge_type(judge),.judge_lane(lane),.judge_flash_ms(flash),.cues(cues),.auto_keys(auto_keys));
     reg [27:0] chart[0:83];

@@ -13,14 +13,20 @@ reg [2:0] state=1;
 reg sd_up=0;integer load_requests=0;
 assign game_ui_state=state;assign sd_initialized=sd_up;assign load_ready=1;
 assign write_done=0;assign display_valid=0;
+assign uart_tx=1;assign upload_status=0;
 assign write_overflow=0;assign read_underflow=0;assign protocol_error=0;assign audio_overflow=0;
 always @(posedge sd_clk)if(load_start)load_requests=load_requests+1;
 endmodule
+module EG_LOGIC_BUFG(input i,output o);
+assign o=i;
+endmodule
 module sys_pll(input refclk,reset,output clk0_out,clk1_out,clk2_out);
-reg fast=0;always #5 fast=~fast;assign clk0_out=fast;assign clk1_out=refclk;assign clk2_out=refclk;
+// A reset PLL must not supply the boot timer's clock. Catch boot deadlock.
+reg fast=0;always #5 fast=~fast;assign clk0_out=reset ? 1'b0:fast;
+assign clk1_out=reset ? 1'b0:refclk;assign clk2_out=reset ? 1'b0:refclk;
 endmodule
 module video_pll(input refclk,reset,output clk0_out,clk1_out);
-assign clk0_out=refclk;assign clk1_out=refclk;
+assign clk0_out=reset ? 1'b0:refclk;assign clk1_out=reset ? 1'b0:refclk;
 endmodule
 module EG_PHY_SDRAM_2M_32(input clk,ras_n,cas_n,we_n,input [10:0] addr,input [1:0] ba,
 inout [31:0] dq,input cs_n,cke,dm0,dm1,dm2,dm3);

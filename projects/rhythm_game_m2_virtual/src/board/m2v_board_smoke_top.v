@@ -15,6 +15,8 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     input  wire reset_switch,
     input  wire pause_switch,
     input  wire auto_switch,
+    input  wire uart_rx,
+    output wire uart_tx,
     input  wire [3:0] key_n,
     output wire HDMI_CLK_P,
     output wire HDMI_D2_P,
@@ -29,16 +31,16 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     output wire [5:0] seg_sel,
     output wire [7:0] seg_data
 );
-    // Keep the existing 50MHz game clock on the dedicated clock network.
-    // Local routing skew otherwise dominates FIFO/snapshot synchronizer hold.
-    wire game_clk;
-    EG_LOGIC_BUFG game_clock_buffer(.i(clk),.o(game_clk));
+    // Use the existing zero-phase 50MHz PLL output for game and SDRAM logic.
+    // Sharing its clock mesh avoids raw-pad -> PLL inter-domain hold skew.
+    // Boot timer stays on the oscillator so it can release the PLL reset.
+    wire sd_clk, mem_clk, mem_clk_shifted, pix_clk, serial_clk;
+    wire game_clk=mem_clk;
     reg [15:0] startup_count=16'd0;
-    always @(posedge game_clk or posedge reset_switch)
+    always @(posedge clk or posedge reset_switch)
         if (reset_switch) startup_count<=0;
         else if (!(&startup_count)) startup_count<=startup_count+1'b1;
     wire rst_n=(&startup_count) && !reset_switch;
-    wire sd_clk, mem_clk, mem_clk_shifted, pix_clk, serial_clk;
     sys_pll sys_pll_m0 (
         .refclk(clk), .reset(!rst_n),
         .clk0_out(sd_clk), .clk1_out(mem_clk), .clk2_out(mem_clk_shifted)
@@ -85,11 +87,12 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     end
 
     wire sdram_clk, ras_n, cas_n, we_n;
+    wire [2:0] upload_status;
     wire [1:0] ba;
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(`HDV_INTRO_SAMPLES),.INTRO_MS(4000),.INTRO_WARMUP_MS(3000),.INTRO_AUDIO_LBA(`HDV_INTRO_AUDIO_LBA),.INTRO_LOCAL_LBA(`HDV_INTRO_LBA),.MENU_AUDIO(1),.MENU_SAMPLES(`HDV_MENU_SAMPLES),.SFX_AUDIO(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.CORE_ANIMATION(1),.MENU_AUDIO_LBA(`HDV_MENU_AUDIO_LBA),.SONG2_LOCAL_LBA(`HDV_SONG2_LBA),.COUNT_BITS(10),.SONG2_FORMAL(1),.M51_VISUAL(1),.LOCAL_FRAMES(`HDV_FRAMES),.LOCAL_SAMPLES_PER_FRAME(`HDV_SAMPLES_PER_FRAME),.LOCAL_LBA(`HDV_LBA),.JUDGE_BOTTOM(`HDV_JUDGE_BOTTOM),.HYBRID_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1),.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
+    m2v_system_top #(.CUSTOM_ENABLE(1),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(`HDV_INTRO_SAMPLES),.INTRO_MS(4000),.INTRO_WARMUP_MS(3000),.INTRO_AUDIO_LBA(`HDV_INTRO_AUDIO_LBA),.INTRO_LOCAL_LBA(`HDV_INTRO_LBA),.MENU_AUDIO(1),.MENU_SAMPLES(`HDV_MENU_SAMPLES),.SFX_AUDIO(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.CORE_ANIMATION(1),.MENU_AUDIO_LBA(`HDV_MENU_AUDIO_LBA),.SONG2_LOCAL_LBA(`HDV_SONG2_LBA),.COUNT_BITS(11),.SONG2_FORMAL(1),.M51_VISUAL(1),.LOCAL_FRAMES(`HDV_FRAMES),.LOCAL_SAMPLES_PER_FRAME(`HDV_SAMPLES_PER_FRAME),.LOCAL_LBA(`HDV_LBA),.JUDGE_BOTTOM(`HDV_JUDGE_BOTTOM),.HYBRID_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1),.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
         .SONG2_AUDIO_LBA(`M5_SONG2_AUDIO_LBA),.SONG2_STATIC_LBA(`M5_SONG2_BG_LBA),.SONG2_SAMPLES(`M5_SONG2_AUDIO_SAMPLES),.BACKGROUND_ANIMATION(BACKGROUND_ANIMATION),
         .ANIMATION_FPS(`M5_SONG_ANIMATION_FPS),.ANIMATION_FRAMES(`M5_SONG_ANIMATION_FRAMES),.ANIMATION_LOOP(`M5_SONG_ANIMATION_LOOP),
         .ANIMATION_LBA(`M5_SONG_ANIMATION_LBA),.STATIC_LBA(`M5_SONG_BG_LBA),
@@ -100,6 +103,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
         .rst_n(rst_n), .game_clk(game_clk), .sd_clk(sd_clk),
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),
+        .uart_rx(uart_rx),.uart_tx(uart_tx),.upload_status(upload_status),
         .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),.auto_mode(auto_down),
         .key_rise((game_ui_state==3'd3 || game_ui_state==3'd2) ? key_press : 4'b0000), .load_start(load_start), .load_sector(`M5_SONG_BG_LBA),
         .load_ready(load_ready), .write_done(write_done), .sd_initialized(sd_initialized),
@@ -137,11 +141,11 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
             fault_status <= {fault_status[0], any_fault};
         end
     end
-    m2v_board_status status_display (
+    m2v_board_status #(.CUSTOM_ENABLE(1)) status_display (
         .clk(game_clk), .rst_n(rst_n),
         .sd_ready(sd_status[1]), .load_started(load_status[1]),
         .image_written(write_status[1]), .display_ready(display_status[1]),
-        .fault(fault_status[1]), .ui_state(game_ui_state),
+        .fault(fault_status[1]), .ui_state(game_ui_state),.upload_status(upload_status),
         .seg_sel(seg_sel), .seg_data(seg_data)
     );
     EG_PHY_SDRAM_2M_32 memory (

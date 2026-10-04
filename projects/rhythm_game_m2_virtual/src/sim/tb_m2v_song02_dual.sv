@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Actual complete PCM, two sessions. Accelerated clocks preserve >=2 clocks
 // between RAM reads; gameplay advances solely on FIFO consumption.
-module tb_m2v_song02_dual #(parameter integer WATCH=0,FORMAL_CHART=0);
+module tb_m2v_song02_dual #(parameter integer WATCH=0,FORMAL_CHART=0,CUSTOM_ENABLE=0);
     localparam integer M4_CHECKS=1;
     reg clk=0,sd_clk=0,pix_clk=0,rst_n=0,start=0,pause=0,frame=0,auto_mode=1,next_song=0;
     always #10 clk=~clk;
@@ -20,7 +20,9 @@ module tb_m2v_song02_dual #(parameter integer WATCH=0,FORMAL_CHART=0);
     m2v_demo_audio #(.SAMPLE_BITS(23),.SONG2_ENABLE(1)) audio(.menu_mode(1'b0),.intro_mode(1'b0),.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
         .media_ready(1'b1),.take(take && primed),.sector_req(req),.sector_addr(addr),.sector_data(data),
         .sector_valid(dv),.sector_end(done),.busy(busy),.pcm(pcm),.sample_position(pos),.sample_advance(advance),.song_select(song_select),.primed(primed),.underflow(fault));
-    m2v_game_scene #(.COUNT_BITS(FORMAL_CHART ? 10:8),.SONG2_FORMAL(FORMAL_CHART),.M51_VISUAL(FORMAL_CHART),.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0),.THEMED_UI(1),.WATCH_ENABLE(WATCH),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) scene(.menu_mode(),.auto_mode(auto_mode),
+    m2v_game_scene #(.CUSTOM_ENABLE(CUSTOM_ENABLE),.COUNT_BITS(CUSTOM_ENABLE ? 11:FORMAL_CHART ? 10:8),.SONG2_FORMAL(FORMAL_CHART),.M51_VISUAL(FORMAL_CHART),.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0),.THEMED_UI(1),.WATCH_ENABLE(WATCH),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) scene(
+        .uart_rx(1'b1),.uart_tx(),.upload_status(),
+        .menu_mode(),.auto_mode(auto_mode),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b1),.key_rise(keys),
         .cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.pix_frame_start(frame),.pixel_x(10'd0),.pixel_y(10'd0),
         .background_rgb(24'd0),.demo_pcm(pcm),.audio_position(pos),.audio_advance(advance),

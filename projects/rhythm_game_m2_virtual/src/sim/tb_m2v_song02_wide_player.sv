@@ -6,6 +6,7 @@ module tb_m2v_song02_wide_player;
     reg [3:0] keys=0;
     wire [7:0] perfect,good,miss,max_combo;
     m2v_song_game #(.SAMPLE_BITS(23),.SONG2_ENABLE(1)) dut(
+        .custom_mode(1'b0),.custom_targets(92'd0),.custom_counts(44'd0),.custom_target_valid(4'd0),.custom_heads(),
         .clk(clk),.rst_n(rst_n),.enable(1'b1),.advance(1'b0),
         .sample_position(pos),.song_select(1'b1),.key_rise(keys),.auto_mode(1'b0),
         .game_time_ms(),.perfect_count(perfect),.good_count(good),.miss_count(miss),

@@ -9,7 +9,7 @@ module m2v_game_scene #(
     parameter integer EXTERNAL_PCM=0,
     parameter integer FORMAL_SONG=0,
     parameter integer AUTO_PLAY=0,
-    parameter integer PREVIEW_MS=600,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,SCENE_VISUAL=0,
+    parameter integer PREVIEW_MS=600,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,SCENE_VISUAL=0,CUSTOM_ENABLE=0,
     parameter integer MUSIC_VISUAL=1,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
     parameter [23:0] CORE_COLOR=24'h26b8cc, SPECTRUM_COLOR=24'h6ef5ff,
     parameter integer BAND0_SHIFT=18, BAND1_SHIFT=16, BAND2_SHIFT=14, BAND3_SHIFT=12,
@@ -18,6 +18,9 @@ module m2v_game_scene #(
     input wire rst_n, game_clk, pix_clk, enable,
     input wire [3:0] key_rise,
     input wire cmd_start,cmd_next,cmd_pause,auto_mode,
+    input wire uart_rx,
+    output wire uart_tx,
+    output wire [2:0] upload_status,
     input wire pix_frame_start,
     input wire [9:0] pixel_x, pixel_y,
     input wire [23:0] background_rgb,
@@ -43,8 +46,39 @@ module m2v_game_scene #(
     wire [2:0] lifecycle_state;
     wire [15:0] menu_time;
     wire lifecycle_song;
+    wire custom_valid,custom_song,upload_busy,custom_committed;
+    wire [10:0] custom_note_count;
+    wire [91:0] custom_targets;
+    wire [43:0] custom_counts,custom_heads;
+    wire [3:0] custom_target_valid;
+    reg custom_selected;
+    wire use_custom=CUSTOM_ENABLE && custom_selected && custom_valid && custom_song==lifecycle_song;
+    wire start_allowed=cmd_start && !upload_busy;
+    wire next_allowed=(cmd_next && !upload_busy) || (custom_committed && lifecycle_song!=custom_song);
+    generate if(CUSTOM_ENABLE)begin : custom_chart
+        wire [7:0] rx_data,tx_data;
+        wire rx_valid,rx_error,tx_valid,tx_ready;
+        m2v_uart #(.CLK_HZ(GAME_CLK_HZ)) serial(.clk(game_clk),.rst_n(global_reset_n),.rx(uart_rx),
+            .rx_data(rx_data),.rx_valid(rx_valid),.rx_error(rx_error),.tx_data(tx_data),.tx_valid(tx_valid),.tx_ready(tx_ready),.tx(uart_tx));
+        m2v_custom_chart #(.CLK_HZ(GAME_CLK_HZ),.SONG1_SAMPLES(AUDIO_SAMPLES),.SONG2_SAMPLES(SONG2_SAMPLES)) store(
+            .clk(game_clk),.rst_n(global_reset_n),.allow_upload(lifecycle_state==2),
+            .rx_data(rx_data),.rx_valid(rx_valid),.rx_error(rx_error),.tx_data(tx_data),.tx_valid(tx_valid),.tx_ready(tx_ready),
+            .heads(custom_heads),.targets(custom_targets),.counts(custom_counts),.target_valid(custom_target_valid),
+            .valid(custom_valid),.song(custom_song),.note_count(custom_note_count),.status(upload_status),.busy(upload_busy),.committed(custom_committed),.generation());
+    end else begin
+        assign uart_tx=1;assign upload_status=0;assign upload_busy=0;assign custom_committed=0;
+        assign custom_valid=0;assign custom_song=0;assign custom_note_count=0;
+        assign custom_targets=0;assign custom_counts=0;assign custom_target_valid=0;
+    end endgenerate
+    always @(posedge game_clk or negedge global_reset_n)
+        if(!global_reset_n)custom_selected<=0;
+        else if(custom_committed)custom_selected<=1;
+        else if(lifecycle_state==2 && !upload_busy)begin
+            if(cmd_next)custom_selected<=0;
+            else if(key_rise[0] && custom_valid && custom_song==lifecycle_song)custom_selected<=!custom_selected;
+        end
     rhythm_m2_ui_controller #(.AUDIO_INTRO(INTRO_AUDIO),.CLK_HZ(GAME_CLK_HZ),.INTRO_MS(INTRO_MS)) u_lifecycle (
-        .clk(game_clk),.rst_n(global_reset_n),.cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),
+        .clk(game_clk),.rst_n(global_reset_n),.cmd_start(start_allowed),.cmd_next(next_allowed),.cmd_pause(cmd_pause),
         .intro_finished(audio_position>=INTRO_SAMPLES),
         .game_finished(FORMAL_SONG ? audio_position>=((SONG2_ENABLE && lifecycle_song) ? SONG2_SAMPLES:AUDIO_SAMPLES):game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
     );
@@ -52,7 +86,7 @@ module m2v_game_scene #(
     always @(posedge game_clk or negedge global_reset_n)
         if(!global_reset_n)watching<=0;
         else if(lifecycle_state==1)watching<=0;
-        else if(lifecycle_state==2 && cmd_start)watching<=WATCH_ENABLE && key_rise[2];
+        else if(lifecycle_state==2 && start_allowed)watching<=WATCH_ENABLE && key_rise[2];
     assign game_ui_state=(WATCH_ENABLE && watching && lifecycle_state==3) ? 3'd6:
                         (WATCH_ENABLE && watching && lifecycle_state==4) ? 3'd7:LIFECYCLE ? lifecycle_state : (enable ? 3'd3:3'd4);
     assign selected_song=LIFECYCLE ? lifecycle_song:1'b0;
@@ -147,12 +181,13 @@ module m2v_game_scene #(
     wire [1:0] judge_type, judge_lane;
     wire [120:0] game_cues;
     generate if(FORMAL_SONG)begin : song_game
-        m2v_song_game #(.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE)) engine(.clk(game_clk),.rst_n(game_reset_n),.enable(play_enable && !watching),
+        m2v_song_game #(.CUSTOM_ENABLE(CUSTOM_ENABLE),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE)) engine(.clk(game_clk),.rst_n(game_reset_n),.enable(play_enable && !watching),
+            .custom_mode(use_custom),.custom_targets(custom_targets),.custom_counts(custom_counts),.custom_target_valid(custom_target_valid),.custom_heads(custom_heads),
             .advance(audio_advance),.sample_position(audio_position),.song_select(selected_song),.key_rise(key_rise),.auto_mode(auto_mode),
             .game_time_ms(game_time_ms),.perfect_count(perfect_count),.good_count(good_count),.miss_count(miss_count),
             .combo(combo),.max_combo(max_combo),.judge_type(judge_type),.judge_lane(judge_lane),.judge_flash_ms(judge_flash_ms),
             .cues(game_cues),.auto_keys());
-        assign note_active={3'b0,watching};
+        assign note_active=(CUSTOM_ENABLE && lifecycle_state==2) ? {upload_status,use_custom}:{2'b0,use_custom,watching};
     end else begin : legacy_game
     wire [15:0] legacy_time;
     assign game_time_ms=legacy_time;
@@ -163,7 +198,7 @@ module m2v_game_scene #(
         .combo(combo), .max_combo(max_combo), .note_active(note_active),
         .judge_type(judge_type), .judge_lane(judge_lane), .judge_flash_ms(judge_flash_ms)
     );
-        assign game_cues=0;
+        assign game_cues=0;assign custom_heads=0;
     end endgenerate
     wire [31:0] spectrum;
     wire spectrum_valid;
@@ -189,11 +224,12 @@ module m2v_game_scene #(
     wire [1:0] pix_judge_type, pix_judge_lane;
     wire [31:0] pix_spectrum;
     wire [120:0] pix_cues;
+    wire [COUNT_BITS-1:0] snapshot_max_combo=(CUSTOM_ENABLE && lifecycle_state==2) ? custom_note_count:max_combo;
     m2v_ui_snapshot #(.COUNT_BITS(COUNT_BITS),.FORMAL_CUES(FORMAL_SONG)) u_snapshot (
         .src_clk(game_clk), .src_rst_n(rst_n), .src_ui_state(game_ui_state),
         .src_selected_song(selected_song), .src_time_ms(LIFECYCLE && game_ui_state<3 ? menu_time:game_time_ms[15:0]),
         .src_perfect_count(perfect_count), .src_good_count(good_count),
-        .src_miss_count(miss_count), .src_combo(combo), .src_max_combo(max_combo), .src_note_active(note_active),
+        .src_miss_count(miss_count), .src_combo(combo), .src_max_combo(snapshot_max_combo), .src_note_active(note_active),
         .src_judge_type(judge_type), .src_judge_lane(judge_lane),
         .src_judge_flash_ms(judge_flash_ms), .src_spectrum(spectrum),.src_cues(game_cues),.pix_cues(pix_cues),
         .pix_clk(pix_clk), .pix_rst_n(rst_n), .pix_snapshot_request(pix_frame_start),
@@ -203,7 +239,7 @@ module m2v_game_scene #(
         .pix_combo(pix_combo), .pix_max_combo(pix_max_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
-    m2v_ui_compositor #(.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.SCENE_VISUAL(SCENE_VISUAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.SONG2_ENABLE(SONG2_ENABLE),.PRACTICE(PRACTICE),.FORMAL_SONG(FORMAL_SONG),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_ui_compositor #(.CUSTOM_ENABLE(CUSTOM_ENABLE),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.SCENE_VISUAL(SCENE_VISUAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.SONG2_ENABLE(SONG2_ENABLE),.PRACTICE(PRACTICE),.FORMAL_SONG(FORMAL_SONG),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) u_compositor (
         .pix_clk(pix_clk), .pix_rst_n(rst_n), .snapshot_update(pix_update),
         .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),.cues(pix_cues),

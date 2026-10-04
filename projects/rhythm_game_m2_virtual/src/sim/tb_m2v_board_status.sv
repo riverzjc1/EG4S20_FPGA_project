@@ -5,6 +5,7 @@ module tb_m2v_board_status;
     wire [7:0] seg_data;
     always #10 clk=~clk;
     m2v_board_status #(.SCAN_TICKS(2)) dut (
+        .upload_status(3'd0),
         .clk(clk),.rst_n(rst_n),
         .sd_ready(1'b1),.load_started(1'b0),.image_written(1'b1),
         .display_ready(1'b0),.fault(1'b1),.ui_state(3'd3),

@@ -2,7 +2,7 @@
 // A2 note renderer and gameplay time/feedback are unchanged. No framebuffer,
 // Unicode decoder, per-pixel decimal divide or new image loading path.
 module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,SCENE_VISUAL=0,
-                          parameter integer BAKED_LABELS=0,
+                          parameter integer BAKED_LABELS=0,CUSTOM_ENABLE=0,
                           parameter integer FORMAL_SONG=0,SONG2_ENABLE=0,
                           parameter integer MUSIC_VISUAL=0,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
                           parameter [23:0] CORE_COLOR=24'h26b8cc,
@@ -245,6 +245,21 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
                 if(!M51_VISUAL)label({">",120'd0},TITLE_START_X0+8,TITLE_START_Y,1,0,CYAN);
             end
             UI_SELECT: begin
+                if(CUSTOM_ENABLE)begin
+                    case(note_active[3:1])
+                        1:label({"UART RX",72'd0},64,104,7,0,GOLD);
+                        2:label({"UART READY",48'd0},64,104,10,0,GOLD);
+                        3:label({"UART OK",72'd0},64,104,7,0,CYAN);
+                        4:label({"UART FAIL",56'd0},64,104,9,0,PINK);
+                        5:label({"UART ABORT",48'd0},64,104,10,0,MUTED);
+                        default:label({"UART WAIT",56'd0},64,104,9,0,MUTED);
+                    endcase
+                    label({"KEY1 CUSTOM",40'd0},352,104,11,0,MUTED);
+                    if(note_active[0])begin
+                        label({"CUSTOM",80'd0},selected_song ? SONG_B_TEXT_X:SONG_A_TEXT_X,240,6,0,CYAN);
+                        number(max_bcd,selected_song ? SONG_B_TEXT_X:SONG_A_TEXT_X,288,0,WHITE);
+                    end
+                end
                 if(!BAKED_LABELS) begin
                     label({"SELECT",80'd0},HEADER_X,HEADER_Y,6,1,WHITE);
                     if(SONG2_ENABLE)begin
@@ -459,4 +474,3 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
         end
     end
 endmodule
-

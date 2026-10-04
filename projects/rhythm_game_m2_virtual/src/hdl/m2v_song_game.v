@@ -1,11 +1,16 @@
 // Formal sample-index chart. AUTO_PLAY feeds the same key-event judgement mux.
 // +/-100ms PERFECT, +/-300ms GOOD retained from the board practice baseline.
 module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
-    parameter integer COUNT_BITS=8,SONG2_FORMAL=0,SONG2_PREVIEW_MS=400,
+    parameter integer COUNT_BITS=8,SONG2_FORMAL=0,SONG2_PREVIEW_MS=400,CUSTOM_ENABLE=0,
     parameter integer SAMPLE_BITS=21,TIME_BITS=(SAMPLE_BITS>21 ? 17:16),SONG2_ENABLE=0)(
     input wire clk,rst_n,enable,advance,auto_mode,song_select,
     input wire [SAMPLE_BITS-1:0] sample_position,
     input wire [3:0] key_rise,
+    input wire custom_mode,
+    input wire [91:0] custom_targets,
+    input wire [43:0] custom_counts,
+    input wire [3:0] custom_target_valid,
+    output wire [43:0] custom_heads,
     output reg [TIME_BITS-1:0] game_time_ms,
     output reg [COUNT_BITS-1:0] perfect_count,good_count,miss_count,combo,max_combo,
     output reg [1:0] judge_type,judge_lane,
@@ -14,9 +19,11 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     output wire [3:0] auto_keys
 );
     localparam [SAMPLE_BITS-1:0] PERFECT_SAMPLES=4800,GOOD_SAMPLES=14400;
-    reg [7:0] head[0:3];
+    localparam integer HEAD_BITS=CUSTOM_ENABLE ? 11:8;
+    reg [HEAD_BITS-1:0] head[0:3];
     wire [SAMPLE_BITS-1:0] target[0:3];
-    wire [8:0] count[0:3];
+    wire [10:0] count[0:3];
+    wire [3:0] target_ready;
     reg [1:0] lane_judge[0:3];
     reg [7:0] lane_timer[0:3],press_timer[0:3];
     reg [7:0] milestone;
@@ -26,33 +33,56 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     wire auto_requested=AUTO_PLAY || auto_mode;
     reg auto_previous;
     reg [SAMPLE_BITS-1:0] auto_floor;
+    reg auto_floor_active;
+    reg timeline_started;
     reg [7:0] mode_timer;
     // Also samples a mode change while paused; the musical position is frozen.
     always @(posedge clk or negedge rst_n)begin
-        if(!rst_n)begin auto_previous<=0;auto_floor<=0;mode_timer<=0;end
+        if(!rst_n)begin auto_previous<=0;auto_floor<=0;auto_floor_active<=0;timeline_started<=0;mode_timer<=0;end
         else begin
+            if(enable && advance)timeline_started<=1;
             auto_previous<=auto_requested;
             if(auto_requested!=auto_previous)begin
                 mode_timer<=240;
-                if(auto_requested)auto_floor<=sample_position+AUTO_JOIN_GUARD;
+                if(auto_requested)begin auto_floor<=sample_position+AUTO_JOIN_GUARD;auto_floor_active<=(!CUSTOM_ENABLE || timeline_started) && sample_position!=0;end
             end else if(enable && tick_ms && mode_timer!=0)mode_timer<=mode_timer-1'b1;
         end
     end
     genvar l;
     generate for(l=0;l<4;l=l+1)begin : lanes
+        wire [SAMPLE_BITS-1:0] builtin_target;
+        wire [8:0] builtin_count;
+        assign custom_heads[l*11+:11]=head[l];
         wire [20:0] song1_target;
         wire [5:0] song1_count;
         m2v_chart_rom current_note(.lane(l[1:0]),.index(head[l][4:0]),.target(song1_target),.count(song1_count));
         if(SONG2_ENABLE)begin : second_song
             wire [22:0] song2_target;
             wire [8:0] song2_count;
-            m2v_song02_chart_rom #(.FORMAL_CHART(SONG2_FORMAL)) note2(.lane(l[1:0]),.index(head[l]),.target(song2_target),.count(song2_count));
-            assign target[l]=song_select ? song2_target:{{(SAMPLE_BITS-21){1'b0}},song1_target};
-            assign count[l]=song_select ? song2_count:song1_count;
+            m2v_song02_chart_rom #(.FORMAL_CHART(SONG2_FORMAL)) note2(.lane(l[1:0]),.index(head[l][7:0]),.target(song2_target),.count(song2_count));
+            assign builtin_target=song_select ? song2_target:{{(SAMPLE_BITS-21){1'b0}},song1_target};
+            assign builtin_count=song_select ? song2_count:song1_count;
         end else begin
-            assign target[l]=song1_target;assign count[l]=song1_count;
+            assign builtin_target=song1_target;assign builtin_count=song1_count;
         end
-        assign auto_keys[l]=auto_requested && auto_previous && enable && advance && head[l]<count[l] && target[l]>auto_floor && sample_position>=target[l];
+        assign count[l]=(CUSTOM_ENABLE && custom_mode) ? custom_counts[l*11+:11]:builtin_count;
+        if(CUSTOM_ENABLE)begin : builtin_cache
+            // Split ROM -> judgement -> 11-bit score carry path. Tagging the
+            // head also prevents using the previous note for a second edge.
+            // Audio timestamps/windows stay unchanged; refill takes 20ns.
+            reg [SAMPLE_BITS-1:0] data;
+            reg [HEAD_BITS-1:0] tag;
+            reg song_tag,valid_tag;
+            always @(posedge clk or negedge rst_n)
+                if(!rst_n)begin data<=0;tag<=0;song_tag<=0;valid_tag<=0;end
+                else begin data<=builtin_target;tag<=head[l];song_tag<=song_select;valid_tag<=1;end
+            assign target[l]=custom_mode ? custom_targets[l*23+:23]:data;
+            assign target_ready[l]=custom_mode ? custom_target_valid[l]:valid_tag && tag==head[l] && song_tag==song_select;
+        end else begin
+            assign target[l]=builtin_target;assign target_ready[l]=1;
+        end
+        assign auto_keys[l]=auto_requested && auto_previous && enable && advance && target_ready[l] && head[l]<count[l] &&
+            (!auto_floor_active || target[l]>auto_floor) && sample_position>=target[l];
     end endgenerate
     wire [3:0] player_events=(key_rise & ((SONG2_ENABLE && song_select && !SONG2_FORMAL) ? 4'b1001:4'b1111)) | auto_keys;
     // Each lane byte: reserved[7:6], arrived[5], valid[4], approach[3:0].
@@ -90,7 +120,7 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     always @(*)begin
         preview=0;
         for(k=0;k<4;k=k+1)begin
-            if(head[k]<count[k])preview[k*8+:8]=cue(target[k],sample_position,SONG2_FORMAL && song_select);
+            if(target_ready[k] && head[k]<count[k])preview[k*8+:8]=cue(target[k],sample_position,SONG2_FORMAL && song_select);
         end
     end
     assign cues={auto_requested,mode_timer,milestone,press_timer[3],press_timer[2],press_timer[1],press_timer[0],
@@ -130,7 +160,7 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     always @(*)begin
         p_hit=0;g_hit=0;miss=0;distance=0;
         for(j=0;j<4;j=j+1)begin
-            if(enable && head[j]<count[j])begin
+            if(enable && target_ready[j] && head[j]<count[j])begin
                 distance=$signed({1'b0,sample_position})-$signed({1'b0,target[j]});
                 p_hit[j]=player_events[j] && distance>=-4800 && distance<=4800;
                 g_hit[j]=player_events[j] && !p_hit[j] && distance>=-14400 && distance<=14400;

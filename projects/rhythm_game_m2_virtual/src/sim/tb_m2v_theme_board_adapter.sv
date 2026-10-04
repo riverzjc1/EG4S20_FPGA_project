@@ -6,7 +6,9 @@ module tb_m2v_theme_board_adapter;
  always #10 clk=~clk;
  wire [5:0] seg_sel;wire [7:0] seg_data;
  tri1 sda;
- m2v_board_smoke_top dut(.clk(clk),.reset_switch(reset),.pause_switch(pause),.auto_switch(auto),.key_n(keys),
+ m2v_board_smoke_top dut(
+        .uart_rx(1'b1),.uart_tx(),
+        .clk(clk),.reset_switch(reset),.pause_switch(pause),.auto_switch(auto),.key_n(keys),
  .HDMI_CLK_P(),.HDMI_D0_P(),.HDMI_D1_P(),.HDMI_D2_P(),.HDMI_DDC_SCL(),.HDMI_DDC_SDA(sda),
  .sd_ncs(),.sd_dclk(),.sd_mosi(),.sd_miso(1'b1),.seg_sel(seg_sel),.seg_data(seg_data));
  defparam dut.lane_buttons[0].button.DEBOUNCE_CYCLES=4;
@@ -41,6 +43,9 @@ module tb_m2v_theme_board_adapter;
   dut.core.state=7;pause=0;repeat(12)@(negedge clk);if(!dut.core.cmd_pause)$fatal(1,"SW2 WATCH resume missing");
   auto=1;repeat(12)@(negedge clk);if(!dut.core.auto_mode)$fatal(1,"SW3 route missing");
   reset=1;#1;if(dut.rst_n)$fatal(1,"SW1 reset missing");
+  repeat(5)@(negedge clk);reset=0;wait(dut.rst_n);wait(dut.load_issued);
+  repeat(6)@(negedge clk);
+  if(dut.core.load_requests!=2)$fatal(1,"PLL stopped-reset boot/reboot deadlock");
   $display("PASS: actual board adapter immediate boot load/KEY3 LISTEN/KEY2 GAME/PLAY keys/WATCH isolation/SW1/SW2/SW3");$finish;
  end
  initial begin #3000000;$fatal(1,"board adapter timeout");end

@@ -5,6 +5,7 @@ module tb_m2v_m51_formal;
  reg [22:0] pos=0;reg [3:0] keys=0;
  wire [9:0] p,g,m,combo,max_combo;wire [120:0] cues;
  m2v_song_game #(.COUNT_BITS(10),.SONG2_FORMAL(1),.SONG2_ENABLE(1),.SAMPLE_BITS(23)) dut(
+        .custom_mode(1'b0),.custom_targets(92'd0),.custom_counts(44'd0),.custom_target_valid(4'd0),.custom_heads(),
  .clk(clk),.rst_n(rst),.enable(enable),.advance(advance),.auto_mode(auto_mode),.song_select(1'b1),
  .sample_position(pos),.key_rise(keys),.perfect_count(p),.good_count(g),.miss_count(m),
  .combo(combo),.max_combo(max_combo),.game_time_ms(),.judge_type(),.judge_lane(),.judge_flash_ms(),.cues(cues),.auto_keys());

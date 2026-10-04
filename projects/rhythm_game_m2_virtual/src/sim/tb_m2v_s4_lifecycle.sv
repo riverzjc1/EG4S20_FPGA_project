@@ -8,7 +8,9 @@ module tb_m2v_s4_lifecycle #(parameter EXTERNAL_PCM=0);
     always @(negedge pix_clk)begin fp=(fp+1)%100;frame=(fp==0);end
     wire [2:0] state;wire [15:0] game_ms;wire song,valid;
     wire signed [23:0] left,right;
-    m2v_game_scene #(.GAME_CLK_HZ(480000),.LIFECYCLE(1),.INTRO_MS(4),.EXTERNAL_PCM(EXTERNAL_PCM)) dut(.menu_mode(),.auto_mode(1'b0),
+    m2v_game_scene #(.GAME_CLK_HZ(480000),.LIFECYCLE(1),.INTRO_MS(4),.EXTERNAL_PCM(EXTERNAL_PCM)) dut(
+        .uart_rx(1'b1),.uart_tx(),.upload_status(),
+        .menu_mode(),.auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(keys),
         .cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.pix_frame_start(frame),
         .pixel_x(10'd20),.pixel_y(10'd240),.audio_take(),.audio_session_live(),.background_rgb(24'h123456),.pixel_rgb(),
