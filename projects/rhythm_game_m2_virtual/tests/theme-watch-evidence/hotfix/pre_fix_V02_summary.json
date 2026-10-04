@@ -1,0 +1,32 @@
+{
+  "status": "PASS_ENGINEERING_CANDIDATE_PHYSICAL_REVIEW_PENDING",
+  "baseline_commit": "8dac63fa7de0306d532ad66f539f51d5f47fdf15",
+  "bit": "13_Theme_UI_LISTEN_V02_TIMING_PASS_CANDIDATE.bit",
+  "bytes": 629640,
+  "sha256": "f7e6c3fd6eeb33c9e76074819e2cad2255e22a3be37e59347db2fe1b24d04bc6",
+  "routed": {
+    "LUT": 12597,
+    "REG": 4701,
+    "BRAM": 20,
+    "DSP": 4,
+    "setup_WNS_ns": 0.292,
+    "hold_WNS_ns": 0.011,
+    "setup_TNS_ns": 0,
+    "hold_TNS_ns": 0,
+    "coverage_percent": 99.92,
+    "source_hash_checks": 50
+  },
+  "watch": {
+    "fps": 2,
+    "frames_per_song": 4,
+    "loop": true,
+    "pre_rendered_breathing": true,
+    "live_energy_orb": false,
+    "pause_audio_deadline": true,
+    "complete_frame_commit": true
+  },
+  "regression": "legacy UI/player/snapshot, full12480000 PCM GAME + full12480000 PCM WATCH, themes pixels1228800, loader, arbiter220, real SPI/BMP/SDRAM/PCM concurrency PASS",
+  "physical_review": "not performed by agent",
+  "Git": "local reviewable changes; no unsolicited commit/push",
+  "card_evidence": "E:\\FPGA_Sim\\theme_watch_card_media_20261004_01"
+}

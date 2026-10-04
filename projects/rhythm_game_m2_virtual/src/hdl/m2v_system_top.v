@@ -15,7 +15,9 @@ module m2v_system_top #(
     parameter integer FORMAL_SONG=0,
     parameter integer AUTO_PLAY=0,
     parameter integer PREVIEW_MS=600,
-    parameter integer MUSIC_VISUAL=1,
+    parameter integer MUSIC_VISUAL=1,THEMED_UI=0,WATCH_ENABLE=0,HYBRID_VISUAL=0,JUDGE_BOTTOM=0,
+    parameter [31:0] WATCH1_LBA=65536,WATCH2_LBA=73728,LOCAL_LBA=81920,
+    parameter integer LOCAL_FRAMES=60,LOCAL_SAMPLES_PER_FRAME=1600,
     parameter [23:0] CORE_COLOR=24'h26b8cc,SPECTRUM_COLOR=24'h6ef5ff,
     parameter integer BAND0_SHIFT=18,BAND1_SHIFT=16,BAND2_SHIFT=14,BAND3_SHIFT=12,
     parameter integer PEAK_SHIFT=11,VISUAL_ATTACK=2
@@ -61,13 +63,34 @@ module m2v_system_top #(
     always @(posedge sd_clk or negedge sd_rst_n)
         if(!sd_rst_n)image_loaded<=0;else if(write_done)image_loaded<=1;
     wire animation_idle,demo_primed,song_selected_game;
-    assign sector_req=demo_busy ? demo_sector_req:bmp_sector_req;
-    assign sector_addr=demo_busy ? demo_sector_addr:bmp_sector_addr;
+    wire audio_sector_owner;
+    wire local_req,local_owner;wire [31:0] local_addr;
+    wire local_visible;wire [23:0] local_rgb;
+    generate if(HYBRID_VISUAL)begin : hybrid_sectors
+        wire [1:0] owner;
+        m2v_hybrid_sector_arbiter arbiter(.clk(sd_clk),.rst_n(sd_rst_n),
+            .audio_req(demo_sector_req),.bmp_req(bmp_sector_req),.local_req(local_req),
+            .audio_addr(demo_sector_addr),.bmp_addr(bmp_sector_addr),.local_addr(local_addr),
+            .sector_valid(sector_valid),.sector_end(sector_end),.req(sector_req),.addr(sector_addr),.owner(owner));
+        assign audio_sector_owner=owner==1;assign local_owner=owner==2;
+    end else if(WATCH_ENABLE)begin : shared_sectors
+        assign local_owner=0;
+        m2v_sector_arbiter arbiter(.clk(sd_clk),.rst_n(sd_rst_n),
+            .audio_req(demo_sector_req),.bmp_req(bmp_sector_req),.sector_valid(sector_valid),.sector_end(sector_end),
+            .audio_addr(demo_sector_addr),.bmp_addr(bmp_sector_addr),
+            .req(sector_req),.addr(sector_addr),.audio_owner(audio_sector_owner),.busy());
+    end else begin
+        assign local_owner=0;
+        assign sector_req=demo_busy ? demo_sector_req:bmp_sector_req;
+        assign sector_addr=demo_busy ? demo_sector_addr:bmp_sector_addr;
+        assign audio_sector_owner=demo_busy;
+    end endgenerate
+    wire watch_ready;
     generate if(FORMAL_MEDIA)begin : formal_media
         m2v_demo_audio #(.FIRST_SECTOR(AUDIO_LBA),.SAMPLE_COUNT(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_FIRST_SECTOR(SONG2_AUDIO_LBA),.SONG2_SAMPLES(SONG2_SAMPLES)) audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(game_clk),
-            .session_live(audio_session_live),.song_select(song_selected_game),.media_ready(image_loaded && load_ready && animation_idle),.take(audio_take && (!(BACKGROUND_ANIMATION || SONG2_ENABLE) || demo_primed)),.primed(demo_primed),
+            .session_live(audio_session_live),.song_select(song_selected_game),.media_ready(image_loaded && (watch_ready || (load_ready && animation_idle))),.take(audio_take && (!(BACKGROUND_ANIMATION || SONG2_ENABLE) || demo_primed)),.primed(demo_primed),
             .sector_req(demo_sector_req),.sector_addr(demo_sector_addr),
-            .sector_data(sector_data),.sector_valid(sector_valid && demo_busy),.sector_end(sector_end && demo_busy),
+            .sector_data(sector_data),.sector_valid(sector_valid && audio_sector_owner),.sector_end(sector_end && audio_sector_owner),
             .busy(demo_busy),.pcm(demo_pcm),.sample_position(audio_position),.sample_advance(audio_advance),.underflow(demo_underflow));
     end else begin : test_media
         assign demo_sector_req=0;assign demo_sector_addr=0;assign demo_busy=0;
@@ -83,26 +106,45 @@ module m2v_system_top #(
     wire animation_load;
     wire [31:0] animation_sector;
     wire animation_switch;
-    generate if(BACKGROUND_ANIMATION || SONG2_ENABLE)begin : animated_background
+    generate if(BACKGROUND_ANIMATION || SONG2_ENABLE || WATCH_ENABLE)begin : animated_background
         // Cross registered mode flags; no multi-bit ui_state sampling across CDC.
-        reg title_mode;
+        reg title_mode,watch_mode,pause_mode;
+        reg [14:0] watch_samples;
+        reg watch_tick_toggle;
         always @(posedge game_clk or negedge rst_n)
-            if(!rst_n)title_mode<=0;else title_mode<=game_ui_state==1;
-        reg [2:0] title_sync,bank_sync,valid_sync,live_sync,song_sync;
+            if(!rst_n)begin watch_samples<=0;watch_tick_toggle<=0;end
+            else if(!watch_mode)begin watch_samples<=0;watch_tick_toggle<=0;end
+            else if(audio_advance)begin
+                if(watch_samples==23999)begin watch_samples<=0;watch_tick_toggle<=~watch_tick_toggle;end
+                else watch_samples<=watch_samples+1'b1;
+            end
+        always @(posedge game_clk or negedge rst_n)
+            if(!rst_n)begin title_mode<=0;watch_mode<=0;pause_mode<=0;end
+            else begin title_mode<=game_ui_state==1;watch_mode<=WATCH_ENABLE && (game_ui_state==6 || game_ui_state==7);pause_mode<=game_ui_state==7;end
+        reg [2:0] title_sync,bank_sync,valid_sync,live_sync,song_sync,watch_sync,pause_sync,watch_tick_sync,primed_sync;
+        reg watch_ready_reg;
+        assign watch_ready=watch_ready_reg;
         always @(posedge sd_clk or negedge sd_rst_n)
-            if(!sd_rst_n)begin title_sync<=0;bank_sync<=0;valid_sync<=0;live_sync<=0;song_sync<=0;end
+            if(!sd_rst_n)watch_ready_reg<=0;
+            else if(!watch_sync[2])watch_ready_reg<=0;
+            else if(animation_idle && load_ready && image_loaded)watch_ready_reg<=1;
+        always @(posedge sd_clk or negedge sd_rst_n)
+            if(!sd_rst_n)begin title_sync<=0;bank_sync<=0;valid_sync<=0;live_sync<=0;song_sync<=0;watch_sync<=0;pause_sync<=0;watch_tick_sync<=0;primed_sync<=0;end
             else begin
                 title_sync<={title_sync[1:0],title_mode};song_sync<={song_sync[1:0],song_selected_game};
                 live_sync<={live_sync[1:0],audio_session_live};
+                watch_sync<={watch_sync[1:0],watch_mode};pause_sync<={pause_sync[1:0],pause_mode};
+                watch_tick_sync<={watch_tick_sync[1:0],watch_tick_toggle};primed_sync<={primed_sync[1:0],demo_primed};
                 bank_sync<={bank_sync[1:0],display_bank};valid_sync<={valid_sync[1:0],display_valid};
             end
-        wire active=BACKGROUND_ANIMATION && title_sync[2] && !live_sync[2];
+        wire active=(BACKGROUND_ANIMATION && title_sync[2] && !live_sync[2]) || (watch_ready_reg && primed_sync[2]);
         wire tick,request_toggle;
         m2v_animation_clock #(.CLK_HZ(100000000),.FPS(ANIMATION_FPS)) deadlines(
             .clk(sd_clk),.rst_n(sd_rst_n),.enable(active && valid_sync[2]),.paused(1'b0),.sample_position(21'd0),.tick(tick));
         m2v_animation_loader #(.STATIC_SECTOR(STATIC_LBA),.FIRST_SECTOR(ANIMATION_LBA),
-            .FRAME_COUNT(ANIMATION_FRAMES),.LOOP(ANIMATION_LOOP),.DYNAMIC_STATIC(SONG2_ENABLE)) u_sequence(
-            .clk(sd_clk),.rst_n(sd_rst_n),.enable(active),.paused(1'b0),.tick(tick),
+            .FRAME_COUNT(ANIMATION_FRAMES),.LOOP(ANIMATION_LOOP),.DYNAMIC_STATIC(SONG2_ENABLE),.DYNAMIC_SEQUENCE(WATCH_ENABLE)) u_sequence(
+            .clk(sd_clk),.rst_n(sd_rst_n),.enable(active),.paused(pause_sync[2]),.tick(watch_sync[2] ? (watch_tick_sync[2]!=watch_tick_sync[1]):tick),
+            .sequence_sector(watch_sync[2] ? (song_sync[2] ? WATCH2_LBA:WATCH1_LBA):ANIMATION_LBA),
             .static_sector((SONG2_ENABLE && song_sync[2]) ? SONG2_STATIC_LBA:STATIC_LBA),.decoder_ready(load_ready),.write_started(write_req),.write_done(write_done),
             .display_valid(valid_sync[2]),.display_bank(bank_sync[2]),
             .load_start(animation_load),.load_sector(animation_sector),.switch_toggle(request_toggle),
@@ -114,6 +156,7 @@ module m2v_system_top #(
             else begin request_sync<={request_sync[1:0],request_toggle};request_seen<=request_sync[2];end
         assign animation_switch=request_sync[2]!=request_seen;
     end else begin : static_background
+        assign watch_ready=0;
         assign animation_load=0;assign animation_sector=0;assign animation_switch=0;assign animation_idle=1;
     end endgenerate
     bmp_read decoder(.clk(sd_clk),.rst(!sd_rst_n),.ready(load_ready),
@@ -121,7 +164,7 @@ module m2v_system_top #(
         .scan_done(),.scan_found_valid(),.scan_found_sector(),.scan_found_total(),.state_code(),
         .load_start(load_start || animation_load),.load_sector(animation_load ? animation_sector:load_sector),.sd_init_done(sd_initialized),.bmp_width(16'd640),.bmp_height(16'd480),
         .write_req(write_req),.write_req_ack(write_ack),.sd_sec_read(bmp_sector_req),.sd_sec_read_addr(bmp_sector_addr),
-        .sd_sec_read_data(sector_data),.sd_sec_read_data_valid(sector_valid && !demo_busy),.sd_sec_read_end(sector_end && !demo_busy),
+        .sd_sec_read_data(sector_data),.sd_sec_read_data_valid(sector_valid && !audio_sector_owner && !local_owner),.sd_sec_read_end(sector_end && !audio_sector_owner && !local_owner),
         .bmp_data_wr_en(write_valid),.bmp_data(write_rgb));
     wire hs,vs,de;
     color_bar timing(.clk(pix_clk),.rst(!pix_rst_n),.hs(hs),.vs(vs),.de(de),.rgb_r(),.rgb_g(),.rgb_b());
@@ -139,6 +182,20 @@ module m2v_system_top #(
             end
         end
     end
+    generate if(HYBRID_VISUAL)begin : hybrid_visual
+        reg active,paused;
+        always @(posedge game_clk or negedge rst_n)
+            if(!rst_n)begin active<=0;paused<=0;end
+            else begin active<=!song_selected_game && (game_ui_state==3 || game_ui_state==4);paused<=game_ui_state==4;end
+        m2v_local_animation #(.FRAMES(LOCAL_FRAMES),.FIRST_LBA(LOCAL_LBA),.SAMPLES_PER_FRAME(LOCAL_SAMPLES_PER_FRAME)) local_layer(.rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.pix_clk(pix_clk),
+            .active(active),.paused(paused),.sample_advance(audio_advance),.sample_position({{(23-SAMPLE_BITS){1'b0}},audio_position}),
+            .frame_start(frame_start),.scan_x(x),.scan_y(y),
+            .sector_req(local_req),.sector_addr(local_addr),.sector_valid(sector_valid && local_owner),
+            .sector_end(sector_end && local_owner),.sector_data(sector_data),.visible(local_visible),.rgb(local_rgb),
+            .loaded_frames(),.rejected_frames(),.late_frames(),.displayed_frame());
+    end else begin
+        assign local_req=0;assign local_addr=0;assign local_visible=0;assign local_rgb=0;
+    end endgenerate
     wire [23:0] background_rgb;
     wire pixel_valid,init_done,refresh_busy,controller_busy;
     wire app_wr_en,app_rd_en,app_ref_req,rd_valid;
@@ -160,13 +217,13 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_game_scene #(.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) scene(
         .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),.auto_mode(auto_mode),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.pix_frame_start(frame_start),
-        .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(pixel_valid ? background_rgb:24'd0),
+        .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(local_visible ? local_rgb:(pixel_valid ? background_rgb:24'd0)),
         .audio_position(audio_position),.audio_advance(audio_advance),.demo_pcm(demo_pcm),.audio_take(audio_take),.audio_session_live(audio_session_live),
         .pixel_rgb(rgb),.pcm_valid(pcm_valid),.pcm_left(pcm_left),.pcm_right(pcm_right),
         .game_time_ms(game_time_ms),.game_ui_state(game_ui_state),.selected_song(song_selected_game));

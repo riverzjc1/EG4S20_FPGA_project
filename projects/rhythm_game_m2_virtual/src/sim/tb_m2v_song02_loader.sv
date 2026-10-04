@@ -10,7 +10,7 @@ module tb_m2v_song02_loader;
     wire [2:0] state;
     m2v_animation_loader #(.DYNAMIC_STATIC(1)) dut(
         .clk(clk),.rst_n(rst_n),.enable(1'b0),.paused(paused),.tick(1'b0),
-        .static_sector(selected_sector),.decoder_ready(ready),.write_started(started),.write_done(done),
+        .sequence_sector(32'd16384),.static_sector(selected_sector),.decoder_ready(ready),.write_started(started),.write_done(done),
         .display_valid(1'b1),.display_bank(bank),.load_start(load),.load_sector(sector),
         .switch_toggle(request),.idle(idle),.current_frame(current),.late_ticks(),.failed(failed),.state_debug(state));
     integer work_cycles=0,frames=0,loads=0,commits=0;

@@ -1,0 +1,68 @@
+[
+  {
+    "song": 1,
+    "static_lba": 4096,
+    "sequence_lba": 65536,
+    "fps": 2,
+    "loop": true,
+    "frames": [
+      {
+        "file": "assets/ui/themes_20261004/song01/frames/frame_0000.bmp",
+        "lba": 65536,
+        "sha256": "75149927e47cbe83a43c241e20b7dda8c849396d227c3bb07d52a54793ba10c8"
+      },
+      {
+        "file": "assets/ui/themes_20261004/song01/frames/frame_0001.bmp",
+        "lba": 67337,
+        "sha256": "2fdaef90afbc0800bc89a0e3af5595307422362dc5a6e2d572699364e3e1a38a"
+      },
+      {
+        "file": "assets/ui/themes_20261004/song01/frames/frame_0002.bmp",
+        "lba": 69138,
+        "sha256": "a5670ad48e8975327033e73a1e4c1ef0d8bf9e13dc3283b88a7eedaa517b80fb"
+      },
+      {
+        "file": "assets/ui/themes_20261004/song01/frames/frame_0003.bmp",
+        "lba": 70939,
+        "sha256": "82d50708706d2e1fe8306688c26dd49fe5c95a9d98a9829ad19130dc5290d36b"
+      }
+    ],
+    "source_sha256": "a9bc93c3b28942c1ad29bec1322cfece9dc480c857c26ac0addb1275b0a55bf1",
+    "sheet_sha256": "ec4e69968b0634561625967ab57c1e860130f734351ba01d9b6c9e2d4a3c2da1",
+    "adaptation": "1280x720 master; center crop4:3; Lanczos640x480; uniform80percent luminance only; no local masks",
+    "format": "BMP24 bottom-up54-byte header,1801 sectors/frame"
+  },
+  {
+    "song": 2,
+    "static_lba": 24576,
+    "sequence_lba": 73728,
+    "fps": 2,
+    "loop": true,
+    "frames": [
+      {
+        "file": "assets/ui/themes_20261004/song02/frames/frame_0000.bmp",
+        "lba": 73728,
+        "sha256": "4bf04786e1fad110a4a860ba6ae652fb88d110968f1162f707b5c2096af2f24a"
+      },
+      {
+        "file": "assets/ui/themes_20261004/song02/frames/frame_0001.bmp",
+        "lba": 75529,
+        "sha256": "9bbdf56313d23f84b50d10b844946b9a1b1010cbcd965616be35ca987c2abdda"
+      },
+      {
+        "file": "assets/ui/themes_20261004/song02/frames/frame_0002.bmp",
+        "lba": 77330,
+        "sha256": "b6a481839ba06b490986a4ba2c47998e16f757477fc74f260c4c4d9255f6fc9a"
+      },
+      {
+        "file": "assets/ui/themes_20261004/song02/frames/frame_0003.bmp",
+        "lba": 79131,
+        "sha256": "3fcd1bbe7214dad047e8d5b95db9151ea4958c6a136298c3855fbd8e745ca644"
+      }
+    ],
+    "source_sha256": "fe7762715a0f5d9528979812fd8142e87d6a45a94e4ded883d2e37aee74b29d4",
+    "sheet_sha256": "f397e5a3160f8a2b7a261161a30c9992af7eecba2f8fd2d821386e51c8e1c9de",
+    "adaptation": "1280x720 master; center crop4:3; Lanczos640x480; uniform80percent luminance only; no local masks",
+    "format": "BMP24 bottom-up54-byte header,1801 sectors/frame"
+  }
+]

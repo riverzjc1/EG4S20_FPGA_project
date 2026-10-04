@@ -1,0 +1,9 @@
+{
+  "Scope": "S4 RTL simulation only",
+  "RunRoot": "E:\\FPGA_Sim\\theme_watch_blackfix_native_20261004_01",
+  "Cases": {
+    "watch_media": "PASS"
+  },
+  "HardwareTiming": "OPEN",
+  "Synthesis": "NOT_RUN"
+}

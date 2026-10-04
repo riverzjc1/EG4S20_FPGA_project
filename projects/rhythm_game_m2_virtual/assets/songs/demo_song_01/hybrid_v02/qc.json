@@ -1,0 +1,18 @@
+{
+  "verdict": "Pass for static compositor layout; temporal/physical review pending",
+  "viewed_files": [
+    "preview/contact_sheet.png",
+    "preview/song01_hybrid_perfect.png"
+  ],
+  "observations": [
+    "Same accepted dawn architecture and integrated orb",
+    "Right rail lights stay outside ring and HUD safe zones",
+    "P/G/M below ring; bottom background visible between small keys",
+    "No dark rectangle around sprite; v01 dark halo rejected"
+  ],
+  "temporal_review": "60 chronological resource/compositor frames archived; no claim of real-time GIF viewing or physical board footage",
+  "rejected_candidates": [
+    "hybrid_v01: dark low-intensity sprites formed black edge on bright rail"
+  ],
+  "selected": "hybrid_v02"
+}

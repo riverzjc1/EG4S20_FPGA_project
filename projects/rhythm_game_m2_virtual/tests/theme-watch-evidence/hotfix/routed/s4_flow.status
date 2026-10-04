@@ -1,0 +1,25 @@
+Location         : E:\FPGA_Sim\theme_watch_blackfix_routed_20261004_01\td_project
+Running with     : Tang Dynasty v6.2.168116
+                   Copyright (c) 2012-2025 Anlogic Inc.
+Top Model        : m2v_board_smoke_top
+Device           : EG4S20BG256
+Speed            : NA
+
+Timing Mode      : final
+Setup            : WNS   213ps  TNS        0ps  NUM_FEPS     0
+Hold             : WNS    11ps  TNS        0ps  NUM_FEPS     0
+
+Flow Statistics  :
+---------------------------------------------------------------------------------------------------
+     command     |  #calls  |  wall time   |  cpu time(s)  |  used memory(mb)  |  peak memory(mb)  
+---------------------------------------------------------------------------------------------------
+      route      |    2     |  1m15s(49%)  |    98(52%)    |        968        |        968        
+      place      |    2     |   32s(20%)   |    46(24%)    |        962        |        962        
+  optimize_rtl   |    1     |   25s(16%)   |    24(12%)    |        421        |        533        
+  optimize_gate  |    1     |   21s(13%)   |    20(10%)    |        499        |        533        
+  import_device  |    1     |    0s(0%)    |     0(0%)     |        83         |        83         
+    read_adc     |    1     |    0s(0%)    |     0(0%)     |        258        |        258        
+    read_sdc     |    1     |    0s(0%)    |     0(0%)     |        259        |        259        
+---------------------------------------------------------------------------------------------------
+      total      |    9     |    2m33s     |      188      |        968        |        968        
+---------------------------------------------------------------------------------------------------

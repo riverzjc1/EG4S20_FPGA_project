@@ -1,0 +1,8 @@
+{
+  "Cases": [
+    "themes"
+  ],
+  "Scope": "RTL automatic regression; physical monitor/listening pending",
+  "Result": "PASS",
+  "PreviewMs": 600
+}

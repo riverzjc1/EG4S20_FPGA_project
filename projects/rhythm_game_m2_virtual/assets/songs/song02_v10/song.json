@@ -17,7 +17,7 @@
     "chart_original": "chart/original_120.csv",
     "chart_mem": "chart/chart.mem",
     "play_background": "visual/play_background.bmp",
-    "cover_source": "../../ui/master/ui_play_master_v02_1280x720.png"
+    "cover_source": "../../ui/themes_20261004/song02/master/play_integrated.png"
   },
   "visual": {
     "enabled": true,
@@ -32,8 +32,9 @@
     ],
     "peak_shift": 11,
     "attack": 2,
-    "background_darkening": "baked offline; no alpha",
-    "background_note": "Independent asset entry/LBA; identical approved Song01 art for this trial. Dedicated Song02 art remains future work."
+    "background_darkening": "uniform 80% luminance offline; no local masks, no alpha",
+    "background_note": "Independent asset entry/LBA; identical approved Song01 art for this trial. Dedicated Song02 art remains future work.",
+    "theme_note": "anime running/sky sunshine/gold"
   },
   "animation": {
     "scope": "TITLE",
@@ -55,14 +56,14 @@
     "background_lba": 24576,
     "audio_lba": 32768,
     "dynamic_metadata_lba": null,
-    "runtime_mode": "SELECT slot1; runtime dual-song SRAM candidate"
+    "runtime_mode": "two compiled packages selected at SELECT; no FAT/UART parser"
   },
   "integration_status": "ENGINEERING_CANDIDATE_BOARD_PENDING",
   "required_sample_index_bits": 23,
   "sample_index_bits": 23,
   "lane_mask": 9,
   "cover": {
-    "master": "../../ui/master/ui_play_master_v02_1280x720.png",
+    "master": "../../ui/themes_20261004/song02/master/play_integrated.png",
     "thumbnail": "generated/thumbnail.png"
   },
   "trial_chart": {
@@ -74,5 +75,53 @@
     ],
     "minimum_same_key_ms": 1030,
     "source": "original real onsets; weighted interval selection, no invented note time"
+  },
+  "watch": {
+    "entry": "SELECT KEY3",
+    "frames": "../../ui/themes_20261004/song02/frames",
+    "fps": 2,
+    "loop": true,
+    "first_lba": 73728,
+    "right_core": "AI-integrated glass orb; four pre-rendered breathing phases, not live PCM energy",
+    "frame_count": 4,
+    "timeline": "one frame deadline per 24000 successful 48kHz PCM pops; pause freezes deadline; late frame holds previous complete frame"
+  },
+  "hybrid_visual": {
+    "local_animation": null,
+    "background_fps": 0,
+    "judge_position": "bottom",
+    "visual_safe_zones": {
+      "core_spectrum": [
+        232,
+        112,
+        176,
+        240
+      ],
+      "combo": [
+        40,
+        16,
+        200,
+        88
+      ],
+      "mode": [
+        444,
+        20,
+        172,
+        40
+      ],
+      "judgement_bottom": [
+        224,
+        354,
+        192,
+        40
+      ],
+      "keys_cues": [
+        64,
+        394,
+        512,
+        86
+      ]
+    },
+    "fallback": "existing independent static background; optional animation disabled"
   }
 }

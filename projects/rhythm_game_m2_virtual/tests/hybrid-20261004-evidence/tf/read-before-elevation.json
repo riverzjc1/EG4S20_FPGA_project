@@ -1,0 +1,9 @@
+{
+  "Scope": "Physical project TF, Windows USB reader sequential read; NOT FPGA SPI",
+  "Disk": 2,
+  "Serial": "121220160204",
+  "BytesPerRun": 8388608,
+  "Runs": [],
+  "Status": "UNAVAILABLE",
+  "Error": "Exception calling \"Open\" with \"4\" argument(s): \"Access to the path '\\\\.\\PhysicalDrive2' is denied.\""
+}

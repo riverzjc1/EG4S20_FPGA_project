@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Actual complete PCM, two sessions. Accelerated clocks preserve >=2 clocks
 // between RAM reads; gameplay advances solely on FIFO consumption.
-module tb_m2v_song02_dual;
+module tb_m2v_song02_dual #(parameter integer WATCH=0);
     localparam integer M4_CHECKS=1;
     reg clk=0,sd_clk=0,pix_clk=0,rst_n=0,start=0,pause=0,frame=0,auto_mode=1,next_song=0;
     always #10 clk=~clk;
@@ -20,7 +20,7 @@ module tb_m2v_song02_dual;
     m2v_demo_audio #(.SAMPLE_BITS(23),.SONG2_ENABLE(1)) audio(.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
         .media_ready(1'b1),.take(take && primed),.sector_req(req),.sector_addr(addr),.sector_data(data),
         .sector_valid(dv),.sector_end(done),.busy(busy),.pcm(pcm),.sample_position(pos),.sample_advance(advance),.song_select(song_select),.primed(primed),.underflow(fault));
-    m2v_game_scene #(.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) scene(.auto_mode(auto_mode),
+    m2v_game_scene #(.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0),.THEMED_UI(1),.WATCH_ENABLE(WATCH),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) scene(.auto_mode(auto_mode),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b1),.key_rise(keys),
         .cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.pix_frame_start(frame),.pixel_x(10'd0),.pixel_y(10'd0),
         .background_rgb(24'd0),.demo_pcm(pcm),.audio_position(pos),.audio_advance(advance),
@@ -49,7 +49,7 @@ module tb_m2v_song02_dual;
     reg [31:0] saved_visual;
     integer visual_changes=0;
     reg [31:0] previous_visual=0;
-    always @(negedge clk)if(M4_CHECKS && state==3 && scene.spectrum!=previous_visual)begin
+    always @(negedge clk)if(M4_CHECKS && state==(WATCH ? 6:3) && scene.spectrum!=previous_visual)begin
         visual_changes=visual_changes+1;previous_visual=scene.spectrum;
     end
     reg [23:0] expected_pcm;
@@ -85,13 +85,13 @@ module tb_m2v_song02_dual;
             #1;
             if(M4_CHECKS && scene.formal_visual.energy.samples!==pos[5:0])$fatal(1,"M4 visual sample counter lost alignment");
             if(expected==2097152 || expected==3145728 || expected==4194304)$display("PASS: width boundary sample=%0d ms=%0d song=%0d",pos,ms,song_select+1);
-            if(pos!==expected || ms!==expected/48 || left!==expected_pcm || right!==expected_pcm)$fatal(1,"audio/chart progress mismatch sample=%0d ms=%0d",expected,ms);
+            if(pos!==expected || ms!==(WATCH ? 0:expected/48) || left!==expected_pcm || right!==expected_pcm)$fatal(1,"audio/chart progress mismatch sample=%0d ms=%0d",expected,ms);
         end
         if(fault)$fatal(1,"FIFO underflow");
     end
     task command(input integer what);
-        begin @(negedge clk);if(what==0)start=1;else if(what==1)pause=1;else next_song=1;
-            @(negedge clk);start=0;pause=0;next_song=0;end
+        begin @(negedge clk);if(what==0)begin start=1;if(WATCH && state==2)keys=4'b0100;end else if(what==1)pause=1;else next_song=1;
+            @(negedge clk);start=0;pause=0;next_song=0;keys=0;end
     endtask
     task snapshot;
         begin
@@ -104,18 +104,18 @@ module tb_m2v_song02_dual;
         for(session=1;session<=4;session=session+1)begin
             expected=0;
             if((session==2 || session==3) != song_select)begin command(2);repeat(20)@(negedge clk);end
-            expected_count=song_select ? 4320000:1920000;expected_notes=song_select ? 60:84;
-            command(0);wait(state==3);wait(primed);
+            expected_count=song_select ? 4320000:1920000;expected_notes=WATCH ? 0:(song_select ? 60:84);
+            command(0);wait(state==(WATCH ? 6:3));wait(primed);
             if(session==1 || session==2)begin
                 if(M4_CHECKS && session==1)begin
                     wait(pos>=9600);saved_p=visual_changes;auto_mode=0;
                     wait(pos>=24000);
-                    if(visual_changes<=saved_p || state!=3)$fatal(1,"M4 manual visual stopped");
+                    if(visual_changes<=saved_p || state!=(WATCH ? 6:3))$fatal(1,"M4 manual visual stopped");
                     auto_mode=1;
                 end
                 wait(pos>=(song_select ? 2100000:500000));
                 if(song_select)begin keys=4'b0110;repeat(2)@(negedge clk);keys=0;end
-                command(1);wait(state==4);repeat(5)@(negedge clk);
+                command(1);wait(state==(WATCH ? 7:4));repeat(5)@(negedge clk);
                 saved_pos=pos;saved_ms=ms;saved_p=scene.perfect_count;saved_combo=scene.combo;saved_cues=scene.game_cues;saved_visual=scene.spectrum;
                 repeat(10000)@(negedge clk);
                 if(pos!=saved_pos || ms!=saved_ms || scene.game_cues!==saved_cues || left!==0)$fatal(1,"pause drift/timer leak");
@@ -125,19 +125,19 @@ module tb_m2v_song02_dual;
                 auto_mode=1;repeat(10)@(negedge clk);
                 if(pos!=saved_pos || ms!=saved_ms || scene.perfect_count!=saved_p || scene.combo!=saved_combo)$fatal(1,"paused AUTO join reset");
                 if(M4_CHECKS && scene.spectrum!==saved_visual)$fatal(1,"M4 SW3 affects paused visual");
-                command(1);wait(state==3);
+                command(1);wait(state==(WATCH ? 6:3));
             end
             wait(state==5);repeat(10)@(negedge clk);
-            if(pos!=expected_count || ms!=expected_count/48 || expected!=expected_count || scene.perfect_count!=expected_notes || scene.good_count!=0 || scene.miss_count!=0 || scene.max_combo!=expected_notes)$fatal(1,"whole-song RESULT mismatch p/g/m/max=%0d/%0d/%0d/%0d",scene.perfect_count,scene.good_count,scene.miss_count,scene.max_combo);
+            if(pos!=expected_count || ms!=(WATCH ? 0:expected_count/48) || expected!=expected_count || scene.perfect_count!=expected_notes || scene.good_count!=0 || scene.miss_count!=0 || scene.max_combo!=expected_notes)$fatal(1,"whole-song RESULT mismatch p/g/m/max=%0d/%0d/%0d/%0d",scene.perfect_count,scene.good_count,scene.miss_count,scene.max_combo);
             snapshot;
-            if(scene.pix_perfect!=expected_notes || scene.pix_max_combo!=expected_notes || scene.u_compositor.perfect_bcd!==(song_select ? 12'h060:12'h084) || scene.u_compositor.max_bcd!==(song_select ? 12'h060:12'h084))$fatal(1,"RESULT snapshot/BCD mismatch");
+            if(scene.pix_perfect!=expected_notes || scene.pix_max_combo!=expected_notes || scene.u_compositor.perfect_bcd!==(WATCH ? 12'h000:(song_select ? 12'h060:12'h084)) || scene.u_compositor.max_bcd!==(WATCH ? 12'h000:(song_select ? 12'h060:12'h084)))$fatal(1,"RESULT snapshot/BCD mismatch");
             if(left!==0)$fatal(1,"RESULT audio not silent");
             $display("PASS: dual session=%0d song=%0d samples=%0d PERFECT=%0d GOOD=0 MISS=0 MAX=%0d ms=%0d",session,song_select+1,pos,expected_notes,expected_notes,ms);
             command(0);wait(state==2);repeat(50)@(negedge clk);
             if(M4_CHECKS && scene.spectrum!==0)$fatal(1,"M4 restart visual residue");
             if(pos!=0 || ms!=0 || scene.perfect_count!=0 || scene.max_combo!=0 || scene.game_cues[111:32]!=0)$fatal(1,"replay residue");
         end
-        if(auto_events!=288)$fatal(1,"AUTO event count %0d",auto_events);
+        if(auto_events!=(WATCH ? 0:288))$fatal(1,"AUTO event count %0d",auto_events);
         repeat(50)@(negedge sd_clk);if(delivered!=sent || delivered<12480000)$fatal(1,"audio delivery lost samples");
         $display("PASS: M2 PCM output CDC source/delivery=%0d/%0d including menu/pause silence",sent,delivered);
         rst_n=0;repeat(5)@(negedge clk);rst_n=1;wait(state==1);

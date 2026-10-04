@@ -1,0 +1,67 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261004125639
+用户名: DESKTOP-BQ9OS13\sanduo
+RunAs 用户: DESKTOP-BQ9OS13\sanduo
+配置名称: 
+计算机: DESKTOP-BQ9OS13 (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/FPGA_Sim/theme_watch_card_media_20261004_01/write.ps1
+进程 ID: 11384
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 E:\FPGA_Sim\theme_watch_card_media_20261004_01\write.log
+{
+    "readback_sha256":  "5CBB9277E6273CEC3010C06CBC8FBA9705E79FB1456D11EF60BBBADDBB81A88D",
+    "disk":  2,
+    "serial":  "121220160204",
+    "preserved":  "All other bytes in first40MiB, including both PCM songs",
+    "status":  "PASS_WRITE_FULL_READBACK",
+    "completed":  "2026-10-04T12:56:47.7802462+08:00",
+    "backup_sha256":  "E97EE69E94D206D2DAAD22095C1BF93C0B613C71DBB090F36C43DF5CCF630224",
+    "regions":  {
+                    "value":  [
+                                  {
+                                      "sha256":  "55BBD1108721F819E1C97E4BC63E0F4B5500B1B69CAB8AF463586C308595CD84",
+                                      "bytes":  922112,
+                                      "file":  "background_lba4096.bin",
+                                      "lba":  4096
+                                  },
+                                  {
+                                      "sha256":  "B5BFBF4A119ABA8C1B79D860C0BA34CE8170A0517632B4BDA0FB52AE51BEC878",
+                                      "bytes":  3688448,
+                                      "file":  "title_animation_lba16384.bin",
+                                      "lba":  16384
+                                  },
+                                  {
+                                      "sha256":  "48C2CEBD1F181E186A95C1CC413BCB065B81C53E766698185C15466B24E2C251",
+                                      "bytes":  922112,
+                                      "file":  "background_lba24576.bin",
+                                      "lba":  24576
+                                  },
+                                  {
+                                      "sha256":  "B5BFBF4A119ABA8C1B79D860C0BA34CE8170A0517632B4BDA0FB52AE51BEC878",
+                                      "bytes":  3688448,
+                                      "file":  "animation_lba65536.bin",
+                                      "lba":  65536
+                                  },
+                                  {
+                                      "sha256":  "E03685F14A7931E05EAF97E27A992412FD32C3BA9536CB7323C638D07CC8B37C",
+                                      "bytes":  3688448,
+                                      "file":  "animation_lba73728.bin",
+                                      "lba":  73728
+                                  }
+                              ],
+                    "Count":  5
+                }
+}
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261004125647
+**********************

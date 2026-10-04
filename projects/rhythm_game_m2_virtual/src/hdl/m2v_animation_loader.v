@@ -3,9 +3,9 @@
 // Leaving animation restores the song's static frame before granting audio.
 module m2v_animation_loader #(
     parameter [31:0] STATIC_SECTOR=4096,FIRST_SECTOR=16384,
-    parameter integer FRAME_SECTORS=1801,FRAME_COUNT=4,LOOP=1,DYNAMIC_STATIC=0
+    parameter integer FRAME_SECTORS=1801,FRAME_COUNT=4,LOOP=1,DYNAMIC_STATIC=0,DYNAMIC_SEQUENCE=0
 )(input wire clk,rst_n,enable,paused,tick,
-  input wire [31:0] static_sector,
+  input wire [31:0] static_sector,sequence_sector,
   input wire decoder_ready,write_started,write_done,display_valid,display_bank,
   output reg load_start,output reg [31:0] load_sector,
   output reg switch_toggle,output wire idle,
@@ -18,6 +18,7 @@ module m2v_animation_loader #(
     reg static_valid,prepared_static;
     reg [31:0] current_static,prepared_sector;
     wire [31:0] requested_static=DYNAMIC_STATIC ? static_sector:STATIC_SECTOR;
+    wire [31:0] requested_sequence=DYNAMIC_SEQUENCE ? sequence_sector:FIRST_SECTOR;
     wire run=enable && !failed;
     wire last_frame=(current_frame==FRAME_COUNT-1);
     wire [7:0] next_frame=last_frame ? 8'd0:current_frame+1'b1;
@@ -42,7 +43,7 @@ module m2v_animation_loader #(
                     if(decoder_ready && !paused &&
                        ((run && (LOOP || !last_frame)) || (!run && (!static_valid || current_static!=requested_static))))begin
                         prepared_frame<=run ? next_frame:8'd0;
-                        load_sector<=run ? FIRST_SECTOR+next_frame*FRAME_SECTORS:requested_static;
+                        load_sector<=run ? requested_sequence+next_frame*FRAME_SECTORS:requested_static;
                         prepared_static<=!run;prepared_sector<=requested_static;
                         busy_seen<=0;write_seen<=0;
                         load_start<=1;state<=LOAD;

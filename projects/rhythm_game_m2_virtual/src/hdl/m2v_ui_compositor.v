@@ -4,7 +4,7 @@
 module m2v_ui_compositor #(parameter integer PRACTICE=0,
                           parameter integer BAKED_LABELS=0,
                           parameter integer FORMAL_SONG=0,SONG2_ENABLE=0,
-                          parameter integer MUSIC_VISUAL=0,
+                          parameter integer MUSIC_VISUAL=0,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
                           parameter [23:0] CORE_COLOR=24'h26b8cc,
                           parameter [23:0] SPECTRUM_COLOR=24'h6ef5ff) (
     input wire pix_clk, pix_rst_n, snapshot_update,
@@ -22,7 +22,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
     output reg [23:0] pixel_rgb
 );
     localparam [2:0] UI_INTRO=0, UI_TITLE=1, UI_SELECT=2,
-                     UI_PLAY=3, UI_PAUSE=4, UI_RESULT=5;
+                     UI_PLAY=3, UI_PAUSE=4, UI_RESULT=5,UI_WATCH=6,UI_WATCH_PAUSE=7;
 
     // Authoritative 640x480 layout. All bounds are [start,end), physical pixels.
     // Legacy glyphs: 16x16 / 32x32. Formal sprites: 16x24 / 24x32, bold.
@@ -62,12 +62,14 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
         .red(game_rgb[23:16]), .green(game_rgb[15:8]), .blue(game_rgb[7:0])
     );
 
+    wire watching=(ui_state==UI_WATCH || ui_state==UI_WATCH_PAUSE);
+    wire [23:0] theme_accent=selected_song ? 24'hffd978:24'h8bfce3;
     wire music_visible;
     wire [23:0] music_rgb;
     generate if(FORMAL_SONG && MUSIC_VISUAL)begin : music
-        m2v_music_visual #(.CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) layer(
+        m2v_music_visual #(.THEMED_UI(THEMED_UI),.CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) layer(
             .pix_clk(pix_clk),.rst_n(pix_rst_n),.snapshot_update(snapshot_update),
-            .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(spectrum),.ui_state(ui_state),
+            .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(spectrum),.ui_state(ui_state),.selected_song(selected_song),
             .visible(music_visible),.rgb(music_rgb));
     end else begin
         assign music_visible=0;assign music_rgb=0;
@@ -149,12 +151,12 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
 
     localparam integer AUTO_X=452,AUTO_Y=24,AUTO_X1=608,
         COMBO_X0=40,COMBO_X1=240,COMBO_Y0=16,COMBO_Y1=104,COMBO_TEXT_X=52,COMBO_TEXT_Y=24,COMBO_DIGIT_X=160,COMBO_DIGIT_Y=64,
-        // Top free space between COMBO [40,240) and AUTO [444,608).
+        // Compile-time layout option; package generator records matching safe zones.
         // Both sprite sizes share center (336,40); no filled judgement panel.
-        POP_P_X=252,POP_GM_X=288,POP_Y=24,
-        POP_NORMAL_P_X=280,POP_NORMAL_GM_X=304,POP_NORMAL_Y=28,POP_BIG_THRESHOLD=100,BOTTOM_Y=352,IMPACT_P_Y=360,IMPACT_G_Y=372,KEY_DIGIT_Y=416;
-    localparam integer KEY_Y0=384,KEY_Y1=472,KEY_HALF=33,
-        KEY_CENTER0=128,KEY_PITCH=128,CUE_Y0=394,CUE_Y1=406,CHARGE_Y0=412,CHARGE_Y1=468;
+        POP_P_X=JUDGE_BOTTOM ? 236:252,POP_GM_X=JUDGE_BOTTOM ? 272:288,POP_Y=JUDGE_BOTTOM ? 358:24,
+        POP_NORMAL_P_X=JUDGE_BOTTOM ? 264:280,POP_NORMAL_GM_X=JUDGE_BOTTOM ? 288:304,POP_NORMAL_Y=JUDGE_BOTTOM ? 362:28,POP_BIG_THRESHOLD=100,BOTTOM_Y=352,IMPACT_P_Y=JUDGE_BOTTOM ? 396:360,IMPACT_G_Y=JUDGE_BOTTOM ? 400:372,KEY_DIGIT_Y=JUDGE_BOTTOM ? 438:416;
+    localparam integer KEY_Y0=JUDGE_BOTTOM ? 404:384,KEY_Y1=JUDGE_BOTTOM ? 476:472,KEY_HALF=JUDGE_BOTTOM ? 27:33,
+        KEY_CENTER0=128,KEY_PITCH=128,CUE_Y0=JUDGE_BOTTOM ? 414:394,CUE_Y1=JUDGE_BOTTOM ? 426:406,CHARGE_Y0=JUDGE_BOTTOM ? 432:412,CHARGE_Y1=JUDGE_BOTTOM ? 472:468;
     wire [31:0] cue_lanes=cues[31:0];
     wire [7:0] lane_types=cues[39:32];
     wire [31:0] lane_timers=cues[71:40],press_timers=cues[103:72];
@@ -254,6 +256,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                     end
                     label({"KEY2 START",48'd0},MENU_HINT_X,MENU_HINT_Y,10,0,WHITE);
                     label({"KEY4 NEXT",56'd0},SONG_B_X0,MENU_HINT_Y,9,0,MUTED);
+                    if(WATCH_ENABLE)label({"KEY3 LISTEN",40'd0},192,424,11,0,WHITE);
                 end
                 panel(SONG_A_X0,SONG_A_X1,SONG_Y0,SONG_Y1,selected_song ? MUTED:CYAN,!BAKED_LABELS);
                 panel(SONG_B_X0,SONG_B_X1,SONG_Y0,SONG_Y1,selected_song ? CYAN:MUTED,!BAKED_LABELS);
@@ -263,8 +266,10 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                 if(FORMAL_SONG)begin
                     // Upper/central space stays open. Key rectangles are 66x88:
                     // horizontal monitor x3 / vertical x2.25 makes them squares.
-                    panel(COMBO_X0,COMBO_X1,COMBO_Y0,COMBO_Y1,MUTED,1);
-                    label({"COMBO",88'd0},COMBO_TEXT_X,COMBO_TEXT_Y,5,1,CYAN);
+                    if(!THEMED_UI)panel(COMBO_X0,COMBO_X1,COMBO_Y0,COMBO_Y1,MUTED,1);
+                    if(THEMED_UI && pixel_x>=COMBO_X0 && pixel_x<COMBO_X1 && pixel_y>=COMBO_Y1-2 && pixel_y<COMBO_Y1)pixel_rgb=theme_accent;
+                    if(THEMED_UI && pixel_x>=COMBO_X0 && pixel_x<COMBO_X0+4 && pixel_y>=COMBO_Y0 && pixel_y<COMBO_Y1)pixel_rgb=theme_accent;
+                    label({"COMBO",88'd0},COMBO_TEXT_X,COMBO_TEXT_Y,5,1,THEMED_UI ? theme_accent:CYAN);
                     number(combo_bcd,COMBO_DIGIT_X,COMBO_DIGIT_Y,1,combo_milestone!=0 ? GOLD:WHITE);
                     if(judge_flash_ms!=0)begin
                         // Bare bold sprites: top background remains visible.
@@ -276,11 +281,12 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                         endcase
                     end
                     if(mode_auto || mode_timer!=0)begin
-                        panel(AUTO_X-8,AUTO_X1,AUTO_Y-4,AUTO_Y+32,mode_timer!=0 ? GOLD:CYAN,1);
+                        panel(AUTO_X-8,AUTO_X1,AUTO_Y-4,AUTO_Y+32,mode_timer!=0 ? GOLD:CYAN,!THEMED_UI);
                         if(mode_auto)label({"AUTO",96'd0},AUTO_X,AUTO_Y,4,1,CYAN);
                         else label({"MANUAL",80'd0},AUTO_X,AUTO_Y,6,1,GOLD);
                     end
-                    if(pixel_y>=BOTTOM_Y && pixel_y<SCREEN_H)pixel_rgb=24'h0b1422;
+                    if(!THEMED_UI && pixel_y>=BOTTOM_Y && pixel_y<SCREEN_H)pixel_rgb=THEMED_UI && selected_song ? 24'h0e1c32:24'h0b1422;
+                    if(THEMED_UI && pixel_y>=BOTTOM_Y && pixel_y<BOTTOM_Y+2)pixel_rgb=theme_accent;
                     for(lane=0;lane<4;lane=lane+1)begin
                       if(!(SONG2_ENABLE && selected_song && (lane==1 || lane==2)))begin
                         center=KEY_CENTER0+lane*KEY_PITCH;
@@ -319,7 +325,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                            pixel_y>=KEY_Y0+2 && pixel_y<KEY_Y1-2)begin
                             // Charge grows from both edges inward; no vertical note travel.
                             if(mask[4] && pixel_y>=CHARGE_Y0 && pixel_y<CHARGE_Y1 &&
-                               (pixel_x<center-KEY_HALF+2+charge_width || pixel_x>=center+KEY_HALF-2-charge_width))pixel_rgb=charge_color;
+                               (pixel_x<center-KEY_HALF+2+(JUDGE_BOTTOM && charge_width>25 ? 25:charge_width) || pixel_x>=center+KEY_HALF-2-(JUDGE_BOTTOM && charge_width>25 ? 25:charge_width)))pixel_rgb=charge_color;
                             if(press!=0)pixel_rgb=lane_color;
                             if(timer!=0)pixel_rgb=lane_type==1 ? WHITE:lane_type==2 ? 24'h89702b:24'h842f49;
                         end
@@ -386,7 +392,19 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                     label({"SW2 RESUME",48'd0},PAUSE_HINT_X,PAUSE_HINT_Y,10,0,WHITE);
                 end
             end
+            UI_WATCH,UI_WATCH_PAUSE: begin
+                label({"LISTEN",80'd0},48,40,6,1,theme_accent);
+                label(selected_song ? {"SONG 02",72'd0}:{"SONG 01",72'd0},48,84,7,0,WHITE);
+                label({"SW2 PAUSE",56'd0},48,432,9,0,WHITE);
+                // A fixed fine sphere occupies the upper right; no game HUD.
+                if(ui_state==UI_WATCH_PAUSE)label({"PAUSE",88'd0},248,424,5,1,GOLD);
+            end
             UI_RESULT: begin
+              if(WATCH_ENABLE && note_active[0])begin
+                panel(RESULT_X0,RESULT_X1,RESULT_Y0,RESULT_Y1,theme_accent,1);
+                label({"FINISHED",64'd0},224,168,8,1,theme_accent);
+                label({"KEY2 REPLAY",40'd0},224,256,11,0,WHITE);
+              end else begin
                 panel(RESULT_X0,RESULT_X1,RESULT_Y0,RESULT_Y1,MUTED,!BAKED_LABELS);
                 if(!BAKED_LABELS) begin
                     label({"RESULT",80'd0},HEADER_X,HEADER_Y,6,1,WHITE);
@@ -400,6 +418,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,
                 number(good_bcd,RESULT_NUMBER_X,RESULT_G_Y,1,GOLD);
                 number(miss_bcd,RESULT_NUMBER_X,RESULT_M_Y,1,PINK);
                 number(max_bcd,RESULT_NUMBER_X,RESULT_MAX_Y,1,WHITE);
+              end
             end
             default: begin end
         endcase

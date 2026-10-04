@@ -5,7 +5,7 @@ module tb_m2v_m5_sequence #(parameter LOOP=1);
     wire load,request,idle;wire [31:0] sector,late;wire [7:0] index;wire [2:0] state;
     m2v_animation_loader #(.FRAME_COUNT(4),.LOOP(LOOP)) dut(
         .clk(clk),.rst_n(rst_n),.enable(enable),.paused(paused),.tick(tick),
-        .static_sector(32'd4096),.decoder_ready(ready),.write_started(!ready),.write_done(done),.display_valid(valid),.display_bank(bank),
+        .sequence_sector(32'd16384),.static_sector(32'd4096),.decoder_ready(ready),.write_started(!ready),.write_done(done),.display_valid(valid),.display_bank(bank),
         .load_start(load),.load_sector(sector),.switch_toggle(request),.idle(idle),
         .current_frame(index),.late_ticks(late),.failed(),.state_debug(state));
     integer cycles=0,loads=0,commits=0,countdown=0,pending=0,checks=0;
@@ -54,7 +54,7 @@ module tb_m2v_m5_sequence #(parameter LOOP=1);
     wire missing_load,missing_idle,missing_failed,missing_switch;
     m2v_animation_loader missing(
         .clk(clk),.rst_n(rst_n),.enable(missing_enable),.paused(1'b0),.tick(1'b1),
-        .static_sector(32'd4096),.decoder_ready(missing_ready),.write_started(1'b0),.write_done(1'b0),
+        .sequence_sector(32'd16384),.static_sector(32'd4096),.decoder_ready(missing_ready),.write_started(1'b0),.write_done(1'b0),
         .display_valid(valid),.display_bank(1'b0),.load_start(missing_load),.load_sector(),
         .switch_toggle(missing_switch),.idle(missing_idle),.failed(missing_failed),
         .current_frame(),.late_ticks(),.state_debug());

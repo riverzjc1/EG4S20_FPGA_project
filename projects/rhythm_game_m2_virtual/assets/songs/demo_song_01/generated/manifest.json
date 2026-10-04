@@ -10,51 +10,57 @@
       "file": "frame_0000.bmp",
       "lba": 16384,
       "bytes": 921654,
-      "sha256": "d1941407f021e398b4a14fdc48d2fb36111253a98e25c55605fad6b0f0a93d57"
+      "sha256": "75149927e47cbe83a43c241e20b7dda8c849396d227c3bb07d52a54793ba10c8"
     },
     {
       "frame": 1,
       "file": "frame_0001.bmp",
       "lba": 18185,
       "bytes": 921654,
-      "sha256": "dc5c97c97e0602d7af07b80fb70f777c19ddae6b491e4013884258633880057e"
+      "sha256": "2fdaef90afbc0800bc89a0e3af5595307422362dc5a6e2d572699364e3e1a38a"
     },
     {
       "frame": 2,
       "file": "frame_0002.bmp",
       "lba": 19986,
       "bytes": 921654,
-      "sha256": "ee8085bba4c2e9a92c6c0d2b30fb58d793e5e042e7bc60fd19222c767847b6a4"
+      "sha256": "a5670ad48e8975327033e73a1e4c1ef0d8bf9e13dc3283b88a7eedaa517b80fb"
     },
     {
       "frame": 3,
       "file": "frame_0003.bmp",
       "lba": 21787,
       "bytes": 921654,
-      "sha256": "47c761fe49dbb8a9beb0e623c6f572824b4ea8302395b3e23c926e18e49a7f5b"
+      "sha256": "82d50708706d2e1fe8306688c26dd49fe5c95a9d98a9829ad19130dc5290d36b"
     }
   ],
   "payload": {
     "file": "animation_lba16384.bin",
     "offset_bytes": 8388608,
     "bytes": 3688448,
-    "sha256": "c541154ebb21f27ee45dcb9c8c11c2f7ec8f6416b2ddcefd27c31e425dad3da2"
+    "sha256": "b5bfbf4a119aba8c1b79d860c0ba34ce8170a0517632b4bda0fb52ae51bec878"
   },
   "inputs": {
-    "package": "fd1ac97159c43556716b329c5c03af2c13d16e1a52b316f4d53f07a61719b6d0",
+    "package": "2bc10ec334749ac3127bd63971b1ee404d7fee7fcbc32f41b7a7054b429db633",
     "converter": "8e9493945c3c7370e0f9e43e62db4e92c5335007b111e5b43101044a4374806e",
     "audio_master": "e3c1ff9c83b4ef92a68987903974f5e9d49253969ca4b0c125f1e7ab53366395",
     "audio": "7bfa0842d5eaadbf2e60cc04820fd357fa86601321aabeacfa00aa5037539397",
     "chart": "91c97a0fa05296c7e5474301f473d0c9a76acbdea43cc3c04710af5f353a06b6",
     "chart_mem": "c127886f52d24be1fa2feb4f99eb23ee21d3bd64db8d77cd34eae95c70543baa",
-    "play_background": "d1941407f021e398b4a14fdc48d2fb36111253a98e25c55605fad6b0f0a93d57",
-    "cover_source": "92198cdad8dfa8be0f4ab955271470d2062cac3573a38eb79af4a23d5ce19032"
+    "play_background": "665a682778dcaf6c4149aa70243286849298569d35c636a61f7f55a0f63dca91",
+    "cover_source": "263f02ea57cb347d3db5e294fd9b80dd7fc768f6bd74a5857476c05843280d7c",
+    "frame_sources": {
+      "frame_0000.bmp": "75149927e47cbe83a43c241e20b7dda8c849396d227c3bb07d52a54793ba10c8",
+      "frame_0001.bmp": "2fdaef90afbc0800bc89a0e3af5595307422362dc5a6e2d572699364e3e1a38a",
+      "frame_0002.bmp": "a5670ad48e8975327033e73a1e4c1ef0d8bf9e13dc3283b88a7eedaa517b80fb",
+      "frame_0003.bmp": "82d50708706d2e1fe8306688c26dd49fe5c95a9d98a9829ad19130dc5290d36b"
+    }
   },
   "static_payload": {
     "file": "background_lba4096.bin",
     "offset_bytes": 2097152,
     "bytes": 922112,
-    "sha256": "7b323e954f374dafdfcd6c0510cade459fe3abdaf919ce418c3e55288768414e"
+    "sha256": "55bbd1108721f819e1c97e4bc63e0f4b5500b1b69cab8af463586c308595cd84"
   },
   "audio_payload": {
     "file": "audio_lba8192.bin",
@@ -62,7 +68,7 @@
     "bytes": 3840000,
     "sha256": "7bfa0842d5eaadbf2e60cc04820fd357fa86601321aabeacfa00aa5037539397"
   },
-  "source": "offline deterministic brightness sweep of existing approved background",
+  "source": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA\u6bd4\u8d5b\\projects\\rhythm_game_m2_virtual\\assets\\ui\\themes_20261004\\song01\\frames",
   "FPGA_video_decode": false,
   "RGB565_experiment_bytes_per_frame": 614400
 }

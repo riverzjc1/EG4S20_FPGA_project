@@ -1,4 +1,5 @@
 `include "m2v_song_package.vh"
+`include "m2v_hybrid_package.vh"
 `include "m2v_song02_package.vh"
 // HX4S20C board bring-up adapter for the existing S4 core.
 // TF card: formal 640x480 RGB888 BMP at LBA4096; Demo PCM at LBA8192.
@@ -56,11 +57,11 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=1,
     m2v_board_button pause_button(.clk(clk),.rst_n(rst_n),
         .key_n(!pause_switch),.press(),.down(pause_down));
     wire [2:0] game_ui_state;
-    wire cmd_start = start_press && (game_ui_state == 3'd1 ||
+    wire cmd_start = (start_press || (key_press[2] && game_ui_state==3'd2)) && (game_ui_state == 3'd1 ||
                                      game_ui_state == 3'd2 ||
                                      game_ui_state == 3'd5);
-    wire cmd_pause = (game_ui_state==3'd3 && pause_down) ||
-                     (game_ui_state==3'd4 && !pause_down);
+    wire cmd_pause = ((game_ui_state==3'd3 || game_ui_state==3'd6) && pause_down) ||
+                     ((game_ui_state==3'd4 || game_ui_state==3'd7) && !pause_down);
     wire cmd_next = select_press && game_ui_state == 3'd2;
 
     wire sd_initialized, load_ready, write_done, display_valid;
@@ -84,7 +85,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=1,
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
+    m2v_system_top #(.LOCAL_FRAMES(`HDV_FRAMES),.LOCAL_SAMPLES_PER_FRAME(`HDV_SAMPLES_PER_FRAME),.LOCAL_LBA(`HDV_LBA),.JUDGE_BOTTOM(`HDV_JUDGE_BOTTOM),.HYBRID_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1),.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
         .SONG2_AUDIO_LBA(`M5_SONG2_AUDIO_LBA),.SONG2_STATIC_LBA(`M5_SONG2_BG_LBA),.SONG2_SAMPLES(`M5_SONG2_AUDIO_SAMPLES),.BACKGROUND_ANIMATION(BACKGROUND_ANIMATION),
         .ANIMATION_FPS(`M5_SONG_ANIMATION_FPS),.ANIMATION_FRAMES(`M5_SONG_ANIMATION_FRAMES),.ANIMATION_LOOP(`M5_SONG_ANIMATION_LOOP),
         .ANIMATION_LBA(`M5_SONG_ANIMATION_LBA),.STATIC_LBA(`M5_SONG_BG_LBA),
@@ -96,7 +97,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=1,
         .mem_clk(mem_clk), .mem_clk_shifted(mem_clk_shifted),
         .pix_clk(pix_clk), .serial_clk(serial_clk),
         .cmd_start(cmd_start), .cmd_next(cmd_next), .cmd_pause(cmd_pause),.auto_mode(auto_down),
-        .key_rise(game_ui_state==3'd3 ? key_press : 4'b0000), .load_start(load_start), .load_sector(`M5_SONG_BG_LBA),
+        .key_rise((game_ui_state==3'd3 || game_ui_state==3'd2) ? key_press : 4'b0000), .load_start(load_start), .load_sector(`M5_SONG_BG_LBA),
         .load_ready(load_ready), .write_done(write_done), .sd_initialized(sd_initialized),
         .manual_next(1'b0), .auto_enable(1'b0), .auto_tick(1'b0),
         .sd_cs(sd_ncs), .sd_sck(sd_dclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso),

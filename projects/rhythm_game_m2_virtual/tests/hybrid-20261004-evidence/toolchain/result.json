@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "cases": [
+    "MP4 ffmpeg extraction",
+    "static full image crop",
+    "RGBA sequence",
+    "HDV1 headers/checksums",
+    "aligned/nonoverlapping TF manifests",
+    "deterministic accepted resource rebuild"
+  ],
+  "ffmpeg": "E:/AI_codex_workspace/AIGC/rainy-night-letter-v3/local-runtime/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe"
+}

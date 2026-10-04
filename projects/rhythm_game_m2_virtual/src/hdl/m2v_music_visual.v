@@ -2,6 +2,7 @@
 // 4px tile comparisons, no pixel multiplier, trig, rotation or alpha blending.
 // Lower bound ends at y=348, before the M3 bottom plate starts at y=352.
 module m2v_music_visual #(
+    parameter integer THEMED_UI=0,
     parameter [23:0] CORE_COLOR=24'h26b8cc,
     parameter [23:0] SPECTRUM_COLOR=24'h6ef5ff
 )(
@@ -9,6 +10,7 @@ module m2v_music_visual #(
     input wire [9:0] pixel_x,pixel_y,
     input wire [31:0] levels,
     input wire [2:0] ui_state,
+    input wire selected_song,
     output wire visible,
     output wire [23:0] rgb
 );
@@ -186,7 +188,7 @@ module m2v_music_visual #(
     endfunction
     wire [5:0] span=core_span({core_phase,pixel_y[8:2]});
     wire [9:0] dx=pixel_x>=CENTER_X ? pixel_x-CENTER_X:CENTER_X-pixel_x;
-    wire core=pixel_y>=180 && pixel_y<284 && span!=0 && dx<span;
+    wire core=!THEMED_UI && pixel_y>=180 && pixel_y<284 && span!=0 && dx<span;
     wire rim=core && dx+3>=span;
     wire highlight=core && dx+8>=span && dx+4<span && pixel_x<CENTER_X && pixel_y>=204 && pixel_y<232;
     wire inner=core && dx+7<span && pixel_y>=200 && pixel_y<264;
@@ -194,7 +196,8 @@ module m2v_music_visual #(
     localparam [23:0] CORE_DARK={CORE_COLOR[23:16]>>2,CORE_COLOR[15:8]>>2,CORE_COLOR[7:0]>>2};
     localparam [23:0] CORE_MID={CORE_COLOR[23:16]>>1,CORE_COLOR[15:8]>>1,CORE_COLOR[7:0]>>1};
     assign visible=(ui_state==3 || ui_state==4) && (ring_base || ring_active || core);
-    assign rgb=ring_active || highlight ? SPECTRUM_COLOR:
+    wire [23:0] ring_color=THEMED_UI ? (selected_song ? 24'hffe097:24'h8bfce3):SPECTRUM_COLOR;
+    assign rgb=ring_active || highlight ? ring_color:
                rim || equator ? CORE_COLOR:
                core ? (inner && core_phase>=2 ? CORE_MID:CORE_DARK):IDLE_COLOR;
 endmodule

@@ -10,7 +10,7 @@ module m2v_game_scene #(
     parameter integer FORMAL_SONG=0,
     parameter integer AUTO_PLAY=0,
     parameter integer PREVIEW_MS=600,
-    parameter integer MUSIC_VISUAL=1,
+    parameter integer MUSIC_VISUAL=1,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
     parameter [23:0] CORE_COLOR=24'h26b8cc, SPECTRUM_COLOR=24'h6ef5ff,
     parameter integer BAND0_SHIFT=18, BAND1_SHIFT=16, BAND2_SHIFT=14, BAND3_SHIFT=12,
     parameter integer PEAK_SHIFT=11, VISUAL_ATTACK=2
@@ -45,7 +45,13 @@ module m2v_game_scene #(
         .clk(game_clk),.rst_n(global_reset_n),.cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),
         .game_finished(FORMAL_SONG ? audio_position>=((SONG2_ENABLE && lifecycle_song) ? SONG2_SAMPLES:AUDIO_SAMPLES):game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_song),.ui_time_ms(menu_time)
     );
-    assign game_ui_state=LIFECYCLE ? lifecycle_state : (enable ? 3'd3:3'd4);
+    reg watching;
+    always @(posedge game_clk or negedge global_reset_n)
+        if(!global_reset_n)watching<=0;
+        else if(lifecycle_state==1)watching<=0;
+        else if(lifecycle_state==2 && cmd_start)watching<=WATCH_ENABLE && key_rise[2];
+    assign game_ui_state=(WATCH_ENABLE && watching && lifecycle_state==3) ? 3'd6:
+                        (WATCH_ENABLE && watching && lifecycle_state==4) ? 3'd7:LIFECYCLE ? lifecycle_state : (enable ? 3'd3:3'd4);
     assign selected_song=LIFECYCLE ? lifecycle_song:1'b0;
     wire session_live=!LIFECYCLE || (lifecycle_state>=3);
     wire session_reset_n=global_reset_n && session_live;
@@ -91,12 +97,12 @@ module m2v_game_scene #(
     wire [1:0] judge_type, judge_lane;
     wire [120:0] game_cues;
     generate if(FORMAL_SONG)begin : song_game
-        m2v_song_game #(.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE)) engine(.clk(game_clk),.rst_n(game_reset_n),.enable(play_enable),
+        m2v_song_game #(.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE)) engine(.clk(game_clk),.rst_n(game_reset_n),.enable(play_enable && !watching),
             .advance(audio_advance),.sample_position(audio_position),.song_select(selected_song),.key_rise(key_rise),.auto_mode(auto_mode),
             .game_time_ms(game_time_ms),.perfect_count(perfect_count),.good_count(good_count),.miss_count(miss_count),
             .combo(combo),.max_combo(max_combo),.judge_type(judge_type),.judge_lane(judge_lane),.judge_flash_ms(judge_flash_ms),
             .cues(game_cues),.auto_keys());
-        assign note_active=0;
+        assign note_active={3'b0,watching};
     end else begin : legacy_game
     wire [15:0] legacy_time;
     assign game_time_ms=legacy_time;
@@ -146,7 +152,7 @@ module m2v_game_scene #(
         .pix_combo(pix_combo), .pix_max_combo(pix_max_combo), .pix_note_active(pix_note_active), .pix_judge_type(pix_judge_type),
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
-    m2v_ui_compositor #(.SONG2_ENABLE(SONG2_ENABLE),.PRACTICE(PRACTICE),.FORMAL_SONG(FORMAL_SONG),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_ui_compositor #(.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.SONG2_ENABLE(SONG2_ENABLE),.PRACTICE(PRACTICE),.FORMAL_SONG(FORMAL_SONG),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR)) u_compositor (
         .pix_clk(pix_clk), .pix_rst_n(rst_n), .snapshot_update(pix_update),
         .pixel_x(pixel_x), .pixel_y(pixel_y), .background_rgb(background_rgb),.cues(pix_cues),
