@@ -12,7 +12,7 @@ module tb_m2v_s3_scene;
     integer fp=0;
     always @(negedge pix_clk) begin fp=(fp+1)%100; frame=(fp==0); end
     m2v_game_scene #(.GAME_CLK_HZ(480000)) dut (
-        .uart_rx(1'b1),.uart_tx(),.upload_status(),
+        .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(enable),.key_rise(keys),
         .cmd_start(1'b0),.cmd_next(1'b0),.cmd_pause(1'b0),.game_ui_state(),.selected_song(),.pix_frame_start(frame),.pixel_x(x),.pixel_y(y),.audio_take(),.audio_session_live(),.audio_position(21'd0),.audio_advance(1'b0),.demo_pcm(24'sd0),.background_rgb(24'h123456),

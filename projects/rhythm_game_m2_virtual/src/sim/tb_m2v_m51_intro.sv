@@ -10,7 +10,7 @@ module tb_m2v_m51_intro #(parameter REAL_ASSET=0);
  .rst_n(rst),.game_clk(clk),.sd_clk(sd),.session_live(live),.media_ready(1'b1),.take(take && primed),.intro_mode(state==0),.song_select(1'b0),
  .sector_req(req),.sector_addr(addr),.sector_data(data),.sector_valid(valid),.sector_end(done),.busy(),.pcm(pcm),.sample_position(pos),.sample_advance(adv),.primed(primed),.underflow(fault));
  m2v_game_scene #(.INTRO_AUDIO(1),.INTRO_SAMPLES(N),.GAME_CLK_HZ(480000),.LIFECYCLE(1),.SAMPLE_BITS(23),.SONG2_ENABLE(1),.FORMAL_SONG(1),.EXTERNAL_PCM(1),.M51_VISUAL(1)) scene(
-        .uart_rx(1'b1),.uart_tx(),.upload_status(),
+        .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),
  .rst_n(rst),.game_clk(clk),.pix_clk(pix),.enable(1'b0),.key_rise(4'd0),.cmd_start(start),.cmd_next(1'b0),.cmd_pause(1'b0),.auto_mode(1'b0),
  .pix_frame_start(1'b0),.pixel_x(10'd0),.pixel_y(10'd0),.background_rgb(24'h345678),.demo_pcm(pcm),.audio_position(pos),.audio_advance(adv),

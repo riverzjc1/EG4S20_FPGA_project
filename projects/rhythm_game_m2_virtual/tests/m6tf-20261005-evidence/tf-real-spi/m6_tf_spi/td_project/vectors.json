@@ -1,0 +1,21 @@
+{
+  "min": 26,
+  "a": 44,
+  "b": 116,
+  "n226": 1376,
+  "max": 6164,
+  "single": 6164,
+  "s4": 44,
+  "empty": 18,
+  "over": 18,
+  "version": 44,
+  "song": 44,
+  "length": 44,
+  "lane": 44,
+  "flags": 44,
+  "crc": 44,
+  "reverse": 32,
+  "repeat": 32,
+  "end": 26,
+  "high": 26
+}

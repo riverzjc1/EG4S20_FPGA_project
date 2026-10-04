@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 // Final formal-media path, real SD SPI, official SDRAM controller/reference RAM.
-module tb_m2v_s4_m6_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,parameter M51_CHECKS=1);
+module tb_m2v_s4_m6_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,parameter M51_CHECKS=1,parameter TF_CUSTOM_ENABLE=0);
     reg game_clk=0,sd_clk=0,mem_clk=0,pix_clk=0,serial_clk=0,shifted=0,rst_n=0;
     always #10 game_clk=~game_clk;
     always #5 sd_clk=~sd_clk;
@@ -15,7 +15,7 @@ module tb_m2v_s4_m6_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,param
     wire sdram_clk,ras,cas,we;wire [1:0] ba;wire [10:0] address;wire [3:0] dqm;wire [31:0] dq;
     wire [2:0] state;wire [16:0] ms;wire displayed,wo,ru,pe,ao;
     tri1 sda;
-    m2v_system_top #(.CUSTOM_ENABLE(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.SONG2_STATIC_LBA(112640),.CORE_ANIMATION(1),.LOCAL_FRAMES(120),.LOCAL_LBA(94208),.INTRO_LOCAL_LBA(94208),.STATIC_LBA(110592),.INTRO_WARMUP_MS(10),.MENU_AUDIO(1),.MENU_SAMPLES(3200),.MENU_AUDIO_LBA(106496),.SFX_AUDIO(1),.INTRO_AUDIO(M51_CHECKS),.INTRO_SAMPLES(3200),.M51_VISUAL(M51_CHECKS),.SONG2_FORMAL(M51_CHECKS),.COUNT_BITS(11),.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(.auto_mode(1'b1),.uart_rx(uart_rx),.uart_tx(uart_tx),.upload_status(upload_status),
+    m2v_system_top #(.TF_CUSTOM_ENABLE(TF_CUSTOM_ENABLE),.CUSTOM_ENABLE(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.SONG2_STATIC_LBA(112640),.CORE_ANIMATION(1),.LOCAL_FRAMES(120),.LOCAL_LBA(94208),.INTRO_LOCAL_LBA(94208),.STATIC_LBA(110592),.INTRO_WARMUP_MS(10),.MENU_AUDIO(1),.MENU_SAMPLES(3200),.MENU_AUDIO_LBA(106496),.SFX_AUDIO(1),.INTRO_AUDIO(M51_CHECKS),.INTRO_SAMPLES(3200),.M51_VISUAL(M51_CHECKS),.SONG2_FORMAL(M51_CHECKS),.COUNT_BITS(11),.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(.auto_mode(1'b1),.uart_rx(uart_rx),.uart_tx(uart_tx),.upload_status(upload_status),
         .rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.mem_clk(mem_clk),.mem_clk_shifted(shifted),
         .pix_clk(pix_clk),.serial_clk(serial_clk),.cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.key_rise(keys),
         .load_start(load),.load_sector(32'd110592),.load_ready(ready),.write_done(written),.sd_initialized(initialized),
@@ -23,9 +23,9 @@ module tb_m2v_s4_m6_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,param
         .sdram_clk(sdram_clk),.ras_n(ras),.cas_n(cas),.we_n(we),.ba(ba),.address(address),.dqm(dqm),.dq(dq),
         .d0(),.d1(),.d2(),.dc(),.ddc_scl(),.ddc_sda(sda),.game_ui_state(state),.game_time_ms(ms),
         .display_valid(displayed),.display_bank(),.write_overflow(wo),.read_underflow(ru),.protocol_error(pe),.audio_overflow(ao));
-    m2v_sd_card_model #(.SONG2_SUPPORT(1),.CORE_PROFILE(1),.MENU_FIXTURE(1),.INTRO_FIXTURE(M51_CHECKS),.FORMAL_MEDIA(1),.FULLSCREEN(FULLSCREEN),.ANIMATION(0),.HYBRID_SUPPORT(1),.WATCH_SUPPORT(0),.TOKEN_DELAY(13)) card(.cs(cs),.sck(sck),.mosi(mosi),.miso(miso),.read_commands());
+    m2v_sd_card_model #(.TF_CUSTOM(TF_CUSTOM_ENABLE),.SONG2_SUPPORT(1),.CORE_PROFILE(1),.MENU_FIXTURE(1),.INTRO_FIXTURE(M51_CHECKS),.FORMAL_MEDIA(1),.FULLSCREEN(FULLSCREEN),.ANIMATION(0),.HYBRID_SUPPORT(1),.WATCH_SUPPORT(0),.TOKEN_DELAY(13)) card(.cs(cs),.sck(sck),.mosi(mosi),.miso(miso),.read_commands());
     IS42s32200 memory(.Dq(dq),.Addr(address),.Ba(ba),.Clk(sdram_clk),.Cke(1'b1),.Cs_n(1'b0),.Ras_n(ras),.Cas_n(cas),.We_n(we),.Dqm(dqm));
-    always #100000000 $display("INFO: HYBRID progress t=%t ui=%0d samples=%0d pos=%0d target=%0d desired=%0d local_state=%0d owner=%0d busy=%0d req=%0d",$time,state,samples,dut.audio_position,dut.hybrid_visual.local_layer.target,dut.hybrid_visual.local_layer.desired,dut.hybrid_visual.local_layer.state,dut.hybrid_sectors.owner,dut.hybrid_sectors.arbiter.busy,dut.sector_req);
+    always #100000000 $display("INFO: HYBRID progress t=%t ui=%0d samples=%0d pos=%0d target=%0d desired=%0d local_state=%0d owner=%0d busy=%0d req=%0d TF=%0d/%0d/%0d",$time,state,samples,dut.audio_position,dut.hybrid_visual.local_layer.target,dut.hybrid_visual.local_layer.desired,dut.hybrid_visual.local_layer.state,dut.hybrid_sectors.owner,dut.hybrid_sectors.arbiter.busy,dut.sector_req,dut.tf_boot_busy,dut.tf_busy_sd,dut.scene.custom_note_count);
     initial begin
         wait(dut.audio_position>=1800);
         $display("INFO: HYBRID wiring active=%b paused=%b advance=%b input_pos=%0d deadline=%0d frames=%0d spf=%0d reset=%b clock=%b",dut.hybrid_visual.local_layer.active,dut.hybrid_visual.local_layer.paused,dut.hybrid_visual.local_layer.sample_advance,dut.hybrid_visual.local_layer.sample_position,dut.hybrid_visual.local_layer.next_deadline,dut.hybrid_visual.local_layer.FRAMES,dut.hybrid_visual.local_layer.SAMPLES_PER_FRAME,dut.hybrid_visual.local_layer.game_reset_n,dut.hybrid_visual.local_layer.game_clk);
@@ -124,14 +124,25 @@ module tb_m2v_s4_m6_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,param
             $display("INFO: M6 real UART custom4 committed; no reset/rebuild after serial data");
         end
     endtask
+    always @(posedge sd_clk)if(rst_n && TF_CUSTOM_ENABLE && dut.tf_busy_sd && ready)$fatal(1,"TF boot/recovery must defer one-shot board BMP load");
     integer menu_pops=0,previous_pops,n;
     always @(posedge game_clk)if(rst_n && state==2 && dut.audio_advance)menu_pops=menu_pops+1;
     always @(posedge game_clk)if(rst_n && state==3 && !dut.background_committed_game && dut.audio_advance)$fatal(1,"song consumed before matching background commit");
     initial begin
         #203;rst_n=1;wait(initialized && ready);
+        if(TF_CUSTOM_ENABLE)begin
+            wait(!dut.tf_boot_busy && !dut.tf_busy_sd);
+            if(!dut.scene.custom_valid || dut.scene.custom_note_count!=4 || dut.scene.custom_song!=1)$fatal(1,"real SPI TF boot restore");
+            $display("INFO: M6 TF CUSTOM4 committed from real SPI after power-on");
+        end
         @(negedge sd_clk);load=1;@(negedge sd_clk);load=0;
         wait(written);wait(displayed && state==1);command(0);wait(state==2);
         wait(dut.demo_primed);
+        // Restore auto-selects Song02. Start the unchanged SELECT21 stress
+        // from Song01, so its odd switch count still finishes on Song02.
+        if(TF_CUSTOM_ENABLE && dut.song_selected_game)begin
+            @(negedge game_clk);next_song=1;@(negedge game_clk);next_song=0;repeat(20)@(negedge game_clk);
+        end
         for(n=0;n<21;n=n+1)begin
             @(negedge game_clk);next_song=1;@(negedge game_clk);next_song=0;
             previous_pops=menu_pops;
@@ -140,7 +151,10 @@ module tb_m2v_s4_m6_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,param
             if(menu_pops-previous_pops<400)$fatal(1,"SELECT change stalled menu audio: %0d",menu_pops-previous_pops);
         end
         if(!dut.song_selected_game)$fatal(1,"Song02 selection did not settle");
-        upload_custom;
+        if(TF_CUSTOM_ENABLE)begin
+            @(negedge game_clk);keys=1;@(negedge game_clk);keys=0;repeat(20)@(negedge game_clk);
+            if(!dut.scene.use_custom)$fatal(1,"TF CUSTOM not selected");
+        end else upload_custom;
         @(negedge game_clk);keys=4'b0010;start=1;
         @(negedge game_clk);keys=0;start=0;
         wait(state==3);wait(!dut.background_committed_game);
@@ -154,7 +168,7 @@ module tb_m2v_s4_m6_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,param
         command(1);wait(state==3);wait(samples>=8000);
         if(load_count!=2 || dut.scene.perfect_count!=4 || dut.scene.good_count!=0 || dut.scene.miss_count!=0 || dut.scene.max_combo!=4)$fatal(1,"CUSTOM load/count mismatch");
         if(dut.hybrid_visual.local_layer.rejected_frames!=0 || patch_checks<100)$fatal(1,"Song02 local invalid");
-        $display("PASS: M6 real UART/SPI/SDRAM/PCM CUSTOM4 Auto/atomic/Play/Pause; SELECT21 changes no BMP/reprime stall menu_pops=%0d; enter Song02 commits before sample0; actual SPI/SDRAM pixels=%0d samples=%0d loads=%0d local_checks=%0d pause/resume",menu_pops,pixels,samples,load_count,patch_checks);$finish;
+        $display("PASS: M6 UART-or-TF/SPI/SDRAM/PCM CUSTOM4 Auto/atomic/Play/Pause; SELECT21 changes no BMP/reprime stall menu_pops=%0d; enter Song02 commits before sample0; actual SPI/SDRAM pixels=%0d samples=%0d loads=%0d local_checks=%0d pause/resume",menu_pops,pixels,samples,load_count,patch_checks);$finish;
     end
     initial begin #(64'd4000000000);$fatal(1,"M6 media timeout");end
 endmodule

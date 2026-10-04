@@ -1,0 +1,13 @@
+{
+  "DesignInputs": 55,
+  "ChangedDesignInputs": [],
+  "ScriptInputs": 2,
+  "ChangedNonDesignInputs": [
+    {
+      "Path": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\rhythm_game_m2_virtual\\scripts\\run_board_smoke.ps1",
+      "BuildSHA256": "55D0A94A083485FE5F8D0CEE1AA49FE6009D19E51DDF9E3468B1D77077CD6048",
+      "FinalSHA256": "24C220FE949DA59140F7F939747D6AA8D3F585F021BEFEE08023A1C02CFBEB0D"
+    }
+  ],
+  "Reason": "Build entry gained the accepted seed2/ultra/fanout80/greedy M6TfTiming recipe and explicit exit after build; no RTL/ADC/SDC/init change"
+}

@@ -192,8 +192,8 @@ def write_csv(path: Path, notes: list) -> None:
         writer.writerows((s, lane) for s, lane, _ in notes)
 
 
-def read_ack(port, expected: int) -> dict:
-    deadline = time.monotonic() + 4
+def read_ack(port, expected: int, timeout: float = 4) -> dict:
+    deadline = time.monotonic() + timeout
     data = bytearray()
     while time.monotonic() < deadline:
         data.extend(port.read(1))
@@ -226,7 +226,7 @@ def upload(port, data: bytes, abort: bool = False) -> dict:
     write_all(port, data[HEADER.size:])
     read_ack(port, 0x11)
     write_all(port, b'ABRT' if abort else b'CMIT')
-    result = read_ack(port, 0x13 if abort else 0x12)
+    result = read_ack(port, 0x13 if abort else 0x12, timeout=15)
     if not abort and (result['notes'] != len(notes) or result['song'] != song):
         raise ValueError('提交metadata不匹配，结果未确认')
     # A second FPGA query verifies the committed metadata, not the PC packet.
@@ -255,12 +255,22 @@ def main(argv=None) -> int:
     p.add_argument('--min-lane-ms', type=float, default=150)
     p.add_argument('--max-chord', type=int, default=4)
     p.add_argument('--include-drums', action='store_true')
-    p = sub.add_parser('upload')
-    p.add_argument('input', type=Path)
-    p.add_argument('--port', required=True)
-    p.add_argument('--abort', action='store_true', help='验证整包后发送ABRT，保留原CUSTOM')
+    for command in ('upload',):
+        p = sub.add_parser(command, help='UART即时上传，断电恢复TF记录')
+        p.add_argument('input', type=Path)
+        p.add_argument('--port', required=True)
+        p.add_argument('--abort', action='store_true', help='验证整包后发送ABRT，保留原CUSTOM')
     p = sub.add_parser('status')
     p.add_argument('--port', required=True)
+    for command in ('tf-import', 'tf-delete', 'tf-status'):
+        p = sub.add_parser(command, help='TF保留区保存/删除/查询CUSTOM')
+        if command == 'tf-import':
+            p.add_argument('input', type=Path)
+        target = p.add_mutually_exclusive_group(required=True)
+        target.add_argument('--image', type=Path)
+        target.add_argument('--drive', help='当前项目TF卡盘符，例如G:；管理员终端')
+        if command != 'tf-status':
+            p.add_argument('--backup', type=Path, required=True)
     sub.add_parser('ports')
     args = parser.parse_args(argv)
     try:
@@ -277,6 +287,14 @@ def main(argv=None) -> int:
                                         args.min_lane_ms, args.max_chord, args.include_drums)
             write_csv(args.output, notes)
             args.output.with_suffix('.stats.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
+        elif args.command.startswith('tf-'):
+            from tf_chart import image_operation, drive_operation
+            operation = {'tf-import': 'import', 'tf-delete': 'delete', 'tf-status': 'status'}[args.command]
+            packet = args.input.read_bytes() if args.command == 'tf-import' else None
+            if packet is not None:
+                decode_chart(packet)
+            handler = image_operation if args.image else drive_operation
+            result = handler(args.image or args.drive, packet, operation, getattr(args, 'backup', None))
         else:
             import serial
             if args.command == 'ports':

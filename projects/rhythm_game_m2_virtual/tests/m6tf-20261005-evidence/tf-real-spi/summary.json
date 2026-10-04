@@ -1,0 +1,9 @@
+{
+  "Scope": "S4 RTL simulation only",
+  "RunRoot": "E:\\FPGA_Sim\\m6tf_final_spi_02",
+  "Cases": {
+    "m6_tf_spi": "PASS"
+  },
+  "HardwareTiming": "OPEN",
+  "Synthesis": "NOT_RUN"
+}

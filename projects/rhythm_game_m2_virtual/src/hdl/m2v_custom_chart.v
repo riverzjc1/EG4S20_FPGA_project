@@ -13,7 +13,7 @@ module m2v_custom_chart #(
     output wire [3:0] target_valid,
     output reg valid,song,output reg [10:0] note_count,
     output reg [2:0] status,output wire busy,output reg committed,
-    output reg [7:0] generation
+    output wire prepared,output reg [7:0] generation
 );
     localparam [3:0] IDLE=0,HEADER=1,HEADER_CHECK=2,HEADER_ACK=3,
         PAYLOAD=4,CRC_LO=5,CRC_HI=6,READY_ACK=7,COMMAND=8;
@@ -86,6 +86,7 @@ module m2v_custom_chart #(
     assign tx_valid=ack_active;
     assign tx_data=ack_index<8 ? ack_header[7:0]:ack_index==8 ? ack_crc[7:0]:ack_crc[15:8];
     assign busy=state!=IDLE || ack_active;
+    assign prepared=state==COMMAND;
     task reply;
         input [7:0] code,reason;input [15:0] count_value;input song_value;input [7:0] gen;
         begin

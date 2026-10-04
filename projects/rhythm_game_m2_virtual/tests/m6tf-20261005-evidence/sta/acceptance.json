@@ -1,0 +1,19 @@
+{
+  "Result": "PASS",
+  "Routed": "E:/FPGA_Sim/m6tf_sta_06/td_project",
+  "SetupWNS_ns": 0.065,
+  "HoldWNS_ns": 0.038,
+  "SetupTNS_ns": 0,
+  "HoldTNS_ns": 0,
+  "Coverage": "99.94%",
+  "LUT": 18292,
+  "REG": 6726,
+  "BRAM9K": 47,
+  "DSP": 5,
+  "GCLK": 2,
+  "ProductionInputs": 55,
+  "ChangedInputs": [],
+  "PhysicalFPGA": "NOT_MEASURED",
+  "UnchangedScriptInputs": 1,
+  "BuildRecipeScriptUpdatedAfterBuild": true
+}

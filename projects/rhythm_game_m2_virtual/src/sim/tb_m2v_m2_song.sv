@@ -18,7 +18,7 @@ module tb_m2v_m2_song #(parameter integer M4_CHECKS=0);
         .media_ready(1'b1),.take(take),.sector_req(req),.sector_addr(addr),.sector_data(data),
         .sector_valid(dv),.sector_end(done),.busy(busy),.pcm(pcm),.sample_position(pos),.sample_advance(advance),.song_select(1'b0),.primed(),.underflow(fault));
     m2v_game_scene #(.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0)) scene(
-        .uart_rx(1'b1),.uart_tx(),.upload_status(),
+        .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(auto_mode),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b1),.key_rise(4'd0),
         .cmd_start(start),.cmd_next(1'b0),.cmd_pause(pause),.pix_frame_start(frame),.pixel_x(10'd0),.pixel_y(10'd0),

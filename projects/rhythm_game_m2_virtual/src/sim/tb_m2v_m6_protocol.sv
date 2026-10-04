@@ -13,7 +13,7 @@ module tb_m2v_m6_protocol;
     wire [91:0] targets;
     wire [43:0] counts;
     wire [3:0] target_valid;
-    m2v_custom_chart #(.TIMEOUT_CYCLES(1000)) dut(.*,.tx_ready(1'b1));
+    m2v_custom_chart #(.TIMEOUT_CYCLES(1000)) dut(.*,.tx_ready(1'b1),.prepared());
     reg [7:0] bytes[0:6199],ack[0:9];
     integer ack_index=0,acks=0,read_acks=0,commits=0,checks=0;
     reg [15:0] ack_crc=16'hffff;

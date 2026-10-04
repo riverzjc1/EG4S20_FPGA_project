@@ -1,0 +1,7 @@
+﻿{
+    "Scope":  "Physical TF PC tool import4/replace16/replace1024/delete/reimport4/readback; each write verifies fixed protected media prefix",
+    "Completed":  "2026-10-05T03:09:38.4381935+08:00",
+    "Result":  "PASS",
+    "PhysicalFPGA":  "NOT_MEASURED",
+    "Final":  "CUSTOM-A Song01 4 notes"
+}

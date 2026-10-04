@@ -9,7 +9,7 @@ module m2v_game_scene #(
     parameter integer EXTERNAL_PCM=0,
     parameter integer FORMAL_SONG=0,
     parameter integer AUTO_PLAY=0,
-    parameter integer PREVIEW_MS=600,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,SCENE_VISUAL=0,CUSTOM_ENABLE=0,
+    parameter integer PREVIEW_MS=600,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,SCENE_VISUAL=0,CUSTOM_ENABLE=0,TF_CUSTOM_ENABLE=0,
     parameter integer MUSIC_VISUAL=1,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
     parameter [23:0] CORE_COLOR=24'h26b8cc, SPECTRUM_COLOR=24'h6ef5ff,
     parameter integer BAND0_SHIFT=18, BAND1_SHIFT=16, BAND2_SHIFT=14, BAND3_SHIFT=12,
@@ -21,6 +21,8 @@ module m2v_game_scene #(
     input wire uart_rx,
     output wire uart_tx,
     output wire [2:0] upload_status,
+    input wire tf_boot_busy,tf_boot_valid,tf_boot_abort,tf_fault,input wire [7:0] tf_boot_data,
+    output wire tf_prepared,tf_committed,tf_failed,tf_idle,
     input wire pix_frame_start,
     input wire [9:0] pixel_x, pixel_y,
     input wire [23:0] background_rgb,
@@ -47,6 +49,7 @@ module m2v_game_scene #(
     wire [15:0] menu_time;
     wire lifecycle_song;
     wire custom_valid,custom_song,upload_busy,custom_committed;
+    reg restored_song_pending;
     wire [10:0] custom_note_count;
     wire [91:0] custom_targets;
     wire [43:0] custom_counts,custom_heads;
@@ -54,18 +57,43 @@ module m2v_game_scene #(
     reg custom_selected;
     wire use_custom=CUSTOM_ENABLE && custom_selected && custom_valid && custom_song==lifecycle_song;
     wire start_allowed=cmd_start && !upload_busy;
-    wire next_allowed=(cmd_next && !upload_busy) || (custom_committed && lifecycle_song!=custom_song);
+    wire next_allowed=(cmd_next && !upload_busy) ||
+        ((custom_committed || (restored_song_pending && lifecycle_state==2)) && custom_valid && lifecycle_song!=custom_song);
+    always @(posedge game_clk or negedge global_reset_n)
+        if(!global_reset_n)restored_song_pending<=0;
+        else if(custom_committed && lifecycle_state!=2)restored_song_pending<=1;
+        else if(lifecycle_state==2 && lifecycle_song==custom_song)restored_song_pending<=0;
     generate if(CUSTOM_ENABLE)begin : custom_chart
         wire [7:0] rx_data,tx_data;
         wire rx_valid,rx_error,tx_valid,tx_ready;
+        wire store_busy;
+        wire boot_busy=TF_CUSTOM_ENABLE && tf_boot_busy;
+        wire restore_fault=TF_CUSTOM_ENABLE && tf_fault;
+        wire prepared;
+        wire [7:0] boot_data=TF_CUSTOM_ENABLE ? tf_boot_data:8'd0;
+        wire boot_valid=TF_CUSTOM_ENABLE && tf_boot_valid;
+        wire [2:0] store_status;
+        reg boot_fault_latched;
+        always @(posedge game_clk or negedge global_reset_n)
+            if(!global_reset_n)boot_fault_latched<=0;
+            else if(boot_busy)boot_fault_latched<=restore_fault;
+            else if(store_status==1)boot_fault_latched<=0;
+        assign upload_busy=store_busy || boot_busy;
+        // A rejected newer record must report FAIL even if old CUSTOM loads.
+        // A subsequent UART transaction clears the boot warning normally.
+        assign upload_status=!boot_busy && boot_fault_latched ? 3'd4:store_status;
         m2v_uart #(.CLK_HZ(GAME_CLK_HZ)) serial(.clk(game_clk),.rst_n(global_reset_n),.rx(uart_rx),
-            .rx_data(rx_data),.rx_valid(rx_valid),.rx_error(rx_error),.tx_data(tx_data),.tx_valid(tx_valid),.tx_ready(tx_ready),.tx(uart_tx));
+            .rx_data(rx_data),.rx_valid(rx_valid),.rx_error(rx_error),.tx_data(tx_data),.tx_valid(tx_valid && !boot_busy),.tx_ready(tx_ready),.tx(uart_tx));
         m2v_custom_chart #(.CLK_HZ(GAME_CLK_HZ),.SONG1_SAMPLES(AUDIO_SAMPLES),.SONG2_SAMPLES(SONG2_SAMPLES)) store(
-            .clk(game_clk),.rst_n(global_reset_n),.allow_upload(lifecycle_state==2),
-            .rx_data(rx_data),.rx_valid(rx_valid),.rx_error(rx_error),.tx_data(tx_data),.tx_valid(tx_valid),.tx_ready(tx_ready),
+            .clk(game_clk),.rst_n(global_reset_n),.allow_upload(lifecycle_state==2 || boot_busy),
+            .rx_data(boot_busy ? boot_data:rx_data),.rx_valid(boot_busy ? boot_valid:rx_valid),.rx_error((TF_CUSTOM_ENABLE && tf_boot_abort) || (rx_error && !boot_busy)),
+            .tx_data(tx_data),.tx_valid(tx_valid),.tx_ready(boot_busy ? 1'b1:tx_ready),
             .heads(custom_heads),.targets(custom_targets),.counts(custom_counts),.target_valid(custom_target_valid),
-            .valid(custom_valid),.song(custom_song),.note_count(custom_note_count),.status(upload_status),.busy(upload_busy),.committed(custom_committed),.generation());
+            .valid(custom_valid),.song(custom_song),.note_count(custom_note_count),.status(store_status),.busy(store_busy),.committed(custom_committed),.generation(),
+            .prepared(prepared));
+        assign tf_prepared=prepared;assign tf_committed=custom_committed;assign tf_failed=store_status==4;assign tf_idle=!store_busy;
     end else begin
+        assign tf_prepared=0;assign tf_committed=0;assign tf_failed=0;assign tf_idle=1;
         assign uart_tx=1;assign upload_status=0;assign upload_busy=0;assign custom_committed=0;
         assign custom_valid=0;assign custom_song=0;assign custom_note_count=0;
         assign custom_targets=0;assign custom_counts=0;assign custom_target_valid=0;

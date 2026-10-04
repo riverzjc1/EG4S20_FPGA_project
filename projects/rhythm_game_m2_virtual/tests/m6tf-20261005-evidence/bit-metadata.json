@@ -1,0 +1,14 @@
+{
+  "File": "E:\\FPGA_Sim\\hx4s20c_board_download_20261005_m6tf_01\\21_M6_TF_CUSTOM1024.bit",
+  "Bytes": 634296,
+  "SHA256": "1e733b6f6dae1b7dabcfa4e91ef795434879d1120e44dd0d7a43bdbfbf3bf006",
+  "SetupWNS_ns": 0.065,
+  "HoldWNS_ns": 0.038,
+  "TNS_ns": 0,
+  "LUT": 18292,
+  "REG": 6726,
+  "BRAM9K": 47,
+  "DSP": 5,
+  "FlashProgram": "NOT_PERFORMED",
+  "PhysicalFPGA": "NOT_MEASURED"
+}

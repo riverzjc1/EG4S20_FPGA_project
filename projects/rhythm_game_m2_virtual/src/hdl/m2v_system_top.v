@@ -16,7 +16,7 @@ module m2v_system_top #(
     parameter integer FORMAL_SONG=0,
     parameter integer AUTO_PLAY=0,
     parameter integer PREVIEW_MS=600,
-    parameter integer M51_VISUAL=0,SONG2_FORMAL=0,COUNT_BITS=8,SCENE_VISUAL=0,DEFER_SONG_BACKGROUND=0,CUSTOM_ENABLE=0,
+    parameter integer M51_VISUAL=0,SONG2_FORMAL=0,COUNT_BITS=8,SCENE_VISUAL=0,DEFER_SONG_BACKGROUND=0,CUSTOM_ENABLE=0,TF_CUSTOM_ENABLE=0,
     parameter integer MUSIC_VISUAL=1,THEMED_UI=0,WATCH_ENABLE=0,HYBRID_VISUAL=0,JUDGE_BOTTOM=0,
     parameter [31:0] WATCH1_LBA=65536,WATCH2_LBA=73728,LOCAL_LBA=81920,
     parameter integer LOCAL_FRAMES=60,LOCAL_SAMPLES_PER_FRAME=1600,
@@ -54,9 +54,26 @@ module m2v_system_top #(
     always @(posedge mem_clk or negedge rst_n)
         if(!rst_n)mem_release<=0;else mem_release<={mem_release[0],1'b1};
     wire sd_rst_n=sd_release[1],pix_rst_n=pix_release[1],mem_rst_n=mem_release[1];
-    wire sector_req,sector_valid,sector_end;
-    wire [31:0] sector_addr;
+    wire sector_req,sector_valid,sector_end,raw_sector_valid,raw_sector_end,media_req;
+    wire [31:0] sector_addr,media_addr;
     wire [7:0] sector_data;
+    wire tf_busy_sd,tf_req,tf_recover,tf_boot_busy,tf_boot_valid,tf_boot_abort,tf_fault;
+    wire [31:0] tf_addr;wire [7:0] tf_boot_data;
+    wire tf_prepared,tf_committed,tf_failed,tf_idle;
+    assign sector_req=tf_busy_sd ? tf_req:media_req;
+    assign sector_addr=tf_busy_sd ? tf_addr:media_addr;
+    assign sector_valid=raw_sector_valid && !tf_busy_sd;
+    assign sector_end=raw_sector_end && !tf_busy_sd;
+    generate if(TF_CUSTOM_ENABLE && CUSTOM_ENABLE)begin : tf_custom
+        m2v_chart_tf #(.CLK_HZ(GAME_CLK_HZ)) loader(.rst_n(rst_n),.clk(game_clk),.sd_clk(sd_clk),
+            .sd_initialized(sd_initialized),.sector_data(sector_data),.sector_valid(raw_sector_valid),.sector_end(raw_sector_end),
+            .sector_req(tf_req),.sector_addr(tf_addr),.busy_sd(tf_busy_sd),.sd_recover(tf_recover),
+            .boot_busy(tf_boot_busy),.fault(tf_fault),.boot_data(tf_boot_data),.boot_valid(tf_boot_valid),.boot_abort(tf_boot_abort),
+            .chart_prepared(tf_prepared),.chart_committed(tf_committed),.chart_failed(tf_failed),.chart_idle(tf_idle));
+    end else begin
+        assign tf_busy_sd=0;assign tf_req=0;assign tf_addr=0;assign tf_recover=0;
+        assign tf_boot_busy=0;assign tf_boot_valid=0;assign tf_boot_abort=0;assign tf_fault=0;assign tf_boot_data=0;
+    end endgenerate
     wire bmp_sector_req,demo_sector_req,demo_busy;
     wire [31:0] bmp_sector_addr,demo_sector_addr;
     wire signed [23:0] demo_pcm;
@@ -90,18 +107,18 @@ module m2v_system_top #(
         m2v_hybrid_sector_arbiter arbiter(.clk(sd_clk),.rst_n(sd_rst_n),
             .audio_req(demo_sector_req),.bmp_req(bmp_sector_req),.local_req(local_req),
             .audio_addr(demo_sector_addr),.bmp_addr(bmp_sector_addr),.local_addr(local_addr),
-            .sector_valid(sector_valid),.sector_end(sector_end),.req(sector_req),.addr(sector_addr),.owner(owner));
+            .sector_valid(sector_valid),.sector_end(sector_end),.req(media_req),.addr(media_addr),.owner(owner));
         assign audio_sector_owner=owner==1;assign local_owner=owner==2;
     end else if(WATCH_ENABLE)begin : shared_sectors
         assign local_owner=0;
         m2v_sector_arbiter arbiter(.clk(sd_clk),.rst_n(sd_rst_n),
             .audio_req(demo_sector_req),.bmp_req(bmp_sector_req),.sector_valid(sector_valid),.sector_end(sector_end),
             .audio_addr(demo_sector_addr),.bmp_addr(bmp_sector_addr),
-            .req(sector_req),.addr(sector_addr),.audio_owner(audio_sector_owner),.busy());
+            .req(media_req),.addr(media_addr),.audio_owner(audio_sector_owner),.busy());
     end else begin
         assign local_owner=0;
-        assign sector_req=demo_busy ? demo_sector_req:bmp_sector_req;
-        assign sector_addr=demo_busy ? demo_sector_addr:bmp_sector_addr;
+        assign media_req=demo_busy ? demo_sector_req:bmp_sector_req;
+        assign media_addr=demo_busy ? demo_sector_addr:bmp_sector_addr;
         assign audio_sector_owner=demo_busy;
     end endgenerate
     wire watch_ready;
@@ -115,10 +132,15 @@ module m2v_system_top #(
         assign demo_sector_req=0;assign demo_sector_addr=0;assign demo_busy=0;
         assign demo_primed=1;assign demo_pcm=0;assign demo_underflow=0;assign audio_position=0;assign audio_advance=0;
     end endgenerate
+    reg [1:0] tf_sd_release;
+    always @(posedge sd_clk or negedge sd_rst_n)
+        if(!sd_rst_n)tf_sd_release<=0;
+        else if(tf_recover)tf_sd_release<=0;
+        else tf_sd_release<={tf_sd_release[0],1'b1};
     sd_card_top #(.SPI_LOW_SPEED_DIV(SPI_LOW_DIV),.SPI_HIGH_SPEED_DIV(0)) sd (
-        .clk(sd_clk),.rst(!sd_rst_n),.SD_nCS(sd_cs),.SD_DCLK(sd_sck),.SD_MOSI(sd_mosi),.SD_MISO(sd_miso),
+        .clk(sd_clk),.rst(!sd_rst_n || tf_recover || !tf_sd_release[1]),.SD_nCS(sd_cs),.SD_DCLK(sd_sck),.SD_MOSI(sd_mosi),.SD_MISO(sd_miso),
         .sd_init_done(sd_initialized),.sd_sec_read(sector_req),.sd_sec_read_addr(sector_addr),
-        .sd_sec_read_data(sector_data),.sd_sec_read_data_valid(sector_valid),.sd_sec_read_end(sector_end),
+        .sd_sec_read_data(sector_data),.sd_sec_read_data_valid(raw_sector_valid),.sd_sec_read_end(raw_sector_end),
         .sd_sec_write(1'b0),.sd_sec_write_addr(32'd0),.sd_sec_write_data(8'd0),.sd_sec_write_data_req(),.sd_sec_write_end());
     wire write_req,write_ack,write_valid;
     wire [23:0] write_rgb;
@@ -189,10 +211,13 @@ module m2v_system_top #(
         assign watch_ready=0;assign background_committed_game=1;
         assign animation_load=0;assign animation_sector=0;assign animation_switch=0;assign animation_idle=1;
     end endgenerate
-    bmp_read decoder(.clk(sd_clk),.rst(!sd_rst_n),.ready(load_ready),
+    wire decoder_ready;
+    // Board boot request is one-shot: defer it until TF restore/recovery ends.
+    assign load_ready=decoder_ready && !tf_busy_sd;
+    bmp_read decoder(.clk(sd_clk),.rst(!sd_rst_n),.ready(decoder_ready),
         .scan_start(1'b0),.scan_start_sector(32'd0),.scan_max_sector(32'd0),.scan_target_count(3'd1),
         .scan_done(),.scan_found_valid(),.scan_found_sector(),.scan_found_total(),.state_code(),
-        .load_start(load_start || animation_load),.load_sector(animation_load ? animation_sector:load_sector),.sd_init_done(sd_initialized),.bmp_width(16'd640),.bmp_height(16'd480),
+        .load_start(load_start || animation_load),.load_sector(animation_load ? animation_sector:load_sector),.sd_init_done(sd_initialized && !tf_busy_sd),.bmp_width(16'd640),.bmp_height(16'd480),
         .write_req(write_req),.write_req_ack(write_ack),.sd_sec_read(bmp_sector_req),.sd_sec_read_addr(bmp_sector_addr),
         .sd_sec_read_data(sector_data),.sd_sec_read_data_valid(sector_valid && !audio_sector_owner && !local_owner),.sd_sec_read_end(sector_end && !audio_sector_owner && !local_owner),
         .bmp_data_wr_en(write_valid),.bmp_data(write_rgb));
@@ -255,12 +280,14 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.CUSTOM_ENABLE(CUSTOM_ENABLE),.MENU_AUDIO(MENU_AUDIO),.MENU_SAMPLES(MENU_SAMPLES),.SFX_AUDIO(SFX_AUDIO),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(INTRO_SAMPLES),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.SCENE_VISUAL(SCENE_VISUAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_game_scene #(.TF_CUSTOM_ENABLE(TF_CUSTOM_ENABLE),.CUSTOM_ENABLE(CUSTOM_ENABLE),.MENU_AUDIO(MENU_AUDIO),.MENU_SAMPLES(MENU_SAMPLES),.SFX_AUDIO(SFX_AUDIO),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(INTRO_SAMPLES),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.SCENE_VISUAL(SCENE_VISUAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) scene(
         .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),.auto_mode(auto_mode),
         .uart_rx(uart_rx),.uart_tx(uart_tx),.upload_status(upload_status),
+        .tf_boot_busy(tf_boot_busy),.tf_boot_valid(tf_boot_valid),.tf_boot_abort(tf_boot_abort),.tf_fault(tf_fault),.tf_boot_data(tf_boot_data),
+        .tf_prepared(tf_prepared),.tf_committed(tf_committed),.tf_failed(tf_failed),.tf_idle(tf_idle),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.pix_frame_start(frame_start),
         .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(local_visible ? local_rgb:(pixel_valid ? background_rgb:24'd0)),
         .audio_position(audio_position),.audio_advance(audio_advance),.demo_pcm(demo_pcm),.audio_take(audio_take),.audio_session_live(audio_session_live),.menu_mode(menu_mode),

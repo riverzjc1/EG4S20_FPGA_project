@@ -1,0 +1,9 @@
+{
+  "Scope": "S4 RTL simulation only",
+  "RunRoot": "E:\\FPGA_Sim\\m6tf_media_03",
+  "Cases": {
+    "m6_media": "PASS"
+  },
+  "HardwareTiming": "OPEN",
+  "Synthesis": "NOT_RUN"
+}

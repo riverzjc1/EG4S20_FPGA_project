@@ -1,8 +1,9 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0,parameter CORE_PROFILE=0,parameter MENU_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0,parameter CORE_PROFILE=0,parameter MENU_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     localparam IMAGE_BYTES=54+640*480*3;
+    reg [7:0] custom_records[0:(TF_CUSTOM ? 16384:1)-1];
     reg [7:0] pcm[0:3839999];
     reg [7:0] local_media[0:(HYBRID_SUPPORT ? (CORE_PROFILE ? 1044480:276480):1)-1];
     reg [7:0] local_media2[0:(CORE_PROFILE && SONG2_SUPPORT ? 1044480:1)-1];
@@ -58,7 +59,8 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
                     for(i=0;i<512;i=i+1)
                         // Short M5.1 intro transaction fixture reuses known test
                         // bytes, not a production music/intro asset.
-                        if(MENU_FIXTURE && argument>=106496 && argument<106509)enqueue(pcm[(argument-106496)*512+i]);
+                        if(TF_CUSTOM && argument>=131072 && argument<131104)enqueue(custom_records[(argument-131072)*512+i]);
+                        else if(MENU_FIXTURE && argument>=106496 && argument<106509)enqueue(pcm[(argument-106496)*512+i]);
                         else if(CORE_PROFILE && SONG2_SUPPORT && argument>=98304 && argument<100344)enqueue(local_media2[(argument-98304)*512+i]);
                         else if(CORE_PROFILE && argument>=94208 && argument<96248)enqueue(local_media[(argument-94208)*512+i]);
                         else if(INTRO_FIXTURE && argument>=90112 && argument<90125)enqueue(pcm[(argument-90112)*512+i]);
@@ -89,6 +91,10 @@ module m2v_sd_card_model #(parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,param
         end else bitpos=bitpos+1;
     end
     initial begin
+        if(TF_CUSTOM)begin
+            for(i=0;i<16384;i=i+1)custom_records[i]=8'hff;
+            $readmemh("tf_s4.hex",custom_records,0,8191);
+        end
         if(FORMAL_MEDIA)begin
             image0=FULLSCREEN ? "../assets/ui/fullscreen_640x480_m2/ui_play_bg.bmp":"../assets/ui/current_640x480/ui_play_bg.bmp";
             fd=$fopen("../assets/audio/demo_song_01/demo_song_01_48k_mono_s16le.pcm","rb");

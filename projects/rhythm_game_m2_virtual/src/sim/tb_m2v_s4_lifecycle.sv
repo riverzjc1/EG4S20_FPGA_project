@@ -9,7 +9,7 @@ module tb_m2v_s4_lifecycle #(parameter EXTERNAL_PCM=0);
     wire [2:0] state;wire [15:0] game_ms;wire song,valid;
     wire signed [23:0] left,right;
     m2v_game_scene #(.GAME_CLK_HZ(480000),.LIFECYCLE(1),.INTRO_MS(4),.EXTERNAL_PCM(EXTERNAL_PCM)) dut(
-        .uart_rx(1'b1),.uart_tx(),.upload_status(),
+        .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(keys),
         .cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.pix_frame_start(frame),
