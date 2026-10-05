@@ -12,11 +12,11 @@ module tb_m2v_m4_music_ui;
     reg [23:0] core_reference[0:43199];
     integer core_checks=0;
     wire [23:0] rgb,reference;
-    m2v_ui_compositor #(.FORMAL_SONG(1),.MUSIC_VISUAL(1)) dut(.pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
+    m2v_ui_compositor #(.FORMAL_SONG(1),.MUSIC_VISUAL(1)) dut(.library_song(5'd0),.library_available(32'd0),.pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
         .pixel_x(x),.pixel_y(y),.background_rgb(bg[y*640+x]),.cues(cues),.ui_state(state),.selected_song(1'b0),
         .ui_time_ms(16'd2000),.perfect_count(8'd84),.good_count(8'd0),.miss_count(8'd0),.combo(8'd50),.max_combo(8'd84),
         .note_active(4'd0),.judge_type(judge),.judge_lane(2'd0),.judge_flash_ms(flash),.spectrum(levels),.pixel_rgb(rgb));
-    m2v_ui_compositor #(.FORMAL_SONG(1),.MUSIC_VISUAL(0)) baseline(.pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
+    m2v_ui_compositor #(.FORMAL_SONG(1),.MUSIC_VISUAL(0)) baseline(.library_song(5'd0),.library_available(32'd0),.pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
         .pixel_x(x),.pixel_y(y),.background_rgb(bg[y*640+x]),.cues(cues),.ui_state(state),.selected_song(1'b0),
         .ui_time_ms(16'd2000),.perfect_count(8'd84),.good_count(8'd0),.miss_count(8'd0),.combo(8'd50),.max_combo(8'd84),
         .note_active(4'd0),.judge_type(judge),.judge_lane(2'd0),.judge_flash_ms(flash),.spectrum(levels),.pixel_rgb(reference));

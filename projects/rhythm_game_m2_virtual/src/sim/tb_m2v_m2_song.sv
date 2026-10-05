@@ -14,10 +14,10 @@ module tb_m2v_m2_song #(parameter integer M4_CHECKS=0);
     wire signed [23:0] pcm,left,right;
     reg [7:0] data=0;
     reg dv=0,done=0;
-    m2v_demo_audio audio(.menu_mode(1'b0),.intro_mode(1'b0),.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
+    m2v_demo_audio audio(.dynamic_enable(1'b0),.dynamic_lba(32'd0),.dynamic_samples(23'd0),.menu_mode(1'b0),.intro_mode(1'b0),.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
         .media_ready(1'b1),.take(take),.sector_req(req),.sector_addr(addr),.sector_data(data),
         .sector_valid(dv),.sector_end(done),.busy(busy),.pcm(pcm),.sample_position(pos),.sample_advance(advance),.song_select(1'b0),.primed(),.underflow(fault));
-    m2v_game_scene #(.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0)) scene(
+    m2v_game_scene #(.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0)) scene(.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(auto_mode),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b1),.key_rise(4'd0),
@@ -117,7 +117,7 @@ module tb_m2v_m2_song #(parameter integer M4_CHECKS=0);
             wait(state==5);repeat(10)@(negedge clk);
             if(pos!=1920000 || ms!=40000 || expected!=1920000 || scene.perfect_count!=84 || scene.good_count!=0 || scene.miss_count!=0 || scene.max_combo!=84)$fatal(1,"whole-song RESULT mismatch p/g/m/max=%0d/%0d/%0d/%0d",scene.perfect_count,scene.good_count,scene.miss_count,scene.max_combo);
             snapshot;
-            if(scene.pix_perfect!=84 || scene.pix_max_combo!=84 || scene.u_compositor.perfect_bcd!==12'h084 || scene.u_compositor.max_bcd!==12'h084)$fatal(1,"RESULT snapshot/BCD mismatch");
+            if(scene.pix_perfect!=84 || scene.pix_max_combo!=84 || scene.legacy_display.u_compositor.perfect_bcd!==12'h084 || scene.legacy_display.u_compositor.max_bcd!==12'h084)$fatal(1,"RESULT snapshot/BCD mismatch");
             if(left!==0)$fatal(1,"RESULT audio not silent");
             $display("PASS: M2 session=%0d PCM=1920000 chart PERFECT=84 GOOD=0 MISS=0 MAX=84 time=40000ms",session);
             command(0);wait(state==2);repeat(50)@(negedge clk);

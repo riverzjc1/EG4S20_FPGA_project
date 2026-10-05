@@ -7,7 +7,7 @@ module tb_m2v_s3_render;
     reg [7:0] flash=0;
     reg [31:0] bands=0;
     wire [23:0] rgb;
-    m2v_ui_compositor dut(.pix_clk(1'b0),.pix_rst_n(1'b0),.snapshot_update(1'b0),.max_combo(8'd0),.pixel_x(x),.pixel_y(y),.cues(121'd0),.background_rgb(24'h123456),
+    m2v_ui_compositor dut(.library_song(5'd0),.library_available(32'd0),.pix_clk(1'b0),.pix_rst_n(1'b0),.snapshot_update(1'b0),.max_combo(8'd0),.pixel_x(x),.pixel_y(y),.cues(121'd0),.background_rgb(24'h123456),
         .ui_state(3'd3),.selected_song(1'b0),.ui_time_ms(t),.perfect_count(8'd0),
         .good_count(8'd0),.miss_count(8'd0),.combo(8'd0),.note_active(active),
         .judge_type(judge),.judge_lane(lane),.judge_flash_ms(flash),.spectrum(bands),.pixel_rgb(rgb));

@@ -1,9 +1,10 @@
-// Boot-only raw TF reader. The production chart parser remains the sole
+// Raw TF boot/selected-chart reader. The production chart parser remains the sole
 // grammar/CRC/commit authority. One official synchronous-read async FIFO.
 module m2v_chart_tf #(
     parameter integer CLK_HZ=50_000_000,SD_CLK_HZ=100_000_000,
     parameter integer TIMEOUT_CYCLES=CLK_HZ*3,SD_TIMEOUT_CYCLES=SD_CLK_HZ*2,
-    parameter [31:0] SLOT_A=131072,SLOT_B=131088
+    parameter [31:0] SLOT_A=131072,SLOT_B=131088,
+    parameter integer LIBRARY_ENABLE=0,BOOT_AUTOSTART=1
 )(
     input wire rst_n,clk,sd_clk,sd_initialized,
     input wire [7:0] sector_data,input wire sector_valid,sector_end,
@@ -11,7 +12,10 @@ module m2v_chart_tf #(
     output wire busy_sd,output reg sd_recover,
     output reg boot_busy,fault,output reg [7:0] boot_data,
     output reg boot_valid,boot_abort,
-    input wire chart_prepared,chart_committed,chart_failed,chart_idle
+    input wire chart_prepared,chart_committed,chart_failed,chart_idle,
+    input wire load_start,load_package,header_only,input wire [31:0] load_slot_a,load_slot_b,
+    output wire [22:0] packet_samples,output reg record_valid,
+    output reg [22:0] audio_samples,output reg [31:0] audio_lba
 );
     function [15:0] crc_byte;
         input [15:0] c;input [7:0] d;reg [15:0] v;integer b;
@@ -47,6 +51,7 @@ module m2v_chart_tf #(
             done_toggle<=0;write_index<=0;sd_timer<=0;overflow_sd<=0;sd_recover<=0;sector_addr<=SLOT_A;
         end else begin
             request_sync<={request_sync[1:0],request_toggle};busy_sync<={busy_sync[1:0],boot_busy};sd_recover<=0;
+            if(!busy_sync[2] && !flight)overflow_sd<=0;
             if(!flight && request_sync[2]!=request_seen && busy_sync[2])begin
                 request_seen<=request_sync[2];sector_addr<=request_address;flight<=1;requesting<=1;write_index<=0;sd_timer<=0;
             end else if(flight)begin
@@ -66,6 +71,9 @@ module m2v_chart_tf #(
     reg [3:0] state,purpose;
     reg valid_a,valid_b,deleted_a,deleted_b,bad_header,header_present;
     reg [12:0] length_a,length_b;
+    reg [15:0] audio_sectors_a,audio_sectors_b;
+    reg [31:0] active_slot_a,active_slot_b;
+    reg package_mode,probe_only;
     reg [31:0] sequence_a,sequence_b;
     reg [15:0] header_crc,stored_crc;
     reg candidate,fallback_available,packet_bad,committed_seen;
@@ -80,9 +88,12 @@ module m2v_chart_tf #(
     wire [31:0] delta=sequence_b-sequence_a;
     wire [12:0] candidate_length=candidate ? length_b:length_a;
     wire candidate_deleted=candidate ? deleted_b:deleted_a;
+    wire [15:0] candidate_sectors=candidate ? audio_sectors_b:audio_sectors_a;
+    assign packet_samples={candidate_sectors[14:0],8'd0};
+    wire audio_length_ok=!package_mode || (candidate_sectors>=57 && candidate_sectors<=22500);
     wire header_length_ok=purpose==HA ?
-        (deleted_a ? length_a==0:(length_a>=26 && length_a<=6164)):
-        (deleted_b ? length_b==0:(length_b>=26 && length_b<=6164));
+        (deleted_a ? (length_a==0 && audio_sectors_a==0):(length_a>=26 && length_a<=6164)):
+        (deleted_b ? (length_b==0 && audio_sectors_b==0):(length_b>=26 && length_b<=6164));
     task request_sector;
         input [31:0] address;input [3:0] kind;
         begin request_address<=address;request_toggle<=~request_toggle;done_seen<=done_sync[2];
@@ -90,7 +101,9 @@ module m2v_chart_tf #(
     endtask
     always @(posedge clk or negedge game_reset_n)
         if(!game_reset_n)begin
-            state<=HA;purpose<=HA;request_toggle<=0;request_address<=SLOT_A;boot_busy<=1;fault<=0;
+            state<=BOOT_AUTOSTART ? HA:IDLE;purpose<=HA;request_toggle<=0;request_address<=SLOT_A;boot_busy<=BOOT_AUTOSTART;fault<=0;
+            active_slot_a<=SLOT_A;active_slot_b<=SLOT_B;package_mode<=0;probe_only<=0;
+            audio_sectors_a<=0;audio_sectors_b<=0;audio_lba<=0;audio_samples<=0;record_valid<=0;
             boot_data<=0;boot_valid<=0;boot_abort<=0;fifo_read<=0;read_pending<=0;
             valid_a<=0;valid_b<=0;deleted_a<=0;deleted_b<=0;bad_header<=0;header_present<=0;
             length_a<=0;length_b<=0;sequence_a<=0;sequence_b<=0;header_crc<=16'hffff;stored_crc<=0;
@@ -107,13 +120,18 @@ module m2v_chart_tf #(
             if(boot_busy && state!=TIMEOUT_FINISH && (timer==TIMEOUT_CYCLES-1 || overflow_sync[2]))begin
                 boot_abort<=1;fault<=1;pause_count<=32;state<=TIMEOUT_FINISH;
             end else case(state)
-                HA:begin header_present<=0;bad_header<=0;header_crc<=16'hffff;stored_crc<=0;request_sector(SLOT_A,HA);end
-                HB:begin header_present<=0;bad_header<=0;header_crc<=16'hffff;stored_crc<=0;request_sector(SLOT_B,HB);end
+                HA:begin header_present<=0;bad_header<=0;header_crc<=16'hffff;stored_crc<=0;request_sector(active_slot_a,HA);end
+                HB:begin header_present<=0;bad_header<=0;header_crc<=16'hffff;stored_crc<=0;request_sector(active_slot_b,HB);end
                 CHOOSE:if(!valid_a && !valid_b)begin boot_busy<=0;state<=IDLE;end
                     else begin candidate<=valid_b && (!valid_a || (delta!=0 && !delta[31]));fallback_available<=valid_a && valid_b;state<=LOAD;end
                 LOAD:if(candidate_deleted)begin boot_busy<=0;state<=IDLE;end
+                    else if(!audio_length_ok)state<=FALLBACK;
+                    else if(probe_only)begin
+                        record_valid<=1;audio_samples<=packet_samples;audio_lba<=(candidate ? active_slot_b:active_slot_a)+16;
+                        boot_busy<=0;state<=IDLE;
+                    end
                     else begin remaining<=candidate_length;packet_index<=0;packet_bad<=0;
-                        next_sector<=(candidate ? SLOT_B:SLOT_A)+1;request_sector(candidate ? SLOT_B:SLOT_A,PACKET);end
+                        next_sector<=(candidate ? active_slot_b:active_slot_a)+1;request_sector(candidate ? active_slot_b:active_slot_a,PACKET);end
                 SECTOR:begin
                     if(done_sync[2]!=done_seen)sector_done_seen<=1;
                     if(purpose==PACKET && packet_index>=18 && chart_failed)packet_bad<=1;
@@ -124,16 +142,24 @@ module m2v_chart_tf #(
                         if(purpose==HA || purpose==HB)begin
                             if(byte_index<14)header_crc<=crc_byte(header_crc,fifo_data[7:0]);
                             case(byte_index)
-                                0:begin header_present<=fifo_data[7:0]!=0 && fifo_data[7:0]!=8'hff;if(fifo_data[7:0]!=8'h4d)bad_header<=1;end
-                                1:if(fifo_data[7:0]!=8'h36)bad_header<=1;
-                                2:if(fifo_data[7:0]!=8'h54)bad_header<=1;
-                                3:if(fifo_data[7:0]!=8'h46)bad_header<=1;
-                                4:if(fifo_data[7:0]!=1)bad_header<=1;
+                                // Raw-card reserved space is not necessarily
+                                // erased. Ignore unrelated old bytes; only a
+                                // recognized M6TF record can report corruption.
+                                // bad_header still rejects every non-M6TF bank.
+                                0:begin header_present<=fifo_data[7:0]==8'h4d;if(fifo_data[7:0]!=8'h4d)bad_header<=1;end
+                                1:if(fifo_data[7:0]!=8'h36)begin bad_header<=1;header_present<=0;end
+                                2:if(fifo_data[7:0]!=8'h54)begin bad_header<=1;header_present<=0;end
+                                3:if(fifo_data[7:0]!=8'h46)begin bad_header<=1;header_present<=0;end
+                                4:if(fifo_data[7:0]!=(package_mode ? 2:1))bad_header<=1;
                                 5:begin if(fifo_data[7:0]>1)bad_header<=1;if(purpose==HA)deleted_a<=fifo_data[0];else deleted_b<=fifo_data[0];end
                                 6:if(purpose==HA)length_a[7:0]<=fifo_data[7:0];else length_b[7:0]<=fifo_data[7:0];
                                 7:begin if(fifo_data[7:5]!=0)bad_header<=1;if(purpose==HA)length_a[12:8]<=fifo_data[4:0];else length_b[12:8]<=fifo_data[4:0];end
                                 8,9,10,11:if(purpose==HA)sequence_a[(byte_index-8)*8+:8]<=fifo_data[7:0];else sequence_b[(byte_index-8)*8+:8]<=fifo_data[7:0];
-                                12,13:if(fifo_data[7:0]!=0)bad_header<=1;
+                                12,13:begin
+                                    if(!package_mode && fifo_data[7:0]!=0)bad_header<=1;
+                                    if(purpose==HA)audio_sectors_a[(byte_index-12)*8+:8]<=fifo_data[7:0];
+                                    else audio_sectors_b[(byte_index-12)*8+:8]<=fifo_data[7:0];
+                                end
                                 14:stored_crc[7:0]<=fifo_data[7:0];
                                 15:stored_crc[15:8]<=fifo_data[7:0];
                                 16:if(fifo_data[7:0]!=8'ha5)bad_header<=1;
@@ -174,7 +200,10 @@ module m2v_chart_tf #(
                 end
                 DONE:begin
                     if(chart_committed)committed_seen<=1;
-                    if(committed_seen && chart_idle)begin boot_busy<=0;state<=IDLE;end
+                    if(committed_seen && chart_idle)begin
+                        record_valid<=1;audio_samples<=packet_samples;audio_lba<=(candidate ? active_slot_b:active_slot_a)+16;
+                        boot_busy<=0;state<=IDLE;
+                    end
                     else if(pause_count==0)state<=FALLBACK;
                 end
                 FALLBACK:begin boot_abort<=1;fault<=1;pause_count<=32;state<=CLEAN;end
@@ -183,7 +212,15 @@ module m2v_chart_tf #(
                     else begin boot_busy<=0;state<=IDLE;end
                 end
                 TIMEOUT_FINISH:if(pause_count==0 && chart_idle)begin boot_busy<=0;state<=IDLE;end
-                IDLE:begin end
+                IDLE:begin
+                    if(fifo_valid)read_pending<=0;
+                    if(!read_pending && !fifo_empty)begin fifo_read<=1;read_pending<=1;end
+                    if(LIBRARY_ENABLE && load_start && chart_idle && fifo_empty && !read_pending)begin
+                    active_slot_a<=load_slot_a;active_slot_b<=load_slot_b;package_mode<=load_package;probe_only<=header_only;
+                    boot_busy<=1;fault<=0;record_valid<=0;valid_a<=0;valid_b<=0;timer<=0;state<=HA;
+                    fallback_available<=0;packet_bad<=0;committed_seen<=0;pause_count<=0;
+                end
+                end
                 default:begin boot_busy<=0;fault<=1;boot_abort<=1;state<=IDLE;end
             endcase
         end

@@ -74,14 +74,21 @@ function Get-AreaHierarchy {
         }
         $rows.Add($entry)
     }
-    # A row is a leaf when the next row is not nested deeper. Parent rows report inclusive
-    # totals, so only leaves may be summed.
+    # Reports are inclusive. A parent may also own ROM/RAM directly, so
+    # subtract its immediate children instead of summing leaf rows only.
     for($i=0; $i -lt $rows.Count; $i++){
         $isLeaf = $true
         if($i -lt ($rows.Count - 1)){
             if($rows[$i+1].Depth -gt $rows[$i].Depth){ $isLeaf = $false }
         }
         $rows[$i] | Add-Member -NotePropertyName IsLeaf -NotePropertyValue $isLeaf -Force
+        $owned = $rows[$i].Bram
+        $childDepth = $null
+        for($j=$i+1; $j -lt $rows.Count -and $rows[$j].Depth -gt $rows[$i].Depth; $j++){
+            if($null -eq $childDepth){ $childDepth=$rows[$j].Depth }
+            if($rows[$j].Depth -eq $childDepth){ $owned-=$rows[$j].Bram }
+        }
+        $rows[$i] | Add-Member -NotePropertyName OwnedBram -NotePropertyValue $owned -Force
     }
     return $rows
 }
@@ -144,21 +151,21 @@ foreach($r in $rows){
     }
 }
 
-$bramLeaves = @($rows | Where-Object { $_.IsLeaf -and $_.Bram -gt 0 })
+$bramLeaves = @($rows | Where-Object { $_.OwnedBram -gt 0 })
 $bramLeafTotal = 0
-if($bramLeaves.Count -gt 0){ $bramLeafTotal = ($bramLeaves | Measure-Object -Property Bram -Sum).Sum }
+if($bramLeaves.Count -gt 0){ $bramLeafTotal = ($bramLeaves | Measure-Object -Property OwnedBram -Sum).Sum }
 $declared = Get-DeclaredBram -Path $AreaReport
 $declaredText = 'n/a'
 if($declared){ $declaredText = ("" + $declared[0] + " of " + $declared[1]) }
 
 Write-Output ("Area report : " + $AreaReport)
 if($ConsoleLog -and (Test-Path -LiteralPath $ConsoleLog)){ Write-Output ("Console log : " + $ConsoleLog) }
-Write-Output ("Parsed hierarchy rows: " + $rows.Count + "; leaf BRAM instances: " + $bramLeaves.Count + "; leaf BRAM sum: " + $bramLeafTotal + "; declared #bram: " + $declaredText)
+Write-Output ("Parsed hierarchy rows: " + $rows.Count + "; BRAM owners: " + $bramLeaves.Count + "; exclusive BRAM sum: " + $bramLeafTotal + "; declared #bram: " + $declaredText)
 foreach($r in ($bramLeaves | Sort-Object Instance)){
-    Write-Output ("  BRAM {0,3}  {1}  [{2}]" -f $r.Bram, $r.Instance, $r.Module)
+    Write-Output ("  BRAM {0,3}  {1}  [{2}]" -f $r.OwnedBram, $r.Instance, $r.Module)
 }
 if($declared -and ($bramLeafTotal -ne $declared[0])){
-    $warnings.Add("leaf BRAM sum " + $bramLeafTotal + " does not match declared #bram " + $declared[0] + " (hierarchy may nest differently than assumed)")
+    $failures.Add("exclusive BRAM sum " + $bramLeafTotal + " does not match declared #bram " + $declared[0])
 }
 foreach($w in $warnings){ Write-Output ("WARN: " + $w) }
 
@@ -166,4 +173,4 @@ if($failures.Count -gt 0){
     foreach($f in $failures){ Write-Output ("FAIL: " + $f) }
     throw ("RAM/BRAM mapping check failed (" + $failures.Count + " item(s))")
 }
-Write-Output ("PASS: RAM/BRAM mapping check; leaf BRAM instances=" + $bramLeaves.Count + " sum=" + $bramLeafTotal + " (declared " + $declaredText + "); no SYN-5042; no expanded memory")
+Write-Output ("PASS: RAM/BRAM mapping check; BRAM owners=" + $bramLeaves.Count + " sum=" + $bramLeafTotal + " (declared " + $declaredText + "); no SYN-5042; no expanded memory")

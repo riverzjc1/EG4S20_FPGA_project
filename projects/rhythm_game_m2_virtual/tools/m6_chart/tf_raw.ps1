@@ -1,6 +1,7 @@
 param([ValidatePattern('^[A-Za-z]$')][string]$Drive,
     [string]$RegionFile,[string]$ResultFile,[string]$StageFile='',
-    [ValidateRange(0,1)][int]$Bank=0,[string]$BeforeHash='',[string]$BackupFile='')
+    [ValidateRange(0,1)][int]$Bank=0,[string]$BeforeHash='',[string]$BackupFile='',
+    [ValidateSet(0,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20)][int]$SongSlot=0)
 $ErrorActionPreference='Stop'
 # This project uses one identified raw TF card. Refuse system disks or another
 # card; changing card identity requires an explicit review of these constants.
@@ -42,13 +43,18 @@ try{
     $physical=[M6TFNative]::CreateFile('\\.\PhysicalDrive2',3221225472,3,[IntPtr]::Zero,3,0,[IntPtr]::Zero)
     if($physical.IsInvalid){throw 'Open physical TF failed'}
     $stream=[IO.FileStream]::new($physical,[IO.FileAccess]::ReadWrite,4096,$false)
-    $offset=67108864L;$before=Read-Exact $stream $offset 16384
-    $result=@{Result='READ';Disk=2;Serial='121220160204';LBA=131072}
+    $offset=if($SongSlot){134217728L+($SongSlot-3)*33554432L}else{67108864L}
+    $stride=if($SongSlot){16777216}else{8192}
+    $before=New-Object byte[] 16384
+    [Array]::Copy((Read-Exact $stream $offset 8192),0,$before,0,8192)
+    [Array]::Copy((Read-Exact $stream ($offset+$stride) 8192),0,$before,8192,8192)
+    $result=@{Result='READ';Disk=2;Serial='121220160204';LBA=($offset/512);SongSlot=$SongSlot}
     if($StageFile){
         if(-not $BackupFile -or (Test-Path -LiteralPath $BackupFile)){throw 'A new backup filename is required'}
         if((Hash-Bytes $before) -ne $BeforeHash){throw 'TF changed after inspection; no write performed'}
         $stage=[IO.File]::ReadAllBytes($StageFile)
-        if($stage.Length -ne 8192 -or $stage[16] -ne 255 -or
+        if(($SongSlot -eq 0 -and $stage.Length -ne 8192) -or
+            ($SongSlot -ne 0 -and ($stage.Length -lt 8192 -or $stage.Length -gt 11528192 -or $stage.Length%512 -ne 0 -or $stage[4] -ne 2)) -or $stage[16] -ne 255 -or
             [Text.Encoding]::ASCII.GetString($stage,0,4) -ne 'M6TF'){throw 'Invalid bounded staging record'}
         $protected=Read-Exact $stream 0 67108864
         $protectedHash=Hash-Bytes $protected
@@ -57,16 +63,22 @@ try{
         if($protectedHash -ne 'f275798577793b9432d87c85ca9f0996cfb9494214d32719d81cd8d3d6dbc91f'){
             throw 'TF media differs from the verified project card; no write performed'
         }
+        $customBefore=if($SongSlot){Read-Exact $stream 67108864L 16384}else{$before}
+        $position=$offset+$Bank*$stride
+        $backupBytes=if($SongSlot){Read-Exact $stream $position $stride}else{$before}
         $backup=[IO.File]::Open($BackupFile,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write)
-        try{$backup.Write($before,0,$before.Length);$backup.Flush($true)}finally{$backup.Dispose()}
-        $position=$offset+$Bank*8192L
-        $stream.Position=$position;$stream.Write($stage,0,8192);$stream.Flush($true)
-        if((Hash-Bytes (Read-Exact $stream $position 8192)) -ne (Hash-Bytes $stage)){throw 'Staging readback failed'}
+        try{$backup.Write($backupBytes,0,$backupBytes.Length);$backup.Flush($true)}finally{$backup.Dispose()}
+        $stream.Position=$position;$stream.Write($stage,0,$stage.Length);$stream.Flush($true)
+        if((Hash-Bytes (Read-Exact $stream $position $stage.Length)) -ne (Hash-Bytes $stage)){throw 'Staging PCM/chart readback failed'}
         $stage[16]=165;$stream.Position=$position;$stream.Write($stage,0,512);$stream.Flush($true)
-        $after=Read-Exact $stream $offset 16384
+        $after=New-Object byte[] 16384
+        [Array]::Copy((Read-Exact $stream $offset 8192),0,$after,0,8192)
+        [Array]::Copy((Read-Exact $stream ($offset+$stride) 8192),0,$after,8192,8192)
         $expected=$before.Clone();[Array]::Copy($stage,0,$expected,$Bank*8192,8192)
         if((Hash-Bytes $after) -ne (Hash-Bytes $expected)){throw 'Final readback failed'}
+        if((Hash-Bytes (Read-Exact $stream $position $stage.Length)) -ne (Hash-Bytes $stage)){throw 'Final PCM/chart readback failed'}
         if((Hash-Bytes (Read-Exact $stream 0 67108864)) -ne $protectedHash){throw 'Protected media hash changed'}
+        if($SongSlot -and (Hash-Bytes (Read-Exact $stream 67108864L 16384)) -ne (Hash-Bytes $customBefore)){throw 'Protected CUSTOM changed'}
         $before=$after;$result.Result='COMMITTED';$result.Backup=$BackupFile;$result.Protected64MiBSHA256=$protectedHash
     }
     [IO.File]::WriteAllBytes($RegionFile,$before)

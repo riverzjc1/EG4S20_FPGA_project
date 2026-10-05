@@ -16,7 +16,7 @@ module tb_m2v_s3_practice;
     wire [15:0] game_ms;
     wire start=press[1] && (state==1 || state==2 || state==5);
     wire pause_cmd=(state==3 && pause_down) || (state==4 && !pause_down);
-    rhythm_m2_ui_controller #(.CLK_HZ(1000),.INTRO_MS(1)) ui(.intro_finished(1'b0),
+    rhythm_m2_ui_controller #(.CLK_HZ(1000),.INTRO_MS(1)) ui(.cmd_previous(1'b0),.set_selected(1'b0),.selected_value(5'd0),.song_available(32'd3),.intro_finished(1'b0),
         .clk(clk),.rst_n(rst_n),.cmd_start(start),.cmd_next(1'b0),
         .cmd_pause(pause_cmd),.game_finished(game_ms>=8400),
         .ui_state(state),.selected_song(),.ui_time_ms());

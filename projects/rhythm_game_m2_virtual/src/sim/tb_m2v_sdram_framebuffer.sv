@@ -82,7 +82,7 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
         reg [3:0] keys=0;
         wire [23:0] rgb;
         wire [15:0] game_ms;
-        m2v_game_scene #(.GAME_CLK_HZ(960000)) scene (
+        m2v_game_scene #(.GAME_CLK_HZ(960000)) scene (.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(1'b0),
             .rst_n(rst_n),.game_clk(write_clk),.pix_clk(pix_clk),.enable(enable),.key_rise(keys),

@@ -1,10 +1,12 @@
 // Bundled-data mailbox. Both domains share reset assertion and release locally.
 // Frame boundary consumes the previous reply and requests the next capture.
 // Busy requests are ignored. Held data stays stable until the reply is consumed.
-module m2v_ui_snapshot #(parameter FORMAL_CUES=0,COUNT_BITS=8) (
+module m2v_ui_snapshot #(parameter FORMAL_CUES=0,COUNT_BITS=8,LIBRARY_ENABLE=0) (
     input wire src_clk, src_rst_n,
     input wire [2:0] src_ui_state,
     input wire src_selected_song,
+    input wire [4:0] src_library_song,input wire [31:0] src_library_available,
+    output wire [4:0] pix_library_song,output wire [31:0] pix_library_available,
     input wire [15:0] src_time_ms,
     input wire [COUNT_BITS-1:0] src_perfect_count, src_good_count, src_miss_count, src_combo, src_max_combo,
     input wire [3:0] src_note_active,
@@ -35,12 +37,13 @@ module m2v_ui_snapshot #(parameter FORMAL_CUES=0,COUNT_BITS=8) (
     reg req_toggle_pix, ack_toggle_src, busy_pix;
     reg [2:0] req_sync_src, ack_sync_pix;
     localparam BASE_BITS=68+5*COUNT_BITS;
-    reg [BASE_BITS+120:0] held_bundle, visible_bundle;
+    reg [BASE_BITS+157:0] held_bundle, visible_bundle;
     // Append the new field: existing field offsets stay unchanged.
-    wire [BASE_BITS+120:0] source_bundle = {FORMAL_CUES ? src_cues:121'd0,src_max_combo,src_ui_state,src_selected_song,src_time_ms,
+    wire [BASE_BITS+157:0] source_bundle = {LIBRARY_ENABLE ? src_library_available:32'd0,LIBRARY_ENABLE ? src_library_song:5'd0,FORMAL_CUES ? src_cues:121'd0,src_max_combo,src_ui_state,src_selected_song,src_time_ms,
         src_perfect_count,src_good_count,src_miss_count,src_combo,
         src_note_active,src_judge_type,src_judge_lane,src_judge_flash_ms,src_spectrum};
     assign pix_cues=visible_bundle[BASE_BITS+120:BASE_BITS];
+    assign {pix_library_available,pix_library_song}=visible_bundle[BASE_BITS+157:BASE_BITS+121];
     assign {pix_max_combo,pix_ui_state,pix_selected_song,pix_time_ms,pix_perfect_count,
         pix_good_count,pix_miss_count,pix_combo,pix_note_active,pix_judge_type,
         pix_judge_lane,pix_judge_flash_ms,pix_spectrum} = visible_bundle[BASE_BITS-1:0];

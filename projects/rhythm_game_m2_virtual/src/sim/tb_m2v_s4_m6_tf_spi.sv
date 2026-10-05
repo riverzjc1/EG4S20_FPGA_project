@@ -8,11 +8,11 @@ module tb_m2v_s4_m6_tf_spi;
     wire [2:0] status;wire busy;wire [10:0] notes;
     wire [91:0] targets;wire [43:0] counts;wire [3:0] target_valid;
     integer reads,bytes=0;
-    m2v_chart_tf loader(.rst_n(rst_n),.clk(clk),.sd_clk(sd_clk),.sd_initialized(initialized),
+    m2v_chart_tf loader(.packet_samples(),.record_valid(),.audio_samples(),.audio_lba(),.load_start(1'b0),.load_package(1'b0),.header_only(1'b0),.load_slot_a(32'd0),.load_slot_b(32'd0),.rst_n(rst_n),.clk(clk),.sd_clk(sd_clk),.sd_initialized(initialized),
         .sector_data(data),.sector_valid(valid_data),.sector_end(sector_end),.sector_req(req),.sector_addr(address),
         .busy_sd(busy_sd),.sd_recover(recover),.boot_busy(boot_busy),.fault(fault),.boot_data(boot_data),
         .boot_valid(boot_valid),.boot_abort(boot_abort),.chart_prepared(prepared),.chart_committed(committed),.chart_failed(status==4),.chart_idle(!busy));
-    m2v_custom_chart store(.clk(clk),.rst_n(rst_n),.allow_upload(boot_busy),.rx_data(boot_data),
+    m2v_custom_chart store(.package_mode(1'b0),.package_samples(23'd0),.clk(clk),.rst_n(rst_n),.allow_upload(boot_busy),.rx_data(boot_data),
         .rx_valid(boot_valid),.rx_error(boot_abort),.tx_data(),.tx_valid(),.tx_ready(1'b1),.heads(44'd0),
         .targets(targets),.counts(counts),.target_valid(target_valid),.valid(chart_valid),.song(song),
         .note_count(notes),.status(status),.busy(busy),.committed(committed),.generation(),.prepared(prepared));

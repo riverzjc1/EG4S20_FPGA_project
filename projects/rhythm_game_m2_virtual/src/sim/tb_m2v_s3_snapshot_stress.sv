@@ -12,7 +12,7 @@ module tb_m2v_s3_snapshot_stress #(parameter FORMAL_CUES=0);
     wire [228:0] source={(FORMAL_CUES ? source_cues:121'd0),base_source};
     wire [228:0] visible;
     wire update;
-    m2v_ui_snapshot #(.FORMAL_CUES(FORMAL_CUES)) dut(
+    m2v_ui_snapshot #(.FORMAL_CUES(FORMAL_CUES)) dut(.pix_library_song(),.pix_library_available(),.src_library_song(5'd0),.src_library_available(32'd0),
         .src_clk(src_clk),.src_rst_n(rst_n),.src_ui_state(source[99:97]),.src_selected_song(source[96]),
         .src_time_ms(source[95:80]),.src_perfect_count(source[79:72]),.src_good_count(source[71:64]),
         .src_miss_count(source[63:56]),.src_combo(source[55:48]),.src_max_combo(source[107:100]),.src_note_active(source[47:44]),

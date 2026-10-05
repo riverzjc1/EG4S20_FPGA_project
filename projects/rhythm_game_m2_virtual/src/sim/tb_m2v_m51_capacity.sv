@@ -11,7 +11,7 @@ module tb_m2v_m51_capacity;
         .custom_mode(1'b0),.custom_targets(92'd0),.custom_counts(44'd0),.custom_target_valid(4'd0),.custom_heads(),
  .clk(clk),.rst_n(rst),.enable(1'b1),.advance(advance),.auto_mode(1'b1),.song_select(1'b1),.sample_position(pos),.key_rise(4'd0),
  .perfect_count(p),.good_count(g),.miss_count(m),.combo(c),.max_combo(mc),.game_time_ms(),.judge_type(),.judge_lane(),.judge_flash_ms(),.cues(cues),.auto_keys(ak));
- m2v_ui_snapshot #(.COUNT_BITS(10),.FORMAL_CUES(1)) snap(
+ m2v_ui_snapshot #(.COUNT_BITS(10),.FORMAL_CUES(1)) snap(.pix_library_song(),.pix_library_available(),.src_library_song(5'd0),.src_library_available(32'd0),
  .src_clk(clk),.src_rst_n(rst),.src_ui_state(3'd5),.src_selected_song(1'b1),.src_time_ms(16'd0),
  .src_perfect_count(p),.src_good_count(g),.src_miss_count(m),.src_combo(c),.src_max_combo(mc),.src_note_active(4'd0),
  .src_judge_type(2'd0),.src_judge_lane(2'd0),.src_judge_flash_ms(8'd0),.src_spectrum(32'd0),.src_cues(cues),.pix_cues(),

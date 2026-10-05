@@ -7,9 +7,11 @@ module m2v_demo_audio #(
     parameter integer SAMPLE_COUNT=1920000,SAMPLE_BITS=21,SONG2_ENABLE=0,SONG2_SAMPLES=4320000,
     parameter [31:0] SONG2_FIRST_SECTOR=32768,INTRO_FIRST_SECTOR=90112,
     parameter integer INTRO_ENABLE=0,INTRO_SAMPLES=96000,MENU_ENABLE=0,MENU_SAMPLES=768000,
-    parameter [31:0] MENU_FIRST_SECTOR=106496
+    parameter [31:0] MENU_FIRST_SECTOR=106496,
+    parameter integer DYNAMIC_AUDIO=0
 )(
     input wire rst_n,sd_clk,game_clk,session_live,media_ready,take,song_select,intro_mode,menu_mode,
+    input wire dynamic_enable,input wire [31:0] dynamic_lba,input wire [22:0] dynamic_samples,
     output reg sector_req,
     output reg [31:0] sector_addr,
     input wire [7:0] sector_data,
@@ -22,6 +24,25 @@ module m2v_demo_audio #(
 );
     reg [2:0] song_sync_sd;
     reg [2:0] intro_sync_sd,menu_sync_sd;
+    // Bundled source descriptor is held with session_live low throughout load
+    // and a 32-game-clock settling interval, then frozen for the whole session.
+    reg [55:0] descriptor_s1,descriptor_s2,descriptor_s3;
+    reg dynamic_sd,dynamic_game;
+    reg [31:0] dynamic_first,dynamic_last;
+    reg [22:0] dynamic_count_game;
+    always @(posedge sd_clk or negedge rst_n)
+        if(!rst_n)begin descriptor_s1<=0;descriptor_s2<=0;descriptor_s3<=0;dynamic_sd<=0;dynamic_first<=0;dynamic_last<=0;end
+        else begin
+            descriptor_s1<={DYNAMIC_AUDIO && dynamic_enable,dynamic_lba,dynamic_samples};
+            descriptor_s2<=descriptor_s1;descriptor_s3<=descriptor_s2;
+            if(!session_live)begin
+                dynamic_sd<=descriptor_s3[55];dynamic_first<=descriptor_s3[54:23];
+                dynamic_last<=descriptor_s3[54:23]+{17'd0,descriptor_s3[22:8]};
+            end
+        end
+    always @(posedge game_clk or negedge rst_n)
+        if(!rst_n)begin dynamic_game<=0;dynamic_count_game<=0;end
+        else if(!session_live)begin dynamic_game<=DYNAMIC_AUDIO && dynamic_enable;dynamic_count_game<=dynamic_samples;end
     always @(posedge sd_clk or negedge rst_n)
         if(!rst_n)menu_sync_sd<=0;else menu_sync_sd<={menu_sync_sd[1:0],MENU_ENABLE && menu_mode};
     always @(posedge sd_clk or negedge rst_n)
@@ -40,10 +61,11 @@ module m2v_demo_audio #(
     wire use_intro_sd=MENU_ENABLE ? source_sd==1:intro_sync_sd[2];
     wire use_menu_sd=MENU_ENABLE && source_sd==2;
     wire use_song2_sd=MENU_ENABLE ? source_sd==3:(SONG2_ENABLE && song_sync_sd[2]);
-    wire [31:0] first_sector=use_intro_sd ? INTRO_FIRST_SECTOR:use_menu_sd ? MENU_FIRST_SECTOR:use_song2_sd ? SONG2_FIRST_SECTOR:FIRST_SECTOR;
-    wire [SAMPLE_BITS-1:0] sample_count=MENU_ENABLE ? (source_game==1 ? INTRO_SAMPLES:source_game==2 ? MENU_SAMPLES:source_game==3 ? SONG2_SAMPLES:SAMPLE_COUNT):
+    wire [31:0] first_sector=use_intro_sd ? INTRO_FIRST_SECTOR:use_menu_sd ? MENU_FIRST_SECTOR:(DYNAMIC_AUDIO && dynamic_sd) ? dynamic_first:use_song2_sd ? SONG2_FIRST_SECTOR:FIRST_SECTOR;
+    wire [SAMPLE_BITS-1:0] sample_count=MENU_ENABLE ? (source_game==1 ? INTRO_SAMPLES:source_game==2 ? MENU_SAMPLES:(DYNAMIC_AUDIO && dynamic_game) ? dynamic_count_game:source_game==3 ? SONG2_SAMPLES:SAMPLE_COUNT):
+        (DYNAMIC_AUDIO && dynamic_game && !intro_mode) ? dynamic_count_game:
         (INTRO_ENABLE && intro_mode) ? INTRO_SAMPLES:(SONG2_ENABLE && song_select) ? SONG2_SAMPLES:SAMPLE_COUNT;
-    wire [31:0] last_sector=use_intro_sd ? INTRO_FIRST_SECTOR+((INTRO_SAMPLES+255)/256):use_menu_sd ? MENU_FIRST_SECTOR+((MENU_SAMPLES+255)/256):use_song2_sd ? SONG2_FIRST_SECTOR+((SONG2_SAMPLES+255)/256):FIRST_SECTOR+((SAMPLE_COUNT+255)/256);
+    wire [31:0] last_sector=use_intro_sd ? INTRO_FIRST_SECTOR+((INTRO_SAMPLES+255)/256):use_menu_sd ? MENU_FIRST_SECTOR+((MENU_SAMPLES+255)/256):(DYNAMIC_AUDIO && dynamic_sd) ? dynamic_last:use_song2_sd ? SONG2_FIRST_SECTOR+((SONG2_SAMPLES+255)/256):FIRST_SECTOR+((SAMPLE_COUNT+255)/256);
     wire session_rst_n=rst_n && session_live;
     reg [1:0] sd_release,game_release;
     always @(posedge sd_clk or negedge session_rst_n)

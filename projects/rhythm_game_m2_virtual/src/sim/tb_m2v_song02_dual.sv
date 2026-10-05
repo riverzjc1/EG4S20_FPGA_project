@@ -17,10 +17,10 @@ module tb_m2v_song02_dual #(parameter integer WATCH=0,FORMAL_CHART=0,CUSTOM_ENAB
     wire signed [23:0] pcm,left,right;
     reg [7:0] data=0;
     reg dv=0,done=0;
-    m2v_demo_audio #(.SAMPLE_BITS(23),.SONG2_ENABLE(1)) audio(.menu_mode(1'b0),.intro_mode(1'b0),.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
+    m2v_demo_audio #(.SAMPLE_BITS(23),.SONG2_ENABLE(1)) audio(.dynamic_enable(1'b0),.dynamic_lba(32'd0),.dynamic_samples(23'd0),.menu_mode(1'b0),.intro_mode(1'b0),.rst_n(rst_n),.sd_clk(sd_clk),.game_clk(clk),.session_live(live),
         .media_ready(1'b1),.take(take && primed),.sector_req(req),.sector_addr(addr),.sector_data(data),
         .sector_valid(dv),.sector_end(done),.busy(busy),.pcm(pcm),.sample_position(pos),.sample_advance(advance),.song_select(song_select),.primed(primed),.underflow(fault));
-    m2v_game_scene #(.CUSTOM_ENABLE(CUSTOM_ENABLE),.COUNT_BITS(CUSTOM_ENABLE ? 11:FORMAL_CHART ? 10:8),.SONG2_FORMAL(FORMAL_CHART),.M51_VISUAL(FORMAL_CHART),.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0),.THEMED_UI(1),.WATCH_ENABLE(WATCH),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) scene(
+    m2v_game_scene #(.CUSTOM_ENABLE(CUSTOM_ENABLE),.COUNT_BITS(CUSTOM_ENABLE ? 11:FORMAL_CHART ? 10:8),.SONG2_FORMAL(FORMAL_CHART),.M51_VISUAL(FORMAL_CHART),.GAME_CLK_HZ(480000),.INTRO_MS(1),.LIFECYCLE(1),.EXTERNAL_PCM(1),.FORMAL_SONG(1),.AUTO_PLAY(0),.THEMED_UI(1),.WATCH_ENABLE(WATCH),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) scene(.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(auto_mode),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b1),.key_rise(keys),
@@ -132,7 +132,7 @@ module tb_m2v_song02_dual #(parameter integer WATCH=0,FORMAL_CHART=0,CUSTOM_ENAB
             wait(state==5);repeat(10)@(negedge clk);
             if(pos!=expected_count || ms!=(WATCH ? 0:expected_count/48) || expected!=expected_count || scene.perfect_count!=expected_notes || scene.good_count!=0 || scene.miss_count!=0 || scene.max_combo!=expected_notes)$fatal(1,"whole-song RESULT mismatch p/g/m/max=%0d/%0d/%0d/%0d",scene.perfect_count,scene.good_count,scene.miss_count,scene.max_combo);
             snapshot;
-            if(scene.pix_perfect!=expected_notes || scene.pix_max_combo!=expected_notes || scene.u_compositor.perfect_bcd!==(WATCH ? 16'h0000:(song_select ? (FORMAL_CHART ? 16'h0226:16'h0060):16'h0084)) || scene.u_compositor.max_bcd!==(WATCH ? 16'h0000:(song_select ? (FORMAL_CHART ? 16'h0226:16'h0060):16'h0084)))$fatal(1,"RESULT snapshot/BCD mismatch");
+            if(scene.pix_perfect!=expected_notes || scene.pix_max_combo!=expected_notes || scene.legacy_display.u_compositor.perfect_bcd!==(WATCH ? 16'h0000:(song_select ? (FORMAL_CHART ? 16'h0226:16'h0060):16'h0084)) || scene.legacy_display.u_compositor.max_bcd!==(WATCH ? 16'h0000:(song_select ? (FORMAL_CHART ? 16'h0226:16'h0060):16'h0084)))$fatal(1,"RESULT snapshot/BCD mismatch");
             if(left!==0)$fatal(1,"RESULT audio not silent");
             $display("PASS: dual session=%0d song=%0d samples=%0d PERFECT=%0d GOOD=0 MISS=0 MAX=%0d ms=%0d",session,song_select+1,pos,expected_notes,expected_notes,ms);
             command(0);wait(state==2);repeat(50)@(negedge clk);

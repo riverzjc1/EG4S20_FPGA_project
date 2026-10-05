@@ -2,7 +2,7 @@
 // A2 note renderer and gameplay time/feedback are unchanged. No framebuffer,
 // Unicode decoder, per-pixel decimal divide or new image loading path.
 module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMAL=0,M51_VISUAL=0,SCENE_VISUAL=0,
-                          parameter integer BAKED_LABELS=0,CUSTOM_ENABLE=0,
+                          parameter integer BAKED_LABELS=0,CUSTOM_ENABLE=0,LIBRARY_ENABLE=0,
                           parameter integer FORMAL_SONG=0,SONG2_ENABLE=0,
                           parameter integer MUSIC_VISUAL=0,THEMED_UI=0,WATCH_ENABLE=0,JUDGE_BOTTOM=0,
                           parameter [23:0] CORE_COLOR=24'h26b8cc,
@@ -13,6 +13,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
     input wire [120:0] cues,
     input wire [2:0] ui_state,
     input wire selected_song,
+    input wire [4:0] library_song,input wire [31:0] library_available,
     input wire [15:0] ui_time_ms,
     input wire [COUNT_BITS-1:0] perfect_count, good_count, miss_count, combo, max_combo,
     input wire [3:0] note_active,
@@ -64,6 +65,51 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
 
     wire watching=(ui_state==UI_WATCH || ui_state==UI_WATCH_PAUSE);
     wire [23:0] theme_accent=selected_song ? 24'hffd978:24'h8bfce3;
+    wire cursor_right=LIBRARY_ENABLE ? 1'b0:selected_song;
+    wire [4:0] page_left=library_song;
+    function [4:0] next_present;
+        input [4:0] current;reg [4:0] candidate,wrapped;reg found;integer n;
+        begin candidate=current;wrapped=current;found=0;
+            for(n=20;n>=0;n=n-1)begin
+                if(library_available[n])begin
+                    wrapped=n;
+                    if(n>current)begin candidate=n;found=1;end
+                end
+            end
+            next_present=found ? candidate:wrapped;
+        end
+    endfunction
+    // Directory navigation runs once per coherent snapshot, outside the pixel path.
+    reg [4:0] page_right;
+    always @(posedge pix_clk or negedge pix_rst_n)
+        if(!pix_rst_n)page_right<=0;
+        else if(snapshot_update)page_right<=next_present(library_song);
+    function [127:0] song_label;
+        input [4:0] song;
+        begin case(song)
+            0:song_label={"SONG 01",72'd0};
+            1:song_label={"SONG 02",72'd0};
+            2:song_label={"SONG 03",72'd0};
+            3:song_label={"SONG 04",72'd0};
+            4:song_label={"SONG 05",72'd0};
+            5:song_label={"SONG 06",72'd0};
+            6:song_label={"SONG 07",72'd0};
+            7:song_label={"SONG 08",72'd0};
+            8:song_label={"SONG 09",72'd0};
+            9:song_label={"SONG 10",72'd0};
+            10:song_label={"SONG 11",72'd0};
+            11:song_label={"SONG 12",72'd0};
+            12:song_label={"SONG 13",72'd0};
+            13:song_label={"SONG 14",72'd0};
+            14:song_label={"SONG 15",72'd0};
+            15:song_label={"SONG 16",72'd0};
+            16:song_label={"SONG 17",72'd0};
+            17:song_label={"SONG 18",72'd0};
+            18:song_label={"SONG 19",72'd0};
+            19:song_label={"SONG 20",72'd0};
+            default:song_label={"CUSTOM",80'd0};
+        endcase end
+    endfunction
     wire music_visible;
     wire [23:0] music_rgb;
     generate if(FORMAL_SONG && MUSIC_VISUAL)begin : music
@@ -245,7 +291,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
                 if(!M51_VISUAL)label({">",120'd0},TITLE_START_X0+8,TITLE_START_Y,1,0,CYAN);
             end
             UI_SELECT: begin
-                if(CUSTOM_ENABLE)begin
+                if(CUSTOM_ENABLE && !LIBRARY_ENABLE)begin
                     case(note_active[3:1])
                         1:label({"UART RX",72'd0},64,104,7,0,GOLD);
                         2:label({"UART READY",48'd0},64,104,10,0,GOLD);
@@ -260,9 +306,23 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
                         number(max_bcd,selected_song ? SONG_B_TEXT_X:SONG_A_TEXT_X,288,0,WHITE);
                     end
                 end
+                if(LIBRARY_ENABLE)begin
+                    label({"KEY1 PREV",56'd0},64,104,9,0,MUTED);
+                    label({"KEY4 NEXT",56'd0},352,104,9,0,MUTED);
+                    case(note_active[3:1])
+                        1,2:label({"TF LOAD",72'd0},cursor_right ? SONG_B_TEXT_X:SONG_A_TEXT_X,240,7,0,GOLD);
+                        4:label({"TF FAIL",72'd0},cursor_right ? SONG_B_TEXT_X:SONG_A_TEXT_X,240,7,0,PINK);
+                        default:if(note_active[0])number(max_bcd,cursor_right ? SONG_B_TEXT_X:SONG_A_TEXT_X,288,0,WHITE);
+                    endcase
+                    label({"<",120'd0},40,248,1,0,CYAN);
+                    label({">",120'd0},584,248,1,0,CYAN);
+                end
                 if(!BAKED_LABELS) begin
                     label({"SELECT",80'd0},HEADER_X,HEADER_Y,6,1,WHITE);
-                    if(SONG2_ENABLE)begin
+                    if(LIBRARY_ENABLE)begin
+                        label(song_label(page_left),SONG_A_TEXT_X,SONG_TEXT_Y,7,0,library_available[page_left] ? WHITE:MUTED);
+                        label(song_label(page_right),SONG_B_TEXT_X,SONG_TEXT_Y,7,0,library_available[page_right] ? WHITE:MUTED);
+                    end else if(SONG2_ENABLE)begin
                         label({"SONG 01",72'd0},SONG_A_TEXT_X,SONG_TEXT_Y,7,0,WHITE);
                         label({"SONG 02",72'd0},SONG_B_TEXT_X,SONG_TEXT_Y,7,0,WHITE);
                         label({"4 KEYS",80'd0},SONG_A_TEXT_X,SONG_TEXT_Y+32,6,0,MUTED);
@@ -275,9 +335,9 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
                     label({"KEY4 NEXT",56'd0},SONG_B_X0,MENU_HINT_Y,9,0,MUTED);
                     if(WATCH_ENABLE)label({"KEY3 LISTEN",40'd0},192,424,11,0,WHITE);
                 end
-                panel(SONG_A_X0,SONG_A_X1,SONG_Y0,SONG_Y1,selected_song ? MUTED:CYAN,!BAKED_LABELS && !M51_VISUAL);
-                panel(SONG_B_X0,SONG_B_X1,SONG_Y0,SONG_Y1,selected_song ? CYAN:MUTED,!BAKED_LABELS && !M51_VISUAL);
-                label({">",120'd0},selected_song ? SONG_B_TEXT_X:SONG_A_TEXT_X,SONG_CURSOR_Y,1,1,CYAN);
+                panel(SONG_A_X0,SONG_A_X1,SONG_Y0,SONG_Y1,cursor_right ? MUTED:CYAN,!BAKED_LABELS && !M51_VISUAL);
+                panel(SONG_B_X0,SONG_B_X1,SONG_Y0,SONG_Y1,cursor_right ? CYAN:MUTED,!BAKED_LABELS && !M51_VISUAL);
+                label({">",120'd0},cursor_right ? SONG_B_TEXT_X:SONG_A_TEXT_X,SONG_CURSOR_Y,1,1,CYAN);
             end
             UI_PLAY,UI_PAUSE: begin
                 if(FORMAL_SONG)begin
@@ -411,7 +471,7 @@ module m2v_ui_compositor #(parameter integer PRACTICE=0,COUNT_BITS=8,SONG2_FORMA
             end
             UI_WATCH,UI_WATCH_PAUSE: begin
                 label({"LISTEN",80'd0},40,24,6,0,theme_accent);
-                label(selected_song ? {"SONG 02",72'd0}:{"SONG 01",72'd0},40,52,7,0,WHITE);
+                label(LIBRARY_ENABLE ? song_label(library_song):(selected_song ? {"SONG 02",72'd0}:{"SONG 01",72'd0}),40,52,7,0,WHITE);
                 if(!M51_VISUAL)label({"SW2 PAUSE",56'd0},48,432,9,0,WHITE);
                 // A fixed fine sphere occupies the upper right; no game HUD.
                 if(ui_state==UI_WATCH_PAUSE)label({"PAUSE",88'd0},248,424,5,1,GOLD);

@@ -105,6 +105,9 @@ class ChartTests(unittest.TestCase):
         self.assertEqual(stats['dropped'], {'percussion': 1, 'after_song_limit': 1, 'chord_limit': 1, 'dense_onset': 1})
         _, stats = c.midi_draft(path, 0, min_onset_ms=0)
         self.assertEqual(stats['dropped']['same_lane_gap'], 1)
+        extended, stats = c.midi_draft(path, 1, sample_limit=5760000)
+        self.assertEqual(extended[-1][0], 4872000)
+        self.assertNotIn('after_song_limit', stats['dropped'])
 
     def test_midi_capacity_and_negative_offset(self):
         mid = mido.MidiFile(ticks_per_beat=480)

@@ -1,17 +1,19 @@
 // M2 UI state controller. All command inputs are one-clock, debounced events.
 module rhythm_m2_ui_controller #(
     parameter integer CLK_HZ = 50_000_000,
-    parameter integer INTRO_MS = 500, AUDIO_INTRO=0
+    parameter integer INTRO_MS = 500, AUDIO_INTRO=0,LIBRARY_ENABLE=0,SELECT_BITS=1
 ) (
     input  wire        clk,
     input  wire        rst_n,
     input  wire        cmd_start,
     input  wire        cmd_next,
     input  wire        cmd_pause,
+    input wire cmd_previous,set_selected,input wire [4:0] selected_value,
+    input wire [31:0] song_available,
     input  wire        game_finished,
     input  wire        intro_finished,
     output reg  [2:0]  ui_state,
-    output reg         selected_song,
+    output reg [SELECT_BITS-1:0] selected_song,
     output reg  [15:0] ui_time_ms
 );
     localparam [2:0] UI_INTRO  = 3'd0,
@@ -23,6 +25,23 @@ module rhythm_m2_ui_controller #(
     localparam integer MS_DIV = (CLK_HZ < 1000) ? 1 : (CLK_HZ / 1000);
     reg [31:0] ms_divider;
     reg        tick_ms;
+    function [4:0] adjacent_song;
+        input [4:0] current;input backwards;
+        reg [4:0] candidate,wrapped;reg found;integer n;
+        begin
+            candidate=current;wrapped=current;found=0;
+            // Constant bit indices avoid 21 cascaded variable mask selectors.
+            for(n=0;n<21;n=n+1)begin
+                if(song_available[backwards ? n:20-n])begin
+                    wrapped=backwards ? n:20-n;
+                    if(backwards ? n<current:20-n>current)begin
+                        candidate=backwards ? n:20-n;found=1;
+                    end
+                end
+            end
+            adjacent_song=found ? candidate:wrapped;
+        end
+    endfunction
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -60,8 +79,8 @@ module rhythm_m2_ui_controller #(
                     end
                 end
                 UI_SELECT: begin
-                    if (cmd_next) begin
-                        selected_song <= ~selected_song;
+                    if (cmd_next || (LIBRARY_ENABLE && cmd_previous)) begin
+                        selected_song <= LIBRARY_ENABLE ? adjacent_song(selected_song,cmd_previous):~selected_song;
                         ui_time_ms <= 0;
                     end else if (cmd_start) begin
                         ui_state <= UI_PLAY;
@@ -94,6 +113,7 @@ module rhythm_m2_ui_controller #(
                     ui_time_ms <= 0;
                 end
             endcase
+            if(LIBRARY_ENABLE && set_selected)selected_song<=selected_value;
         end
     end
 endmodule

@@ -9,6 +9,7 @@ import json
 import struct
 import sys
 import time
+import zipfile
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
@@ -63,7 +64,7 @@ def read_csv(path: Path) -> list[tuple[int, int, int]]:
     return notes
 
 
-def validate(notes: list[tuple[int, int, int]], song: int) -> None:
+def validate(notes: list[tuple[int, int, int]], song: int, sample_limit=None) -> None:
     if song not in (0, 1):
         raise ValueError('song 必须为0(Song01)或1(Song02)')
     if not 1 <= len(notes) <= CAPACITY:
@@ -72,15 +73,15 @@ def validate(notes: list[tuple[int, int, int]], song: int) -> None:
     for i, (sample, lane, flags) in enumerate(notes, 1):
         if lane not in range(4) or flags != 0:
             raise ValueError(f'事件 {i}: lane必须0..3，flags必须0(Tap)')
-        if not 0 <= sample <= SONG_SAMPLES[song] - 14401:
+        if not 0 <= sample <= (SONG_SAMPLES[song] if sample_limit is None else sample_limit) - 14401:
             raise ValueError(f'事件 {i}: 时间超出歌曲可判定区间（末尾留300ms）')
         if sample < previous or sample <= lane_last[lane]:
             raise ValueError(f'事件 {i}: 时间倒退或同lane重复时间；和弦使用不同lane')
         previous, lane_last[lane] = sample, sample
 
 
-def compile_chart(notes: list[tuple[int, int, int]], song: int) -> bytes:
-    validate(notes, song)
+def compile_chart(notes: list[tuple[int, int, int]], song: int, sample_limit=None) -> bytes:
+    validate(notes, song, sample_limit)
     counts = Counter(lane for _, lane, _ in notes)
     header = HEADER.pack(b'M6CT', 1, song, len(notes), len(notes) * EVENT.size,
                          *(counts[lane] for lane in range(4)))
@@ -88,7 +89,7 @@ def compile_chart(notes: list[tuple[int, int, int]], song: int) -> bytes:
     return packet + struct.pack('<H', crc16(packet))
 
 
-def decode_chart(data: bytes) -> tuple[list[tuple[int, int, int]], int]:
+def decode_chart(data: bytes, sample_limit=None) -> tuple[list[tuple[int, int, int]], int]:
     if len(data) < HEADER.size + 2:
         raise ValueError('文件不足一个header')
     magic, version, song, count, length, *lanes = HEADER.unpack_from(data)
@@ -97,7 +98,7 @@ def decode_chart(data: bytes) -> tuple[list[tuple[int, int, int]], int]:
     if len(data) != HEADER.size + length + 2 or crc16(data[:-2]) != struct.unpack('<H', data[-2:])[0]:
         raise ValueError('文件长度或CRC错误')
     notes = list(EVENT.iter_unpack(data[HEADER.size:-2]))
-    validate(notes, song)
+    validate(notes, song, sample_limit)
     counts = Counter(lane for _, lane, _ in notes)
     if lanes != [counts[i] for i in range(4)]:
         raise ValueError('lane count不匹配')
@@ -122,7 +123,7 @@ def statistics(notes: list[tuple[int, int, int]]) -> dict:
 
 def midi_draft(path: Path, song: int, offset_ms: float = 0,
                min_onset_ms: float = 60, min_lane_ms: float = 150,
-               max_chord: int = 4, include_drums: bool = False) -> tuple[list, dict]:
+               max_chord: int = 4, include_drums: bool = False, sample_limit=None) -> tuple[list, dict]:
     import mido
     if min_onset_ms < 0 or min_lane_ms <= 0 or not 1 <= max_chord <= 4:
         raise ValueError('间距须非负（同lane须>0），max-chord须1..4')
@@ -144,7 +145,7 @@ def midi_draft(path: Path, song: int, offset_ms: float = 0,
             dropped['before_zero'] += 1
             continue
         sample = ms_to_sample(str(ms))
-        if sample > SONG_SAMPLES[song] - 14401:
+        if sample > (SONG_SAMPLES[song] if sample_limit is None else sample_limit) - 14401:
             dropped['after_song_limit'] += 1
             continue
         groups[sample].append((msg.note, msg.velocity))
@@ -179,7 +180,7 @@ def midi_draft(path: Path, song: int, offset_ms: float = 0,
         if accepted:
             last_onset = sample
     notes.sort()
-    validate(notes, song)
+    validate(notes, song, sample_limit)
     return notes, {'draft_only': True, 'mapping': '(pitch-60)%4; chord collision uses next free lane',
                    'offset_ms': offset_ms, 'dropped': dict(dropped), **statistics(notes)}
 
@@ -255,6 +256,7 @@ def main(argv=None) -> int:
     p.add_argument('--min-lane-ms', type=float, default=150)
     p.add_argument('--max-chord', type=int, default=4)
     p.add_argument('--include-drums', action='store_true')
+    p.add_argument('--duration-seconds', type=float, help='新曲包的实际音乐时长，最大120秒')
     for command in ('upload',):
         p = sub.add_parser(command, help='UART即时上传，断电恢复TF记录')
         p.add_argument('input', type=Path)
@@ -272,9 +274,31 @@ def main(argv=None) -> int:
         if command != 'tf-status':
             p.add_argument('--backup', type=Path, required=True)
     sub.add_parser('ports')
+    p = sub.add_parser('song-build', help='48kHz单声道WAV/PCM + 可编辑CSV生成新曲目包')
+    p.add_argument('--audio', type=Path, required=True)
+    p.add_argument('--chart', type=Path, required=True)
+    p.add_argument('--song', type=int, choices=range(3, 21), required=True)
+    p.add_argument('--title', default='')
+    p.add_argument('-o', '--output', type=Path, required=True)
+    for command in ('song-import', 'song-delete', 'song-status', 'song-plan'):
+        p = sub.add_parser(command, help='独立TF曲目库；原双曲和CUSTOM保留')
+        if command in ('song-import', 'song-plan'):
+            p.add_argument('--pack', type=Path, required=True)
+            p.add_argument('--songs', type=int, nargs='+', choices=range(3, 21), required=True)
+        if command == 'song-delete':
+            p.add_argument('--songs', type=int, nargs='+', choices=range(3, 21), required=True)
+        if command != 'song-plan':
+            target = p.add_mutually_exclusive_group(required=True)
+            target.add_argument('--image', type=Path)
+            target.add_argument('--drive')
+        if command in ('song-import', 'song-delete'):
+            p.add_argument('--backup', type=Path, required=True, help='新建备份目录')
     args = parser.parse_args(argv)
     try:
-        if args.command in ('inspect', 'compile'):
+        if args.command.startswith('song-'):
+            from song_library import execute, build
+            result = build(args) if args.command == 'song-build' else execute(args)
+        elif args.command in ('inspect', 'compile'):
             notes = read_csv(args.input)
             validate(notes, args.song)
             result = statistics(notes)
@@ -283,8 +307,13 @@ def main(argv=None) -> int:
                 args.output.write_bytes(packet)
                 result.update(output=str(args.output), bytes=len(packet), crc16=f'{crc16(packet[:-2]):04x}')
         elif args.command == 'midi':
+            limit = None
+            if args.duration_seconds is not None:
+                if not 0.3 < args.duration_seconds <= 120:
+                    raise ValueError('duration-seconds 须大于0.3且不超过120')
+                limit = ms_to_sample(str(args.duration_seconds * 1000))
             notes, result = midi_draft(args.input, args.song, args.offset_ms, args.min_onset_ms,
-                                        args.min_lane_ms, args.max_chord, args.include_drums)
+                                        args.min_lane_ms, args.max_chord, args.include_drums, limit)
             write_csv(args.output, notes)
             args.output.with_suffix('.stats.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
         elif args.command.startswith('tf-'):
@@ -313,7 +342,7 @@ def main(argv=None) -> int:
                         result = read_ack(port, 0x20)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
-    except (ValueError, OSError, TimeoutError, ImportError) as exc:
+    except (ValueError, OSError, TimeoutError, ImportError, zipfile.BadZipFile, KeyError) as exc:
         print(f'ERROR: {exc}', file=sys.stderr)
         return 1
 

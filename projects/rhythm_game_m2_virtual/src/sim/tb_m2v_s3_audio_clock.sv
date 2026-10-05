@@ -4,7 +4,7 @@ module tb_m2v_s3_audio_clock;
     always #10 clk=~clk;
     always #20 pix_clk=~pix_clk;
     wire valid;wire [15:0] game_ms;
-    m2v_game_scene dut(
+    m2v_game_scene dut(.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .uart_rx(1'b1),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(1'b0),.rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(enable),
         .key_rise(4'd0),.cmd_start(1'b0),.cmd_next(1'b0),.cmd_pause(1'b0),.game_ui_state(),.selected_song(),.pix_frame_start(1'b0),.pixel_x(10'd0),.pixel_y(10'd0),

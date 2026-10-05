@@ -22,7 +22,7 @@ module tb_m2v_m6_tf;
     reg [7:0] sector_data=0;reg sector_valid=0,sector_end=0,initialized=1;
     reg [7:0] card[0:16383];
     integer delay_div=0,index=0,base=0,reads=0;reg flight=0,absent=0,truncated=0;
-    m2v_chart_tf #(.CLK_HZ(921600),.TIMEOUT_CYCLES(20000),.SD_TIMEOUT_CYCLES(30000)) loader(
+    m2v_chart_tf #(.CLK_HZ(921600),.TIMEOUT_CYCLES(20000),.SD_TIMEOUT_CYCLES(30000)) loader(.packet_samples(),.record_valid(),.audio_samples(),.audio_lba(),.load_start(1'b0),.load_package(1'b0),.header_only(1'b0),.load_slot_a(32'd0),.load_slot_b(32'd0),
         .rst_n(rst_n),.clk(game_clk),.sd_clk(sd_clk),.sd_initialized(initialized),
         .sector_data(sector_data),.sector_valid(sector_valid),.sector_end(sector_end),
         .sector_req(tf_req),.sector_addr(tf_addr),.busy_sd(tf_busy_sd),.sd_recover(tf_recover),
@@ -46,7 +46,7 @@ module tb_m2v_m6_tf;
         end
     end
     m2v_game_scene #(.GAME_CLK_HZ(921600),.INTRO_MS(1),.LIFECYCLE(1),.FORMAL_SONG(1),.EXTERNAL_PCM(1),
-        .SONG2_ENABLE(1),.SONG2_FORMAL(1),.SAMPLE_BITS(23),.COUNT_BITS(11),.CUSTOM_ENABLE(1),.TF_CUSTOM_ENABLE(1),.WATCH_ENABLE(1),.MUSIC_VISUAL(0)) dut(
+        .SONG2_ENABLE(1),.SONG2_FORMAL(1),.SAMPLE_BITS(23),.COUNT_BITS(11),.CUSTOM_ENABLE(1),.TF_CUSTOM_ENABLE(1),.WATCH_ENABLE(1),.MUSIC_VISUAL(0)) dut(.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.auto_mode(auto_mode),
         .uart_rx(uart_rx),.tf_boot_busy(boot_busy),.tf_boot_valid(boot_valid),.tf_boot_abort(boot_abort),.tf_fault(tf_fault),.tf_boot_data(boot_data),.tf_prepared(prepared),.tf_committed(committed),.tf_failed(failed),.tf_idle(idle),.uart_tx(uart_tx),.upload_status(upload_status),.pix_frame_start(pix_frame_start),
@@ -136,10 +136,10 @@ module tb_m2v_m6_tf;
                 $fatal(1,"RESULT round=%0d P/G/M/MAX=%0d/%0d/%0d/%0d expected %0d/%0d/%0d/%0d",rounds,dut.perfect_count,dut.good_count,dut.miss_count,dut.max_combo,p,g,m,maxc);
             repeat(700)@(negedge game_clk);
             if(dut.pix_perfect!=p || dut.pix_good!=g || dut.pix_miss!=m || dut.pix_max_combo!=maxc)$fatal(1,"11-bit snapshot CDC");
-            if(p==1024 && dut.u_compositor.perfect_bcd!=16'h1024)$fatal(1,"four-digit P display");
-            if(g==1024 && dut.u_compositor.good_bcd!=16'h1024)$fatal(1,"four-digit G display");
-            if(m==1024 && dut.u_compositor.miss_bcd!=16'h1024)$fatal(1,"four-digit M display");
-            if(maxc==1024 && dut.u_compositor.max_bcd!=16'h1024)$fatal(1,"four-digit MAX display");
+            if(p==1024 && dut.legacy_display.u_compositor.perfect_bcd!=16'h1024)$fatal(1,"four-digit P display");
+            if(g==1024 && dut.legacy_display.u_compositor.good_bcd!=16'h1024)$fatal(1,"four-digit G display");
+            if(m==1024 && dut.legacy_display.u_compositor.miss_bcd!=16'h1024)$fatal(1,"four-digit M display");
+            if(maxc==1024 && dut.legacy_display.u_compositor.max_bcd!=16'h1024)$fatal(1,"four-digit MAX display");
             @(negedge game_clk);cmd_start=1;@(negedge game_clk);cmd_start=0;audio_position=0;
             repeat(15)@(negedge game_clk);if(game_ui_state!=2)$fatal(1,"Replay SELECT");
             rounds=rounds+1;checks=checks+1;

@@ -26,7 +26,7 @@ module tb_m2v_hybrid_spi_rate #(parameter CORE_PROFILE=0,TOKEN_DELAY=160);
   take<=0;
   if(divider==1041)begin divider<=0;take<=primed && !paused;end else divider<=divider+1;
  end
- m2v_demo_audio #(.SAMPLE_BITS(23)) audio(.menu_mode(1'b0),.intro_mode(1'b0),.rst_n(rst),.sd_clk(sd),.game_clk(game),.session_live(init),.song_select(1'b0),
+ m2v_demo_audio #(.SAMPLE_BITS(23)) audio(.dynamic_enable(1'b0),.dynamic_lba(32'd0),.dynamic_samples(23'd0),.menu_mode(1'b0),.intro_mode(1'b0),.rst_n(rst),.sd_clk(sd),.game_clk(game),.session_live(init),.song_select(1'b0),
  .media_ready(init),.take(take),.sector_req(ar),.sector_addr(aa),.sector_data(data),
  .sector_valid(valid && owner==1),.sector_end(ended && owner==1),.busy(),.pcm(pcm),
  .sample_position(position),.sample_advance(advance),.primed(primed),.underflow(underflow));

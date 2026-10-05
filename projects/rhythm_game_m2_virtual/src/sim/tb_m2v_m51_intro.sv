@@ -6,10 +6,10 @@ module tb_m2v_m51_intro #(parameter REAL_ASSET=0);
  reg clk=0,sd=0,pix=0,rst=0,start=0;always #10 clk=~clk;always #2 sd=~sd;always #17 pix=~pix;
  wire [2:0] state;wire [22:0] pos;wire req,live,take,primed,adv,fault;wire [31:0] addr;
  reg [7:0] data=0;reg valid=0,done=0;wire signed [23:0] pcm;
- m2v_demo_audio #(.INTRO_ENABLE(1),.INTRO_SAMPLES(N),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) audio(.menu_mode(1'b0),
+ m2v_demo_audio #(.INTRO_ENABLE(1),.INTRO_SAMPLES(N),.SAMPLE_BITS(23),.SONG2_ENABLE(1)) audio(.dynamic_enable(1'b0),.dynamic_lba(32'd0),.dynamic_samples(23'd0),.menu_mode(1'b0),
  .rst_n(rst),.game_clk(clk),.sd_clk(sd),.session_live(live),.media_ready(1'b1),.take(take && primed),.intro_mode(state==0),.song_select(1'b0),
  .sector_req(req),.sector_addr(addr),.sector_data(data),.sector_valid(valid),.sector_end(done),.busy(),.pcm(pcm),.sample_position(pos),.sample_advance(adv),.primed(primed),.underflow(fault));
- m2v_game_scene #(.INTRO_AUDIO(1),.INTRO_SAMPLES(N),.GAME_CLK_HZ(480000),.LIFECYCLE(1),.SAMPLE_BITS(23),.SONG2_ENABLE(1),.FORMAL_SONG(1),.EXTERNAL_PCM(1),.M51_VISUAL(1)) scene(
+ m2v_game_scene #(.INTRO_AUDIO(1),.INTRO_SAMPLES(N),.GAME_CLK_HZ(480000),.LIFECYCLE(1),.SAMPLE_BITS(23),.SONG2_ENABLE(1),.FORMAL_SONG(1),.EXTERNAL_PCM(1),.M51_VISUAL(1)) scene(.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),
  .rst_n(rst),.game_clk(clk),.pix_clk(pix),.enable(1'b0),.key_rise(4'd0),.cmd_start(start),.cmd_next(1'b0),.cmd_pause(1'b0),.auto_mode(1'b0),

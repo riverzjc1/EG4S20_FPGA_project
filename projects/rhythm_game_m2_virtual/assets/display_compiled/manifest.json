@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "resolution": [
+    640,
+    480
+  ],
+  "frozen_font_source": "m2v_ui_compositor.v",
+  "sprites": 52,
+  "command_words": 252,
+  "mask_words": 871,
+  "unique_row_lists": 53,
+  "y_bands": 56,
+  "max_commands_per_line": 12,
+  "files": {
+    "m3_columns.hex": "0a7fd799d9939deffa3fd016187b98faa2e8ca49ee87348575f0b4cf9451001d",
+    "m3_rows.hex": "b59707722604621e582543d4721e070f45244b9312c4c6b977eb9eb6624c4012",
+    "music_columns.hex": "1eea5d39f48b66d2d0d7bd03bd7122ed6d0007ac85fbf7e8f4243fb3329d78d8",
+    "music_intro_rows.hex": "d5db91fbbb0fe8f9dcc7c82cfb62f09ea53b93db091e9c21ccef63c40bce2a84",
+    "music_material_pixels.hex": "4bc47527fe595ba7f0ad005153e648b75577a35672a4e93463bf31e5f8783622",
+    "music_material_rows.hex": "f5c47f4db9fdd2fff46e71b216aff42178da27b0591c7c3dc974144561d4619b",
+    "music_palette.hex": "2b91275c2db4e1ee85c386b888d237e08400cdb0e65f5546056601327f160340",
+    "music_profiles.hex": "04c849b7d6d9fc779977865db72893d91adca7e71f4f1f7a1d2f15abeef7bd4b",
+    "ui_commands.hex": "ed66cbc14cb891fa117084f4a70ad49f30b37176080fa090afa7192179f222a4",
+    "ui_masks.hex": "c83abe4b6775449d76599065e0881ba342d660c3e71c3fdd1d68d18047640cac",
+    "ui_mask_rows.hex": "ca09056ace7dbe2a76581b888a49a73a9c5518b7d643f7f4050716b4335201ca",
+    "ui_rows.hex": "966039e6abebf2c2a8f10192d3cf1a1d9f7dd66bb6e0fb5ff741f51034879668",
+    "ui_y_bands.hex": "b4e71d29cfa83680fbad1a09b8342a67cf423f8476db08b2c65cab8c6be3e132"
+  }
+}

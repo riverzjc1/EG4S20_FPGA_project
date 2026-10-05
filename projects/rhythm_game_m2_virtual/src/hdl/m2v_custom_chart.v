@@ -3,9 +3,10 @@
 // No memory reset, asynchronous read, or PLAY-side write port.
 module m2v_custom_chart #(
     parameter integer CLK_HZ=50_000_000,TIMEOUT_CYCLES=CLK_HZ*2,
-    parameter integer SONG1_SAMPLES=1920000,SONG2_SAMPLES=4320000
+    parameter integer SONG1_SAMPLES=1920000,SONG2_SAMPLES=4320000,LIBRARY_ENABLE=0
 )(
     input wire clk,rst_n,allow_upload,
+    input wire package_mode,input wire [22:0] package_samples,
     input wire [7:0] rx_data,input wire rx_valid,rx_error,
     output wire [7:0] tx_data,output wire tx_valid,input wire tx_ready,
     input wire [43:0] heads,
@@ -104,7 +105,19 @@ module m2v_custom_chart #(
         end
     endtask
     wire [17:0] lane_sum={2'd0,stage_counts[0]}+stage_counts[1]+stage_counts[2]+stage_counts[3];
-    wire [31:0] song_limit=(stage_song ? SONG2_SAMPLES:SONG1_SAMPLES)-14401;
+    wire [31:0] limit_value=(LIBRARY_ENABLE && package_mode ? {9'd0,package_samples}:(stage_song ? SONG2_SAMPLES:SONG1_SAMPLES))-14401;
+    wire [31:0] song_limit;
+    generate if(LIBRARY_ENABLE)begin : registered_duration_limit
+        reg [31:0] limit_d;
+        // Header ACK completes before PAYLOAD. The checked packet duration
+        // stays fixed throughout the transaction, away from event validation.
+        always @(posedge clk or negedge rst_n)
+            if(!rst_n)limit_d<=0;
+            else if(state==HEADER_CHECK)limit_d<=limit_value;
+        assign song_limit=limit_d;
+    end else begin
+        assign song_limit=limit_value;
+    end endgenerate
     wire [1:0] lane=event_lane[1:0];
     wire [10:0] write_offset=stage_base[lane]+seen[lane];
     integer i;

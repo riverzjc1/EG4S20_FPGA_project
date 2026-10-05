@@ -11,14 +11,14 @@ module tb_m2v_s3_ui;
     reg [15:0] time_ms=2000;
     reg [23:0] bg[0:307199];
     wire [23:0] rgb,art_rgb;
-    m2v_ui_compositor #(.PRACTICE(1)) dut(
+    m2v_ui_compositor #(.PRACTICE(1)) dut(.library_song(5'd0),.library_available(32'd0),
         .pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
         .pixel_x(x),.pixel_y(y),.cues(121'd0),.background_rgb(bg[y*640+x]),.ui_state(state),
         .selected_song(song),.ui_time_ms(time_ms),.perfect_count(p),.good_count(g),
         .miss_count(m),.combo(c),.max_combo(max_c),.note_active(4'hf),
         .judge_type(judge),.judge_lane(2'd0),.judge_flash_ms(flash),
         .spectrum(32'h80604020),.pixel_rgb(rgb));
-    m2v_ui_compositor #(.PRACTICE(1),.BAKED_LABELS(1)) art(
+    m2v_ui_compositor #(.PRACTICE(1),.BAKED_LABELS(1)) art(.library_song(5'd0),.library_available(32'd0),
         .pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
         .pixel_x(x),.pixel_y(y),.cues(121'd0),.background_rgb(bg[y*640+x]),.ui_state(state),
         .selected_song(song),.ui_time_ms(time_ms),.perfect_count(p),.good_count(g),

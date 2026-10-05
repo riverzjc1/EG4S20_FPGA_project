@@ -40,7 +40,13 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     always @(posedge clk or posedge reset_switch)
         if (reset_switch) startup_count<=0;
         else if (!(&startup_count)) startup_count<=startup_count+1'b1;
-    wire rst_n=(&startup_count) && !reset_switch;
+    // Register the terminal decode before it fans out to the PLLs/reset trees.
+    // Async assertion remains immediate; release gains one oscillator cycle.
+    reg startup_done=1'b0;
+    always @(posedge clk or posedge reset_switch)
+        if(reset_switch)startup_done<=0;
+        else startup_done<=&startup_count;
+    wire rst_n=startup_done && !reset_switch;
     sys_pll sys_pll_m0 (
         .refclk(clk), .reset(!rst_n),
         .clk0_out(sd_clk), .clk1_out(mem_clk), .clk2_out(mem_clk_shifted)
@@ -92,7 +98,7 @@ module m2v_board_smoke_top #(parameter integer BACKGROUND_ANIMATION=0,INTRO_AUDI
     wire [10:0] address;
     wire [3:0] dqm;
     wire [31:0] dq;
-    m2v_system_top #(.TF_CUSTOM_ENABLE(1),.CUSTOM_ENABLE(1),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(`HDV_INTRO_SAMPLES),.INTRO_MS(4000),.INTRO_WARMUP_MS(3000),.INTRO_AUDIO_LBA(`HDV_INTRO_AUDIO_LBA),.INTRO_LOCAL_LBA(`HDV_INTRO_LBA),.MENU_AUDIO(1),.MENU_SAMPLES(`HDV_MENU_SAMPLES),.SFX_AUDIO(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.CORE_ANIMATION(1),.MENU_AUDIO_LBA(`HDV_MENU_AUDIO_LBA),.SONG2_LOCAL_LBA(`HDV_SONG2_LBA),.COUNT_BITS(11),.SONG2_FORMAL(1),.M51_VISUAL(1),.LOCAL_FRAMES(`HDV_FRAMES),.LOCAL_SAMPLES_PER_FRAME(`HDV_SAMPLES_PER_FRAME),.LOCAL_LBA(`HDV_LBA),.JUDGE_BOTTOM(`HDV_JUDGE_BOTTOM),.HYBRID_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1),.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
+    m2v_system_top #(.DISPLAY_ASSETS(1),.LIBRARY_ENABLE(1),.TF_CUSTOM_ENABLE(1),.CUSTOM_ENABLE(1),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(`HDV_INTRO_SAMPLES),.INTRO_MS(4000),.INTRO_WARMUP_MS(3000),.INTRO_AUDIO_LBA(`HDV_INTRO_AUDIO_LBA),.INTRO_LOCAL_LBA(`HDV_INTRO_LBA),.MENU_AUDIO(1),.MENU_SAMPLES(`HDV_MENU_SAMPLES),.SFX_AUDIO(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.CORE_ANIMATION(1),.MENU_AUDIO_LBA(`HDV_MENU_AUDIO_LBA),.SONG2_LOCAL_LBA(`HDV_SONG2_LBA),.COUNT_BITS(11),.SONG2_FORMAL(1),.M51_VISUAL(1),.LOCAL_FRAMES(`HDV_FRAMES),.LOCAL_SAMPLES_PER_FRAME(`HDV_SAMPLES_PER_FRAME),.LOCAL_LBA(`HDV_LBA),.JUDGE_BOTTOM(`HDV_JUDGE_BOTTOM),.HYBRID_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1),.SONG2_ENABLE(1),.SAMPLE_BITS(`M5_SONG2_SAMPLE_BITS),
         .SONG2_AUDIO_LBA(`M5_SONG2_AUDIO_LBA),.SONG2_STATIC_LBA(`M5_SONG2_BG_LBA),.SONG2_SAMPLES(`M5_SONG2_AUDIO_SAMPLES),.BACKGROUND_ANIMATION(BACKGROUND_ANIMATION),
         .ANIMATION_FPS(`M5_SONG_ANIMATION_FPS),.ANIMATION_FRAMES(`M5_SONG_ANIMATION_FRAMES),.ANIMATION_LOOP(`M5_SONG_ANIMATION_LOOP),
         .ANIMATION_LBA(`M5_SONG_ANIMATION_LBA),.STATIC_LBA(`M5_SONG_BG_LBA),

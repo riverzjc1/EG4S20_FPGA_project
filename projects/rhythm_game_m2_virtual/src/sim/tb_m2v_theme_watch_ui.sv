@@ -8,7 +8,7 @@ module tb_m2v_theme_watch_ui;
  reg [23:0] bg=0;
  reg [120:0] cues=0;
  wire [23:0] rgb;
- m2v_ui_compositor #(.FORMAL_SONG(1),.SONG2_ENABLE(1),.MUSIC_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1)) dut(
+ m2v_ui_compositor #(.FORMAL_SONG(1),.SONG2_ENABLE(1),.MUSIC_VISUAL(1),.THEMED_UI(1),.WATCH_ENABLE(1)) dut(.library_song(5'd0),.library_available(32'd0),
  .pix_clk(clk),.pix_rst_n(rst),.snapshot_update(update),.pixel_x(x),.pixel_y(y),.background_rgb(bg),
  .cues(cues),.ui_state(state),.selected_song(song),.ui_time_ms(16'd0),.perfect_count(8'd60),
  .good_count(8'd0),.miss_count(8'd0),.combo(8'd42),.max_combo(8'd60),.note_active(4'd0),

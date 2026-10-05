@@ -1,9 +1,11 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model #(parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0,parameter CORE_PROFILE=0,parameter MENU_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter SONG_LIBRARY=0,parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0,parameter CORE_PROFILE=0,parameter MENU_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     localparam IMAGE_BYTES=54+640*480*3;
     reg [7:0] custom_records[0:(TF_CUSTOM ? 16384:1)-1];
+    reg [7:0] library3[0:(SONG_LIBRARY ? 8192:1)-1],library4[0:(SONG_LIBRARY ? 8192:1)-1];
+    reg [7:0] library_pcm3[0:(SONG_LIBRARY ? 32768:1)-1],library_pcm4[0:(SONG_LIBRARY ? 32768:1)-1];
     reg [7:0] pcm[0:3839999];
     reg [7:0] local_media[0:(HYBRID_SUPPORT ? (CORE_PROFILE ? 1044480:276480):1)-1];
     reg [7:0] local_media2[0:(CORE_PROFILE && SONG2_SUPPORT ? 1044480:1)-1];
@@ -51,7 +53,7 @@ module m2v_sd_card_model #(parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parame
                     end
                     if(SONG2_SUPPORT && argument>=32768 && argument<40268)offset=(argument-32768)*512;
                     if(SONG2_SUPPORT && argument>=24576 && argument<26377)begin base=0;offset=(argument-24576)*512;end
-                    if((!FORMAL_MEDIA || argument<8192 || (ANIMATION && argument>=16384 && argument<23588) || (SONG2_SUPPORT && argument>=24576 && argument<26377)) && offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
+                    if(!(SONG_LIBRARY && argument>=262144 && argument<1441792) && (!FORMAL_MEDIA || argument<8192 || (ANIMATION && argument>=16384 && argument<23588) || (SONG2_SUPPORT && argument>=24576 && argument<26377)) && offset>=IMAGE_BYTES+511)$fatal(1,"SD_FIXTURE_ADDRESS %0d",argument);
                     if(FORMAL_MEDIA && argument>=8192 && argument<16384 && offset+512>3840000)$fatal(1,"SD_PCM_ADDRESS");
                     if(CORE_PROFILE && argument>=110592 && argument<112393)begin base=0;offset=(argument-110592)*512;end
                     if(CORE_PROFILE && SONG2_SUPPORT && argument>=112640 && argument<114441)begin base=IMAGE_BYTES;offset=(argument-112640)*512;end
@@ -59,7 +61,22 @@ module m2v_sd_card_model #(parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parame
                     for(i=0;i<512;i=i+1)
                         // Short M5.1 intro transaction fixture reuses known test
                         // bytes, not a production music/intro asset.
-                        if(TF_CUSTOM && argument>=131072 && argument<131104)enqueue(custom_records[(argument-131072)*512+i]);
+                        if(SONG_LIBRARY && argument>=262144 && argument<262160)enqueue(library3[(argument-262144)*512+i]);
+                        else if(SONG_LIBRARY && argument>=327680 && argument<327696)enqueue(library4[(argument-327680)*512+i]);
+                        else if(SONG_LIBRARY && argument>=262160 && argument<262224)enqueue(library_pcm3[(argument-262160)*512+i]);
+                        else if(SONG_LIBRARY && argument>=327696 && argument<327760)enqueue(library_pcm4[(argument-327696)*512+i]);
+                        // Unused B headers retain unrelated raw-card bytes.
+                        // Exercise the real SPI path without assuming erased FF.
+                        else if(SONG_LIBRARY && (argument==294912 || argument==360448))begin
+                            case(i%4)
+                                0:enqueue((argument==294912 ? 8'h2e:8'hc3)+i/4);
+                                1:enqueue(argument==294912 ? 8'h8c:8'h88);
+                                2:enqueue(8'hb4);
+                                3:enqueue(8'h02);
+                            endcase
+                        end
+                        else if(SONG_LIBRARY && argument>=262144 && argument<1441792)enqueue(8'hff);
+                        else if(TF_CUSTOM && argument>=131072 && argument<131104)enqueue(custom_records[(argument-131072)*512+i]);
                         else if(MENU_FIXTURE && argument>=106496 && argument<106509)enqueue(pcm[(argument-106496)*512+i]);
                         else if(CORE_PROFILE && SONG2_SUPPORT && argument>=98304 && argument<100344)enqueue(local_media2[(argument-98304)*512+i]);
                         else if(CORE_PROFILE && argument>=94208 && argument<96248)enqueue(local_media[(argument-94208)*512+i]);
@@ -91,9 +108,15 @@ module m2v_sd_card_model #(parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parame
         end else bitpos=bitpos+1;
     end
     initial begin
+        if(SONG_LIBRARY)begin
+            $readmemh("record3.hex",library3);$readmemh("record4.hex",library4);
+            fd=$fopen("library3_audio.pcm","rb");count=$fread(library_pcm3,fd);$fclose(fd);if(count!=32768)$fatal(1,"Song03 PCM prefix missing");
+            fd=$fopen("library4_audio.pcm","rb");count=$fread(library_pcm4,fd);$fclose(fd);if(count!=32768)$fatal(1,"Song04 PCM prefix missing");
+        end
         if(TF_CUSTOM)begin
             for(i=0;i<16384;i=i+1)custom_records[i]=8'hff;
-            $readmemh("tf_s4.hex",custom_records,0,8191);
+            if(SONG_LIBRARY)$readmemh("record_custom.hex",custom_records,0,8191);
+            else $readmemh("tf_s4.hex",custom_records,0,8191);
         end
         if(FORMAL_MEDIA)begin
             image0=FULLSCREEN ? "../assets/ui/fullscreen_640x480_m2/ui_play_bg.bmp":"../assets/ui/current_640x480/ui_play_bg.bmp";

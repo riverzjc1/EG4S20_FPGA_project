@@ -9,7 +9,7 @@ module tb_m2v_m3_ui;
     reg [120:0] cues=0;
     reg [23:0] bg[0:307199];
     wire [23:0] rgb;
-    m2v_ui_compositor #(.FORMAL_SONG(1)) dut(.pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
+    m2v_ui_compositor #(.FORMAL_SONG(1)) dut(.library_song(5'd0),.library_available(32'd0),.pix_clk(clk),.pix_rst_n(rst_n),.snapshot_update(update),
         .pixel_x(x),.pixel_y(y),.background_rgb(bg[y*640+x]),.cues(cues),.ui_state(state),.selected_song(1'b0),
         .ui_time_ms(16'd2000),.perfect_count(8'd84),.good_count(8'd12),.miss_count(8'd3),.combo(8'd50),.max_combo(8'd60),
         .note_active(4'd0),.judge_type(judge),.judge_lane(2'd0),.judge_flash_ms(flash),.spectrum(32'd0),.pixel_rgb(rgb));
