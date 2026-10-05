@@ -1,3 +1,5 @@
+> **2026-10-05 当前权威入口：** 先读 [队友交接：从GitHub开始](docs/队友交接_从GitHub开始.md)。正式功能基线为23号/Git `da3dac13dab72f09e45a64401171e1aa2ba8349a`：TF20曲、PC编谱、双bank保护、Visual Event及PLAY/LISTEN实板功能已核收；Piano尚未实现，美术观感待后续改进。routed15781 LUT（80.52%）、8805 FF、63 BRAM、5 DSP，setup +0.411ns、hold +0.030ns、TNS0。下方旧日期的时序失败、未到板/未板测、TF后置和12K资源目标均为历史状态或早期预算；不得用它们覆盖当前核收。新功能仍按现有资源审计与时序要求验证。官样和媒体外部依赖、安装包、验证命令见交接入口。
+
 # FPGA 比赛工作流：安路 TD · 选题一为主/选题五备选 · 四键下落式音游平台（主方案）
 
 > 面向代码智能体（Codex / Claude / 其他 Agent）的项目级指令，等价于 Claude Code 的 `CLAUDE.md`。

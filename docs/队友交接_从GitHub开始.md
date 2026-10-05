@@ -1,0 +1,72 @@
+# 队友与 AI agent：从 GitHub 开始
+
+更新：2026-10-05。**当前正式功能基线为23号，Git `da3dac13dab72f09e45a64401171e1aa2ba8349a`。** 后续环境与文档提交不改变该位流。旧版记录仅供追溯，不代表当前状态。
+
+## 先读这几份
+
+1. 根目录 [AGENTS.md](../AGENTS.md)：工程与提交纪律。
+2. [23号网页核收入口](../projects/rhythm_game_m2_virtual/tests/2026-10-05-visual-event-review.md)：代码、测试日志、面积、STA、bit与实板反馈。
+3. [Visual Event设计与核收](M6_Visual_Event_设计与核收.md)、[PC工具](../projects/rhythm_game_m2_virtual/tools/m6_chart/README.md)。
+4. [资源审计](FPGA_RESOURCE_AUDIT.md)、[Piano接口与实施顺序](M6.5_Piano_接口审查与实施顺序.md)。
+
+已通过：20曲TF目录、CSV/MIDI编谱与曲包工具、CRC双bank提交/回退、Manual/Live Auto、Pause、Result、Replay、独立LISTEN；Song05演出脚本和旧四曲已实板核收。独立CUSTOM与SELECT音符数量已隐藏，底层接口仍保留。
+
+**尚未完成：Piano正式模式；演出美术质量改进；Song05完整100秒HDMI自动长测。** 用户认可功能，但认为特效观感不达预期，暂缓美术修改。不能把Piano接口审查写成实现成果。
+
+最终routed：15781 LUT（80.52%）、8805 FF、63/64 BRAM9K、5 DSP；setup +0.411ns、hold +0.030ns、TNS=0。Piano资源余量有限，超过85%先按现有资源审计流程处理，不直接删功能。
+
+## 安装和配置
+
+TD安装程序放在[队内开发环境 Release](https://github.com/riverzjc1/FPGA_mission1/releases/tag/team-tools-20261005)，不进入Git源码历史。仓库为私有，队友需要登录有访问权限的GitHub账号；AI agent下载附件也需要相应认证。
+
+- 文件：`TD_6.2.1_Engineer_168116.exe`，1953420136字节，产品版本6.2.168.116。
+- SHA256：`7bdd16fccd0b4693f842a25c3f991a0ae103e1063bd4e1e101289740f4c6c925`。
+- 来源：负责人电脑内HX4S20_Contest_202606_v1资料包的原始安装程序；未修改，未附本机授权文件。
+- 手工运行安装程序，阅读安装许可，安装至英文无空格路径，例如 `E:/Anlogic/TD_6.2.1_Engineer_6.2.168.116`。按厂商说明取得有效授权；本机授权能用不代表换电脑自动有效。
+- 其他工具由负责人发群。TD不等于ModelSim：本项目实际验证使用ModelSim 10.4、Python 3.12、Windows PowerShell，以及板卡官样/SDRAM参考模型。没有ModelSim仍可运行PC工具测试，但不能宣称RTL回归通过。
+- 安路[官方FAQ](https://tech.anlogic.com/?cate=32&tp=1)说明了软件授权获取与手册入口。下载器驱动需要按实际设备安装；本板既有核验使用CYUSB。环境脚本不替人接受许可，不自动改驱动或系统安全设置。
+
+先安装Python，再在仓库根运行以下命令。脚本只创建PC工具虚拟环境、安装现有requirements、检查依赖并按需运行PC测试，不写TF或Flash。
+
+```powershell
+& ./projects/rhythm_game_m2_virtual/scripts/setup_team_environment.ps1 -ConfigurePc -RunPcTests
+```
+
+如本机路径不同，可通过脚本参数指定 `-Python`、`-VenvRoot`、`-TdRoot`、`-ModelSim`、`-OfficialHdl`、`-SdramModel`、`-SongPack`。直接运行脚本、不加开关时仅检查环境。报告里的“存在”不是授权或仿真验收结果。
+
+## clone后还缺哪些资料
+
+| 依赖 | 当前原始位置 / 获取方式 | 用途 |
+|---|---|---|
+| TD 6.2.168.116 | 上述GitHub Release | 综合、P&R、bit生成、板卡下载 |
+| ModelSim 10.4与有效授权 | `E:/modeltech64_10.4/win64/vsim.exe`；由队员自行安装 | RTL和媒体仿真 |
+| HX4S20官样 HDL | `E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source`；向负责人取官样资料 | 官方控制器/HDMI核 |
+| SDRAM参考模型 | `E:/FPGA_Sim/vendor_reference/APUG011_v1_2/source_code/model/IS42s32200.v` | 真实SDRAM仿真 |
+| 五曲媒体包 | `E:/AI_codex_workspace/AIGC/song03-07-fpga-playable-pack-v02.zip`；向负责人取音乐归档 | 曲库与真媒体用例 |
+| TF原始备份、完整routed数据库 | 负责人本地 `E:/FPGA_Sim/visual_event_delivery_20261005_01` | 实卡恢复、数据库追溯；不是clone内容 |
+
+部分旧回归驱动的子脚本仍使用原机E盘默认路径。全量复现时先对齐依赖路径或逐项使用已有参数；配置脚本不会宣称已经改好了所有历史脚本。TD/ModelSim运行目录必须为英文无空格路径，且每次回归使用新的RunRoot。
+
+## 验证层级
+
+- PC检查：上述配置脚本的 `-RunPcTests`，不需要板卡或TD。
+- 已归档证据审查：网页核收入口里的日志、输入哈希、最终 `s4_pr.timing` / `s4_phy.ts`。原驱动失败与等价TB修正均已明示，不能改成“一次全绿”。
+- 全量软件回归：`scripts/run_m6_regression.ps1 -VisualEvents -RunRoot <新英文路径>`，需官样、ModelSim、音乐包和脚本默认依赖齐全。
+- 综合/P&R：`scripts/run_board_smoke.ps1 -M6TfTiming -RunRoot <新英文路径>`，可用 `-TdRoot -OfficialHdl -ModelSim`指定位置。
+- 实板：必须有真实板卡并记录反馈，源码审查或仿真不能代替实板验收。TF是原始扇区格式，不要格式化，不要直接拖CSV进卡。
+
+## 板卡四文档仍在
+
+| 文档 | 作用 |
+|---|---|
+| [BOARD_SUMMARY.md](BOARD_SUMMARY.md) | 板卡规格、资料来源与证据 |
+| [GPIO_INTERFACE.md](GPIO_INTERFACE.md) | 四键控制器接口与接线 |
+| [MECHANICAL_REQUIREMENTS.md](MECHANICAL_REQUIREMENTS.md) | 机械需求及未知尺寸 |
+| [MECH_DESIGN_BRIEF.md](MECH_DESIGN_BRIEF.md) | 给机械设计AI的摘要 |
+| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | 额外的冲突与待确认记录 |
+
+这些是板卡/四键控制器资料；25键钢琴键盘不能照搬四键接口，需另读Piano接口审查。`docs/FPGA-Keypad_接口资料/`还有归档副本；接续入口以本表根目录文档及更新的具体接口证据为准，UNKNOWN不得猜测填入。
+
+## 给 AI agent 的接续提示
+
+> 先读AGENTS.md和docs/队友交接_从GitHub开始.md，当前正式功能基线为23号/da3dac13dab72f09e45a64401171e1aa2ba8349a。历史报告不能覆盖当前核收。先检查依赖，再只实现队员指定任务。Piano尚未实现，美术修改暂缓。保留音频、判定窗口、既有视觉、PLAY/LISTEN/Pause/Replay/Result、20曲目录和CRC双bank保护。只对本次改动进行必要验证，未执行的测试不得报通过。不要自行写TF/Flash、改系统安全配置或提交推送；这些操作由当前任务中的明确授权决定。
