@@ -19,7 +19,7 @@ foreach($rel in @('rhythm_game_core.v','rhythm_renderer.v','rhythm_m2_ui_control
 }
 $src=Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v'
 Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
-foreach($name in @('m2v_uart','m2v_custom_chart','m2v_pcm_cdc','m2v_pcm_sequence','m2v_demo_audio','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song02_chart_rom','m2v_song_game','m2v_game_scene')){
+foreach($name in @('m2v_uart','m2v_custom_chart','m2v_pcm_cdc','m2v_pcm_sequence','m2v_demo_audio','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_chart_rom','m2v_song02_chart_rom','m2v_builtin_chart','m2v_song_game','m2v_game_scene')){
     $src=Join-Path $project "src/hdl/$name.v"
     Copy-Item -LiteralPath $src -Destination $RunRoot;$inputs+=$src
 }
@@ -41,10 +41,11 @@ foreach($case in $Cases){if($case -ne 'snapshot'){
 }}
 $inputs+=$PSCommandPath
 $inputs | ForEach-Object {Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv (Join-Path $RunRoot 'sources-sha256.csv') -NoTypeInformation
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_builtin_chart.hex') -Destination $RunRoot
 Push-Location $RunRoot
 try {
     $compile=@('onerror {quit -code 1 -force}','onbreak {quit -code 1 -force}','if {[file exists work]} {vdel -lib work -all}','vlib work',
-        'vlog m2v_uart.v m2v_custom_chart.v m2v_pcm_cdc.v rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v m2v_pcm_sequence.v m2v_demo_audio.v m2v_ui_snapshot.v m2v_music_energy.v m2v_music_visual.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song02_chart_rom.v m2v_song_game.v m2v_game_scene.v')
+        'vlog m2v_uart.v m2v_custom_chart.v m2v_pcm_cdc.v rhythm_game_core.v rhythm_renderer.v rhythm_m2_ui_controller.v rhythm_m2_ui_renderer.v pcm_spectrum_4band.v m2v_pcm_sequence.v m2v_demo_audio.v m2v_ui_snapshot.v m2v_music_energy.v m2v_music_visual.v m2v_ui_compositor.v m2v_chart_rom.v m2v_song02_chart_rom.v m2v_builtin_chart.v m2v_song_game.v m2v_game_scene.v')
     foreach($case in $Cases){
         $top=if($case -eq 'themes'){'tb_m2v_theme_watch_ui'}elseif($case -eq 'watch'){'tb_m2v_song02_dual'}elseif($case -eq 'song02_ui'){'tb_m2v_song02_ui'}elseif($case -eq 'wide_player'){'tb_m2v_song02_wide_player'}elseif($case -eq 'dual'){'tb_m2v_song02_dual'}elseif($case -eq 'snapshot'){'tb_m2v_s3_snapshot_stress'}elseif($case -eq 'song'){'tb_m2v_m2_song'}elseif($case -in @('energy','music_ui')){"tb_m2v_m4_$case"}else{"tb_m2v_m3_$case"}
         $extra=if($case -eq 'watch'){" -gWATCH=1 -gFORMAL_CHART=$Song2Formal"}elseif($case -eq 'dual'){" -gFORMAL_CHART=$Song2Formal"}elseif($case -eq 'snapshot'){' -gFORMAL_CUES=1'}elseif($case -eq 'song'){' -gM4_CHECKS=1'}elseif($case -eq 'player'){" -gPREVIEW_MS=$PreviewMs"}else{''}

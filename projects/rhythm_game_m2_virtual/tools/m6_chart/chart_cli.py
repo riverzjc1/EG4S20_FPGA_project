@@ -276,10 +276,21 @@ def main(argv=None) -> int:
     sub.add_parser('ports')
     p = sub.add_parser('song-build', help='48kHz单声道WAV/PCM + 可编辑CSV生成新曲目包')
     p.add_argument('--audio', type=Path, required=True)
-    p.add_argument('--chart', type=Path, required=True)
+    p.add_argument('--chart', type=Path)
+    p.add_argument('--modes', nargs='+', choices=('play', 'listen'), default=['play', 'listen'])
+    p.add_argument('--events', type=Path, help='optional visual event CSV')
+    p.add_argument('--image', type=Path, action='append', default=[], help='background image in ID order, at most 5')
     p.add_argument('--song', type=int, choices=range(3, 21), required=True)
     p.add_argument('--title', default='')
     p.add_argument('-o', '--output', type=Path, required=True)
+    for command in ('event-compile', 'event-inspect'):
+        p = sub.add_parser(command, help='sample-timed optional visual events')
+        p.add_argument('input', type=Path)
+        p.add_argument('--samples', type=int, required=True)
+        p.add_argument('--images', type=int, default=0)
+        p.add_argument('--capabilities', type=int, choices=(1, 2, 3), default=3)
+        if command == 'event-compile':
+            p.add_argument('-o', '--output', type=Path, required=True)
     for command in ('song-import', 'song-delete', 'song-status', 'song-plan'):
         p = sub.add_parser(command, help='独立TF曲目库；原双曲和CUSTOM保留')
         if command in ('song-import', 'song-plan'):
@@ -295,7 +306,16 @@ def main(argv=None) -> int:
             p.add_argument('--backup', type=Path, required=True, help='新建备份目录')
     args = parser.parse_args(argv)
     try:
-        if args.command.startswith('song-'):
+        if args.command.startswith('event-'):
+            import visual_events as visual
+            if args.command == 'event-compile':
+                payload = visual.compile_events(visual.read_csv(args.input, args.samples, args.images, args.capabilities), args.samples, args.images, args.capabilities)
+                with args.output.open('xb') as output:
+                    output.write(payload)
+            else:
+                payload = args.input.read_bytes()
+            result = visual.inspect(payload, args.samples, args.images, args.capabilities)
+        elif args.command.startswith('song-'):
             from song_library import execute, build
             result = build(args) if args.command == 'song-build' else execute(args)
         elif args.command in ('inspect', 'compile'):

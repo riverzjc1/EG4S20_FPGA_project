@@ -1,6 +1,6 @@
 // Play/pause slice; background and coordinates must be aligned in pix_clk.
 module m2v_game_scene #(
-    parameter integer DISPLAY_ASSETS=0,
+    parameter integer DISPLAY_ASSETS=0,EVENT_ENABLE=0,CLEAN_SELECT=0,
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer LIFECYCLE=0,
     parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,MENU_AUDIO=0,MENU_SAMPLES=768000,SFX_AUDIO=0,
@@ -25,6 +25,7 @@ module m2v_game_scene #(
     input wire tf_boot_busy,tf_boot_valid,tf_boot_abort,tf_fault,input wire [7:0] tf_boot_data,
     output wire tf_prepared,tf_committed,tf_failed,tf_idle,
     input wire [31:0] library_available,input wire library_ready,package_mode,
+    input wire [1:0] library_capabilities,input wire [7:0] visual_state,
     input wire [22:0] package_packet_samples,library_samples,
     output wire [4:0] library_selected,
     input wire pix_frame_start,
@@ -76,7 +77,12 @@ module m2v_game_scene #(
     end else begin
         assign use_custom=use_custom_request;assign engine_song=lifecycle_song;
     end endgenerate
-    wire start_allowed=cmd_start && !upload_busy && (!LIBRARY_ENABLE || (library_ready && (library_selected<2 || custom_valid)));
+    reg watching;
+    wire requested_listen=WATCH_ENABLE && (lifecycle_state==2 ? key_rise[2]:watching);
+    wire mode_allowed=!EVENT_ENABLE || (requested_listen ? library_capabilities[1]:library_capabilities[0]);
+    wire start_allowed=cmd_start && !upload_busy && mode_allowed && (!LIBRARY_ENABLE || (library_ready &&
+        (library_selected<2 || custom_valid || (EVENT_ENABLE && requested_listen))));
+    wire [31:0] menu_available=CLEAN_SELECT ? (library_available & 32'h000fffff):library_available;
     wire next_allowed=LIBRARY_ENABLE ? (cmd_next && !upload_busy):(cmd_next && !upload_busy) ||
         ((custom_committed || (restored_song_pending && lifecycle_state==2)) && custom_valid && lifecycle_song!=custom_song);
     always @(posedge game_clk or negedge global_reset_n)
@@ -128,12 +134,11 @@ module m2v_game_scene #(
         end
     rhythm_m2_ui_controller #(.SELECT_BITS(LIBRARY_ENABLE ? 5:1),.LIBRARY_ENABLE(LIBRARY_ENABLE),.AUDIO_INTRO(INTRO_AUDIO),.CLK_HZ(GAME_CLK_HZ),.INTRO_MS(INTRO_MS)) u_lifecycle (
         .clk(game_clk),.rst_n(global_reset_n),.cmd_start(start_allowed),.cmd_next(next_allowed),.cmd_pause(cmd_pause),
-        .cmd_previous(LIBRARY_ENABLE && key_rise[0] && !upload_busy),.song_available(library_available),
-        .set_selected(LIBRARY_ENABLE && custom_committed && (!tf_boot_busy || !package_mode)),.selected_value(5'd20),
+        .cmd_previous(LIBRARY_ENABLE && key_rise[0] && !upload_busy),.song_available(menu_available),
+        .set_selected(LIBRARY_ENABLE && !CLEAN_SELECT && custom_committed && (!tf_boot_busy || !package_mode)),.selected_value(5'd20),
         .intro_finished(audio_position>=INTRO_SAMPLES),
         .game_finished(FORMAL_SONG ? audio_position>=(library_track ? library_samples:((SONG2_ENABLE && lifecycle_song) ? SONG2_SAMPLES:AUDIO_SAMPLES)):game_time_ms>=(PRACTICE ? 8400 : 2600)),.ui_state(lifecycle_state),.selected_song(lifecycle_index),.ui_time_ms(menu_time)
     );
-    reg watching;
     always @(posedge game_clk or negedge global_reset_n)
         if(!global_reset_n)watching<=0;
         else if(lifecycle_state==1)watching<=0;
@@ -196,13 +201,11 @@ module m2v_game_scene #(
             else if(!play_enable && !intro_play && !menu_play)held<=0;
             else if(sample_tick)held<=demo_pcm;
         if(SFX_AUDIO)begin : feedback_mix
-            reg signed [15:0] effects[0:2047];
-            initial $readmemh("m2v_sfx.hex",effects);
             reg [10:0] effect_address,effect_end;
             reg effect_active;
-            reg signed [15:0] effect_sample;
+            wire signed [15:0] effect_sample;
             reg [COUNT_BITS-1:0] last_perfect,last_good,last_miss;
-            always @(posedge game_clk)effect_sample<=effects[effect_address];
+            m2v_sfx_rom effect_rom(.clk(game_clk),.rst_n(global_reset_n),.address(effect_address),.sample(effect_sample));
             always @(posedge game_clk or negedge global_reset_n)
                 if(!global_reset_n)begin effect_address<=0;effect_end<=0;effect_active<=0;last_perfect<=0;last_good<=0;last_miss<=0;end
                 else begin
@@ -284,10 +287,12 @@ module m2v_game_scene #(
     wire [1:0] pix_judge_type, pix_judge_lane;
     wire [31:0] pix_spectrum;
     wire [120:0] pix_cues;
+    wire [9:0] pix_visual;
     wire [COUNT_BITS-1:0] snapshot_max_combo=(CUSTOM_ENABLE && lifecycle_state==2) ? custom_note_count:max_combo;
-    m2v_ui_snapshot #(.LIBRARY_ENABLE(LIBRARY_ENABLE),.COUNT_BITS(COUNT_BITS),.FORMAL_CUES(FORMAL_SONG)) u_snapshot (
+    m2v_ui_snapshot #(.EVENT_ENABLE(EVENT_ENABLE),.LIBRARY_ENABLE(LIBRARY_ENABLE),.COUNT_BITS(COUNT_BITS),.FORMAL_CUES(FORMAL_SONG)) u_snapshot (
         .src_clk(game_clk), .src_rst_n(rst_n), .src_ui_state(game_ui_state),
-        .src_library_song(library_selected),.src_library_available(library_available),
+        .src_library_song(library_selected),.src_library_available(menu_available),
+        .src_visual({library_capabilities,visual_state}),.pix_visual(pix_visual),
         .pix_library_song(pix_library_song),.pix_library_available(pix_library_available),
         .src_selected_song(selected_song), .src_time_ms(LIFECYCLE && game_ui_state<3 ? menu_time:game_time_ms[15:0]),
         .src_perfect_count(perfect_count), .src_good_count(good_count),
@@ -302,7 +307,8 @@ module m2v_game_scene #(
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
     generate if(DISPLAY_ASSETS)begin : baked_display
-        m2v_asset_compositor #(.COUNT_BITS(COUNT_BITS)) renderer(
+        m2v_asset_compositor #(.COUNT_BITS(COUNT_BITS),.EVENT_ENABLE(EVENT_ENABLE),.CLEAN_SELECT(CLEAN_SELECT)) renderer(
+            .visual_state(pix_visual),
             .pix_clk(pix_clk),.pix_rst_n(rst_n),.snapshot_update(pix_update),
             .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(background_rgb),.cues(pix_cues),
             .library_song(pix_library_song),.library_available(pix_library_available),.ui_state(pix_ui_state),.selected_song(pix_selected_song),

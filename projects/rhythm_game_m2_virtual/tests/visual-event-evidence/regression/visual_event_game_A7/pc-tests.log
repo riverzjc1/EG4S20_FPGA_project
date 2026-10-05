@@ -1,0 +1,26 @@
+test_csv_text_decimal_lossless_and_comments (test_chart_cli.ChartTests.test_csv_text_decimal_lossless_and_comments) ... ok
+test_midi_capacity_and_negative_offset (test_chart_cli.ChartTests.test_midi_capacity_and_negative_offset) ... ok
+test_midi_tempo_chords_dense_lane_and_song_limit (test_chart_cli.ChartTests.test_midi_tempo_chords_dense_lane_and_song_limit) ... ok
+test_pc_upload_waits_for_each_ack_and_queries_commit (test_chart_cli.ChartTests.test_pc_upload_waits_for_each_ack_and_queries_commit) ... ok
+test_rejections_and_chords (test_chart_cli.ChartTests.test_rejections_and_chords) ... ok
+test_round_trip_min_normal_226_max_single_lane (test_chart_cli.ChartTests.test_round_trip_min_normal_226_max_single_lane) ... ok
+test_bad_crc_staging_count_and_duration_rejected (test_song_library.LibraryTest.test_bad_crc_staging_count_and_duration_rejected) ... ok
+test_build_editable_wav_and_twenty_slot_bounds (test_song_library.LibraryTest.test_build_editable_wav_and_twenty_slot_bounds) ... ok
+test_independent_slots_commit_delete_and_protected_prefix (test_song_library.LibraryTest.test_independent_slots_commit_delete_and_protected_prefix) ... ok
+test_partial_music_transaction_keeps_committed_old_bank (test_song_library.LibraryTest.test_partial_music_transaction_keeps_committed_old_bank) ... ok
+test_atomic_interruption_every_sector (test_tf_chart.TFTests.test_atomic_interruption_every_sector) ... ok
+test_image_import_delete_protected_media_and_backup (test_tf_chart.TFTests.test_image_import_delete_protected_media_and_backup) ... ok
+test_record_validation_and_wrap (test_tf_chart.TFTests.test_record_validation_and_wrap) ... ok
+test_crc_header_payload_and_reserved_rejected (test_visual_events.VisualTests.test_crc_header_payload_and_reserved_rejected) ... ok
+test_csv_exact_samples_and_reserved_args (test_visual_events.VisualTests.test_csv_exact_samples_and_reserved_args) ... ok
+test_limits_and_bad_grammar (test_visual_events.VisualTests.test_limits_and_bad_grammar) ... ok
+test_listen_only_no_chart_and_unavailable_mode (test_visual_events.VisualTests.test_listen_only_no_chart_and_unavailable_mode) ... ok
+test_max_chart_and_max_event_payload_do_not_overlap (test_visual_events.VisualTests.test_max_chart_and_max_event_payload_do_not_overlap) ... ok
+test_newer_bad_event_bank_falls_back_without_deleting_legacy (test_visual_events.VisualTests.test_newer_bad_event_bank_falls_back_without_deleting_legacy) ... ok
+test_roundtrip_all_ops_same_timestamp_and_optional_empty (test_visual_events.VisualTests.test_roundtrip_all_ops_same_timestamp_and_optional_empty) ... ok
+test_song_build_prepare_and_complete_asset_hash (test_visual_events.VisualTests.test_song_build_prepare_and_complete_asset_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.105s
+
+OK

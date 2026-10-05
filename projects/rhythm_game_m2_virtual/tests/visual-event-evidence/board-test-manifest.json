@@ -1,0 +1,15 @@
+{
+  "state": "FLASH_PROGRAM_VERIFY_AND_TF_WRITE_PASS_DISPLAY_AUDIO_SMOKE_PENDING",
+  "recorded": "2026-10-05T19:59:02.086900+08:00",
+  "formal_release": false,
+  "device": "EG4S20BG256",
+  "bit": "E:\\FPGA_Sim\\visual_event_review_20261005_01\\download\\TEST_ONLY_M6_VISUAL_EVENT.bit",
+  "bit_sha256": "1c49ec9ae9a6b99e57b4cb304cb86e8a0460f6f91d33e9989cc7c740617c0a82",
+  "routed_database_sha256": "b7798b1cb516d31960f0005a253e3ce58c9a166396ee95c88a4247f5855c79f4",
+  "program_and_verify_log": "E:\\FPGA_Sim\\visual_event_review_20261005_01\\program-test-only.log",
+  "program_and_verify_log_sha256": "9a53636f1753829f80bedb46d7806950522a9daa18d675a7f973088122211032",
+  "tf": "Song05 A bank sequence1 COMMITTED; full stage/final readback and protected prefix checks PASS",
+  "physical_display_audio_smoke": "PENDING",
+  "tf_receipt_sha256": "21c18661c034c3c3dc9028ad9e6847553db753d800af49ccff459a5621a38ed1",
+  "source_reference": "This Git review commit; frozen formal baseline 6556b27dce7b39e7519bce145dd33d7156be934c"
+}

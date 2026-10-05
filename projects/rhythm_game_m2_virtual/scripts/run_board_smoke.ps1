@@ -1,9 +1,10 @@
-﻿param(
+param(
     [string]$RunRoot=('E:\FPGA_Sim\board_smoke_' + (Get-Date -Format 'yyyyMMdd_HHmmss')),
     [string]$TdRoot='E:\Anlogic\TD_6.2.1_Engineer_6.2.168.116',
     [string]$OfficialHdl='E:\FPGA_Sim\hx4s20_official_2026\lab_ex5_i2s\src\user_source\hdl_source',
     [string]$ModelSim='E:\modeltech64_10.4\win64\vsim.exe',
     [ValidateSet('off','low','medium','high')][string]$PlaceHoldFix='medium',
+    [ValidateRange(1,100)][int]$PlaceSeed=3,
     [switch]$HighTiming,
     [switch]$CompactPacking,
     [switch]$M6TfTiming
@@ -40,7 +41,7 @@ foreach($name in @('hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.
 Add-Source (Join-Path $OfficialHdl 'hdmi1.4b_transmitter_core/hdmi_1_4b_transmitter_core_wrapper.enc.v') 'hdmi_1_4b_transmitter_core_wrapper.enc.v'
 foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){Add-Source (Join-Path $projects "rhythm_game_mvp/src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $projects 'audio_visualizer_prototype/src/hdl/pcm_spectrum_4band.v') 'pcm_spectrum_4band.v'
-foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_asset_compositor','m2v_music_assets','m2v_chart_rom','m2v_song02_chart_rom','m2v_song_game','m2v_uart','m2v_chart_tf','m2v_song_library','m2v_custom_chart','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_sector_arbiter','m2v_hybrid_sector_arbiter','m2v_local_animation','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
+foreach($name in @('m2v_pcm_sequence','m2v_ui_snapshot','m2v_music_energy','m2v_music_visual','m2v_ui_compositor','m2v_asset_compositor','m2v_music_assets','m2v_chart_rom','m2v_song02_chart_rom','m2v_builtin_chart','m2v_song_game','m2v_uart','m2v_chart_tf','m2v_visual_events','m2v_song_library','m2v_custom_chart','m2v_sfx_rom','m2v_game_scene','m2v_pcm_cdc','m2v_video_axis','m2v_hdmi_output','m2v_sdram_framebuffer','m2v_demo_audio','m2v_animation_clock','m2v_animation_loader','m2v_sector_arbiter','m2v_hybrid_sector_arbiter','m2v_local_animation','m2v_system_top')){Add-Source (Join-Path $project "src/hdl/$name.v") "$name.v"}
 Add-Source (Join-Path $project 'src/board/m2v_board_smoke_top.v') 'm2v_board_smoke_top.v'
 Add-Source (Join-Path $project 'src/board/m2v_board_status.v') 'm2v_board_status.v'
 Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.sdc') -Destination $work
@@ -48,8 +49,14 @@ $inputs.Add((Join-Path $project 'src/board/hx4s20c_smoke.sdc'))
 Copy-Item -LiteralPath (Join-Path $project 'src/board/hx4s20c_smoke.adc') -Destination $work
 $inputs.Add((Join-Path $project 'src/board/hx4s20c_smoke.adc'))
 Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $work
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx_delta.hex') -Destination $work
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_builtin_chart.hex') -Destination $work
 Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $hdl
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx_delta.hex') -Destination $hdl
+Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_builtin_chart.hex') -Destination $hdl
 $inputs.Add((Join-Path $project 'src/board/m2v_sfx.hex'))
+$inputs.Add((Join-Path $project 'src/board/m2v_sfx_delta.hex'))
+$inputs.Add((Join-Path $project 'src/board/m2v_builtin_chart.hex'))
 foreach($asset in (Get-ChildItem -LiteralPath (Join-Path $project 'assets/display_compiled') -File)){
     if($asset.Extension -in @('.hex','.vh')){Copy-Item -LiteralPath $asset.FullName -Destination $work;Copy-Item -LiteralPath $asset.FullName -Destination $hdl;$inputs.Add($asset.FullName)}
 }
@@ -141,7 +148,7 @@ flow_status -file s4_flow.status
 export_db s4_pr.db
 puts "S4_IMPLEMENTATION_FINISHED_NOT_TIMING_ACCEPTANCE"
 exit
-'@.Replace('COMPACT_GATE_OPTIONS',$(if($CompactPacking){'set_param gate pack_effort high'}else{''})).Replace('COMPACT_PLACE_OPTIONS',$(if($CompactPacking){"set_param place pack_mode more_lut_pair"}else{''})).Replace('M6TF_PLACE_OPTIONS',$(if($M6TfTiming){"set_param place seed 3`nset_param place opt_timing ultra`nset_param place logic_level_opt on`nset_param place max_fanout 40`nset_param place post_place_opt ultra"}else{''})).Replace('M6TF_ROUTE_OPTIONS',$(if($M6TfTiming){"set_param route timing greedy`nset_param route post_route_opt high"}else{''})).Replace('PLACE_HOLD_FIX',$(if($M6TfTiming){'on'}else{$PlaceHoldFix})).Replace('HIGH_TIMING_OPTIONS',$(if($HighTiming){"set_param place effort high`nset_param place opt_timing high`nset_param place timing_driven_mode on`nset_param place hfn_opt_effort high"}else{''})) | Set-Content (Join-Path $work 'run.tcl') -Encoding ascii
+'@.Replace('COMPACT_GATE_OPTIONS',$(if($CompactPacking){'set_param gate pack_effort high'}else{''})).Replace('COMPACT_PLACE_OPTIONS',$(if($CompactPacking){"set_param place pack_mode more_lut_pair"}else{''})).Replace('M6TF_PLACE_OPTIONS',$(if($M6TfTiming){"set_param place seed $PlaceSeed`nset_param place opt_timing ultra`nset_param place logic_level_opt on`nset_param place max_fanout 40`nset_param place post_place_opt ultra"}else{''})).Replace('M6TF_ROUTE_OPTIONS',$(if($M6TfTiming){"set_param route timing greedy`nset_param route post_route_opt high"}else{''})).Replace('PLACE_HOLD_FIX',$(if($M6TfTiming){'on'}else{$PlaceHoldFix})).Replace('HIGH_TIMING_OPTIONS',$(if($HighTiming){"set_param place effort high`nset_param place opt_timing high`nset_param place timing_driven_mode on`nset_param place hfn_opt_effort high"}else{''})) | Set-Content (Join-Path $work 'run.tcl') -Encoding ascii
 # Compile and bind the wiring-only harness before synthesis. This is NOT a
 # behavioral SDRAM test: the device primitive here has no memory behavior.
 $lib=(Join-Path $TdRoot 'sim_release/eg4').Replace('\','/')
@@ -165,5 +172,18 @@ try {
     if(!(Test-Path s4_gate.area)){throw "TD gate report missing, exit=$tdExit; see $work"}
     & $ramCheck -AreaReport (Join-Path $work 's4_gate.area') -ConsoleLog (Join-Path $work 'td-console.log') | Tee-Object -FilePath 'ram-inference.log'
     if($tdExit -ne 0 -or !(Test-Path s4_pr.timing)){throw "TD implementation incomplete, exit=$tdExit; see $work"}
-    Write-Output "TD reports ready; timing acceptance must inspect reports: $work"
+    # final_timing.rpt is emitted by route BEFORE the explicit hold repair.
+    # These two reports are generated after fix_hold and match s4_pr.db.
+    $timing=Get-Content s4_pr.timing -Raw
+    $status=Get-Content s4_phy.ts -Raw
+    $metrics=[ordered]@{Report='s4_pr.timing';Database='s4_pr.db';PlaceSeed=$PlaceSeed}
+    foreach($name in @('SWNS','STNS','HWNS','HTNS')){
+        $match=[regex]::Match($timing,($name+':\s*([-0-9.]+)ns'))
+        $check=[regex]::Match($status,($name+':\s*([-0-9.]+)ns'))
+        if(!$match.Success -or !$check.Success -or $match.Groups[1].Value -ne $check.Groups[1].Value){throw "Inconsistent final $name reports"}
+        $metrics[$name]=[double]$match.Groups[1].Value
+    }
+    $metrics | ConvertTo-Json | Set-Content timing-acceptance.json -Encoding UTF8
+    if($timing -notmatch 'Confidence\s*:\s*Routed' -or $metrics.SWNS -lt 0 -or $metrics.HWNS -lt 0 -or $metrics.STNS -ne 0 -or $metrics.HTNS -ne 0){throw "Final routed STA failed: $work/s4_pr.timing"}
+    Write-Output "PASS: final routed STA setup=$($metrics.SWNS) ns hold=$($metrics.HWNS) ns TNS=0; $work"
 } finally {Pop-Location}

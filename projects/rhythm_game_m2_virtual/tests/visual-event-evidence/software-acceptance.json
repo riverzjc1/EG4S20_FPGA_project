@@ -1,0 +1,315 @@
+{
+  "result": "FUNCTIONAL_AND_ROUTED_PASS_WITH_DOCUMENTED_TESTBENCH_REPAIR",
+  "original_full_driver": "FAILED_WARNING_GATE; original logs and partial summary preserved",
+  "snapshot_failure": "Obsolete test width assertion; corrected test independently rerun and passed",
+  "watchdog_warning": {
+    "original": "# ** Warning: tb_m2v_s4_visual_media.sv(124): (vlog-2597) '4000000000' is being treated as 32-bit signed integer and will overflow.",
+    "old_sha256": "5f7138fdd68a71bba0de59b136ec722107723b2917cacd12ef4d8973fa81b44b",
+    "new_sha256": "8e1c638591d84099828d2fb43fb22f4c82dab5ac57ec03c0c7dfe41966ebb7fa",
+    "change": "#4000000000 -> #(64'd4000000000)",
+    "same_actual_deadline_ns": 4000000000,
+    "production_rtl_change": false,
+    "functional_assertion_change": false,
+    "corrected_full_tb_compile": "PASS_ZERO_WARNINGS",
+    "corrected_full_media_rerun": "NOT_PERFORMED; exact source/deadline equivalence checked"
+  },
+  "common_sta_media_inputs": 83,
+  "common_input_differences": 0,
+  "current_sta_input_differences": 0,
+  "timing": {
+    "Report": "s4_pr.timing",
+    "Database": "s4_pr.db",
+    "PlaceSeed": 3,
+    "SWNS": 0.411,
+    "STNS": 0.0,
+    "HWNS": 0.03,
+    "HTNS": 0.0
+  },
+  "logs": [
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\board-adapter\\simulation.log",
+      "sha256": "6af98b51262924a4a08e13031bb0b5089c0d884a9e780d313856b411df20ee36",
+      "markers": [
+        "# PASS: actual board adapter immediate boot load/KEY3 LISTEN/KEY2 GAME/PLAY keys/WATCH isolation/SW1/SW2/SW3"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\builtin-pcm\\dual.log",
+      "sha256": "94ca15756794b8227048f4dc36692115cbe12d0de8c5f9025aed5a2465ff122c",
+      "markers": [
+        "# PASS: dual session=1 song=1 samples=1920000 PERFECT=84 GOOD=0 MISS=0 MAX=84 ms=40000",
+        "# PASS: width boundary sample=2097152 ms=43690 song=2",
+        "# PASS: width boundary sample=3145728 ms=65536 song=2",
+        "# PASS: width boundary sample=4194304 ms=87381 song=2",
+        "# PASS: dual session=2 song=2 samples=4320000 PERFECT=226 GOOD=0 MISS=0 MAX=226 ms=90000",
+        "# PASS: width boundary sample=2097152 ms=43690 song=2",
+        "# PASS: width boundary sample=3145728 ms=65536 song=2",
+        "# PASS: width boundary sample=4194304 ms=87381 song=2",
+        "# PASS: dual session=3 song=2 samples=4320000 PERFECT=226 GOOD=0 MISS=0 MAX=226 ms=90000",
+        "# PASS: dual session=4 song=1 samples=1920000 PERFECT=84 GOOD=0 MISS=0 MAX=84 ms=40000",
+        "# PASS: M2 PCM output CDC source/delivery=12482200/12482200 including menu/pause silence",
+        "# PASS: M4 actual PCM two-song visual changes=11172 pause/SW3 freeze/restart/reset",
+        "# PASS: Song02 dual audio master checked=12480000 four sessions 23bit/17bit pause/resume/replay/reset/CDC RESULT"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\builtin-pcm\\watch.log",
+      "sha256": "abfc46b4382415869dc7b42927cedcaeee39d3cb26eddd9a89265604b958c6d0",
+      "markers": [
+        "# PASS: dual session=1 song=1 samples=1920000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: width boundary sample=2097152 ms=0 song=2",
+        "# PASS: width boundary sample=3145728 ms=0 song=2",
+        "# PASS: width boundary sample=4194304 ms=0 song=2",
+        "# PASS: dual session=2 song=2 samples=4320000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: width boundary sample=2097152 ms=0 song=2",
+        "# PASS: width boundary sample=3145728 ms=0 song=2",
+        "# PASS: width boundary sample=4194304 ms=0 song=2",
+        "# PASS: dual session=3 song=2 samples=4320000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: dual session=4 song=1 samples=1920000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: M2 PCM output CDC source/delivery=12482200/12482200 including menu/pause silence",
+        "# PASS: M4 actual PCM two-song visual changes=11172 pause/SW3 freeze/restart/reset",
+        "# PASS: Song02 dual audio master checked=12480000 four sessions 23bit/17bit pause/resume/replay/reset/CDC RESULT"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\frozen-display\\simulation.log",
+      "sha256": "7bbad3b2954e1134077ccd99618f9038133ccf84fe1ededddd3c3e67301ac0a0",
+      "markers": [
+        "# PASS: DISPLAY ASSETS exact frozen raster frames=249 pixels=76492800"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\library-ui\\library_ui.log",
+      "sha256": "79a033343ec7f68b95d9670e3c17fce6bb41bbb76faf87554086a3e5fa06012e",
+      "markers": [
+        "# PASS: M51 library UI current/next cards sparse directory/full20/CUSTOM pixels=1228800"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\m3-m4-cdc\\music_ui.log",
+      "sha256": "921ba3c4d65fdd0e30808c8e6f206e8a7bc8ff03dccb46e3f0bd2df842f92e21",
+      "markers": [
+        "# PASS: M4 UI 16 segments four bands core sizes, priority, pause/result/restart; frames=21 pixels=6451200 geometry=192 core_unoccluded=259200"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\m3-m4-cdc\\player.log",
+      "sha256": "2edd440d26a34dc685ac253cff569c8a2422d525414f3afcb55972c7f95cf691",
+      "markers": [
+        "# PASS: M3 player samples P +/-4800 G +/-14400 MISS, wrong/repeat/chords; nearest-only 84 previews / configurable 16 stages / exact center; SW3 manual/auto/live/125ms guard/rapid/pause/replay two games checks=2575"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\manual-boundaries\\capacity.log",
+      "sha256": "b335f689118f0ec90a7e73ee301691cf2ad6bc4185445b178d87230fc06e83ce",
+      "markers": [
+        "# PASS: M51 synthetic 520 notes / 130 per lane twice; 10bit P/combo/max/CDC and 8bit lane cursor"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\manual-boundaries\\formal.log",
+      "sha256": "338706b06bee099ef25131187762541812bd31a455c1098ef957a6bc5182294e",
+      "markers": [
+        "# PASS: M51 Formal manual two runs 226 notes 12 doubles; 400ms cues checks=452; signed judgement boundaries; pause/replay"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\menu-audio\\audio.log",
+      "sha256": "d0231f72e4cf4b2bdc98e4f10ea6e71766534999d362590846bc57c5b661bf36",
+      "markers": [
+        "# PASS: M52 actual intro=192000 PCM; menu loops=3; cold source switches/replay=3; actual song excerpts/manual pause/LISTEN no scoring; SFX output samples=10390; all 2136256 PCM pops exact; requests=8351"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\menu-audio\\core1.log",
+      "sha256": "531a370f4f0414deb1311cf20b10873957c962b60b61b4ffb08a3012b992a54b",
+      "markers": [
+        "# PASS: M52 CORE64 local loop=1 sectors=223 loaded=12 rejected=3 late=2 pixel_checks=229562 visible=60984 pause/resume/replay/slow/missing/checksum/timeout/atomic"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\menu-audio\\core2.log",
+      "sha256": "37dc97c03ea727c8c4ec1d798eaea0c8788437b4855796e9ce8918fe5c5327a2",
+      "markers": [
+        "# PASS: M52 CORE64 local loop=1 sectors=223 loaded=12 rejected=3 late=2 pixel_checks=229562 visible=60984 pause/resume/replay/slow/missing/checksum/timeout/atomic"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\menu-audio\\intro.log",
+      "sha256": "81cce9e5d170c69d32b46386f98f474be7367f30bee4c6e1e5d380cb7aaaa6b4",
+      "markers": [
+        "# PASS: M52 CORE64 local loop=1 sectors=206 loaded=11 rejected=3 late=2 pixel_checks=223279 visible=56628 pause/resume/replay/slow/missing/checksum/timeout/atomic"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\real-media\\library_audio\\td_project\\simulation.log",
+      "sha256": "5f99daeb2de785d7bee7e442117fd7c365821203258a0ebeb02f9af12573a08c",
+      "markers": [
+        "# PASS: LIBRARY real SPI dynamic PCM03-04 samples=4800 reads=30 pause/replay/source-CDC"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\real-media\\library_media\\td_project\\simulation.log",
+      "sha256": "4a3485fa01fa33b85de66ad89f4c82bc1d063309b35d1d531e0c817baacc8fe5",
+      "markers": [
+        "# PASS: LIBRARY asset frozen pixels=17508546 HDMI pixels=17508524 audio=45958 ACR=957 info=174 serialized_words=23936983",
+        "# PASS: LIBRARY real SPI directory/PCM03-04/menu-sector handoff/SDRAM/pixels/Pause/Replay/LISTEN samples=7000 loads=2 pixels=10750150 local_checks=43560"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\real-media\\m6_tf_spi\\td_project\\simulation.log",
+      "sha256": "90e72f8d340c9292fe9082cef15769c5ca5f5af9732dcccce41b68820de3c5bb",
+      "markers": [
+        "# PASS: M6 TF real SPI CMD17 -> async FIFO -> production parser CRC/atomic CUSTOM4 sectors=3 bytes=1536"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\real-media\\visual_media\\td_project\\simulation.log",
+      "sha256": "632bc67f7666e56d3f59f687620c36dbfd662d11c6a6cdeac94fc810230bb3f2",
+      "markers": [
+        "# PASS: VISUAL real SPI Song05 PCM/BMP3/SDRAM/HDMI/serial/audio-priority/BLACKOUT/SPECTRUM/WAVE/Pause/Result/LISTEN/Replay samples=6600 pixels=50439885 hdmi=57198259 serial=78229118"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\snapshot-width-fixed\\snapshot.log",
+      "sha256": "19833553b1f004fde3d09982c101f26e919b8cda22bbd5025e933bd4f1c872aa",
+      "markers": [
+        "# PASS: S3 coherent CDC (229 formal + 37 catalog + 10 visual bits) commits=418 busy_requests=1577, three ratios, stopped source, in-flight reset"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\upload-game\\game.log",
+      "sha256": "a1f50291a6d2e9a326ceae719a27f498d19a59f064a5fd4d3271384ef6d5a6f2",
+      "markers": [
+        "# PASS: M6 UART->BRAM->PLAY rounds=16 checks=46 Manual/LiveAuto/Pause/Result/Replay/226/1024/P/G/M/MAX/CDC/builtin preserve"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\upload-game\\library.log",
+      "sha256": "ca27a8e3a891110d102809c61bd6518d0d049127b36fb0afb98a99e2b43ed896",
+      "markers": [
+        "# PASS: M6 LIBRARY directory/left-right/empty-skip/builtin84-226/Song03-04/Manual/Auto/P-G-M/Pause/Result/Replay/CRC-fallback/delete rounds=16 reads=345"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\upload-game\\pc-tests.log",
+      "sha256": "b03ed772f3faf2f2fcaf55aca868fd20f69e7bf526613d6bc98cc2e0cca301af",
+      "markers": [
+        "Ran 21 tests in 1.170s"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\upload-game\\protocol.log",
+      "sha256": "0420762e0ffc02ddb06cc3b3ff1480f5c6c06c8da6552589bba9d77fb40974c1",
+      "markers": [
+        "# PASS: M6 protocol checks=58 commits=5 min/226/1024/singlelane CRC/abort/timeout/atomic preserve"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\upload-game\\tf.log",
+      "sha256": "b7fdf727dd5bbe0f4b90758093db74379fc63fc4e21cc751cb1efb26ec40ffed",
+      "markers": [
+        "# PASS: M6 TF coldboot/replace/delete/torn/CRC/grammar/timeout/FIFO CDC rounds=15 checks=56 reads=97 Manual/Auto/Pause/Result/Replay/builtin/1024"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\upload-game\\uart.log",
+      "sha256": "a81738491229a69a738c7c71e65a776e0377f639db10e263808f297a1c0309bc",
+      "markers": [
+        "# PASS: M6 UART actual 50MHz/115200 8N1 RX=5 TX=4 +/-1.6% baud/glitch/frame/reset"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\upload-game\\visual.log",
+      "sha256": "82dbbdc46ac6e8ff362c2fec228b2e63097ff68022c9489d98908accb3c72a4b",
+      "markers": [
+        "# PASS: M6 VISUAL catalog/capability/hidden-CUSTOM/PLAY/Manual/Auto/LISTEN-only/Pause/Replay/Result/three-BG/events/snapshot-CDC/builtin"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\visual-display\\simulation.log",
+      "sha256": "9e6517617cbf3b275d6a4eb5284b49bfe22401c49641cc2266e56f94ea3e181f",
+      "markers": [
+        "# PASS: VISUAL DISPLAY independent raster BLACKOUT/WAVE16/SPECTRUM/PLAY-core-HUD/LISTEN/Pause/hidden-count frames=31 pixels=9523200"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\visual-loader\\events.log",
+      "sha256": "822474b1b790220ce04dd22291a62b8025519c24e6ab162cc0f25c69bb8b1888",
+      "markers": [
+        "# PASS: VISUAL EVENTS sample deadlines / modes / Pause / Replay / Result / same-time / max128 / empty"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\visual-loader\\pc-tests.log",
+      "sha256": "f976a9c4226e80291a2694dc50d3f0efdbe2b1e8e5c96cba0b7985052b56bd9d",
+      "markers": [
+        "Ran 21 tests in 1.030s"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_full_01\\visual-loader\\tf.log",
+      "sha256": "10e0793f961ec93b8f6ba1c9ec1e1edc42f8a4125e9e49f299764cc2de4d6b68",
+      "markers": [
+        "# PASS: VISUAL TF rounds=10 sectors=42 real FIFO / chart staging / EVENT CRC grammar / matching bank fallback / LISTEN-only / timeout / recovery"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_preview_A7_latency\\simulation.log",
+      "sha256": "e32350611eaa8b68bbf668afa5f5f9c1f2243475d4a330bb65e28d055f44ade9",
+      "markers": [
+        "# PASS: SHARED PREVIEW exact thresholds=249 gameplay clocks=2300 reset/cache/Manual/Auto/chords/Pause"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_game_A7\\game.log",
+      "sha256": "59710feacf00b1ef4fb682b0ed437d7edcaee74a2e0f175871a83a10013e1efd",
+      "markers": [
+        "# PASS: M6 UART->BRAM->PLAY rounds=16 checks=46 Manual/LiveAuto/Pause/Result/Replay/226/1024/P/G/M/MAX/CDC/builtin preserve"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_pcm_A7\\dual.log",
+      "sha256": "cac9ae4db0f54f85292a4b45f6e08aec1f13b9d24b0cbdbf1891b62c1906e7fc",
+      "markers": [
+        "# PASS: dual session=1 song=1 samples=1920000 PERFECT=84 GOOD=0 MISS=0 MAX=84 ms=40000",
+        "# PASS: width boundary sample=2097152 ms=43690 song=2",
+        "# PASS: width boundary sample=3145728 ms=65536 song=2",
+        "# PASS: width boundary sample=4194304 ms=87381 song=2",
+        "# PASS: dual session=2 song=2 samples=4320000 PERFECT=226 GOOD=0 MISS=0 MAX=226 ms=90000",
+        "# PASS: width boundary sample=2097152 ms=43690 song=2",
+        "# PASS: width boundary sample=3145728 ms=65536 song=2",
+        "# PASS: width boundary sample=4194304 ms=87381 song=2",
+        "# PASS: dual session=3 song=2 samples=4320000 PERFECT=226 GOOD=0 MISS=0 MAX=226 ms=90000",
+        "# PASS: dual session=4 song=1 samples=1920000 PERFECT=84 GOOD=0 MISS=0 MAX=84 ms=40000",
+        "# PASS: M2 PCM output CDC source/delivery=12482200/12482200 including menu/pause silence",
+        "# PASS: M4 actual PCM two-song visual changes=11172 pause/SW3 freeze/restart/reset",
+        "# PASS: Song02 dual audio master checked=12480000 four sessions 23bit/17bit pause/resume/replay/reset/CDC RESULT"
+      ]
+    },
+    {
+      "path": "E:\\FPGA_Sim\\visual_event_pcm_A7\\watch.log",
+      "sha256": "2bd583bb24eea15f4453544c6468628fd288298b1069c6cc8e516ebec97d2607",
+      "markers": [
+        "# PASS: dual session=1 song=1 samples=1920000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: width boundary sample=2097152 ms=0 song=2",
+        "# PASS: width boundary sample=3145728 ms=0 song=2",
+        "# PASS: width boundary sample=4194304 ms=0 song=2",
+        "# PASS: dual session=2 song=2 samples=4320000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: width boundary sample=2097152 ms=0 song=2",
+        "# PASS: width boundary sample=3145728 ms=0 song=2",
+        "# PASS: width boundary sample=4194304 ms=0 song=2",
+        "# PASS: dual session=3 song=2 samples=4320000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: dual session=4 song=1 samples=1920000 PERFECT=0 GOOD=0 MISS=0 MAX=0 ms=0",
+        "# PASS: M2 PCM output CDC source/delivery=12482200/12482200 including menu/pause silence",
+        "# PASS: M4 actual PCM two-song visual changes=11172 pause/SW3 freeze/restart/reset",
+        "# PASS: Song02 dual audio master checked=12480000 four sessions 23bit/17bit pause/resume/replay/reset/CDC RESULT"
+      ]
+    }
+  ],
+  "limits": [
+    "Song05 media uses full PCM/BMP data with compressed test events and forced end after 3 backgrounds; not a 100-second Song05 full HDMI run",
+    "Physical test pending; no formal release, TF write or Flash program",
+    "Piano not implemented; Visual Event must be physically accepted first"
+  ]
+}

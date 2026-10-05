@@ -1,0 +1,206 @@
+﻿{
+  "result": "READ",
+  "tracks": [
+    {
+      "song": 3,
+      "records": [
+        {
+          "sequence": 1,
+          "deleted": false,
+          "notes": 60,
+          "samples": 4320000
+        },
+        null
+      ],
+      "selected": 0,
+      "track": {
+        "sequence": 1,
+        "deleted": false,
+        "notes": 60,
+        "samples": 4320000
+      },
+      "audio_lba": 262160
+    },
+    {
+      "song": 4,
+      "records": [
+        {
+          "sequence": 1,
+          "deleted": false,
+          "notes": 60,
+          "samples": 4800000
+        },
+        null
+      ],
+      "selected": 0,
+      "track": {
+        "sequence": 1,
+        "deleted": false,
+        "notes": 60,
+        "samples": 4800000
+      },
+      "audio_lba": 327696
+    },
+    {
+      "song": 5,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 6,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 7,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 8,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 9,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 10,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 11,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 12,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 13,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 14,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 15,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 16,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 17,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 18,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 19,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    },
+    {
+      "song": 20,
+      "records": [
+        null,
+        null
+      ],
+      "selected": null,
+      "track": null,
+      "audio_lba": null
+    }
+  ],
+  "firmware": "requires song-library build; card write alone does not add songs to 21"
+}

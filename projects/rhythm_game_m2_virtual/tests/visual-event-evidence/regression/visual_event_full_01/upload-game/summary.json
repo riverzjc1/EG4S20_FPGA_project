@@ -1,0 +1,12 @@
+{
+  "Result": "PASS",
+  "Scope": "PC compiler + actual UART/BRAM/core lifecycle RTL; physical verification separate",
+  "Cases": [
+    "protocol",
+    "uart",
+    "game",
+    "tf",
+    "library",
+    "visual"
+  ]
+}

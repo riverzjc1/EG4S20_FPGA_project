@@ -1,0 +1,15 @@
+{
+  "result": "VALIDATED_PLAN",
+  "requires_firmware": "Visual Event v3 build (not formal 22)",
+  "legacy_package_lbas": "ignored; relocated beyond protected media and CUSTOM",
+  "tracks": [
+    {
+      "song": 5,
+      "notes": 60,
+      "samples": 4800000,
+      "audio_sha256": "f0df3a92c93a119f85c24d9c0e4b4a1eaaf60d449e8ab5e72982cd376a197448",
+      "bank_a_lba": 393216,
+      "bank_b_lba": 425984
+    }
+  ]
+}

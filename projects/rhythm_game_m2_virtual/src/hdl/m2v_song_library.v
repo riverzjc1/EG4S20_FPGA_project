@@ -1,7 +1,7 @@
 // The eighteen TF slot headers are the directory. Reuse the M6 parser and its RAM
 // for the selected chart. Formal ROM charts remain physically independent.
 module m2v_song_library #(
-    parameter integer CLK_HZ=50_000_000,TIMEOUT_CYCLES=CLK_HZ*3,SD_TIMEOUT_CYCLES=200_000_000
+    parameter integer CLK_HZ=50_000_000,TIMEOUT_CYCLES=CLK_HZ*3,SD_TIMEOUT_CYCLES=200_000_000,EVENT_ENABLE=0
 )(
     input wire rst_n,clk,sd_clk,sd_initialized,
     input wire [7:0] sector_data,input wire sector_valid,sector_end,
@@ -14,7 +14,10 @@ module m2v_song_library #(
     output reg [31:0] available,
     output wire selected_ready,packet_package,output wire [22:0] packet_samples,
     output reg [22:0] selected_samples,output reg [31:0] selected_audio_lba,
-    output wire load_committed
+    output wire load_committed,
+    output wire [1:0] selected_capabilities,output wire [7:0] selected_events,
+    output reg [31:0] selected_image_lba,
+    output wire event_write,output wire [9:0] event_address,output wire [7:0] event_data
 );
     localparam START=0,WAIT=1,GAP=2,RUN=3,FINISH=4;
     reg [2:0] state;
@@ -24,6 +27,12 @@ module m2v_song_library #(
     wire reader_busy,reader_fault,record_valid;
     wire [22:0] reader_samples;
     wire [31:0] reader_audio_lba;
+    wire [1:0] reader_capabilities;
+    wire [7:0] reader_events;
+    reg [1:0] loaded_capabilities;
+    reg [7:0] loaded_events;
+    assign selected_capabilities=EVENT_ENABLE && selected>=2 && selected<20 ? loaded_capabilities:2'd3;
+    assign selected_events=EVENT_ENABLE && selected>=2 && selected<20 ? loaded_events:8'd0;
     wire package_job=job<18;
     wire [31:0] slot_a=package_job ? 32'd262144+{job,16'd0}:32'd131072;
     wire [31:0] slot_b=slot_a+(package_job ? 32'd32768:32'd16);
@@ -32,7 +41,7 @@ module m2v_song_library #(
     assign load_committed=chart_committed && boot_busy;
     assign selected_ready=selected<2 || (loaded_valid && loaded_index==selected && available[selected]);
     m2v_chart_tf #(.CLK_HZ(CLK_HZ),.TIMEOUT_CYCLES(TIMEOUT_CYCLES),.SD_TIMEOUT_CYCLES(SD_TIMEOUT_CYCLES),
-        .LIBRARY_ENABLE(1),.BOOT_AUTOSTART(0)) reader(
+        .LIBRARY_ENABLE(1),.EVENT_ENABLE(EVENT_ENABLE),.BOOT_AUTOSTART(0)) reader(
         .rst_n(rst_n),.clk(clk),.sd_clk(sd_clk),.sd_initialized(sd_initialized),
         .sector_data(sector_data),.sector_valid(sector_valid),.sector_end(sector_end),
         .sector_req(sector_req),.sector_addr(sector_addr),.busy_sd(busy_sd),.sd_recover(sd_recover),
@@ -40,11 +49,14 @@ module m2v_song_library #(
         .chart_prepared(chart_prepared),.chart_committed(chart_committed),.chart_failed(chart_failed),.chart_idle(chart_idle),
         .load_start(state==START),.load_package(package_job),.header_only(scanning && package_job),
         .load_slot_a(slot_a),.load_slot_b(slot_b),.packet_samples(packet_samples),.record_valid(record_valid),
-        .audio_samples(reader_samples),.audio_lba(reader_audio_lba));
+        .audio_samples(reader_samples),.audio_lba(reader_audio_lba),
+        .capabilities(reader_capabilities),.event_count(reader_events),.image_count(),
+        .event_write(event_write),.event_address(event_address),.event_data(event_data));
     always @(posedge clk or negedge rst_n)
         if(!rst_n)begin
             state<=START;job<=0;loaded_index<=0;scanning<=1;loaded_valid<=0;load_error<=0;gap<=0;
             available<=32'd3;selected_samples<=0;selected_audio_lba<=0;boot_busy<=1;
+            loaded_capabilities<=3;loaded_events<=0;selected_image_lba<=0;
         end else begin
             // Register the source flag before either downstream clock crossing.
             boot_busy<=state!=RUN || reader_busy;
@@ -57,6 +69,8 @@ module m2v_song_library #(
                 else begin
                     scanning<=0;loaded_index<=package_job ? job+2:20;loaded_valid<=record_valid;
                     selected_samples<=reader_samples;selected_audio_lba<=reader_audio_lba;
+                    loaded_capabilities<=reader_capabilities;loaded_events<=reader_events;
+                    selected_image_lba<=reader_audio_lba+{17'd0,reader_samples[22:8]};
                     load_error<=reader_fault || (package_job && !record_valid);gap<=32;state<=FINISH;
                 end
             end

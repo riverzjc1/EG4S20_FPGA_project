@@ -9,7 +9,7 @@ module tb_m2v_m6_library;
     wire [31:0] available;wire [7:0] boot_data;wire [22:0] packet_samples,samples;wire [31:0] audio_lba,addr;
     reg [7:0] data=0;reg sector_valid=0,sector_end=0;
     reg [7:0] card3[0:16383],card4[0:16383],custom[0:16383];
-    m2v_song_library #(.CLK_HZ(921600),.TIMEOUT_CYCLES(30000),.SD_TIMEOUT_CYCLES(40000)) catalog(
+    m2v_song_library #(.CLK_HZ(921600),.TIMEOUT_CYCLES(30000),.SD_TIMEOUT_CYCLES(40000)) catalog(.selected_capabilities(),.selected_events(),.selected_image_lba(),.event_write(),.event_address(),.event_data(),
         .rst_n(rst_n),.clk(clk),.sd_clk(sd_clk),.sd_initialized(1'b1),.sector_data(data),.sector_valid(sector_valid),.sector_end(sector_end),
         .sector_req(tf_req),.sector_addr(addr),.busy_sd(busy_sd),.sd_recover(recover),.selected(selected),.ui_state(ui),
         .chart_prepared(prepared),.chart_committed(committed),.chart_failed(failed),.chart_idle(idle),
@@ -19,7 +19,7 @@ module tb_m2v_m6_library;
     integer frame=0;reg frame_start=0;
     always @(negedge pix_clk)begin frame=frame+1;frame_start=frame%101==0;end
     m2v_game_scene #(.LIBRARY_ENABLE(1),.TF_CUSTOM_ENABLE(1),.CUSTOM_ENABLE(1),.GAME_CLK_HZ(921600),.INTRO_MS(1),
-        .LIFECYCLE(1),.FORMAL_SONG(1),.EXTERNAL_PCM(1),.SONG2_ENABLE(1),.SONG2_FORMAL(1),.SAMPLE_BITS(23),.COUNT_BITS(11),.WATCH_ENABLE(1)) scene(
+        .LIFECYCLE(1),.FORMAL_SONG(1),.EXTERNAL_PCM(1),.SONG2_ENABLE(1),.SONG2_FORMAL(1),.SAMPLE_BITS(23),.COUNT_BITS(11),.WATCH_ENABLE(1)) scene(.library_capabilities(2'd3),.visual_state(8'd0),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(keys),.cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.auto_mode(auto_mode),
         .uart_rx(1'b1),.uart_tx(),.upload_status(status),.tf_boot_busy(busy),.tf_boot_valid(boot_valid),.tf_boot_abort(boot_abort),.tf_fault(fault),.tf_boot_data(boot_data),
         .tf_prepared(prepared),.tf_committed(committed),.tf_failed(failed),.tf_idle(idle),.library_available(available),.library_ready(ready && !busy),

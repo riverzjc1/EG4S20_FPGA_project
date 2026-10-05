@@ -1,3 +1,5 @@
+**2026-10-05 当前审查入口**：M6正式22号已实板核收，Visual Event后置补丁为待实板反馈的测试候选。源码/PC工具、完整资源审计、软件证据已归档；候选Flash写入与Verify、空Song05导入和完整回读通过。LUT80.52%，setup +0.411ns、hold +0.030ns，TNS0。Piano仅接口审查，尚未实现。先读[项目总览](项目总览_当前口径.md)、[Visual网页审查与证据](../projects/rhythm_game_m2_virtual/tests/2026-10-05-visual-event-review.md)、[资源审计](FPGA_RESOURCE_AUDIT.md)。下方旧版本说明按历史保留。
+
 **2026-10-04 M5 Hybrid 当前候选：16号。** Song01正式静态底图+RGB565透明局部30 FPS（64×32源/128×64显示）+原实时环形频谱/M3，P/G/M移到底部，未删减Song01的84个音符。整机SPI/SDRAM/PCM/local、压力/暂停/Replay/双曲回归及routed通过：13151 LUT/5006 REG/28 BRAM/4 DSP，setup+0.116ns、hold+0.003ns、TNS0。新媒体在LBA81920；本轮未写卡/下载/板测，V03备份保留。[交付与恢复](M5_混合动态视觉补丁_2026-10-04.md)。本轮按授权精确提交并推送，Git以发布目录git-revision.json核收。下方旧入口保留历史状态。
 
 # FPGA 项目文档入口

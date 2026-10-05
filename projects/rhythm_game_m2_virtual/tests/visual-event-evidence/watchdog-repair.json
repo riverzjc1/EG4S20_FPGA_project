@@ -1,0 +1,14 @@
+{
+  "result": "PASS_EQUIVALENT_TESTBENCH_ONLY_REPAIR",
+  "old_sha256": "5f7138fdd68a71bba0de59b136ec722107723b2917cacd12ef4d8973fa81b44b",
+  "new_sha256": "8e1c638591d84099828d2fb43fb22f4c82dab5ac57ec03c0c7dfe41966ebb7fa",
+  "only_change": "#4000000000 -> #(64'd4000000000)",
+  "actual_old_deadline_ns": 4000000000,
+  "actual_new_deadline_ns": 4000000000,
+  "production_rtl_changed": false,
+  "functional_assertions_changed": false,
+  "corrected_testbench_compiler_errors": 0,
+  "corrected_testbench_compiler_warnings": 0,
+  "old_driver_result": "FAILED_ON_SINGLE_UNSIZED_WATCHDOG_WARNING; retained, not relabelled",
+  "final_full_media": "ALL_FUNCTIONAL_ASSERTIONS_PASS; original driver rejects old watchdog warning; equivalent repaired TB independently verified"
+}

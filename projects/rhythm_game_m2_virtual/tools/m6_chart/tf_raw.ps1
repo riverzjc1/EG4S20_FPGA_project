@@ -54,7 +54,7 @@ try{
         if((Hash-Bytes $before) -ne $BeforeHash){throw 'TF changed after inspection; no write performed'}
         $stage=[IO.File]::ReadAllBytes($StageFile)
         if(($SongSlot -eq 0 -and $stage.Length -ne 8192) -or
-            ($SongSlot -ne 0 -and ($stage.Length -lt 8192 -or $stage.Length -gt 11528192 -or $stage.Length%512 -ne 0 -or $stage[4] -ne 2)) -or $stage[16] -ne 255 -or
+            ($SongSlot -ne 0 -and ($stage.Length -lt 8192 -or $stage.Length -gt 16777216 -or $stage.Length%512 -ne 0 -or $stage[4] -notin @(2,3))) -or $stage[16] -ne 255 -or
             [Text.Encoding]::ASCII.GetString($stage,0,4) -ne 'M6TF'){throw 'Invalid bounded staging record'}
         $protected=Read-Exact $stream 0 67108864
         $protectedHash=Hash-Bytes $protected

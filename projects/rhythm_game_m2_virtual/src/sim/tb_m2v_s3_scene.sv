@@ -11,7 +11,7 @@ module tb_m2v_s3_scene;
     initial begin #7; forever #17 pix_clk=~pix_clk; end
     integer fp=0;
     always @(negedge pix_clk) begin fp=(fp+1)%100; frame=(fp==0); end
-    m2v_game_scene #(.GAME_CLK_HZ(480000)) dut (.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
+    m2v_game_scene #(.GAME_CLK_HZ(480000)) dut (.library_capabilities(2'd3),.visual_state(8'd0),.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .uart_rx(1'b1),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(),.upload_status(),
         .menu_mode(),.auto_mode(1'b0),
         .rst_n(rst_n),.game_clk(clk),.pix_clk(pix_clk),.enable(enable),.key_rise(keys),

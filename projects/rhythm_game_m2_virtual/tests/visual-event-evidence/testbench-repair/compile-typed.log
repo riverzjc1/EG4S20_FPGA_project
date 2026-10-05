@@ -1,0 +1,11 @@
+# do compile-typed.do
+# Model Technology ModelSim SE-64 vlog 10.4 Compiler 2014.12 Dec  3 2014
+# Start time: 19:26:26 on Oct 05,2026
+# vlog -work clean_tb -sv tb_m2v_s4_visual_media.sv 
+# -- Compiling module tb_m2v_s4_visual_media
+# 
+# Top level modules:
+# 	tb_m2v_s4_visual_media
+# End time: 19:26:26 on Oct 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# PASS: corrected full media testbench compiles without unsized watchdog warning

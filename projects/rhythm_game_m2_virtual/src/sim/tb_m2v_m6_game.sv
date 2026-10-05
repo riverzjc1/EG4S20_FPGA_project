@@ -17,7 +17,7 @@ module tb_m2v_m6_game;
         frame_cycles=frame_cycles+1;pix_frame_start=frame_cycles%101==0;
     end
     m2v_game_scene #(.GAME_CLK_HZ(921600),.INTRO_MS(1),.LIFECYCLE(1),.FORMAL_SONG(1),.EXTERNAL_PCM(1),
-        .SONG2_ENABLE(1),.SONG2_FORMAL(1),.SAMPLE_BITS(23),.COUNT_BITS(11),.CUSTOM_ENABLE(1),.WATCH_ENABLE(1),.MUSIC_VISUAL(0)) dut(.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
+        .SONG2_ENABLE(1),.SONG2_FORMAL(1),.SAMPLE_BITS(23),.COUNT_BITS(11),.CUSTOM_ENABLE(1),.WATCH_ENABLE(1),.MUSIC_VISUAL(0)) dut(.library_capabilities(2'd3),.visual_state(8'd0),.library_selected(),.library_available(32'd3),.library_ready(1'b1),.package_mode(1'b0),.package_packet_samples(23'd0),.library_samples(23'd0),
         .rst_n(rst_n),.game_clk(game_clk),.pix_clk(pix_clk),.enable(1'b0),.key_rise(key_rise),
         .cmd_start(cmd_start),.cmd_next(cmd_next),.cmd_pause(cmd_pause),.auto_mode(auto_mode),
         .uart_rx(uart_rx),.tf_boot_busy(1'b0),.tf_boot_valid(1'b0),.tf_boot_abort(1'b0),.tf_fault(1'b0),.tf_boot_data(8'd0),.tf_prepared(),.tf_committed(),.tf_failed(),.tf_idle(),.uart_tx(uart_tx),.upload_status(upload_status),.pix_frame_start(pix_frame_start),

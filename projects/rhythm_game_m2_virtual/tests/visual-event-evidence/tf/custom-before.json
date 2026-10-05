@@ -1,0 +1,24 @@
+﻿{
+  "lba": 131072,
+  "records": [
+    {
+      "sequence": 5,
+      "deleted": true,
+      "notes": 0,
+      "song": null
+    },
+    {
+      "sequence": 6,
+      "deleted": false,
+      "notes": 4,
+      "song": 0
+    }
+  ],
+  "selected": 1,
+  "custom": {
+    "sequence": 6,
+    "deleted": false,
+    "notes": 4,
+    "song": 0
+  }
+}

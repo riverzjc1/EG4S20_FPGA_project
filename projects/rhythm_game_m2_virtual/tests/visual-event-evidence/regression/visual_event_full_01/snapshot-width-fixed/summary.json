@@ -1,0 +1,8 @@
+{
+  "Result": "PASS",
+  "Cases": [
+    "snapshot"
+  ],
+  "PreviewMs": 600,
+  "Scope": "RTL automatic regression; physical monitor/listening pending"
+}

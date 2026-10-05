@@ -2,7 +2,7 @@
 // +/-100ms PERFECT, +/-300ms GOOD retained from the board practice baseline.
 module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     parameter integer COUNT_BITS=8,SONG2_FORMAL=0,SONG2_PREVIEW_MS=400,CUSTOM_ENABLE=0,
-    parameter integer SAMPLE_BITS=21,TIME_BITS=(SAMPLE_BITS>21 ? 17:16),SONG2_ENABLE=0)(
+    parameter integer SAMPLE_BITS=21,TIME_BITS=(SAMPLE_BITS>21 ? 17:16),SONG2_ENABLE=0,SERIAL_PREVIEW=1)(
     input wire clk,rst_n,enable,advance,auto_mode,song_select,
     input wire [SAMPLE_BITS-1:0] sample_position,
     input wire [3:0] key_rise,
@@ -24,6 +24,16 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
     wire [SAMPLE_BITS-1:0] target[0:3];
     wire [10:0] count[0:3];
     wire [3:0] target_ready;
+    localparam COMPACT_BUILTINS=CUSTOM_ENABLE && SONG2_ENABLE && SONG2_FORMAL && SAMPLE_BITS==23;
+    wire [91:0] builtin_targets;
+    wire [43:0] builtin_counts;
+    wire [3:0] builtin_valid;
+    generate if(COMPACT_BUILTINS)begin : shared_builtin_rom
+        m2v_builtin_chart rom(.clk(clk),.rst_n(rst_n),.song(song_select),.heads(custom_heads),
+            .targets(builtin_targets),.counts(builtin_counts),.valid(builtin_valid));
+    end else begin
+        assign builtin_targets=0;assign builtin_counts=0;assign builtin_valid=0;
+    end endgenerate
     reg [1:0] lane_judge[0:3];
     reg [7:0] lane_timer[0:3],press_timer[0:3];
     reg [7:0] milestone;
@@ -55,6 +65,10 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
         assign custom_heads[l*11+:11]=head[l];
         wire [20:0] song1_target;
         wire [5:0] song1_count;
+        if(COMPACT_BUILTINS)begin : compact
+            assign builtin_target=builtin_targets[l*23+:23];
+            assign builtin_count=builtin_counts[l*11+:11];
+        end else begin : combinational_rom
         m2v_chart_rom current_note(.lane(l[1:0]),.index(head[l][4:0]),.target(song1_target),.count(song1_count));
         if(SONG2_ENABLE)begin : second_song
             wire [22:0] song2_target;
@@ -65,8 +79,12 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
         end else begin
             assign builtin_target=song1_target;assign builtin_count=song1_count;
         end
+        end
         assign count[l]=(CUSTOM_ENABLE && custom_mode) ? custom_counts[l*11+:11]:builtin_count;
-        if(CUSTOM_ENABLE)begin : builtin_cache
+        if(COMPACT_BUILTINS)begin : compact_cache
+            assign target[l]=custom_mode ? custom_targets[l*23+:23]:builtin_target;
+            assign target_ready[l]=custom_mode ? custom_target_valid[l]:builtin_valid[l];
+        end else if(CUSTOM_ENABLE)begin : builtin_cache
             // Split ROM -> judgement -> 11-bit score carry path. Tagging the
             // head also prevents using the previous note for a second edge.
             // Audio timestamps/windows stay unchanged; refill takes 20ns.
@@ -115,14 +133,38 @@ module m2v_song_game #(parameter AUTO_PLAY=0, parameter integer PREVIEW_MS=600,
             else if(d<=preview_samples*16/16)cue=8'h1f;
         end
     endfunction
-    reg [31:0] preview;
-    integer i,k,j;
-    always @(*)begin
-        preview=0;
-        for(k=0;k<4;k=k+1)begin
-            if(target_ready[k] && head[k]<count[k])preview[k*8+:8]=cue(target[k],sample_position,SONG2_FORMAL && song_select);
+    wire [31:0] preview;
+    integer i,j;
+    generate if(COMPACT_BUILTINS && SERIAL_PREVIEW)begin : shared_preview
+        // Only cosmetic approach positions are time-multiplexed. All four
+        // lanes still judge key edges simultaneously at the original sample.
+        // Register the mux before the shared subtract/threshold lookup.
+        reg [1:0] lane,tag;
+        reg [SAMPLE_BITS-1:0] target_q,position_q;
+        reg valid_q,short_q;
+        reg [31:0] visible;
+        always @(posedge clk or negedge rst_n)
+            if(!rst_n)begin
+                lane<=0;tag<=0;target_q<=0;position_q<=0;valid_q<=0;short_q<=0;visible<=0;
+            end else begin
+                lane<=lane+1'b1;tag<=lane;
+                target_q<=target[lane];position_q<=sample_position;
+                valid_q<=target_ready[lane] && head[lane]<count[lane];
+                short_q<=SONG2_FORMAL && song_select;
+                visible[tag*8+:8]<=valid_q ? cue(target_q,position_q,short_q):8'd0;
+            end
+        assign preview=visible;
+    end else begin : parallel_preview
+        // Legacy parameter combinations and differential test reference.
+        reg [31:0] visible;integer k;
+        always @(*)begin
+            visible=0;
+            for(k=0;k<4;k=k+1)begin
+                if(target_ready[k] && head[k]<count[k])visible[k*8+:8]=cue(target[k],sample_position,SONG2_FORMAL && song_select);
+            end
         end
-    end
+        assign preview=visible;
+    end endgenerate
     assign cues={auto_requested,mode_timer,milestone,press_timer[3],press_timer[2],press_timer[1],press_timer[0],
         lane_timer[3],lane_timer[2],lane_timer[1],lane_timer[0],
         lane_judge[3],lane_judge[2],lane_judge[1],lane_judge[0],preview};

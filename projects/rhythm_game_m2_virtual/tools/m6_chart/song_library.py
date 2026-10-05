@@ -15,6 +15,7 @@ from pathlib import Path
 
 from chart_cli import compile_chart, decode_chart, crc16, read_csv, statistics
 from tf_chart import META, RECORD_SIZE, newest
+import visual_events as visual
 
 FIRST_LBA = 262144
 BANK_SECTORS = 32768
@@ -32,21 +33,30 @@ def parse(raw):
     if len(raw) != RECORD_SIZE:
         return None
     magic, version, flags, length, sequence, sectors = META.unpack_from(raw)
-    if (magic != b'M6TF' or version != 2 or flags > 1 or raw[16] != 0xa5 or
+    if (magic != b'M6TF' or version not in (2, 3) or flags > 1 or raw[16] != 0xa5 or
             crc16(raw[:14]) != struct.unpack_from('<H', raw, 14)[0]):
         return None
     if flags == 1:
         return {'sequence': sequence, 'deleted': True, 'notes': 0} if length == sectors == 0 else None
     samples = sectors*256
-    if not 14401 < samples <= MAX_SAMPLES or not 26 <= length <= 6164:
+    if not 14401 < samples <= MAX_SAMPLES:
         return None
     try:
-        notes, song = decode_chart(raw[256:256+length], samples)
-        if song != 1:
-            return None
+        extension = visual.parse_descriptor(raw, samples) if version == 3 else {}
+        play = extension.get('capabilities', 3) & 1
+        if play:
+            if not 26 <= length <= 6164:
+                return None
+            notes, song = decode_chart(raw[256:256+length], samples)
+            if song != 1:
+                return None
+        else:
+            if length != 0:
+                return None
+            notes = []
     except ValueError:
         return None
-    return {'sequence': sequence, 'deleted': False, 'notes': len(notes), 'samples': samples}
+    return {'sequence': sequence, 'deleted': False, 'notes': len(notes), 'samples': samples, **extension}
 
 
 def inspect(raw, song):
@@ -78,30 +88,53 @@ def prepare(pack, songs):
             manifest = json.loads(z.read(prefix+entry.get('generated_directory', 'generated')+'/manifest.json'))
             if hashlib.sha256(audio).hexdigest() != manifest['audio_payload']['sha256']:
                 raise ValueError('PCM checksum mismatch')
-            rows = csv.DictReader(io.StringIO(z.read(prefix+spec['assets']['chart']).decode('utf-8-sig')))
-            if not {'sample_index', 'lane'} <= set(rows.fieldnames or []):
-                raise ValueError('package chart needs sample_index and lane columns')
-            notes = [(int(r['sample_index']), int(r['lane']), int(r.get('flags', 0))) for r in rows]
+            capabilities = spec.get('capabilities', 3)
+            notes = []
+            if capabilities & 1:
+                rows = csv.DictReader(io.StringIO(z.read(prefix+spec['assets']['chart']).decode('utf-8-sig')))
+                if not {'sample_index', 'lane'} <= set(rows.fieldnames or []):
+                    raise ValueError('package chart needs sample_index and lane columns')
+                notes = [(int(r['sample_index']), int(r['lane']), int(r.get('flags', 0))) for r in rows]
             if len(notes) != spec['chart_notes']:
                 raise ValueError('chart count does not match song metadata')
-            packet = compile_chart(notes, 1, spec['audio_samples'])
+            packet = compile_chart(notes, 1, spec['audio_samples']) if capabilities & 1 else b''
+            extra = {}
+            if spec.get('visual_version') == 1:
+                events = z.read(prefix+spec['assets']['events'])
+                images = [visual.validate_image(z.read(prefix+name)) for name in spec['assets']['images']]
+                visual.decode_events(events, spec['audio_samples'], len(images), capabilities)
+                for name in [spec['assets']['events'], *spec['assets']['images']]:
+                    if hashlib.sha256(z.read(prefix+name)).hexdigest() != manifest['visual_sha256'][name]:
+                        raise ValueError('visual asset checksum mismatch')
+                extra = {'events': events, 'images': images, 'capabilities': capabilities}
+            elif capabilities != 3 or 'visual_version' in spec:
+                raise ValueError('mode capability requires supported visual metadata')
             # Up to 255 trailing zero samples make the on-card length exact in sectors.
             audio += bytes((-len(audio)) % 512)
             prepared.append({'song': song, 'samples': len(audio)//2, 'source_samples': spec['audio_samples'],
-                             'title': spec['title'], 'packet': packet, 'audio': audio, 'stats': statistics(notes),
-                             'sha256': hashlib.sha256(audio).hexdigest()})
+                             'title': spec['title'], 'packet': packet, 'audio': audio,
+                             'stats': statistics(notes) if notes else {'notes': 0},
+                             'sha256': hashlib.sha256(audio).hexdigest(), **extra})
     return prepared
 
 
 def make_stage(item, sequence):
     packet = item['packet'] if item else b''
     sectors = len(item['audio'])//512 if item else 0
-    header = META.pack(b'M6TF', 2, int(item is None), len(packet), sequence, sectors)
+    extended = item is not None and 'events' in item
+    header = META.pack(b'M6TF', 3 if extended else 2, int(item is None), len(packet), sequence, sectors)
     stage = bytearray(b'\xff'*8192)
     stage[:16] = header+struct.pack('<H', crc16(header))
     stage[16] = 0xff
     stage[256:256+len(packet)] = packet
-    return bytes(stage)+(item['audio'] if item else b'')
+    if extended:
+        visual.decode_events(item['events'], sectors*256, len(item['images']), item['capabilities'])
+        stage[32:64] = visual.descriptor(item['events'], len(item['images']), item['capabilities'])
+        stage[visual.EVENT_OFFSET:visual.EVENT_OFFSET+len(item['events'])] = item['events']
+    result = bytes(stage)+(item['audio'] if item else b'')+b''.join(item.get('images', []) if item else [])
+    if len(result) > BANK_SECTORS*512:
+        raise ValueError('song assets exceed one bank')
+    return result
 
 
 def image_operation(image, song, item=None, backup=None, status=False):
@@ -178,7 +211,7 @@ def execute(args):
              'audio_sha256': e['sha256'], 'bank_a_lba': slot_lba(e['song']),
              'bank_b_lba': slot_lba(e['song'])+BANK_SECTORS} for e in items]
     if args.command == 'song-plan':
-        return {'result': 'VALIDATED_PLAN', 'requires_firmware': '22 or later song-library build',
+        return {'result': 'VALIDATED_PLAN', 'requires_firmware': 'Visual Event v3 build (not formal 22)' if any('events' in e for e in items) else '22 or later song-library build',
                 'legacy_package_lbas': 'ignored; relocated beyond protected media and CUSTOM', 'tracks': plan}
     handler = image_operation if args.image else drive_operation
     if args.command != 'song-status':
@@ -214,17 +247,45 @@ def build(args):
         audio = args.audio.read_bytes()
     if len(audio)%2 or not 14401 < len(audio)//2 <= MAX_SAMPLES:
         raise ValueError('PCM must be s16le mono, 48kHz, 0.3..120 seconds')
-    notes = read_csv(args.chart)
-    compile_chart(notes, 1, len(audio)//2)
+    modes = getattr(args, 'modes', ['play', 'listen'])
+    capabilities = sum({'play': 1, 'listen': 2}[mode] for mode in set(modes))
+    if capabilities & 1 and not args.chart:
+        raise ValueError('PLAY requires --chart')
+    if not capabilities & 1 and args.chart:
+        raise ValueError('LISTEN-only must omit --chart')
+    notes = read_csv(args.chart) if args.chart else []
+    if notes:
+        compile_chart(notes, 1, len(audio)//2)
+    event_path = getattr(args, 'events', None)
+    image_paths = getattr(args, 'image', [])
+    extended = bool(event_path or image_paths or capabilities != 3)
+    assets = {}
+    if extended:
+        images = [visual.compile_image(path) for path in image_paths]
+        events = visual.read_csv(event_path, len(audio)//2, len(images), capabilities) if event_path else []
+        assets['EVENT.DAT'] = visual.compile_events(events, len(audio)//2, len(images), capabilities)
+        for index, data in enumerate(images):
+            assets[f'BG{index:02d}.bmp'] = data[:921654]
+        if 8192+(len(audio)+511)//512*512+len(images)*visual.IMAGE_SECTORS*512 > BANK_SECTORS*512:
+            raise ValueError('song assets exceed one bank')
     prefix = f'song{args.song:02d}-user/'
     spec = {'schema_version': 1, 'song_id': args.song, 'title': args.title or f'Song{args.song:02d}',
             'sample_rate': 48000, 'audio_format': 's16le mono', 'audio_samples': len(audio)//2,
             'chart_notes': len(notes), 'assets': {'audio': 'audio.pcm', 'chart': 'chart.csv'}}
+    if extended:
+        spec.update(visual_version=1, capabilities=capabilities)
+        spec['assets'].update(events='EVENT.DAT', images=[name for name in assets if name.endswith('.bmp')])
     chart = 'sample_index,lane\n'+''.join(f'{s},{lane}\n' for s, lane, _ in notes)
     with zipfile.ZipFile(args.output, 'x', compression=zipfile.ZIP_DEFLATED) as z:
         z.writestr('package-index.json', json.dumps({'tracks': [{'song': prefix.rstrip('/')}]}))
         z.writestr(prefix+'song.json', json.dumps(spec, ensure_ascii=False))
         z.writestr(prefix+'audio.pcm', audio)
         z.writestr(prefix+'chart.csv', chart)
-        z.writestr(prefix+'generated/manifest.json', json.dumps({'audio_payload': {'sha256': hashlib.sha256(audio).hexdigest()}}))
-    return {'result': 'BUILT', 'output': str(args.output), 'song': args.song, **statistics(notes)}
+        for name, data in assets.items():
+            z.writestr(prefix+name, data)
+        z.writestr(prefix+'generated/manifest.json', json.dumps({
+            'audio_payload': {'sha256': hashlib.sha256(audio).hexdigest()},
+            'visual_sha256': {name: hashlib.sha256(data).hexdigest() for name, data in assets.items()}}))
+    return {'result': 'BUILT', 'output': str(args.output), 'song': args.song,
+            'capabilities': capabilities, 'event_count': len(assets.get('EVENT.DAT', b''))//8,
+            **(statistics(notes) if notes else {'notes': 0})}

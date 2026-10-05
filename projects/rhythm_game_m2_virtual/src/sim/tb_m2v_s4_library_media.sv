@@ -16,7 +16,7 @@ module tb_m2v_s4_library_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,
     wire sdram_clk,ras,cas,we;wire [1:0] ba;wire [10:0] address;wire [3:0] dqm;wire [31:0] dq;
     wire [2:0] state;wire [16:0] ms;wire displayed,wo,ru,pe,ao;
     tri1 sda;wire d0,d1,d2,dc;
-    m2v_system_top #(.DISPLAY_ASSETS(1),.LIBRARY_ENABLE(1),.TF_CUSTOM_ENABLE(TF_CUSTOM_ENABLE),.CUSTOM_ENABLE(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.SONG2_STATIC_LBA(112640),.CORE_ANIMATION(1),.LOCAL_FRAMES(120),.LOCAL_LBA(94208),.INTRO_LOCAL_LBA(94208),.STATIC_LBA(110592),.INTRO_WARMUP_MS(10),.MENU_AUDIO(1),.MENU_SAMPLES(3200),.MENU_AUDIO_LBA(106496),.SFX_AUDIO(1),.INTRO_AUDIO(M51_CHECKS),.INTRO_SAMPLES(3200),.M51_VISUAL(M51_CHECKS),.SONG2_FORMAL(M51_CHECKS),.COUNT_BITS(11),.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(.auto_mode(1'b1),.uart_rx(uart_rx),.uart_tx(uart_tx),.upload_status(upload_status),
+    m2v_system_top #(.EVENT_ENABLE(1),.CLEAN_SELECT(1),.DISPLAY_ASSETS(1),.LIBRARY_ENABLE(1),.TF_CUSTOM_ENABLE(TF_CUSTOM_ENABLE),.CUSTOM_ENABLE(1),.DEFER_SONG_BACKGROUND(1),.SCENE_VISUAL(1),.SONG2_STATIC_LBA(112640),.CORE_ANIMATION(1),.LOCAL_FRAMES(120),.LOCAL_LBA(94208),.INTRO_LOCAL_LBA(94208),.STATIC_LBA(110592),.INTRO_WARMUP_MS(10),.MENU_AUDIO(1),.MENU_SAMPLES(3200),.MENU_AUDIO_LBA(106496),.SFX_AUDIO(1),.INTRO_AUDIO(M51_CHECKS),.INTRO_SAMPLES(3200),.M51_VISUAL(M51_CHECKS),.SONG2_FORMAL(M51_CHECKS),.COUNT_BITS(11),.HYBRID_VISUAL(1),.JUDGE_BOTTOM(1),.WATCH_ENABLE(1),.THEMED_UI(1),.BACKGROUND_ANIMATION(0),.SONG2_ENABLE(1),.SAMPLE_BITS(23),.ANIMATION_FPS(2),.SDRAM_CLK_HZ(50000000),.PRACTICE(1),.FORMAL_MEDIA(1),.FORMAL_SONG(FORMAL_SONG),.INTRO_MS(1),.SPI_LOW_DIV(0)) dut(.auto_mode(1'b1),.uart_rx(uart_rx),.uart_tx(uart_tx),.upload_status(upload_status),
         .rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.mem_clk(mem_clk),.mem_clk_shifted(shifted),
         .pix_clk(pix_clk),.serial_clk(serial_clk),.cmd_start(start),.cmd_next(next_song),.cmd_pause(pause),.key_rise(keys),
         .load_start(load),.load_sector(32'd110592),.load_ready(ready),.write_done(written),.sd_initialized(initialized),
@@ -45,7 +45,7 @@ module tb_m2v_s4_library_media #(parameter FORMAL_SONG=1,parameter FULLSCREEN=1,
         .cues(dut.scene.pix_cues),.library_song(dut.scene.pix_library_song),.library_available(dut.scene.pix_library_available),
         .ui_state(dut.scene.pix_ui_state),.selected_song(dut.scene.pix_selected_song),.ui_time_ms(dut.scene.pix_time_ms),
         .perfect_count(dut.scene.pix_perfect),.good_count(dut.scene.pix_good),.miss_count(dut.scene.pix_miss),
-        .combo(dut.scene.pix_combo),.max_combo(dut.scene.pix_max_combo),.note_active(dut.scene.pix_note_active),
+        .combo(dut.scene.pix_combo),.max_combo(dut.scene.pix_max_combo),.note_active(dut.scene.pix_ui_state==2 ? {dut.scene.pix_note_active[3:1],1'b0}:dut.scene.pix_note_active),
         .judge_type(dut.scene.pix_judge_type),.judge_lane(dut.scene.pix_judge_lane),.judge_flash_ms(dut.scene.pix_flash),
         .spectrum(dut.scene.pix_spectrum),.pixel_rgb(display_reference));
     reg [23:0] display0,display1,display2,display3;

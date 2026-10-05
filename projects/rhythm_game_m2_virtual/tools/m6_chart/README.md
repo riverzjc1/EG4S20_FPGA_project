@@ -137,8 +137,36 @@ TF 是当前工程的原始扇区卡，不能把 CSV 拖进去，也不要格式
 
 ## 现有五曲候选包
 
-已读用户提供的`E:/AI_codex_workspace/AIGC/song03-07-fpga-playable-pack-v02.zip`。五首各有60点双键及120点四键、PCM/TF替换资源，无MIDI。`sample-index-chart.csv`列可直接读取，但必须与各自PCM配对，不能当作Song01/02的同步谱。当前`song-import`将它们重定位到独立03..20槽，支持100秒曲，不采用原包的第二槽替换地址。本机实卡03/04音乐与默认60点谱已导入并完整回读，内置媒体及CUSTOM未改。候选固件的新显示路径／冷启动游玩仍需实板核收。
+已读用户提供的`E:/AI_codex_workspace/AIGC/song03-07-fpga-playable-pack-v02.zip`。五首各有60点双键及120点四键、PCM/TF替换资源，无MIDI。`sample-index-chart.csv`列可直接读取，但必须与各自PCM配对，不能当作Song01/02的同步谱。当前`song-import`将它们重定位到独立03..20槽，支持100秒曲，不采用原包的第二槽替换地址。本机实卡03/04音乐与默认60点谱已导入并完整回读，内置媒体及CUSTOM未改。22号的新显示路径及冷启动游玩已完成实板核收；下方Visual Event扩展属于另一个尚待核收的候选。
 
 TF记录格式、验证与恢复见仓库 `docs/M6TF_TF持久谱与删谱_2026-10-05.md`；原UART帧格式详见 `docs/M6_动态谱面设计与协议.md`。依赖API依据：[Mido MIDI files](https://mido.readthedocs.io/en/stable/files/midi.html)、[pySerial API](https://pyserial.readthedocs.io/en/latest/pyserial_api.html)。
 
 写真实TF前还必须匹配历史已核对的前64MiB媒体SHA256：`f275798577793b9432d87c85ca9f0996cfb9494214d32719d81cd8d3d6dbc91f`。USB序列号标识读卡器，因此不能单靠它识别插入的卡；媒体不符会在任何写入前拒绝。以后更换媒体包时应重新核对这一固定基线，不能直接关闭检查。
+
+
+## Visual Event 开发候选（未实板核收）
+
+正式22号继续可用；下列TF v3包需要Visual Event固件，22号不会显示v3曲目。新固件默认隐藏独立CUSTOM和SELECT音符数，保留TF LOAD/FAIL，曲包中的谱面仍正常判定。开发用UART/CUSTOM协议保留，但隐藏后不作为普通菜单入口。
+
+事件CSV例子（48kHz时间线；mode可选PLAY/LISTEN/BOTH）：
+
+```csv
+time_ms,type,arg0,mode
+0,BG_SET,0,BOTH
+12000,BG_SET,1,BOTH
+18000,BLACKOUT,1,BOTH
+19000,BLACKOUT,0,BOTH
+24000,BG_SET,2,BOTH
+32000,WAVE,400,BOTH
+```
+
+```powershell
+& $py chart_cli.py event-compile events.csv --samples 4800000 --images 3 -o EVENT.DAT
+& $py chart_cli.py event-inspect EVENT.DAT --samples 4800000 --images 3
+& $py chart_cli.py song-build --song 5 --title "Song05 visual" --audio audio.pcm --chart chart.csv --modes play listen --events events.csv --image bg0.png --image bg1.png --image bg2.png -o song05.zip
+& $py chart_cli.py song-plan --pack song05.zip --songs 5
+```
+
+随后复用上文的`song-import`，完整stage/校验/commit流程不变。LISTEN-only使用`--modes listen`并省略`--chart`。最多128事件、5张背景，整个单bank仍限16MiB；实际可容纳图片数量取决于PCM长度。BLACKOUT只黑背景；SPECTRUM_MODE参数0原样/1隐藏/2整体能量；WAVE参数1..2000毫秒。Pause冻结，Result/回SELECT清零，Replay从头执行。
+
+BG_SET按sample请求换图；SPI读整张BMP并完成消隐提交需要时间，图像间隔应预留余量。PC会预编译尺寸/格式，板上不缩放、不实时排版。演示包使用空Song05，不覆盖已验收Song03/04。本机空Song05已导入此演示并完整回读，Visual候选已Program Flash/Verify通过；尚无正式新bit或新版本画面/音频实板通过记录。

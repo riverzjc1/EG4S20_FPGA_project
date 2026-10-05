@@ -1,25 +1,24 @@
 // PC-baked scanline commands and bitmap masks; one path for all 20 songs.
 // Output latency: four pixel clocks. Static labels never become RTL strings
 // or per-song case trees. Only coherent game-state selection is live.
-module m2v_asset_compositor #(parameter COUNT_BITS=11)(
+module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELECT=0)(
     input wire pix_clk,pix_rst_n,snapshot_update,
     input wire [9:0] pixel_x,pixel_y,input wire [23:0] background_rgb,
     input wire [120:0] cues,input wire [2:0] ui_state,input wire selected_song,
     input wire [4:0] library_song,input wire [31:0] library_available,
+    input wire [9:0] visual_state,
     input wire [COUNT_BITS-1:0] perfect_count,good_count,miss_count,combo,max_combo,
     input wire [3:0] note_active,input wire [1:0] judge_type,
     input wire [7:0] judge_flash_ms,input wire [31:0] spectrum,
     output reg [23:0] pixel_rgb
 );
     `include "m2v_display_asset_ids.vh"
-    (* rom_style="bram" *) reg [5:0] y_bands[0:511];
-    (* rom_style="none" *) reg [7:0] row_lists[0:1023];
+    (* rom_style="bram" *) reg [8:0] directory_rom[0:1023];
     (* rom_style="bram" *) reg [15:0] command_rom[0:1023];
     (* rom_style="bram" *) reg [9:0] mask_rows[0:2047];
     (* rom_style="bram" *) reg [31:0] mask_rom[0:1023];
     initial begin
-        `include "ui_y_bands_init.vh"
-        `include "ui_rows_init.vh"
+        `include "ui_directory_init.vh"
         `include "ui_commands_init.vh"
         `include "ui_mask_rows_init.vh"
         `include "ui_masks_init.vh"
@@ -72,22 +71,29 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
     reg [8:0] target_y;
     reg [3:0] target_state;
     reg [2:0] fetch_state;
-    reg [5:0] band_q;
-    reg [7:0] list_q;reg [9:0] cmd_address;
+    reg [8:0] directory_q;
+    reg [9:0] directory_address,cmd_address;
     reg [15:0] cmd_q;reg [31:0] cmd_build;reg [1:0] cmd_chunk;
     reg [3:0] count;
     reg [47:0] commands[0:11];
     integer clear_n;
     wire [3:0] scene=(ui_state==5 && note_active[0]) ? 4'd8:{1'b0,ui_state};
     wire begin_line=(!started || snapshot_update || (pixel_x==639 && !end_seen));
+    wire visual_session=ui_state==3 || ui_state==4 || ui_state==6 || ui_state==7;
+    wire [9:0] wave_dx=pixel_x>=320 ? pixel_x-10'd320:10'd319-pixel_x;
+    wire [9:0] wave_dy=pixel_y>=232 ? pixel_y-10'd232:10'd231-pixel_y;
+    wire wave_window=EVENT_ENABLE && visual_session && visual_state[7] && wave_dx<128 && wave_dy<128;
+    // The unused tail of the command BRAM holds PC-baked quarter-ring rows.
+    // Commands use the read port only during hblank; wave pixels use it in IDLE.
+    wire [9:0] shared_command_address=EVENT_ENABLE && fetch_state==0 ? {2'b11,visual_state[6:3],wave_dy[6:3]}:cmd_address;
     always @(posedge pix_clk)begin
-        band_q<=y_bands[target_y];list_q<=row_lists[{target_state,band_q}];
-        cmd_q<=command_rom[cmd_address];
+        directory_q<=directory_rom[directory_address];
+        cmd_q<=command_rom[shared_command_address];
     end
     always @(posedge pix_clk or negedge pix_rst_n)
         if(!pix_rst_n)begin
             end_seen<=0;started<=0;target_y<=0;target_state<=0;fetch_state<=0;
-            cmd_address<=0;count<=0;cmd_chunk<=0;cmd_build<=0;
+            directory_address<=0;cmd_address<=0;count<=0;cmd_chunk<=0;cmd_build<=0;
             for(clear_n=0;clear_n<12;clear_n=clear_n+1)commands[clear_n]<=0;
         end else begin
             if(pixel_x!=639)end_seen<=0;
@@ -97,18 +103,23 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
                 target_state<=scene;fetch_state<=1;count<=0;cmd_chunk<=0;
                 for(clear_n=0;clear_n<12;clear_n=clear_n+1)commands[clear_n]<=0;
             end else case(fetch_state)
-                1:fetch_state<=2;
+                1:begin directory_address<={1'b0,target_y};fetch_state<=2;end
                 2:fetch_state<=3;
-                3:begin cmd_address<={2'd0,list_q}+{1'b0,list_q,1'b0};fetch_state<=4;end
+                3:begin
+                    directory_address<=10'd512+{target_state,6'd0}-{3'd0,target_state,3'd0}+{4'd0,directory_q[5:0]};
+                    fetch_state<=4;
+                end
                 4:fetch_state<=5;
-                5:begin
+                5:begin cmd_address<={2'd0,directory_q[7:0]}+{1'b0,directory_q[7:0],1'b0};fetch_state<=6;end
+                6:fetch_state<=7;
+                7:begin
                     if(cmd_chunk!=2)begin
                         if(cmd_chunk==0)cmd_build[15:0]<=cmd_q;else cmd_build[31:16]<=cmd_q;
-                        cmd_chunk<=cmd_chunk+1'b1;cmd_address<=cmd_address+1'b1;fetch_state<=4;
+                        cmd_chunk<=cmd_chunk+1'b1;cmd_address<=cmd_address+1'b1;fetch_state<=6;
                     end else begin
                         commands[count]<={cmd_q,cmd_build};
                         if({cmd_q,cmd_build}==0 || count==11)fetch_state<=0;
-                        else begin count<=count+1'b1;cmd_address<=cmd_address+1'b1;cmd_chunk<=0;fetch_state<=4;end
+                        else begin count<=count+1'b1;cmd_address<=cmd_address+1'b1;cmd_chunk<=0;fetch_state<=6;end
                     end
                 end
                 default:begin end
@@ -116,9 +127,12 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
         end
 
     wire music_visible;wire [23:0] music_rgb;
+    wire [31:0] event_spectrum=EVENT_ENABLE && visual_session && visual_state[2:1]==2 ?
+        {spectrum[31:16],{4{spectrum[19:16]}}}:spectrum;
+    wire music_enabled=!(EVENT_ENABLE && visual_session && visual_state[2:1]==1);
     m2v_music_assets music(
         .pix_clk(pix_clk),.rst_n(pix_rst_n),.snapshot_update(snapshot_update),
-        .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(spectrum),.ui_state(ui_state),
+        .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(event_spectrum),.ui_state(ui_state),
         .selected_song(selected_song),.visible(music_visible),.rgb(music_rgb));
 
     reg [23:0] base_rgb,text_color;
@@ -133,7 +147,7 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
     reg [47:0] command,text_command,base_command;
     integer i;
     always @(*)begin
-        base_rgb=background_rgb;base_override=0;
+        base_rgb=(EVENT_ENABLE && visual_session && visual_state[0]) ? 24'd0:background_rgb;base_override=0;
         text_valid=0;text_color=WHITE;sprite_id=0;dx=0;dy=0;
         condition_ok=0;arg=0;condition_code=0;kind=0;color_code=0;
         digit=0;chosen_bcd=0;song_id=0;command=0;text_command=0;base_command=0;
@@ -142,6 +156,7 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
             color_code=command[41:38];condition_code=command[47:42];
             condition_ok=command!=0 && pixel_x>=command[9:0] && pixel_x<command[19:10];
             if(condition_code==1)condition_ok=condition_ok && note_active[0] && !(note_active[3:1]==1 || note_active[3:1]==2 || note_active[3:1]==4);
+            if(CLEAN_SELECT && ui_state==2 && condition_code==1)condition_ok=0;
             if(condition_code==3)condition_ok=condition_ok && (cues[120] || cues[119:112]!=0);
             if(condition_ok)begin
                 if(kind==0)base_command=command;
@@ -157,6 +172,8 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
         color_code=command[41:38];condition_code=command[47:42];
         if(command!=0)begin
             text_valid=1;sprite_id=arg;text_color=palette(color_code);
+            if(EVENT_ENABLE && ui_state==2 && kind==1 &&
+                ((arg==AS_START && !visual_state[8]) || (arg==AS_LISTEN_HINT && !visual_state[9])))text_color=MUTED;
             dx=pixel_x-command[9:0];dy=pixel_y-command[28:20];
                     case(kind)
                         2:begin
@@ -255,6 +272,8 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
     reg [23:0] rgb0,rgb1,rgb2,color0,color1,color2;
     reg valid0,valid1;reg [4:0] bit0,bit1;reg [2:0] chunk0;
     reg override0,override1,override2,text_hit;
+    reg wave_valid0,wave_hit1,wave_hit2;
+    reg [3:0] wave_x0;
     always @(posedge pix_clk)begin
         mask_base_q<=mask_rows[{sprite_id,dy}];
         mask_q<=mask_rom[mask_base_q+chunk0];
@@ -264,10 +283,13 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11)(
             rgb0<=0;rgb1<=0;rgb2<=0;color0<=0;color1<=0;color2<=0;valid0<=0;valid1<=0;
             override0<=0;override1<=0;override2<=0;text_hit<=0;
             bit0<=0;bit1<=0;chunk0<=0;pixel_rgb<=0;
+            wave_valid0<=0;wave_hit1<=0;wave_hit2<=0;wave_x0<=0;
         end else begin
             rgb0<=live_rgb;override0<=live_override;color0<=text_color;valid0<=text_valid;bit0<=dx[4:0];chunk0<=dx[7:5];
             rgb1<=rgb0;color1<=color0;valid1<=valid0;bit1<=bit0;
             override1<=override0;override2<=override1;rgb2<=rgb1;color2<=color1;text_hit<=valid1 && mask_q[bit1];
-            pixel_rgb<=text_hit ? color2:override2 ? rgb2:music_visible ? music_rgb:rgb2;
+            wave_valid0<=wave_window && fetch_state==0;wave_x0<=wave_dx[6:3];
+            wave_hit1<=wave_valid0 && cmd_q[8] && wave_x0>=cmd_q[3:0] && wave_x0<=cmd_q[7:4];wave_hit2<=wave_hit1;
+            pixel_rgb<=text_hit ? color2:override2 ? rgb2:(music_visible && music_enabled) ? music_rgb:wave_hit2 ? CYAN:rgb2;
         end
 endmodule

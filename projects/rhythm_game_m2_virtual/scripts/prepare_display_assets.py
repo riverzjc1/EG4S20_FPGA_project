@@ -135,12 +135,12 @@ def bake(out):
     out.mkdir(parents=True,exist_ok=True)
     def write(name,values,width):
         (out/name).write_text(''.join(f'{v:0{width}x}\n' for v in values),encoding='ascii')
-        variables={'ui_y_bands':'y_bands','ui_rows':'row_lists','ui_commands':'command_rom',
+        variables={'ui_directory':'directory_rom','ui_y_bands':'y_bands','ui_rows':'row_lists','ui_commands':'command_rom',
                    'ui_mask_rows':'mask_rows','ui_masks':'mask_rom','music_columns':'columns',
                    'music_profiles':'profiles','music_material_rows':'materials','music_material_pixels':'materials','music_palette':'colors',
                    'music_intro_rows':'intro_rows','m3_columns':'m3_columns','m3_rows':'m3_rows'}
         key=Path(name).stem
-        bits={'ui_y_bands':6,'ui_rows':8,'ui_commands':16,'ui_mask_rows':10,'ui_masks':32,
+        bits={'ui_directory':9,'ui_y_bands':6,'ui_rows':8,'ui_commands':16,'ui_mask_rows':10,'ui_masks':32,
               'music_columns':36,'music_profiles':7,'music_material_rows':96,'music_material_pixels':4,'music_palette':24,
               'music_intro_rows':63,'m3_columns':8,'m3_rows':8}[key]
         # Follow TD's official rom_style template with explicit initial
@@ -157,8 +157,20 @@ def bake(out):
     assert len(bands)<=64 and len(commands)<=256 and len(masks)<=1024
     write('ui_y_bands.hex',ymap,2)
     write('ui_rows.hex',[bandrows[b][s] if b<len(bandrows) else 0 for s in range(16) for b in range(64) if s<9]+[0]*(7*64),2)
+    # 512 Y indices + 9*56 state/row pointers fit one 1024x9 ERAM.
+    # The hblank sequencer shares its read port; no extra pixel latency.
+    assert len(bandrows)<=56
+    directory=ymap+[bandrows[b][s] if b<len(bandrows) else 0 for s in range(9) for b in range(56)]
+    write('ui_directory.hex',directory+[0]*(1024-len(directory)),3)
     packed_commands=[(word>>shift)&65535 for word in commands for shift in (0,16,32)]
-    write('ui_commands.hex',packed_commands+[0]*(1024-len(packed_commands)),4)
+    assert len(packed_commands)<=768
+    wave_rows=[]
+    for phase in range(16):
+        radius=phase+1
+        for y in range(16):
+            xs=[x for x in range(16) if (radius-1)**2<=x*x+y*y<radius**2]
+            wave_rows.append((256|(max(xs)<<4)|min(xs)) if xs else 0)
+    write('ui_commands.hex',packed_commands+[0]*(768-len(packed_commands))+wave_rows,4)
     write('ui_mask_rows.hex',[v for rows in sprites for v in rows]+[0]*(2048-len(sprites)*32),3)
     write('ui_masks.hex',masks+[0]*(1024-len(masks)),8)
     vh='\n'.join(f'localparam [5:0] AS_{k.upper()}=6\'d{v};' for k,v in ids.items())+'\n'

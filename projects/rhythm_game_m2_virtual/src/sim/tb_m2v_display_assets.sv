@@ -17,7 +17,7 @@ module tb_m2v_display_assets;
         .cues(cues),.ui_state(state),.selected_song(theme),.library_song(song),.library_available(available),
         .ui_time_ms(16'd0),.perfect_count(p),.good_count(g),.miss_count(m),.combo(combo),.max_combo(maxcombo),
         .note_active(note),.judge_type(judgement),.judge_lane(2'd0),.judge_flash_ms(flash),.spectrum(spectrum),.pixel_rgb(reference));
-    m2v_asset_compositor dut(
+    m2v_asset_compositor dut(.visual_state(10'd768),
         .pix_clk(clk),.pix_rst_n(rst),.snapshot_update(update),.pixel_x(x),.pixel_y(y),.background_rgb(bg),
         .cues(cues),.ui_state(state),.selected_song(theme),.library_song(song),.library_available(available),
         .perfect_count(p),.good_count(g),.miss_count(m),.combo(combo),.max_combo(maxcombo),
