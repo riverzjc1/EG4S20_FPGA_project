@@ -1,6 +1,8 @@
+**23号功能核收已通过（2026-10-05）**：负责人已明确确认CUSTOM/数量隐藏、旧四首正常，以及Song05演出、Pause、Result、Replay正常；随后补充确认独立Song05 LISTEN音乐、演出及暂停恢复正常。23号按演出脚本功能版本归档；美术/特效观感仍待后期改进，Piano尚未实现。
+
 # M6 Visual Event 独立补丁
 
-冻结基线：22号 `6556b27dce7b39e7519bce145dd33d7156be934c`，已推送且远端一致。负责人确认旧TF FAIL修正版显示和播放正常。本补丁及M6.5尚未完成，不能使用22号的实板结论代替新版本核收。
+开发基线：正式22号 `6556b27dce7b39e7519bce145dd33d7156be934c`。本补丁现已独立完成软件、时序及负责人实板功能核收，归档为23号功能版本；演出美术质量后期改进，M6.5尚未实现。23号使用本轮独立证据，不以22号板测代替。
 
 ## A. 当前架构与预算
 
@@ -53,7 +55,7 @@ SELECT隐藏独立CUSTOM菜单项及普通音符总数，保留TF LOAD/TF FAIL�
 5. 演示包：`E:/FPGA_Sim/visual_event_demo_01/song05-visual-demo.zip`，现有Song05音乐/60点谱保留，3背景13事件；现已导入空Song05。`visual_event_full_01`已通过协议、UART、目录、旧双曲PCM、判定、菜单音效、板级按键适配、像素及旧曲真实SPI/SDRAM/HDMI链；snapshot测试曾因旧bundle宽度假设失败，修正测试后的`snapshot-width-fixed`已通过418次一致快照、1577次busy压力。原失败日志保留。
 6. 新演出真实媒体：最终A7源码的`visual_event_full_01/real-media/visual_media`已完成真实SPI→3张BMP→官方SDRAM→HDMI/串行输出，所有功能断言通过；50439885个背景像素、57198259个HDMI像素、78229118个串行字，首局约5.2万PCM样本逐样本核对后进入Result，第二局LISTEN再核6600个。83项STA/媒体共同输入完全相同，当前综合输入0漂移。A7额外逐拍判定/5拍视觉延迟、16局游戏、双曲PLAY/Listen完整PCM各12480000样本通过。早期诊断长测保留，未用它替代最终源码结果。
 7. 实际RTL截图：`E:/FPGA_Sim/visual_event_captures_01/rtl-contact-sheet.png`与7张PNG来自仿真器DUT输出，显示隐藏数量、BLACKOUT保留HUD、WAVE与频谱模式；背景是诊断图，不是实板照片或正式美术改版。
-8. 实板：候选已Program Flash并Verify通过；负责人重新授权管理员写卡后，Song05已写入A bank（LBA393216、sequence1），100秒/60notes/3背景/13事件，staging与commit后完整回读通过。原03/04及其他目录记录、CUSTOM不变，前64MiB媒体SHA仍为`f275798577793b9432d87c85ca9f0996cfb9494214d32719d81cd8d3d6dbc91f`。已提示负责人断电换TF/HDMI核收，尚无本候选画面/音频实板通过结论，不发布正式23号。源码按本次授权提交为网页审查候选；正式22号恢复文件保留。
+8. 实板：候选已Program Flash并Verify通过；负责人重新授权管理员写卡后，Song05已写入A bank（LBA393216、sequence1），100秒/60notes/3背景/13事件，staging与commit后完整回读通过。原03/04及其他目录记录、CUSTOM不变，前64MiB媒体SHA仍为`f275798577793b9432d87c85ca9f0996cfb9494214d32719d81cd8d3d6dbc91f`。已提示负责人断电换TF/HDMI核收，负责人已确认PLAY/LISTEN等实板项目正常，现以相同实测字节归档23号功能版本。源码按本次授权提交为网页审查候选；正式22号恢复文件保留。
 
 测试脚本修正与原失败留档：原整套驱动在snapshot旧宽度断言处退出，修正后已独立重跑通过；继续运行的最终媒体DUT断言全部通过，但驱动被`#4000000000`的ModelSim有符号常量警告拦下，原非零退出及日志不改写为PASS。该超时写法现为`#(64'd4000000000)`，旧/新源逐字核对只差此一处，实际仿真证明两者都在4000000000 ns触发，新完整TB编译0警告。没有改DUT或功能断言，没有扩宽回归脚本的警告白名单，也没有声称修正TB后又跑了一小时整机。`software-acceptance.json`及`audit_candidate.py`据此合并功能通过、等价测试修正、输入哈希与routed STA；结论为“软件候选核收通过，含已说明的测试脚本修正”，原驱动失败单独保留。后续直接用已修正的统一脚本复跑。
 
@@ -63,6 +65,14 @@ Visual Event正式核收后再进入M6.5集成。Piano硬件历史审查确认�
 
 ## 回退
 
-22号完整恢复：`E:/FPGA_Sim/library_delivery_20261005_01`，正式bit SHA256 `75dbc7dc628fa002f0f55dc1019a5e8ab62a64cb75d781b5dbf946d6b44aaf68`。新包使用空槽演示，不覆盖03/04；Song05实际写入及Flash回读已完成，画面/音频实板核收仍待负责人反馈。
+22号完整恢复：`E:/FPGA_Sim/library_delivery_20261005_01`，正式bit SHA256 `75dbc7dc628fa002f0f55dc1019a5e8ab62a64cb75d781b5dbf946d6b44aaf68`。新包使用空槽演示，不覆盖03/04；Song05实际写入及Flash回读已完成，PLAY/LISTEN等实板核收反馈已补齐。
 
 网页审查入口：[审查说明与证据](../projects/rhythm_game_m2_virtual/tests/2026-10-05-visual-event-review.md)。该目录归档最终STA/area、各项原始测试日志、脚本修正证明、TF回执、烧录日志及测试专用bit；没有把厂商加密核、完整TD数据库或原卡备份复制进Git。
+
+## 负责人实板反馈（2026-10-05）
+
+负责人已明确确认CUSTOM/数量隐藏、旧四首正常，以及Song05演出、Pause、Result、Replay正常；随后补充确认独立Song05 LISTEN音乐、演出及暂停恢复正常。23号按演出脚本功能版本归档；美术/特效观感仍待后期改进，Piano尚未实现。
+
+负责人同时明确表示演出美术和特效观感不达预期，并要求留到后期修正。本轮记录为“功能已确认、效果质量待后续改进”，不继续扩展或重做美术。Piano目前尚未实现，只有接口审查，板上没有PIANO入口。
+
+23号正式功能位流：[23_M6_VISUAL_EVENT.bit](../projects/rhythm_game_m2_virtual/tests/visual-event-evidence/23_M6_VISUAL_EVENT.bit)。恢复包：`E:/FPGA_Sim/visual_event_delivery_20261005_01`。

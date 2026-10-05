@@ -144,7 +144,7 @@ TF记录格式、验证与恢复见仓库 `docs/M6TF_TF持久谱与删谱_2026-1
 写真实TF前还必须匹配历史已核对的前64MiB媒体SHA256：`f275798577793b9432d87c85ca9f0996cfb9494214d32719d81cd8d3d6dbc91f`。USB序列号标识读卡器，因此不能单靠它识别插入的卡；媒体不符会在任何写入前拒绝。以后更换媒体包时应重新核对这一固定基线，不能直接关闭检查。
 
 
-## Visual Event 开发候选（未实板核收）
+## Visual Event 23号功能版本
 
 正式22号继续可用；下列TF v3包需要Visual Event固件，22号不会显示v3曲目。新固件默认隐藏独立CUSTOM和SELECT音符数，保留TF LOAD/FAIL，曲包中的谱面仍正常判定。开发用UART/CUSTOM协议保留，但隐藏后不作为普通菜单入口。
 
@@ -169,4 +169,4 @@ time_ms,type,arg0,mode
 
 随后复用上文的`song-import`，完整stage/校验/commit流程不变。LISTEN-only使用`--modes listen`并省略`--chart`。最多128事件、5张背景，整个单bank仍限16MiB；实际可容纳图片数量取决于PCM长度。BLACKOUT只黑背景；SPECTRUM_MODE参数0原样/1隐藏/2整体能量；WAVE参数1..2000毫秒。Pause冻结，Result/回SELECT清零，Replay从头执行。
 
-BG_SET按sample请求换图；SPI读整张BMP并完成消隐提交需要时间，图像间隔应预留余量。PC会预编译尺寸/格式，板上不缩放、不实时排版。演示包使用空Song05，不覆盖已验收Song03/04。本机空Song05已导入此演示并完整回读，Visual候选已Program Flash/Verify通过；尚无正式新bit或新版本画面/音频实板通过记录。
+BG_SET按sample请求换图；SPI读整张BMP并完成消隐提交需要时间，图像间隔应预留余量。PC会预编译尺寸/格式，板上不缩放、不实时排版。演示包使用空Song05，不覆盖已验收Song03/04。本机空Song05已导入此演示并完整回读，Visual候选已Program Flash/Verify通过；23号功能bit已与实测候选同字节归档，负责人确认PLAY/LISTEN等功能正常；特效观感按要求留待后期改进。

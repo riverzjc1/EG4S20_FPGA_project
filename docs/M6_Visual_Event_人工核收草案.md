@@ -1,6 +1,8 @@
-# Visual Event 实板核收草案
+**23号功能核收已通过（2026-10-05）**：负责人已明确确认CUSTOM/数量隐藏、旧四首正常，以及Song05演出、Pause、Result、Replay正常；随后补充确认独立Song05 LISTEN音乐、演出及暂停恢复正常。23号按演出脚本功能版本归档；美术/特效观感仍待后期改进，Piano尚未实现。
 
-**当前为软件核收后的板测候选，不是正式交付。** 候选bit：`E:/FPGA_Sim/visual_event_review_20261005_01/download/TEST_ONLY_M6_VISUAL_EVENT.bit`；SHA256 `1c49ec9ae9a6b99e57b4cb304cb86e8a0460f6f91d33e9989cc7c740617c0a82`。routed LUT80.52%，setup +0.411ns/hold +0.030ns/TNS0。完整媒体功能断言通过；一处测试脚本警告的等价修正见设计与核收记录。候选Program Flash/Verify通过，TF空Song05已导入并完整回读；原03/04及CUSTOM保持，本文尚无画面/音频实板通过记录。M6正式22号及恢复包仍有效。
+# Visual Event 实板核收记录
+
+**当前为已核收的23号功能版本。** 实测候选bit：`E:/FPGA_Sim/visual_event_review_20261005_01/download/TEST_ONLY_M6_VISUAL_EVENT.bit`；SHA256 `1c49ec9ae9a6b99e57b4cb304cb86e8a0460f6f91d33e9989cc7c740617c0a82`。routed LUT80.52%，setup +0.411ns/hold +0.030ns/TNS0。完整媒体功能断言通过；一处测试脚本警告的等价修正见设计与核收记录。候选Program Flash/Verify通过，TF空Song05已导入并完整回读；原03/04及CUSTOM保持，本文末尾已记录负责人PLAY/LISTEN等实板反馈。M6正式22号及恢复包仍有效。
 
 ## 准备
 
@@ -31,3 +33,11 @@ $py = 'E:/FPGA_Sim/m6_venv/Scripts/python.exe'
 记录候选bit SHA256、TF导入回执、显示器/音频输出路径，以及上述结果。若出现断音、花屏、旧曲变化或进入空模式，记录曲号/模式/大致秒数，保留当前卡和日志，先定位再发布。不要直接改验收结论。
 
 冻结恢复包：`E:/FPGA_Sim/library_delivery_20261005_01`。正式22号bit SHA256为`75dbc7dc628fa002f0f55dc1019a5e8ab62a64cb75d781b5dbf946d6b44aaf68`。新Song05放在独立空槽，现有01～04数据不因演示导入而重写。撤销演示可按原`song-delete --songs 5`流程生成删除记录；保留备份后再操作。
+
+## 负责人实板反馈（2026-10-05）
+
+负责人已明确确认CUSTOM/数量隐藏、旧四首正常，以及Song05演出、Pause、Result、Replay正常；随后补充确认独立Song05 LISTEN音乐、演出及暂停恢复正常。23号按演出脚本功能版本归档；美术/特效观感仍待后期改进，Piano尚未实现。
+
+负责人同时明确表示演出美术和特效观感不达预期，并要求留到后期修正。本轮记录为“功能已确认、效果质量待后续改进”，不继续扩展或重做美术。Piano目前尚未实现，只有接口审查，板上没有PIANO入口。
+
+23号正式功能位流：[23_M6_VISUAL_EVENT.bit](../projects/rhythm_game_m2_virtual/tests/visual-event-evidence/23_M6_VISUAL_EVENT.bit)。恢复包：`E:/FPGA_Sim/visual_event_delivery_20261005_01`。

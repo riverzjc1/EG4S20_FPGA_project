@@ -1,6 +1,8 @@
+**23号功能核收已通过（2026-10-05）**：负责人已明确确认CUSTOM/数量隐藏、旧四首正常，以及Song05演出、Pause、Result、Replay正常；随后补充确认独立Song05 LISTEN音乐、演出及暂停恢复正常。23号按演出脚本功能版本归档；美术/特效观感仍待后期改进，Piano尚未实现。
+
 # Visual Event 网页审查入口（2026-10-05）
 
-本提交是 M6 后置补丁的审查候选。正式冻结版本仍为22号、`6556b27dce7b39e7519bce145dd33d7156be934c`。新候选已完成 Flash Program/Verify、TF Song05 导入与完整回读，**尚待负责人确认新版本画面、声音和交互，未发布正式23号**。M6.5 Piano 仅接口审查，尚未实现。
+本提交归档已核收的 M6 后置补丁23号功能版本，原M6开发基线为22号、`6556b27dce7b39e7519bce145dd33d7156be934c`。Flash Program/Verify、TF Song05 导入与完整回读通过，负责人已确认PLAY/LISTEN等功能；演出美术质量待后期改进。M6.5 Piano 仅接口审查，尚未实现。
 
 ## 从哪里开始审查
 
@@ -25,7 +27,7 @@
 | 写Flash | EG4S20BG256，Program Flash与Verify均通过 |
 | 写TF | Song05 A bank，LBA393216，sequence1；100秒/60notes/13事件/3图；staging及commit后完整回读通过 |
 | 原资源保护 | 03/04及其他目录记录、CUSTOM前后相同；前64MiB媒体SHA不变 |
-| 新实板画面/音频 | 待负责人反馈，不能由写入成功代替 |
+| 新实板功能 | 负责人明确确认隐藏项、旧四首、Song05 PLAY/LISTEN演出、暂停、Result/Replay正常；特效观感待后期改进 |
 
 最终时间报告是显式fix_hold之后的[s4_pr.timing](visual-event-evidence/s4_pr.timing)和[s4_phy.ts](visual-event-evidence/s4_phy.ts)，不是route自动生成的旧final_timing.rpt。[最终面积](visual-event-evidence/s4_phy.area)、[综合层级](visual-event-evidence/s4_gate.area)、[Top20数据](visual-event-evidence/lut-analysis.json)、[RAM推断核查](visual-event-evidence/ram-inference.log)均保留。
 
@@ -50,3 +52,11 @@ Song05真媒体用完整原PCM/真实BMP，但测试事件时间压缩，首局�
 以下图来自仿真DUT输出。彩色底图是测试诊断输入，不是新正式美术；它用于查看隐藏音符数、背景BLACKOUT、WAVE以及频谱模式是否保留必要HUD。
 
 ![RTL诊断像素预览](visual-event-evidence/rtl-contact-sheet.png)
+
+## 负责人实板反馈（2026-10-05）
+
+负责人已明确确认CUSTOM/数量隐藏、旧四首正常，以及Song05演出、Pause、Result、Replay正常；随后补充确认独立Song05 LISTEN音乐、演出及暂停恢复正常。23号按演出脚本功能版本归档；美术/特效观感仍待后期改进，Piano尚未实现。
+
+负责人同时明确表示演出美术和特效观感不达预期，并要求留到后期修正。本轮记录为“功能已确认、效果质量待后续改进”，不继续扩展或重做美术。Piano目前尚未实现，只有接口审查，板上没有PIANO入口。
+
+23号功能位流：[23_M6_VISUAL_EVENT.bit](visual-event-evidence/23_M6_VISUAL_EVENT.bit)；[正式功能版本manifest](visual-event-evidence/formal-release.json)。
