@@ -1,3 +1,5 @@
+**媒体与编译复现：[23号附件及分步操作](23号_媒体依赖与分步复现.md)。** 官样、五曲包、演出包、冻结TF媒体和实际routed工程已提供GitHub附件。
+
 **队友 / AI agent 首读：[从GitHub开始交接与环境配置](队友交接_从GitHub开始.md)。** 最新功能基线、TD下载、外部依赖、板卡四文档和验证边界集中在此；下方按日期保留历史。
 
 **2026-10-05：23号 Visual Event 功能版本已核收。** 在正式22号上新增共用PLAY/LISTEN演出脚本，隐藏独立CUSTOM与SELECT音符数量；保留20曲目录、双bank CRC与旧曲玩法。负责人确认隐藏项、旧四首、Song05演出/Pause/Result/Replay及独立LISTEN音乐/演出/暂停正常；Flash Program/Verify、TF空Song05导入和完整回读通过。routed15781 LUT（80.52%）/8805 FF/63 BRAM/5 DSP，setup +0.411ns、hold +0.030ns、TNS0；软件功能与时序核收含已明示的测试脚本等价修正，原驱动失败日志保留。正式23 bit与实测候选逐字节相同，SHA256 `1c49ec9ae9a6b99e57b4cb304cb86e8a0460f6f91d33e9989cc7c740617c0a82`。演出美术/特效观感不达预期，按负责人要求留到后期修正；M6.5 Piano尚未实现，只有接口审查。恢复包`E:/FPGA_Sim/visual_event_delivery_20261005_01`，精确Git见包内git-revision.json。先读[网页审查与证据](../projects/rhythm_game_m2_virtual/tests/2026-10-05-visual-event-review.md)、[资源审计](FPGA_RESOURCE_AUDIT.md)。

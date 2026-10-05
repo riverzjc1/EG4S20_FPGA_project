@@ -1,4 +1,4 @@
-param([string]$RunRoot=('E:/FPGA_Sim/m52_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),[string[]]$Cases=@('core1','core2','intro','audio'))
+param([string]$RunRoot=('E:/FPGA_Sim/m52_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),[string[]]$Cases=@('core1','core2','intro','audio'),[string]$ModelSim='E:/modeltech64_10.4/win64/vsim.exe')
 $ErrorActionPreference='Stop'
 if(Test-Path $RunRoot){throw 'Fresh ASCII directory required'}
 if($RunRoot -match '[^\x00-\x7F]'){throw 'ASCII directory required'}
@@ -30,7 +30,7 @@ try {
   }
   if($case -ne 'audio'){Copy-Item -LiteralPath (Join-Path $project "assets/ui/m52_living_core_v01/$asset/hybrid/local_animation.bin") local_animation.bin -Force}
   @('onerror {quit -code 1 -force}','onbreak {quit -code 1 -force}','if {[file exists work]} {vdel -lib work -all}','vlib work',"vlog $hdl","vlog -sv $top.sv","vsim -t ps $flags work.$top",'run -all','quit -code 0 -force') | Set-Content "$case.do" -Encoding ASCII
-  & E:/modeltech64_10.4/win64/vsim.exe -c -l "$case.log" -do "$case.do" | Out-Null
+  & $ModelSim -c -l "$case.log" -do "$case.do" | Out-Null
   $code=$LASTEXITCODE;$log=Get-Content "$case.log" -Raw
   Select-String "$case.log" -Pattern 'PASS:|\*\* (Warning|Error|Fatal)' | ForEach-Object {$_.Line}
   if($code -ne 0 -or $log -notmatch 'PASS: M52' -or $log -match '\*\* (Warning|Error|Fatal)'){throw "M52 $case failed"}

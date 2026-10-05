@@ -1,4 +1,4 @@
-﻿param([string]$RunRoot=('E:/FPGA_Sim/theme_adapter_'+(Get-Date -Format 'yyyyMMdd_HHmmss')))
+param([string]$RunRoot=('E:/FPGA_Sim/theme_adapter_'+(Get-Date -Format 'yyyyMMdd_HHmmss')),[string]$ModelSim='E:/modeltech64_10.4/win64/vsim.exe')
 $ErrorActionPreference='Stop'
 if(Test-Path $RunRoot){throw 'Fresh run directory required'}
 if($RunRoot -match '[^\x00-\x7F ]' -or $RunRoot.Contains(' ')){throw 'ASCII path required'}
@@ -40,7 +40,7 @@ endmodule
 'vlog -sv tb_m2v_theme_board_adapter.sv','vsim -t ps work.tb_m2v_theme_board_adapter','run -all','quit -code 0 -force') | Set-Content "$RunRoot/run.do" -Encoding ascii
 Push-Location $RunRoot
 try {
- & E:/modeltech64_10.4/win64/vsim.exe -c -l simulation.log -do run.do | Out-Null
+ & $ModelSim -c -l simulation.log -do run.do | Out-Null
  $log=Get-Content simulation.log -Raw
  if($LASTEXITCODE -ne 0 -or $log -notmatch 'PASS: actual board adapter' -or $log -match '\*\* (Warning|Error|Fatal)'){throw 'Board adapter regression failed'}
  Select-String simulation.log -Pattern 'PASS:' | ForEach-Object {$_.Line}

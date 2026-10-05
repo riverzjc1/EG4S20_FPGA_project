@@ -34,18 +34,18 @@ TD安装程序放在[队内开发环境 Release](https://github.com/riverzjc1/FP
 
 如本机路径不同，可通过脚本参数指定 `-Python`、`-VenvRoot`、`-TdRoot`、`-ModelSim`、`-OfficialHdl`、`-SdramModel`、`-SongPack`。直接运行脚本、不加开关时仅检查环境。报告里的“存在”不是授权或仿真验收结果。
 
-## clone后还缺哪些资料
+## 媒体附件与外部安装依赖
 
 | 依赖 | 当前原始位置 / 获取方式 | 用途 |
 |---|---|---|
 | TD 6.2.168.116 | 上述GitHub Release | 综合、P&R、bit生成、板卡下载 |
 | ModelSim 10.4与有效授权 | `E:/modeltech64_10.4/win64/vsim.exe`；由队员自行安装 | RTL和媒体仿真 |
-| HX4S20官样 HDL | `E:/FPGA_Sim/hx4s20_official_2026/lab_ex5_i2s/src/user_source/hdl_source`；向负责人取官样资料 | 官方控制器/HDMI核 |
-| SDRAM参考模型 | `E:/FPGA_Sim/vendor_reference/APUG011_v1_2/source_code/model/IS42s32200.v` | 真实SDRAM仿真 |
-| 五曲媒体包 | `E:/AI_codex_workspace/AIGC/song03-07-fpga-playable-pack-v02.zip`；向负责人取音乐归档 | 曲库与真媒体用例 |
-| TF原始备份、完整routed数据库 | 负责人本地 `E:/FPGA_Sim/visual_event_delivery_20261005_01` | 实卡恢复、数据库追溯；不是clone内容 |
+| HX4S20官样 HDL | [媒体与复现附件](https://github.com/riverzjc1/FPGA_mission1/releases/tag/media-repro-v23-20261005)的官样包；可解压到自选英文目录 | 官方控制器/HDMI核 |
+| SDRAM参考模型 | 同一官样依赖附件中的 `vendor_reference/APUG011_v1_2/source_code/model/IS42s32200.v` | 真实SDRAM仿真 |
+| 五曲媒体包 | 同一Release的 `song03-07-fpga-playable-pack-v02.zip`，另有Song05演出包 | 曲库与真媒体用例 |
+| TF原始备份、完整routed数据库 | 完整routed源码/数据库与冻结64MiB媒体前缀已提供附件；完整原卡/旧bank备份仍在负责人本地 | 实卡恢复、数据库追溯；不是clone内容 |
 
-部分旧回归驱动的子脚本仍使用原机E盘默认路径。全量复现时先对齐依赖路径或逐项使用已有参数；配置脚本不会宣称已经改好了所有历史脚本。TD/ModelSim运行目录必须为英文无空格路径，且每次回归使用新的RunRoot。
+当前M6完整回归入口已向子脚本传递Python、ModelSim、TD与官样/模型路径；默认仍保留原机E盘布局。其他历史脚本不代表已全部适配。按[媒体依赖与分步复现](23号_媒体依赖与分步复现.md)依次检查环境、PC、RTL、综合/P&R、STA、生成候选bit和烧录。TD/ModelSim运行目录必须为英文无空格路径，且每次回归使用新的RunRoot。
 
 ## 验证层级
 

@@ -1,0 +1,51 @@
+{
+  "firmware_baseline": "da3dac13dab72f09e45a64401171e1aa2ba8349a",
+  "files": [
+    {
+      "name": "song03-07-fpga-playable-pack-v02.zip",
+      "bytes": 293806753,
+      "sha256": "4cce833621e6c8f84ab2bfe34fb32ec0c0e50cdc8e39775cc6ec9b06ba0b7000",
+      "purpose": "Song03..07 original songs, PCM, charts and source package",
+      "asset_id": 612599232,
+      "download_url": "https://github.com/riverzjc1/FPGA_mission1/releases/download/media-repro-v23-20261005/song03-07-fpga-playable-pack-v02.zip",
+      "github_digest_verified": true
+    },
+    {
+      "name": "song05-visual-demo.zip",
+      "bytes": 10106243,
+      "sha256": "eb847139366b6652b84a84c7bca867bc736234b8babd66b344171c2c34564ba5",
+      "purpose": "Song05 current 23 Visual Event demo",
+      "asset_id": 612601516,
+      "download_url": "https://github.com/riverzjc1/FPGA_mission1/releases/download/media-repro-v23-20261005/song05-visual-demo.zip",
+      "github_digest_verified": true
+    },
+    {
+      "name": "hx4s20-repro-dependencies.zip",
+      "bytes": 12719101,
+      "sha256": "f173dd8973c6448618f720ee64214c5b7173c7fbdf8bfa3090ec225172610849",
+      "purpose": "Original official HDL (63 files) and SDRAM reference model; extract into chosen dependency root",
+      "asset_id": 612601623,
+      "download_url": "https://github.com/riverzjc1/FPGA_mission1/releases/download/media-repro-v23-20261005/hx4s20-repro-dependencies.zip",
+      "github_digest_verified": true
+    },
+    {
+      "name": "v23-frozen-tf-prefix.zip",
+      "bytes": 23272173,
+      "sha256": "ef13a116fea05f45dfd6a49ba49bfc18e1516b4aa62dd65f0dde6fa80ad23698",
+      "purpose": "Verified frozen first64MiB media prefix for Song01/02 and UI; not full card image",
+      "asset_id": 612601744,
+      "download_url": "https://github.com/riverzjc1/FPGA_mission1/releases/download/media-repro-v23-20261005/v23-frozen-tf-prefix.zip",
+      "github_digest_verified": true
+    },
+    {
+      "name": "v23-routed-source-and-db.zip",
+      "bytes": 30861981,
+      "sha256": "8b227b52104f431aedf227345ff3ae134d68d059508534dbf37c2037554b6122",
+      "purpose": "Exact v23 sources/project/gate/place/routed DB/reports before bit generation",
+      "asset_id": 612601896,
+      "download_url": "https://github.com/riverzjc1/FPGA_mission1/releases/download/media-repro-v23-20261005/v23-routed-source-and-db.zip",
+      "github_digest_verified": true
+    }
+  ],
+  "release_url": "https://github.com/riverzjc1/FPGA_mission1/releases/tag/media-repro-v23-20261005"
+}
