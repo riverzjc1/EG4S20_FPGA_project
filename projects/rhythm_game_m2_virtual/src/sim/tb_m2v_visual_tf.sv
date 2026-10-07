@@ -18,7 +18,7 @@ module tb_m2v_visual_tf;
         .rx_data(bd),.rx_valid(bv),.rx_error(abort),.tx_data(),.tx_valid(),.tx_ready(1'b1),.heads(44'd0),
         .targets(targets),.counts(counts),.target_valid(target_valid),.valid(chart_valid),.song(),.note_count(notes),.status(status),.busy(store_busy),.committed(committed),.prepared(prepared),.generation());
     reg [2:0] ui=2;reg [22:0] pos=0;wire bg_valid,blackout;wire [2:0] bg;wire [7:0] executed;
-    m2v_visual_events player(.clk(clk),.rst_n(rst),.load_busy(busy),.selected_ready(record_valid),
+    m2v_visual_events player(.builtin_script(1'b0),.prepare_accepted(1'b1),.prepare_valid(),.prepare_id(),.prepare_due(),.clk(clk),.rst_n(rst),.load_busy(busy),.selected_ready(record_valid),
         .event_write(ew),.event_address(ea),.event_data(event_data),.event_count(event_count),.ui_state(ui),.sample_position(pos),
         .background_valid(bg_valid),.background_id(bg),.blackout(blackout),.spectrum_mode(),.wave(),.executed_count(executed));
     integer index=0,base=0,divider=0,reads=0,rounds=0,commits=0;reg flight=0,truncated=0;

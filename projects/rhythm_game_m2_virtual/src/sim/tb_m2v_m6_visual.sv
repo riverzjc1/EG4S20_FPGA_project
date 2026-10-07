@@ -18,7 +18,7 @@ module tb_m2v_m6_visual;
         .boot_data(boot_data),.boot_valid(boot_valid),.boot_abort(boot_abort),.boot_busy(busy),.fault(fault),
         .available(available),.selected_ready(ready),.packet_package(package_mode),.packet_samples(packet_samples),
         .selected_samples(samples),.selected_audio_lba(audio_lba),.load_committed());
-    m2v_visual_events player(.clk(clk),.rst_n(rst_n),.load_busy(busy),.selected_ready(ready),
+    m2v_visual_events player(.builtin_script(1'b0),.prepare_accepted(1'b1),.prepare_valid(),.prepare_id(),.prepare_due(),.clk(clk),.rst_n(rst_n),.load_busy(busy),.selected_ready(ready),
         .event_write(event_write),.event_address(event_address),.event_data(event_data),.event_count(event_count),
         .ui_state(ui),.sample_position(position),.background_valid(bg_valid),.background_id(bg_id),
         .blackout(visual_state[0]),.spectrum_mode(visual_state[2:1]),.wave(visual_state[7:3]),.executed_count(executed));

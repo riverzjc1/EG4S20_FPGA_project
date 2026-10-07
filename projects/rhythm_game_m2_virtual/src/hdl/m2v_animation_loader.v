@@ -3,19 +3,21 @@
 // Leaving animation restores the song's static frame before granting audio.
 module m2v_animation_loader #(
     parameter [31:0] STATIC_SECTOR=4096,FIRST_SECTOR=16384,
-    parameter integer FRAME_SECTORS=1801,FRAME_COUNT=4,LOOP=1,DYNAMIC_STATIC=0,DYNAMIC_SEQUENCE=0
+    parameter integer FRAME_SECTORS=1801,FRAME_COUNT=4,LOOP=1,DYNAMIC_STATIC=0,DYNAMIC_SEQUENCE=0,DEADLINE_STATIC=0
 )(input wire clk,rst_n,enable,paused,tick,
   input wire [31:0] static_sector,sequence_sector,
+  input wire static_due,static_prefetch,
   input wire decoder_ready,write_started,write_done,display_valid,display_bank,
   output reg load_start,output reg [31:0] load_sector,
   output reg switch_toggle,output wire idle,
   output reg [7:0] current_frame,output reg [31:0] late_ticks,
-  output reg failed,output wire [2:0] state_debug);
+  output reg failed,output wire [2:0] state_debug,
+  output wire [31:0] committed_sector,output wire committed_valid);
     localparam INIT=0,IDLE=1,LOAD=2,READY=3,COMMIT=4;
     reg [2:0] state;
     reg [7:0] prepared_frame;
     reg old_bank,due,busy_seen,write_seen;
-    reg static_valid,prepared_static;
+    reg static_valid,prepared_static,prepared_timed;
     reg [31:0] current_static,prepared_sector;
     wire [31:0] requested_static=DYNAMIC_STATIC ? static_sector:STATIC_SECTOR;
     wire [31:0] requested_sequence=DYNAMIC_SEQUENCE ? sequence_sector:FIRST_SECTOR;
@@ -24,10 +26,12 @@ module m2v_animation_loader #(
     wire [7:0] next_frame=last_frame ? 8'd0:current_frame+1'b1;
     assign idle=(state==IDLE && current_frame==0 && !run && static_valid && current_static==requested_static);
     assign state_debug=state;
+    assign committed_sector=current_static;
+    assign committed_valid=static_valid;
     always @(posedge clk or negedge rst_n)begin
         if(!rst_n)begin
             state<=INIT;load_start<=0;load_sector<=STATIC_SECTOR;
-            static_valid<=1;prepared_static<=0;current_static<=STATIC_SECTOR;prepared_sector<=STATIC_SECTOR;
+            static_valid<=1;prepared_static<=0;prepared_timed<=0;current_static<=STATIC_SECTOR;prepared_sector<=STATIC_SECTOR;
             switch_toggle<=0;current_frame<=0;prepared_frame<=0;
             old_bank<=0;due<=0;late_ticks<=0;failed<=0;busy_seen<=0;write_seen<=0;
         end else begin
@@ -45,6 +49,7 @@ module m2v_animation_loader #(
                         prepared_frame<=run ? next_frame:8'd0;
                         load_sector<=run ? requested_sequence+next_frame*FRAME_SECTORS:requested_static;
                         prepared_static<=!run;prepared_sector<=requested_static;
+                        prepared_timed<=DEADLINE_STATIC && static_prefetch;
                         busy_seen<=0;write_seen<=0;
                         load_start<=1;state<=LOAD;
                     end
@@ -59,7 +64,10 @@ module m2v_animation_loader #(
                         if(prepared_static)begin current_frame<=0;static_valid<=1;current_static<=prepared_sector;end
                     end
                 end
-                READY:if(!paused && (due || !run))begin
+                READY:if(prepared_timed && prepared_static && requested_static!=prepared_sector)begin
+                    // A cancelled session or a coalesced request must not expose its stale back bank.
+                    state<=IDLE;due<=0;
+                end else if(!paused && (due || (!run && (!prepared_timed || static_due))))begin
                     old_bank<=display_bank;switch_toggle<=~switch_toggle;state<=COMMIT;due<=0;
                 end
                 COMMIT:if(display_bank!=old_bank)begin

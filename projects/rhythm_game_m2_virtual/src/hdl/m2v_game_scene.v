@@ -1,6 +1,6 @@
 // Play/pause slice; background and coordinates must be aligned in pix_clk.
 module m2v_game_scene #(
-    parameter integer DISPLAY_ASSETS=0,EVENT_ENABLE=0,CLEAN_SELECT=0,
+    parameter integer DISPLAY_ASSETS=0,EVENT_ENABLE=0,CLEAN_SELECT=0,SONG2_OP=0,
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer LIFECYCLE=0,
     parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,MENU_AUDIO=0,MENU_SAMPLES=768000,SFX_AUDIO=0,
@@ -307,7 +307,7 @@ module m2v_game_scene #(
         .pix_judge_lane(pix_judge_lane), .pix_judge_flash_ms(pix_flash), .pix_spectrum(pix_spectrum)
     );
     generate if(DISPLAY_ASSETS)begin : baked_display
-        m2v_asset_compositor #(.COUNT_BITS(COUNT_BITS),.EVENT_ENABLE(EVENT_ENABLE),.CLEAN_SELECT(CLEAN_SELECT)) renderer(
+        m2v_asset_compositor #(.SONG2_OP(SONG2_OP),.COUNT_BITS(COUNT_BITS),.EVENT_ENABLE(EVENT_ENABLE),.CLEAN_SELECT(CLEAN_SELECT)) renderer(
             .visual_state(pix_visual),
             .pix_clk(pix_clk),.pix_rst_n(rst_n),.snapshot_update(pix_update),
             .pixel_x(pixel_x),.pixel_y(pixel_y),.background_rgb(background_rgb),.cues(pix_cues),

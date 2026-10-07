@@ -8,7 +8,7 @@ module tb_m2v_song02_loader;
     wire [31:0] sector;
     wire [7:0] current;
     wire [2:0] state;
-    m2v_animation_loader #(.DYNAMIC_STATIC(1)) dut(
+    m2v_animation_loader #(.DYNAMIC_STATIC(1)) dut(.static_prefetch(1'b0),.static_due(1'b1),.committed_sector(),.committed_valid(),
         .clk(clk),.rst_n(rst_n),.enable(1'b0),.paused(paused),.tick(1'b0),
         .sequence_sector(32'd16384),.static_sector(selected_sector),.decoder_ready(ready),.write_started(started),.write_done(done),
         .display_valid(1'b1),.display_bank(bank),.load_start(load),.load_sector(sector),

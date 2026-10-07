@@ -6,7 +6,8 @@
     [switch]$Overstall,
     [switch]$ControllerAutoRefresh,
     [switch]$GameOverlay,
-    [switch]$Board50
+    [switch]$Board50,
+    [switch]$BackRewrite
 )
 $ErrorActionPreference = 'Stop'
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)
@@ -55,7 +56,7 @@ if($GameOverlay){
 $sources += Get-FileHash -LiteralPath $ReferenceModel
 $sources += Get-ChildItem -LiteralPath (Join-Path $project 'assets') -File | Get-FileHash
 $sources | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $RunRoot 'sources-sha256.csv') -NoTypeInformation
-@{ClockMHz=@{Write=50;Memory=$(if($Board50){50}else{125});Pixel=25}; SdramPhaseNs=$(if($Board50){8}else{6}); CorrectedRefreshMacro=$true; ManualRefresh=(!$ControllerAutoRefresh); Overstall=[bool]$Overstall; GameOverlay=[bool]$GameOverlay; GameTimebaseParameterHz=960000; RunRoot=$RunRoot} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $RunRoot 'configuration.json') -Encoding utf8
+@{ClockMHz=@{Write=50;Memory=$(if($Board50){50}else{125});Pixel=25}; SdramPhaseNs=$(if($Board50){8}else{6}); CorrectedRefreshMacro=$true; ManualRefresh=(!$ControllerAutoRefresh); Overstall=[bool]$Overstall; BackRewrite=[bool]$BackRewrite; GameOverlay=[bool]$GameOverlay; GameTimebaseParameterHz=960000; RunRoot=$RunRoot} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $RunRoot 'configuration.json') -Encoding utf8
 $oldOfficial=$env:S2_OFFICIAL_HDL
 $oldModel=$env:SDRAM_REFERENCE_MODEL
 $oldArgs=$env:S2_EXTRA_ARGS
@@ -66,6 +67,7 @@ $env:S2_OFFICIAL_HDL=$OfficialHdl.Replace('\','/')
 $env:SDRAM_REFERENCE_MODEL=$ReferenceModel.Replace('\','/')
 $env:S2_EXTRA_ARGS=if($Overstall){'+overstall'}else{''}
 if($Board50){$env:S2_EXTRA_ARGS+=' -gSDRAM_CLK_HZ=50000000'}
+if($BackRewrite){$env:S2_EXTRA_ARGS+=' -gBACK_REWRITE=1'}
 $env:S2_MANUAL_REFRESH=if($ControllerAutoRefresh){'0'}else{'1'}
 Push-Location $sim
 try {

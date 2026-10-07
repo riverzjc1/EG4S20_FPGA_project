@@ -1,9 +1,10 @@
 `timescale 1ns/1ps
 // Read-only pin-level SDHC fixture. No DUT-side sector injection or RAM preload.
 // Only the official controller's CMD0/8/55/41/16/17 subset; CRC bytes ignored.
-module m2v_sd_card_model #(parameter VISUAL_FIXTURE=0,parameter SONG_LIBRARY=0,parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0,parameter CORE_PROFILE=0,parameter MENU_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
+module m2v_sd_card_model #(parameter OP_FIXTURE=0,parameter VISUAL_FIXTURE=0,parameter SONG_LIBRARY=0,parameter TF_CUSTOM=0,parameter FORMAL_MEDIA=0,parameter FULLSCREEN=0,parameter ANIMATION=0,parameter TOKEN_DELAY=0,parameter SONG2_SUPPORT=0,parameter WATCH_SUPPORT=0,parameter HYBRID_SUPPORT=0,parameter INTRO_FIXTURE=0,parameter CORE_PROFILE=0,parameter MENU_FIXTURE=0)(input wire cs,sck,mosi,output reg miso=1,output integer read_commands=0);
     reg [7:0] visual_media[0:(VISUAL_FIXTURE ? 16777216:1)-1];
     integer visual_bytes;
+    reg [7:0] op_media[0:(OP_FIXTURE ? 5532672:1)-1];
     localparam IMAGE_BYTES=54+640*480*3;
     reg [7:0] custom_records[0:(TF_CUSTOM ? 16384:1)-1];
     reg [7:0] library3[0:(SONG_LIBRARY ? 8192:1)-1],library4[0:(SONG_LIBRARY ? 8192:1)-1];
@@ -63,7 +64,11 @@ module m2v_sd_card_model #(parameter VISUAL_FIXTURE=0,parameter SONG_LIBRARY=0,p
                     for(i=0;i<512;i=i+1)
                         // Short M5.1 intro transaction fixture reuses known test
                         // bytes, not a production music/intro asset.
-                        if(VISUAL_FIXTURE && argument>=393216 && argument<425984)
+                        if(OP_FIXTURE && argument>=147456 && argument<152859)
+                            enqueue(op_media[(argument-147456)*512+i]);
+                        else if(OP_FIXTURE && argument>=190680 && argument<196083)
+                            enqueue(op_media[2766336+(argument-190680)*512+i]);
+                        else if(VISUAL_FIXTURE && argument>=393216 && argument<425984)
                             enqueue((argument-393216)*512+i<visual_bytes ? visual_media[(argument-393216)*512+i]:8'hff);
                         else if(SONG_LIBRARY && argument>=262144 && argument<262160)enqueue(library3[(argument-262144)*512+i]);
                         else if(SONG_LIBRARY && argument>=327680 && argument<327696)enqueue(library4[(argument-327680)*512+i]);
@@ -112,6 +117,10 @@ module m2v_sd_card_model #(parameter VISUAL_FIXTURE=0,parameter SONG_LIBRARY=0,p
         end else bitpos=bitpos+1;
     end
     initial begin
+        if(OP_FIXTURE)begin
+            fd=$fopen("op_media.bin","rb");if(!fd)$fatal(1,"OP fixture missing");
+            count=$fread(op_media,fd);$fclose(fd);if(count!=5532672)$fatal(1,"OP fixture truncated");
+        end
         if(VISUAL_FIXTURE)begin
             fd=$fopen("visual_media.bin","rb");if(!fd)$fatal(1,"VISUAL fixture missing");
             visual_bytes=$fread(visual_media,fd);$fclose(fd);

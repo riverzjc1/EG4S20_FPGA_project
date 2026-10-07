@@ -6,10 +6,11 @@ param(
     [string]$SdramModel='E:\FPGA_Sim\vendor_reference\APUG011_v1_2\source_code\model\IS42s32200.v',
     [string]$Python='E:/FPGA_Sim/m6_venv/Scripts/python.exe',
     [string]$SongPack='E:/AI_codex_workspace/AIGC/song03-07-fpga-playable-pack-v02.zip',
+    [string]$OpMediaPayload='',
     [switch]$FormalAudio,
     [switch]$TFCustom,
     [switch]$M2Song,
-    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media','m6_media','m6_tf_spi','library_media','visual_media','library_audio')]
+    [ValidateSet('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system','m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media','m6_media','m6_tf_spi','library_media','visual_media','op_media','library_audio')]
     [string[]]$Cases=@('hdmi','sof_negative','pixel_negative','packet_negative','lifecycle','pcm_cdc','system')
 )
 $ErrorActionPreference='Stop'
@@ -39,7 +40,7 @@ foreach($case in $Cases){
     foreach($name in @('sdr_init_ref.enc.v','sdr_wrrd.enc.v','sdr_as_ram.enc.v')){
         $source=Join-Path $OfficialHdl ('include\'+$name);Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     }
-    $source=if($case -in @('m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media','m6_media','library_media','visual_media')){Join-Path $project 'src/board/global_def.v'}else{Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'}
+    $source=if($case -in @('m1_media','m5_media','m5_audio','song02_audio','song02_media','watch_media','hybrid_media','m51_media','m52_media','m53_media','m6_media','library_media','visual_media','op_media')){Join-Path $project 'src/board/global_def.v'}else{Join-Path $projects 'official_example_validation\src\hdl\sdram\global_def.v'}
     Copy-Item -LiteralPath $source -Destination $inc;$sources+=$source
     foreach($name in @('rhythm_game_core','rhythm_renderer','rhythm_m2_ui_controller','rhythm_m2_ui_renderer')){
         $source=Join-Path $projects "rhythm_game_mvp\src\hdl\$name.v";Copy-Item -LiteralPath $source -Destination $sim;$sources+=$source
@@ -60,16 +61,16 @@ foreach($case in $Cases){
     foreach($name in @('hdmi1.4b_transmitter_core\hdmi_1_4b_transmitter_core_wrapper.enc.v','hdmi_phy_warpper.v','lane_lvds_10_1.v','audio_arc_calculate.v','SD\color_bar.v','SD\video_define.v','SD\bmp_read.v','SD\spi_master.v','SD\sd_card_cmd.v','SD\sd_card_sec_read_write.v','SD\sd_card_top.v','IP\afifo_16_32_256.v','IP\afifo_32_16_256.v')){$sources+=Join-Path $OfficialHdl $name}
     $sources+=$SdramModel
     $sources+=Get-ChildItem -LiteralPath (Join-Path $project 'assets') -File | Select-Object -ExpandProperty FullName
-    if($case -in @('m52_media','m53_media','m6_media','library_media','visual_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_sfx.hex'}
-    if($case -in @('m52_media','m53_media','m6_media','library_media','visual_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx_delta.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_sfx_delta.hex'}
-    if($case -in @('m52_media','m53_media','m6_media','library_media','visual_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_builtin_chart.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_builtin_chart.hex'}
+    if($case -in @('m52_media','m53_media','m6_media','library_media','visual_media','op_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_sfx.hex'}
+    if($case -in @('m52_media','m53_media','m6_media','library_media','visual_media','op_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_sfx_delta.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_sfx_delta.hex'}
+    if($case -in @('m52_media','m53_media','m6_media','library_media','visual_media','op_media')){Copy-Item -LiteralPath (Join-Path $project 'src/board/m2v_builtin_chart.hex') -Destination $sim;$sources+=Join-Path $project 'src/board/m2v_builtin_chart.hex'}
     $sources | ForEach-Object{Get-FileHash -LiteralPath $_} | Select-Object Path,Hash | Export-Csv -LiteralPath (Join-Path $root 'sources-sha256.csv') -NoTypeInformation
-    if($case -in @('m6_media','m6_tf_spi','library_media','visual_media','library_audio')){
+    if($case -in @('m6_media','m6_tf_spi','library_media','visual_media','op_media','library_audio')){
         & $Python (Join-Path $project 'tools/m6_chart/test_chart_cli.py') --vectors $sim
         if($LASTEXITCODE -ne 0){throw 'M6 vectors failed'}
         & $Python (Join-Path $project 'tools/m6_chart/test_tf_chart.py') --vectors $sim
         if($LASTEXITCODE -ne 0){throw 'TF vectors failed'}
-        if($case -in @('library_media','visual_media','library_audio')){
+        if($case -in @('library_media','visual_media','op_media','library_audio')){
             & $Python (Join-Path $project 'tools/m6_chart/test_song_library.py') --vectors $sim $SongPack
             if($LASTEXITCODE -ne 0){throw 'Library vectors failed'}
             $sources+=$SongPack
@@ -83,6 +84,11 @@ foreach($case in $Cases){
     if($case -eq 'visual_media'){
         & $Python -X utf8 (Join-Path $PSScriptRoot 'prepare_visual_demo.py') --pack $SongPack --out "$root/demo" --media-fixture "$sim/visual_media.bin" > "$root/visual-fixture.json"
         if($LASTEXITCODE -ne 0){throw 'Visual real-media fixture failed'}
+    }
+    if($case -eq 'op_media'){
+        if(!(Test-Path -LiteralPath $OpMediaPayload)){throw 'OP native payload required'}
+        & $Python (Join-Path $PSScriptRoot 'prepare_song02_op_fixture.py') --payload $OpMediaPayload --out $sim
+        if($LASTEXITCODE -ne 0){throw 'OP fixture failed'}
     }
     $env:S4_TEST_TOP="tb_m2v_s4_$top"
     $env:S4_EXTRA_ARGS=switch($case){'m51_media'{'-gM51_CHECKS=1'} 'm52_media'{'-gM51_CHECKS=1'} 'm53_media'{'-gM51_CHECKS=1'} 'm6_media'{if($TFCustom){'-gM51_CHECKS=1 -gTF_CUSTOM_ENABLE=1'}else{'-gM51_CHECKS=1'}} 'sof_negative'{'-gEARLY_SOF=0'} 'pixel_negative'{'-gCORRUPT=1'} 'packet_negative'{'-gCORRUPT=2'} 'm1_media'{if($M2Song){'-gFORMAL_SONG=1 -gFULLSCREEN=1'}else{''}} 'lifecycle'{if($FormalAudio){'-gEXTERNAL_PCM=1'}else{''}} default{''}}
@@ -104,6 +110,7 @@ foreach($case in $Cases){
                 'library_audio'{'PASS: LIBRARY real SPI dynamic PCM03-04'}
                 'library_media'{'PASS: LIBRARY real SPI directory/PCM03-04'}
                 'visual_media'{'PASS: VISUAL real SPI Song05 PCM/BMP3'}
+                'op_media'{'PASS: OP real SPI Song02 PCM/BMP6'}
                 'm6_tf_spi'{'PASS: M6 TF real SPI CMD17'}
                 'hdmi'{'PASS: S4 HDMI sink pixels='}
                 'lifecycle'{'PASS: S4 lifecycle INTRO/TITLE/SELECT/PLAY/PAUSE/RESULT/restart'}

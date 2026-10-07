@@ -2,6 +2,12 @@
 
 更新：2026-10-05。**当前正式功能基线为23号，Git `da3dac13dab72f09e45a64401171e1aa2ba8349a`。** 后续环境与文档提交不改变该位流。旧版记录仅供追溯，不代表当前状态。
 
+## 2026-10-07 Song02 视觉候选
+
+新增 [Song02 青春冒险 OP 候选](Song02_OP候选板测_2026-10-07.md)，原生640×480静帧剪辑及专属PLAY叠加，原Song02音乐与226-note谱面保留。TF和Flash已写入并校验，负责人初步反馈“还行”；关键回归及routed STA通过，完整媒体长测按要求后置，尚非正式核收版。LUT16399（83.67%）、BRAM64/64、setup +0.326ns、hold +0.023ns、TNS0。
+
+[候选素材／bit／预览／证据附件](https://github.com/riverzjc1/FPGA_mission1/releases/tag/song02-op-candidate-20261007)。23号正式基线仍保留；视觉迭代先审阅候选，再决定完整验收。Piano尚未实现。
+
 ## 先读这几份
 
 1. 根目录 [AGENTS.md](../AGENTS.md)：工程与提交纪律。
@@ -69,4 +75,4 @@ TD安装程序放在[队内开发环境 Release](https://github.com/riverzjc1/FP
 
 ## 给 AI agent 的接续提示
 
-> 先读AGENTS.md和docs/队友交接_从GitHub开始.md，当前正式功能基线为23号/da3dac13dab72f09e45a64401171e1aa2ba8349a。历史报告不能覆盖当前核收。先检查依赖，再只实现队员指定任务。Piano尚未实现，美术修改暂缓。保留音频、判定窗口、既有视觉、PLAY/LISTEN/Pause/Replay/Result、20曲目录和CRC双bank保护。只对本次改动进行必要验证，未执行的测试不得报通过。不要自行写TF/Flash、改系统安全配置或提交推送；这些操作由当前任务中的明确授权决定。
+> 先读AGENTS.md和docs/队友交接_从GitHub开始.md，当前正式功能基线为23号/da3dac13dab72f09e45a64401171e1aa2ba8349a。历史报告不能覆盖当前核收。先检查依赖，再只实现队员指定任务。Piano尚未实现；Song02视觉候选见上方，完整实板核收未补齐。保留音频、判定窗口、既有视觉、PLAY/LISTEN/Pause/Replay/Result、20曲目录和CRC双bank保护。只对本次改动进行必要验证，未执行的测试不得报通过。不要自行写TF/Flash、改系统安全配置或提交推送；这些操作由当前任务中的明确授权决定。

@@ -1,7 +1,7 @@
 // S4 functional integration. Clock/PLL and physical pad constraints remain
 // board-adapter work; all protocol engines here are real RTL, not TB models.
 module m2v_system_top #(
-    parameter integer DISPLAY_ASSETS=0,EVENT_ENABLE=0,CLEAN_SELECT=0,
+    parameter integer DISPLAY_ASSETS=0,EVENT_ENABLE=0,CLEAN_SELECT=0,SONG2_OP=0,SONG2_OP_EVENTS=48,
     parameter integer GAME_CLK_HZ=50_000_000,
     parameter integer INTRO_MS=500,INTRO_AUDIO=0,INTRO_SAMPLES=96000,INTRO_WARMUP_MS=0,MENU_AUDIO=0,MENU_SAMPLES=768000,SFX_AUDIO=0,CORE_ANIMATION=0,
     parameter [31:0] INTRO_AUDIO_LBA=90112,INTRO_LOCAL_LBA=86016,MENU_AUDIO_LBA=106496,SONG2_LOCAL_LBA=98304,
@@ -159,43 +159,67 @@ module m2v_system_top #(
     wire background_selection=DEFER_SONG_BACKGROUND ? background_song_game:song_selected_game;
     wire background_committed_game;
     wire event_background_valid,event_background_sd;
-    wire [2:0] event_background_id;
+    localparam OP_BG_BITS=SONG2_OP ? 5:3;
+    wire [OP_BG_BITS-1:0] event_background_id,event_prepare_id;
+    wire event_prepare_valid,event_prepare_due,event_due_sd,event_prefetch_sd;
+    wire op_selected=SONG2_OP && library_selected==1;
+    wire op_first_frame_sd,op_committed_sd;
+    (* syn_preserve=1 *) reg [2:0] op_first_sync;
+    (* syn_preserve=1 *) reg [2:0] op_commit_sync;
+    always @(posedge game_clk or negedge rst_n)
+        if(!rst_n)begin op_first_sync<=0;op_commit_sync<=0;end
+        else begin op_first_sync<={op_first_sync[1:0],op_first_frame_sd};op_commit_sync<={op_commit_sync[1:0],op_committed_sd};end
     wire [31:0] event_lba_sd;
     wire event_stream_ready,event_stream_ready_sd;
-    wire song_take_ready=!DEFER_SONG_BACKGROUND || !song_view || background_committed_game || event_stream_ready;
+    wire song_take_ready=op_selected && song_view ? event_stream_ready:
+        (!DEFER_SONG_BACKGROUND || !song_view || background_committed_game || event_stream_ready);
     generate if(EVENT_ENABLE)begin : visual_events
-        m2v_visual_events player(.clk(game_clk),.rst_n(rst_n),.load_busy(tf_boot_busy),.selected_ready(library_ready),
-            .event_write(event_write),.event_address(event_address),.event_data(event_data),.event_count(library_events),
+        // Bundled-data mailbox: payload stays fixed from request to ack.
+        // Intermediate requests coalesce while a prior descriptor is crossing.
+        reg [34:0] held,visible;
+        reg request,ack,mailbox_pending;
+        (* syn_preserve=1 *) reg [2:0] request_sync,ack_sync;
+        // PC-baked PLAY/LISTEN plates share the existing BMP decoder and framebuffer.
+        // 48 plates occupy reserved prefix space at 72 MiB, below the 128 MiB library.
+        wire [5:0] op_art_index=event_prepare_id+((game_ui_state==6 || game_ui_state==7) ? 6'd24:6'd0);
+        wire [31:0] op_sector=32'd147456+op_art_index*32'd1801;
+        wire [34:0] desired=op_selected ?
+            (event_prepare_valid ? {1'b1,event_prepare_due,1'b1,op_sector}:{1'b1,34'd0}):
+            (event_background_valid ? {3'b011,library_image_lba+event_background_id*32'd1801}:{3'b010,32'd0});
+        reg ready_game;
+        (* syn_preserve=1 *) reg [2:0] ready_sd;
+        m2v_visual_events #(.BUILTIN_SCRIPT(SONG2_OP),.BACKGROUND_BITS(OP_BG_BITS)) player(
+            .builtin_script(op_selected),.prepare_accepted(event_prepare_valid && op_commit_sync[2] && ack_sync[2]==request && held[32:0]==desired[32:0]),.prepare_valid(event_prepare_valid),.prepare_id(event_prepare_id),.prepare_due(event_prepare_due),.clk(game_clk),.rst_n(rst_n),.load_busy(tf_boot_busy),.selected_ready(library_ready),
+            .event_write(event_write),.event_address(event_address),.event_data(event_data),.event_count(op_selected ? SONG2_OP_EVENTS[7:0]:library_events),
             .ui_state(game_ui_state),.sample_position(audio_position),
             .background_valid(event_background_valid),.background_id(event_background_id),
             .blackout(visual_state[0]),.spectrum_mode(visual_state[2:1]),.wave(visual_state[7:3]),.executed_count());
-        // Bundled-data mailbox: payload stays fixed from request to ack.
-        // Intermediate requests coalesce while a prior descriptor is crossing.
-        reg [32:0] held,visible;
-        reg request,ack;
-        (* syn_preserve=1 *) reg [2:0] request_sync,ack_sync;
-        wire [32:0] desired=event_background_valid ? {1'b1,library_image_lba+event_background_id*32'd1801}:33'd0;
-        reg ready_game;
-        (* syn_preserve=1 *) reg [2:0] ready_sd;
         always @(posedge game_clk or negedge rst_n)
             if(!rst_n)begin held<=0;request<=0;ack_sync<=0;ready_game<=0;end
             else begin
                 ack_sync<={ack_sync[1:0],ack};
                 if(ack_sync[2]==request && held!=desired)begin held<=desired;request<=~request;end
                 if(!song_view)ready_game<=0;
-                else if(library_events!=0 && background_committed_game)ready_game<=1;
+                else if(op_selected ? (event_prepare_valid && op_first_sync[2] && ack_sync[2]==request && held[32:0]==desired[32:0]):
+                    (library_events!=0 && background_committed_game))ready_game<=1;
             end
         always @(posedge sd_clk or negedge sd_rst_n)
-            if(!sd_rst_n)begin visible<=0;request_sync<=0;ack<=0;ready_sd<=0;end
+            if(!sd_rst_n)begin visible<=0;request_sync<=0;ack<=0;ready_sd<=0;mailbox_pending<=0;end
             else begin
                 request_sync<={request_sync[1:0],request};ready_sd<={ready_sd[1:0],ready_game};
-                if(request_sync[2]!=ack)begin visible<=held;ack<=request_sync[2];end
+                // Commit status is registered from visible below. Delay receipt ACK
+                // one SD cycle so its synchronized copy cannot precede that status.
+                if(request_sync[2]!=ack)begin
+                    if(!mailbox_pending)begin visible<=held;mailbox_pending<=1;end
+                    else begin ack<=request_sync[2];mailbox_pending<=0;end
+                end
             end
-        assign {event_background_sd,event_lba_sd}=visible;
+        assign {event_prefetch_sd,event_due_sd,event_background_sd,event_lba_sd}=visible;
         // Runtime background I/O must never stop PCM refill or sample consumption.
         assign event_stream_ready=ready_game;assign event_stream_ready_sd=ready_sd[2];
     end else begin
         assign visual_state=0;assign event_background_valid=0;assign event_background_id=0;
+        assign event_prepare_valid=0;assign event_prepare_id=0;assign event_prepare_due=0;assign event_due_sd=1;assign event_prefetch_sd=0;
         assign event_background_sd=0;assign event_lba_sd=0;assign event_stream_ready=0;assign event_stream_ready_sd=0;
     end endgenerate
     wire audio_sector_owner;
@@ -260,7 +284,7 @@ module m2v_system_top #(
             end
         always @(posedge game_clk or negedge rst_n)
             if(!rst_n)begin title_mode<=0;watch_mode<=0;pause_mode<=0;end
-            else begin title_mode<=game_ui_state==1;watch_mode<=WATCH_ENABLE && (game_ui_state==6 || game_ui_state==7);pause_mode<=game_ui_state==7;end
+            else begin title_mode<=game_ui_state==1;watch_mode<=WATCH_ENABLE && (game_ui_state==6 || game_ui_state==7);pause_mode<=game_ui_state==7 || (op_selected && game_ui_state==4);end
         reg [2:0] title_sync,bank_sync,valid_sync,live_sync,song_sync,watch_sync,pause_sync,watch_tick_sync,primed_sync;
         reg watch_ready_reg;
         (* syn_preserve=1 *) reg committed_song;
@@ -292,9 +316,22 @@ module m2v_system_top #(
         wire tick,request_toggle;
         m2v_animation_clock #(.CLK_HZ(100000000),.FPS(ANIMATION_FPS)) deadlines(
             .clk(sd_clk),.rst_n(sd_rst_n),.enable(active && valid_sync[2]),.paused(1'b0),.sample_position(21'd0),.tick(tick));
-        m2v_animation_loader #(.STATIC_SECTOR(STATIC_LBA),.FIRST_SECTOR(ANIMATION_LBA),
+        wire [31:0] committed_plate;wire committed_plate_valid;
+        // Register comparison results before the single-bit CDC synchronizers.
+        reg op_commit_q,op_first_q;
+        always @(posedge sd_clk or negedge sd_rst_n)
+            if(!sd_rst_n)begin op_commit_q<=0;op_first_q<=0;end
+            else begin
+                op_commit_q<=committed_plate_valid && event_background_sd && committed_plate==event_lba_sd;
+                op_first_q<=SONG2_OP && committed_plate_valid && event_background_sd && committed_plate==event_lba_sd &&
+                    (committed_plate==32'd147456 || committed_plate==32'd190680);
+            end
+        assign op_committed_sd=op_commit_q;
+        assign op_first_frame_sd=op_first_q;
+        m2v_animation_loader #(.DEADLINE_STATIC(SONG2_OP),.STATIC_SECTOR(STATIC_LBA),.FIRST_SECTOR(ANIMATION_LBA),
             .FRAME_COUNT(ANIMATION_FRAMES),.LOOP(ANIMATION_LOOP),.DYNAMIC_STATIC(SONG2_ENABLE || EVENT_ENABLE),.DYNAMIC_SEQUENCE(WATCH_ENABLE)) u_sequence(
             .clk(sd_clk),.rst_n(sd_rst_n),.enable(active && !event_background_sd),.paused(pause_sync[2]),.tick(watch_sync[2] ? (watch_tick_sync[2]!=watch_tick_sync[1]):tick),
+            .static_due(!event_background_sd || event_due_sd),.static_prefetch(event_prefetch_sd),.committed_sector(committed_plate),.committed_valid(committed_plate_valid),
             .sequence_sector(watch_sync[2] ? (song_sync[2] ? WATCH2_LBA:WATCH1_LBA):ANIMATION_LBA),
             .static_sector(event_background_sd ? event_lba_sd:(SONG2_ENABLE && song_sync[2]) ? SONG2_STATIC_LBA:STATIC_LBA),.decoder_ready(load_ready),.write_started(write_req),.write_done(write_done),
             .display_valid(valid_sync[2]),.display_bank(bank_sync[2]),
@@ -307,6 +344,8 @@ module m2v_system_top #(
             else begin request_sync<={request_sync[1:0],request_toggle};request_seen<=request_sync[2];end
         assign animation_switch=request_sync[2]!=request_seen;
     end else begin : static_background
+        assign op_first_frame_sd=0;
+        assign op_committed_sd=0;
         assign watch_ready=0;assign background_committed_game=1;
         assign animation_load=0;assign animation_sector=0;assign animation_switch=0;assign animation_idle=1;
     end endgenerate
@@ -348,7 +387,7 @@ module m2v_system_top #(
             else background_ready_game<={background_ready_game[1:0],background_ready_sd};
         always @(posedge game_clk or negedge rst_n)
             if(!rst_n)begin active<=0;paused<=0;end
-            else begin active<=(!CORE_ANIMATION || (background_ready_game[2] && song_take_ready)) && ((INTRO_AUDIO && game_ui_state==0) || ((CORE_ANIMATION || !song_selected_game) && (game_ui_state==3 || game_ui_state==4 || (M51_VISUAL && (game_ui_state==6 || game_ui_state==7)))));paused<=game_ui_state==4 || game_ui_state==7;end
+            else begin active<=!op_selected && (!CORE_ANIMATION || (background_ready_game[2] && song_take_ready)) && ((INTRO_AUDIO && game_ui_state==0) || ((CORE_ANIMATION || !song_selected_game) && (game_ui_state==3 || game_ui_state==4 || (M51_VISUAL && (game_ui_state==6 || game_ui_state==7)))));paused<=game_ui_state==4 || game_ui_state==7;end
         m2v_local_animation #(.CORE_PROFILE(CORE_ANIMATION),.SONG2_LBA(SONG2_LOCAL_LBA),.INTRO_PROFILE(INTRO_AUDIO),.INTRO_LBA(INTRO_LOCAL_LBA),.FRAMES(LOCAL_FRAMES),.FIRST_LBA(LOCAL_LBA),.SAMPLES_PER_FRAME(LOCAL_SAMPLES_PER_FRAME)) local_layer(.rst_n(rst_n),.game_clk(game_clk),.sd_clk(sd_clk),.pix_clk(pix_clk),.intro_mode(game_ui_state==0),.song_select(song_selected_game),
             .active(active),.paused(paused),.sample_advance(audio_advance),.sample_position({{(23-SAMPLE_BITS){1'b0}},audio_position}),
             .frame_start(frame_start),.scan_x(x),.scan_y(y),
@@ -364,7 +403,7 @@ module m2v_system_top #(
     wire [20:0] app_wr_addr,app_rd_addr;
     wire [31:0] app_wr_data,rd_data;
     wire [3:0] app_wr_dm;
-    m2v_sdram_framebuffer #(.SDRAM_CLK_HZ(SDRAM_CLK_HZ)) framebuffer(.rst_n(rst_n),.write_clk(sd_clk),.mem_clk(mem_clk),.pix_clk(pix_clk),
+    m2v_sdram_framebuffer #(.ALLOW_BACK_REWRITE(SONG2_OP),.SDRAM_CLK_HZ(SDRAM_CLK_HZ)) framebuffer(.rst_n(rst_n),.write_clk(sd_clk),.mem_clk(mem_clk),.pix_clk(pix_clk),
         .write_req(write_req),.write_req_ack(write_ack),.write_valid(write_valid),.write_rgb(write_rgb),.write_done(write_done),
         .pix_frame_start(frame_start),.pix_de(de),.manual_next(manual_next || animation_switch),.auto_enable(auto_enable),.auto_tick(auto_tick),
         .pixel_rgb(background_rgb),.pixel_valid(pixel_valid),.display_valid(display_valid),.display_bank(display_bank),
@@ -379,7 +418,7 @@ module m2v_system_top #(
         .SDRAM_CLK(sdram_clk),.SDR_RAS(ras_n),.SDR_CAS(cas_n),.SDR_WE(we_n),.SDR_BA(ba),.SDR_ADDR(address),.SDR_DM(dqm),.SDR_DQ(dq));
     wire [23:0] rgb,pcm_left,pcm_right;
     wire pcm_valid;
-    m2v_game_scene #(.EVENT_ENABLE(EVENT_ENABLE),.CLEAN_SELECT(CLEAN_SELECT),.DISPLAY_ASSETS(DISPLAY_ASSETS),.LIBRARY_ENABLE(LIBRARY_ENABLE),.TF_CUSTOM_ENABLE(TF_CUSTOM_ENABLE),.CUSTOM_ENABLE(CUSTOM_ENABLE),.MENU_AUDIO(MENU_AUDIO),.MENU_SAMPLES(MENU_SAMPLES),.SFX_AUDIO(SFX_AUDIO),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(INTRO_SAMPLES),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.SCENE_VISUAL(SCENE_VISUAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
+    m2v_game_scene #(.SONG2_OP(SONG2_OP),.EVENT_ENABLE(EVENT_ENABLE),.CLEAN_SELECT(CLEAN_SELECT),.DISPLAY_ASSETS(DISPLAY_ASSETS),.LIBRARY_ENABLE(LIBRARY_ENABLE),.TF_CUSTOM_ENABLE(TF_CUSTOM_ENABLE),.CUSTOM_ENABLE(CUSTOM_ENABLE),.MENU_AUDIO(MENU_AUDIO),.MENU_SAMPLES(MENU_SAMPLES),.SFX_AUDIO(SFX_AUDIO),.INTRO_AUDIO(INTRO_AUDIO),.INTRO_SAMPLES(INTRO_SAMPLES),.COUNT_BITS(COUNT_BITS),.SONG2_FORMAL(SONG2_FORMAL),.SCENE_VISUAL(SCENE_VISUAL),.M51_VISUAL(M51_VISUAL),.JUDGE_BOTTOM(JUDGE_BOTTOM),.THEMED_UI(THEMED_UI),.WATCH_ENABLE(WATCH_ENABLE),.GAME_CLK_HZ(GAME_CLK_HZ),.LIFECYCLE(1),.INTRO_MS(INTRO_MS),.AUDIO_SAMPLES(AUDIO_SAMPLES),.SAMPLE_BITS(SAMPLE_BITS),.TIME_BITS(TIME_BITS),.SONG2_ENABLE(SONG2_ENABLE),.SONG2_SAMPLES(SONG2_SAMPLES),.PRACTICE(PRACTICE),.EXTERNAL_PCM(FORMAL_MEDIA),.FORMAL_SONG(FORMAL_SONG),.AUTO_PLAY(AUTO_PLAY),.PREVIEW_MS(PREVIEW_MS),.MUSIC_VISUAL(MUSIC_VISUAL),
         .CORE_COLOR(CORE_COLOR),.SPECTRUM_COLOR(SPECTRUM_COLOR),
         .BAND0_SHIFT(BAND0_SHIFT),.BAND1_SHIFT(BAND1_SHIFT),.BAND2_SHIFT(BAND2_SHIFT),.BAND3_SHIFT(BAND3_SHIFT),
         .PEAK_SHIFT(PEAK_SHIFT),.VISUAL_ATTACK(VISUAL_ATTACK)) scene(

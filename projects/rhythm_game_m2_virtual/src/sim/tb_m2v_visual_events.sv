@@ -4,7 +4,7 @@ module tb_m2v_visual_events;
     reg busy=1,ready=0,we=0;reg [9:0] wa=0;reg [7:0] wd=0,count=8;
     reg [2:0] ui=2;reg [22:0] pos=0;
     wire bg_valid,blackout;wire [2:0] bg;wire [1:0] spectrum;wire [4:0] wave;wire [7:0] executed;
-    m2v_visual_events dut(.clk(clk),.rst_n(rst_n),.load_busy(busy),.selected_ready(ready),
+    m2v_visual_events dut(.builtin_script(1'b0),.prepare_accepted(1'b1),.prepare_valid(),.prepare_id(),.prepare_due(),.clk(clk),.rst_n(rst_n),.load_busy(busy),.selected_ready(ready),
         .event_write(we),.event_address(wa),.event_data(wd),.event_count(count),.ui_state(ui),.sample_position(pos),
         .background_valid(bg_valid),.background_id(bg),.blackout(blackout),.spectrum_mode(spectrum),.wave(wave),.executed_count(executed));
     reg [63:0] words[0:7];integer i,j;

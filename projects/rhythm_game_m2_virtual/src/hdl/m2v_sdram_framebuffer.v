@@ -2,7 +2,7 @@
 // Reuses the vendor Gray-pointer asynchronous FIFOs; no frame-sized on-chip RAM.
 // pix_frame_start must occur at the START OF VERTICAL BLANK, before active video.
 module m2v_sdram_framebuffer #(
-    parameter MANAGE_REFRESH=1,
+    parameter MANAGE_REFRESH=1,ALLOW_BACK_REWRITE=0,
     parameter integer SDRAM_CLK_HZ=125_000_000
 ) (
     input wire rst_n, write_clk, mem_clk, pix_clk,
@@ -164,7 +164,10 @@ module m2v_sdram_framebuffer #(
     reg [4:0] guard_count;
     reg [11:0] refresh_timer, refresh_watchdog;
     wire target_bank=front_valid ? ~front_bank : 1'b0;
-    wire can_accept=init_done && write_req_sync[2] && !write_ack_mem && !writing && !buffer_ready[target_bank] &&
+    // The OP prefetcher may cancel a completed, unpublished back frame. A new
+    // write can replace only that back bank, before a switch has been requested.
+    wire back_available=!buffer_ready[target_bank] || (ALLOW_BACK_REWRITE && front_valid && !switch_pending);
+    wire can_accept=init_done && write_req_sync[2] && !write_ack_mem && !writing && back_available &&
                     done_ack_sync[2]==write_done_toggle && frame_ack_return_sync[2]==frame_ack_mem;
     wire memory_available=init_done && !refresh_busy && !sdr_busy;
     wire read_possible=front_valid && read_remaining!=0 && rf_count<=READ_LIMIT;
@@ -259,6 +262,7 @@ module m2v_sdram_framebuffer #(
                 end else begin
                     if (can_accept) begin
                         write_ack_mem<=1; writing<=1; write_bank<=target_bank;
+                        buffer_ready[target_bank]<=0;
                         write_remaining<=FRAME_WORDS; write_x<=0;
                         write_address<=(target_bank ? FRAME_WORDS : 21'd0)+LAST_ROW;
                     end

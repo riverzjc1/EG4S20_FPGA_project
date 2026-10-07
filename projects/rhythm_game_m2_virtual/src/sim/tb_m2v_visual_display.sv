@@ -36,7 +36,8 @@ module tb_m2v_visual_display;
         .cues(cues),.ui_state(state),.selected_song(theme),.library_song(song),.library_available(available),
         .ui_time_ms(16'd0),.perfect_count(p),.good_count(g),.miss_count(m),.combo(combo),.max_combo(maxcombo),
         .note_active(state==2 ? {note[3:1],1'b0}:note),.judge_type(judgement),.judge_lane(2'd0),.judge_flash_ms(flash),.spectrum(event_levels),.pixel_rgb(reference_quiet));
-    m2v_asset_compositor #(.EVENT_ENABLE(1),.CLEAN_SELECT(1)) dut(.visual_state(visual),
+    // Keep the Song02 feature compiled in while checking other-song pixels.
+    m2v_asset_compositor #(.SONG2_OP(1),.EVENT_ENABLE(1),.CLEAN_SELECT(1)) dut(.visual_state(visual),
         .pix_clk(clk),.pix_rst_n(rst),.snapshot_update(update),.pixel_x(x),.pixel_y(y),.background_rgb(bg),
         .cues(cues),.ui_state(state),.selected_song(theme),.library_song(song),.library_available(available),
         .perfect_count(p),.good_count(g),.miss_count(m),.combo(combo),.max_combo(maxcombo),

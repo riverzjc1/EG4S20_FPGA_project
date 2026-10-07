@@ -3,7 +3,7 @@
 // unmodified APUG011 model -> asynchronous pixel FIFO -> official raster.
 // Sector delivery is accelerated and modelled; SPI/TMDS and routed timing are
 // separate validation layers. No memory-model array is read or preloaded here.
-module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_OSD=0,
+module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_OSD=0, parameter BACK_REWRITE=0,
                                 parameter SDRAM_CLK_HZ=125_000_000);
     localparam integer WIDTH=640, HEIGHT=480, PIXELS=WIDTH*HEIGHT;
     localparam integer IMAGE_BYTES=54+PIXELS*3;
@@ -177,7 +177,7 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
         if (!rst_n) vs_delayed<=1'b1;
         else vs_delayed<=vs;
 
-    m2v_sdram_framebuffer #(.MANAGE_REFRESH(MANUAL_REFRESH),.SDRAM_CLK_HZ(SDRAM_CLK_HZ)) framebuffer (
+    m2v_sdram_framebuffer #(.ALLOW_BACK_REWRITE(BACK_REWRITE),.MANAGE_REFRESH(MANUAL_REFRESH),.SDRAM_CLK_HZ(SDRAM_CLK_HZ)) framebuffer (
         .rst_n(rst_n), .write_clk(write_clk), .mem_clk(mem_clk),
         .pix_clk(pix_clk), .write_req(write_req),
         .write_req_ack(write_req_ack), .write_valid(write_valid),
@@ -442,11 +442,17 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
         repeat(16) @(negedge write_clk); rst_n=1;
         load_image(0,0);
         wait(frames0>=1);
+        if(BACK_REWRITE)begin
+            // Complete a speculative back frame and cancel it without showing it.
+            // The next BMP must overwrite this bank while front pixels stay exact.
+            load_image(0,1);
+            if(display_bank!=0 || display_commits!=1)$fatal(1,"cancelled back frame exposed");
+        end
         fork
             load_image(1,1);
             begin
-                wait(source_loads==2 && decoded_pixels>=64);
-                if (completed_writes!=1) $fatal(1,"manual request was not early");
+                wait(source_loads==(BACK_REWRITE ? 3:2) && decoded_pixels>=64);
+                if (completed_writes!=(BACK_REWRITE ? 2:1)) $fatal(1,"manual request was not early");
                 @(negedge pix_clk); manual_next=1;
                 @(negedge pix_clk); manual_next=0;
                 early_manual_sent=1;
@@ -470,7 +476,7 @@ module tb_m2v_sdram_framebuffer #(parameter MANUAL_REFRESH=1, parameter ENABLE_O
         wait(frames0>first_bank0_frames);
         if (!early_manual_sent || frames1<1 || stall_count<10 || refreshes<10)
             $fatal(1,"insufficient manual/background/stall/refresh coverage");
-        if (completed_writes!=3 || app_writes!=3*PIXELS)
+        if (completed_writes!=(BACK_REWRITE ? 4:3) || app_writes!=(BACK_REWRITE ? 4:3)*PIXELS)
             $fatal(1,"wrong completed write totals frames=%0d words=%0d",completed_writes,app_writes);
         if(ENABLE_OSD) begin
             if(!scene_done || osd_background_checks<100000 || osd_judge_checks<1 || osd_spectrum_checks<8)

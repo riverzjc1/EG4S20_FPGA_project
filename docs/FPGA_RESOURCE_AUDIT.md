@@ -264,3 +264,80 @@ A6/A6b已撤回；当前所有生产输入与`visual_event_sta_06/sources-sha256
 A7再次收紧为5拍延迟核对：`visual_event_preview_A7_latency`的249组视觉阈值和2300拍全计分/判定/Auto输出对比通过；16局游戏回归通过。A7完整双曲PLAY/Listen现已分别核对12480000 PCM样本通过，包含四轮、暂停、复位、Replay和M4响应；旧03/04真实媒体也通过。最终A7源码的新演出真实SPI/BMP/SDRAM/HDMI功能断言现已全部通过，83项与STA共同输入相同。原驱动的超时常量警告已用严格单行源码等价、实际4秒期限核对及新TB零警告编译完成处置；原失败记录保留，详见补丁设计与核收。软件功能核收与负责人PLAY/LISTEN等实板反馈已补齐，现归档23号功能版；演出美术质量仍按负责人要求后期改进，Piano尚未实现。
 
 到85%尚有879 LUT，到器件上限3819 LUT；BRAM仅余1块。Piano不能照搬第二套缓存：应优先用TF/SDRAM存谱页，只缓存当前事件，并研究互斥模式复用CUSTOM存储。未执行的高风险项仍是local动画迁SDRAM、官方FIFO调整；没有证据前不实施。当前已达到80～85%目标，Visual阶段停止继续扩大优化范围；Piano阶段按实测新增负载再判断下一组优化。
+
+## 2026-10-07：Song02 OP 候选复核（尚未实板核收）
+
+正式对比基线为23号（`da3dac13dab72f09e45a64401171e1aa2ba8349a`）。使用其归档 `s4_gate.area`，与本地正式构建报告 SHA256 一致；不复用上文早期22号数字。候选工作目录 `E:/FPGA_Sim/song02_op_20261007_01`。
+
+最终控制版本 seed3 的 TD 增量布线报 `PHY-8075`（失效物理引脚）与局部布线冲突，未生成候选 bit。这不是通过的 routed 结果。当时综合15001 LUT、8590 FF、64 BRAM、7 DSP，没有容量溢出证据；同一RTL换 seed4 后 routed 通过。之后修复后台帧取消后的重写阻塞，最终 seed4 综合15624 LUT、8590 FF、64 BRAM、7 DSP；routed 16399 LUT（83.67%）、8837 FF、64 BRAM、7 DSP，setup +0.326 ns、hold +0.023 ns、TNS 均为0。当前权威目录为 `routed-back-rewrite`，未使用失败布局生成 bit。
+
+复核范围：当前构建95项输入中的 55 个 Verilog 文件；逐文件静态结构清单见 `rtl-resource-inventory.json`。官样加密部分仅检查接口、资源与报告，不声称审阅加密实现。既有全工程审计仍适用，本节列出当前全部生产 hierarchy 的排序。
+
+### 当前综合 Top20（独占 LUT 排序；FF/BRAM/DSP 为含子树）
+
+| 实例 / 模块 | 独占 LUT | 含子树 LUT | FF | BRAM | DSP | 占综合总 LUT |
+|---|---:|---:|---:|---:|---:|---:|
+| baked_display$renderer / m2v_asset_compositor | 3033 | 3569 | 1031 | 16 | 0 | 19.41% |
+| song_game$engine / m2v_song_game | 2129 | 2131 | 439 | 1 | 0 | 13.63% |
+| custom_chart$store / m2v_custom_chart | 1476 | 1476 | 860 | 6 | 1 | 9.45% |
+| reader / m2v_chart_tf | 1405 | 1481 | 782 | 1 | 0 | 8.99% |
+| bands / pcm_spectrum_4band | 794 | 794 | 405 | 0 | 4 | 5.08% |
+| music / m2v_music_assets | 536 | 536 | 105 | 6 | 0 | 3.43% |
+| u_snapshot / m2v_ui_snapshot | 476 | 476 | 474 | 0 | 0 | 3.05% |
+| visual_events$player / m2v_visual_events | 430 | 430 | 161 | 2 | 0 | 2.75% |
+| hybrid_visual$local_layer / m2v_local_animation | 397 | 397 | 249 | 16 | 0 | 2.54% |
+| framebuffer / m2v_sdram_framebuffer | 347 | 506 | 407 | 4 | 0 | 2.22% |
+| decoder / bmp_read | 316 | 316 | 290 | 0 | 0 | 2.02% |
+| formal_visual$energy / m2v_music_energy | 280 | 1074 | 476 | 0 | 4 | 1.79% |
+| core / m2v_system_top | 279 | 15315 | 8406 | 64 | 7 | 1.79% |
+| formal_media$audio / m2v_demo_audio | 278 | 278 | 305 | 2 | 0 | 1.78% |
+| u_hdmi_island_data_assemble / hdmi_island_data_assemble | 277 | 277 | 418 | 0 | 0 | 1.77% |
+| scene / m2v_game_scene | 253 | 9337 | 3480 | 25 | 5 | 1.62% |
+| u_hdmi_video_source / hdmi_video_source | 227 | 227 | 38 | 0 | 0 | 1.45% |
+| u_hdmi_island_data_gen / hdmi_island_data_gen | 168 | 306 | 376 | 11 | 0 | 1.08% |
+| u0_hdmi_tmds_encode / hdmi_tmds_encode | 161 | 161 | 160 | 0 | 0 | 1.03% |
+| u2_hdmi_tmds_encode / hdmi_tmds_encode | 160 | 160 | 108 | 0 | 0 | 1.02% |
+
+### 相对23号的 Top20 LUT 增长
+
+| 实例路径 | 基线独占 LUT | 当前独占 LUT | 增长 |
+|---|---:|---:|---:|
+| top/core/scene/baked_display$renderer | 2603 | 3033 | +430 |
+| top/core/visual_events$player | 302 | 430 | +128 |
+| top/core/formal_media$audio | 255 | 278 | +23 |
+| top/core/scene/song_game$engine | 2116 | 2129 | +13 |
+| top/core | 267 | 279 | +12 |
+| top/core/scene/u_lifecycle | 142 | 149 | +7 |
+| top/core/sd/sd_card_cmd_m0 | 151 | 157 | +6 |
+| top/core/hybrid_visual$local_layer | 393 | 397 | +4 |
+| top/core/framebuffer | 344 | 347 | +3 |
+| top/core/song_library$loader/reader | 1403 | 1405 | +2 |
+| top/core/scene/baked_display$renderer/music | 535 | 536 | +1 |
+| top/core/hdmi/tx/u_hdmi_tx_controller_wrapper/u_hdmi_island_data_assemble | 277 | 277 | +0 |
+| top/core/controller/u1_init_ref | 26 | 26 | +0 |
+| top/core/scene/u_pcm | 63 | 63 | +0 |
+| top/core/framebuffer/u_write_fifo | 52 | 52 | +0 |
+| top/core/hdmi/phy/u2_lane_lvds_8_1 | 10 | 10 | +0 |
+| top/core/hdmi | 0 | 0 | +0 |
+| top/core/framebuffer/u_write_fifo/wr_to_rd_cross_inst | 16 | 16 | +0 |
+| top/core/hdmi/tx | 0 | 0 | +0 |
+| top/core/scene/u_snapshot | 476 | 476 | +0 |
+
+### 结构检查与决策
+
+- 静态标题、四轨底座和全部 OP 场景均由 PC 预生成 BMP；生产仍为一个 asset compositor 和一个 BMP/SDRAM 路径，没有复制第二套视频管线。旧大型 procedural compositor/music_visual 仅留作测试 oracle，未进入生产 hierarchy。
+- 新切图序列为同步 BRAM ROM，原事件 RAM 保留；当前全部64 BRAM均已核对实际映射，无 SYN-5042 或数组展开失败。已有谱面 RAM、音频 FIFO、内置谱 ROM 与双bank逻辑未重构。
+- 四个 M4 频段按既有4位字段读取；sample23位、count11位、song5位沿用现有范围。TF LBA/协议字段仍为32位；没有仅为本功能扩大计分位宽。
+- 新图片地址使用小索引和常数跨度，DSP增2；实时乘法不进入像素逐点路径。新增HUD复用原字体端口、BCD和四时钟像素流水。
+- 大户仍包括统一渲染器、判定、TF解析和CUSTOM存储。原CRC、判定窗口、音频与目录没有为节省资源而裁剪；旧实验分支由既有参数裁掉。
+- 新请求采用稳定载荷握手，源域寄存完成标志后再同步；收到请求的应答延后一SD周期，避免旧完成状态跨域落到新请求。事件器同时匹配当前事件ID/时间，已用全迟到序列检出旧错误并验证修复。
+- 已通过：生产48事件、全48迟到、取消预读、旧曲提交顺序；新UI五帧；旧UI249帧与其他歌曲31帧像素差分；Manual/Auto/PCM/M3/M4/CDC、上传/目录/双bank单元回归。两项媒体长测按负责人要求停止，不能标为全部通过；改用关键检查通过后先实板审阅候选的流程。
+
+| 优先级 / 候选 | 当前代价 / 预计收益 | 难度与风险 | 当前决定 |
+|---|---|---|---|
+| A：同RTL更换布局种子 | 不改变逻辑数量；可能避开后优化引脚冲突 | 低；重跑完整routed检查 | seed4 已通过；最终含后台帧修复也通过 |
+| B：事件ROM与现有RAM共用加载 | 新ROM占1 BRAM；潜在释放1 BRAM | 中；涉及原TF载入互斥/重开/数据完整性 | 本轮不扩展，Piano资源评估时再考虑 |
+| B：原local双buffer搬到SDRAM | 当前16 BRAM；收益需另测 | 高带宽/冻结画面风险，需真实SPI与实板重验 | 暂不执行 |
+| C：缩短官方HDMI FIFO | 视频3、音频11 BRAM | 高风险，加密核和音频时序约束难证明 | 不执行 |
+
+最终报告 `s4_phy.area`、`s4_pr.timing`、`s4_phy.ts` 已核对；95 项生产输入一致。后台重写实际 SDRAM 与默认路径分别通过 3,072,000／2,457,600 像素核对。两项完整媒体按负责人要求后置，实板效果待反馈；候选 bit 已生成并完成 Flash 写入与校验，尚非正式版本。BRAM已满，M6.5不能按仍有空闲BRAM规划；本轮不因此删除曲目或既有功能。

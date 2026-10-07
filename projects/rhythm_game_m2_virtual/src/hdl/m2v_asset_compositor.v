@@ -1,7 +1,7 @@
 // PC-baked scanline commands and bitmap masks; one path for all 20 songs.
 // Output latency: four pixel clocks. Static labels never become RTL strings
 // or per-song case trees. Only coherent game-state selection is live.
-module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELECT=0)(
+module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELECT=0,SONG2_OP=0)(
     input wire pix_clk,pix_rst_n,snapshot_update,
     input wire [9:0] pixel_x,pixel_y,input wire [23:0] background_rgb,
     input wire [120:0] cues,input wire [2:0] ui_state,input wire selected_song,
@@ -80,6 +80,9 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELEC
     wire [3:0] scene=(ui_state==5 && note_active[0]) ? 4'd8:{1'b0,ui_state};
     wire begin_line=(!started || snapshot_update || (pixel_x==639 && !end_seen));
     wire visual_session=ui_state==3 || ui_state==4 || ui_state==6 || ui_state==7;
+    wire op_session=SONG2_OP && library_song==1 && visual_session;
+    wire op_play=op_session && (ui_state==3 || ui_state==4);
+    wire [9:0] op_digit_x=pixel_x-10'd480;
     wire [9:0] wave_dx=pixel_x>=320 ? pixel_x-10'd320:10'd319-pixel_x;
     wire [9:0] wave_dy=pixel_y>=232 ? pixel_y-10'd232:10'd231-pixel_y;
     wire wave_window=EVENT_ENABLE && visual_session && visual_state[7] && wave_dx<128 && wave_dy<128;
@@ -129,7 +132,7 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELEC
     wire music_visible;wire [23:0] music_rgb;
     wire [31:0] event_spectrum=EVENT_ENABLE && visual_session && visual_state[2:1]==2 ?
         {spectrum[31:16],{4{spectrum[19:16]}}}:spectrum;
-    wire music_enabled=!(EVENT_ENABLE && visual_session && visual_state[2:1]==1);
+    wire music_enabled=!op_session && !(EVENT_ENABLE && visual_session && visual_state[2:1]==1);
     m2v_music_assets music(
         .pix_clk(pix_clk),.rst_n(pix_rst_n),.snapshot_update(snapshot_update),
         .pixel_x(pixel_x),.pixel_y(pixel_y),.levels(event_spectrum),.ui_state(ui_state),
@@ -224,6 +227,36 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELEC
                         default:begin end
                     endcase
         end
+        // The themed background already contains static HUD geometry and labels.
+        // Reuse the same font port and BCD counters for its few live fields.
+        if(op_session)begin
+            base_rgb=background_rgb;base_override=1;text_valid=0;
+            if(op_play && pixel_x>=480 && pixel_x<608 && pixel_y>=96 && pixel_y<128)begin
+                case(op_digit_x[6:5])
+                    0:begin digit=bcd_combo[15:12];text_valid=digit!=0;end
+                    1:begin digit=bcd_combo[11:8];text_valid=bcd_combo[15:8]!=0;end
+                    2:begin digit=bcd_combo[7:4];text_valid=bcd_combo[15:4]!=0;end
+                    3:begin digit=bcd_combo[3:0];text_valid=1;end
+                endcase
+                sprite_id=6'd10+digit;text_color=WHITE;dx={5'd0,op_digit_x[4:0]};dy=pixel_y-10'd96;
+            end
+            if(op_play && pixel_x>=440 && pixel_x<632 && pixel_y>=164 && pixel_y<196)begin
+                text_valid=judge_flash_ms!=0 && judge_type!=0;
+                sprite_id=AS_JUDGE_0_1+judge_type-1'b1;text_color=judge_type==1 ? GOLD:judge_type==2 ? WHITE:PINK;
+                dx=pixel_x-10'd440;dy=pixel_y-10'd164;
+            end
+            if(op_play && pixel_x>=472 && pixel_x<632 && pixel_y>=16 && pixel_y<48)begin
+                text_valid=cues[120] || cues[119:112]!=0;sprite_id=cues[120] ? AS_AUTO:AS_MANUAL;
+                dx=pixel_x-10'd472;dy=pixel_y-10'd16;text_color=GOLD;
+                if(cues[120])text_valid=text_valid && dx<96;
+            end
+            if(ui_state==4 || ui_state==7)begin
+                if(pixel_x>=224 && pixel_x<416 && pixel_y>=192 && pixel_y<256)base_rgb=PANEL;
+                if(pixel_x>=272 && pixel_x<400 && pixel_y>=208 && pixel_y<240)begin
+                    text_valid=1;sprite_id=AS_PAUSE;dx=pixel_x-10'd272;dy=pixel_y-10'd208;text_color=WHITE;
+                end
+            end
+        end
     end
 
     // One lane overlay, selected by X; same live feedback for every song.
@@ -247,10 +280,14 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELEC
     end
     wire [7:0] xf=m3_columns[lx],yf=m3_rows[pixel_y[6:0]-7'd96];
     wire key_area=pixel_y>=352 && pixel_y<480;
+    wire [8:0] op_note_y=9'd400-({3'd0,cue[3:0],2'b0}+{2'd0,cue[3:0],3'b0});
+    wire [8:0] op_note_dy=pixel_y[8:0]-op_note_y;
+    wire [7:0] op_note_x={1'b0,lx}+{4'd0,op_note_dy[3:0]};
+    wire [3:0] op_level=spectrum[lane_id*4+:4];
     reg [23:0] live_rgb;reg live_override;
     always @(*)begin
         live_rgb=base_rgb;live_override=base_override;
-        if(lane_window && key_area)begin
+        if(lane_window && key_area && !op_session)begin
             if(xf[0] && yf[0])begin
                 if(cue[4] && yf[1] && (lx<39+width || lx>=89-width))begin live_rgb=charged;live_override=1;end
                 if(press!=0)begin live_rgb=lane_color;live_override=1;end
@@ -263,6 +300,18 @@ module m2v_asset_compositor #(parameter COUNT_BITS=11,EVENT_ENABLE=0,CLEAN_SELEC
                 if(cue[5])begin if(xf[5])begin live_rgb=WHITE;live_override=1;end end
                 else if((lx>=64-offset && lx<67-offset) || (lx>=61+offset && lx<64+offset) ||
                     (yf[7] && ((lx>=67-offset && lx<71-offset) || (lx>=57+offset && lx<61+offset))))begin live_rgb=lane_color;live_override=1;end
+            end
+        end
+        if(op_session && pixel_x>=64 && pixel_x<576)begin
+            if(op_play && cue[4] && op_note_dy<12 && op_note_x>=24 && op_note_x<116)begin
+                live_rgb=(op_note_dy<2 || op_note_dy>=10 || op_note_x<26 || op_note_x>=114) ? WHITE:24'hffd384;live_override=1;
+            end
+            if(op_play && (press!=0 || timer!=0) && pixel_y>=407 && pixel_y<421 && lx>=12 && lx<116)begin
+                live_rgb=timer!=0 && typ==3 ? PINK:GOLD;live_override=1;
+            end
+            // Preserve the live M4 levels as a restrained four-band bottom strip.
+            if(pixel_y>=456 && pixel_y<472 && lx>=16 && lx<112 && (10'd472-pixel_y)<{6'd0,op_level})begin
+                live_rgb=lane_color;live_override=1;
             end
         end
         if((ui_state==3 || ui_state==4) && judge_flash_ms>150 && (judge_type==1 || judge_type==3) &&
