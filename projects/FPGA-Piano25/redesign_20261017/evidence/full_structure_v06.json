@@ -1,0 +1,231 @@
+{
+  "revision": "v06; M0 v05 test components reused",
+  "stop_solids": 1,
+  "stop_volume_mm3": 7223.823131406517,
+  "motion_hits": [],
+  "rest_and_stop": [
+    {
+      "key": "K01",
+      "rest_probe_mm3": 0.2479999999999501,
+      "limit_probe_mm3": 0.02585446791851259
+    },
+    {
+      "key": "K02",
+      "rest_probe_mm3": 0.2479999999999505,
+      "limit_probe_mm3": 0.025854467918511526
+    },
+    {
+      "key": "K03",
+      "rest_probe_mm3": 0.24799999999995054,
+      "limit_probe_mm3": 0.025854467918512595
+    },
+    {
+      "key": "K04",
+      "rest_probe_mm3": 0.24799999999995048,
+      "limit_probe_mm3": 0.025854467918511523
+    },
+    {
+      "key": "K05",
+      "rest_probe_mm3": 0.24799999999995095,
+      "limit_probe_mm3": 0.025854467918512584
+    },
+    {
+      "key": "K06",
+      "rest_probe_mm3": 0.24799999999995206,
+      "limit_probe_mm3": 0.025854467918512605
+    },
+    {
+      "key": "K07",
+      "rest_probe_mm3": 0.2479999999999525,
+      "limit_probe_mm3": 0.02585446791851155
+    },
+    {
+      "key": "K08",
+      "rest_probe_mm3": 0.2479999999999525,
+      "limit_probe_mm3": 0.02585446791851262
+    },
+    {
+      "key": "K09",
+      "rest_probe_mm3": 0.2479999999999525,
+      "limit_probe_mm3": 0.025854467918511547
+    },
+    {
+      "key": "K10",
+      "rest_probe_mm3": 0.24799999999995287,
+      "limit_probe_mm3": 0.02585446791851262
+    },
+    {
+      "key": "K11",
+      "rest_probe_mm3": 0.24799999999996508,
+      "limit_probe_mm3": 0.025854467918513025
+    },
+    {
+      "key": "K12",
+      "rest_probe_mm3": 0.24799999999995162,
+      "limit_probe_mm3": 0.02585446791851261
+    },
+    {
+      "key": "K13",
+      "rest_probe_mm3": 0.2479999999999524,
+      "limit_probe_mm3": 0.0258544679185126
+    },
+    {
+      "key": "K14",
+      "rest_probe_mm3": 0.2479999999999524,
+      "limit_probe_mm3": 0.025854467918511533
+    },
+    {
+      "key": "K15",
+      "rest_probe_mm3": 0.24799999999995287,
+      "limit_probe_mm3": 0.0258544679185126
+    },
+    {
+      "key": "K16",
+      "rest_probe_mm3": 0.24799999999996508,
+      "limit_probe_mm3": 0.025854467918513008
+    },
+    {
+      "key": "K17",
+      "rest_probe_mm3": 0.2479999999999519,
+      "limit_probe_mm3": 0.025854467918512602
+    },
+    {
+      "key": "K18",
+      "rest_probe_mm3": 0.24799999999995243,
+      "limit_probe_mm3": 0.025854467918512602
+    },
+    {
+      "key": "K19",
+      "rest_probe_mm3": 0.24799999999995243,
+      "limit_probe_mm3": 0.02585446791851153
+    },
+    {
+      "key": "K20",
+      "rest_probe_mm3": 0.24799999999995287,
+      "limit_probe_mm3": 0.0258544679185126
+    },
+    {
+      "key": "K21",
+      "rest_probe_mm3": 0.2479999999999643,
+      "limit_probe_mm3": 0.025854467918512942
+    },
+    {
+      "key": "K22",
+      "rest_probe_mm3": 0.2479999999999515,
+      "limit_probe_mm3": 0.0258544679185126
+    },
+    {
+      "key": "K23",
+      "rest_probe_mm3": 0.24799999999995223,
+      "limit_probe_mm3": 0.02585446791851153
+    },
+    {
+      "key": "K24",
+      "rest_probe_mm3": 0.24799999999995168,
+      "limit_probe_mm3": 0.02585446791851252
+    },
+    {
+      "key": "K25",
+      "rest_probe_mm3": 0.2479999999999523,
+      "limit_probe_mm3": 0.025854467918512515
+    }
+  ],
+  "static_rear_hits": [],
+  "rigid_installation_hits": [],
+  "loose_wire_installation_hits": [
+    [
+      "M0_rear",
+      25,
+      "LINK_M0_M1"
+    ],
+    [
+      "M0_rear",
+      25,
+      "LINK_M0_FPGA"
+    ],
+    [
+      "M0_rear",
+      35,
+      "LINK_M0_M1"
+    ],
+    [
+      "M0_rear",
+      35,
+      "LINK_M0_FPGA"
+    ],
+    [
+      "M1_rear",
+      25,
+      "LINK_M0_M1"
+    ],
+    [
+      "M1_rear",
+      25,
+      "LINK_M1_M2"
+    ],
+    [
+      "M1_rear",
+      35,
+      "LINK_M0_M1"
+    ],
+    [
+      "M1_rear",
+      35,
+      "LINK_M1_M2"
+    ],
+    [
+      "M2_rear",
+      25,
+      "LINK_M1_M2"
+    ],
+    [
+      "M2_rear",
+      25,
+      "LINK_M2_M3"
+    ],
+    [
+      "M2_rear",
+      35,
+      "LINK_M1_M2"
+    ],
+    [
+      "M2_rear",
+      35,
+      "LINK_M2_M3"
+    ],
+    [
+      "M3_rear",
+      25,
+      "LINK_M2_M3"
+    ],
+    [
+      "M3_rear",
+      25,
+      "LINK_M3_M4"
+    ],
+    [
+      "M3_rear",
+      35,
+      "LINK_M2_M3"
+    ],
+    [
+      "M3_rear",
+      35,
+      "LINK_M3_M4"
+    ],
+    [
+      "M4_rear",
+      25,
+      "LINK_M3_M4"
+    ],
+    [
+      "M4_rear",
+      35,
+      "LINK_M3_M4"
+    ]
+  ],
+  "tool_access_hits": [],
+  "left_to_right_key_loading_hits": [],
+  "switch_case_count": 30,
+  "physical_assembly": "NOT_EXECUTED"
+}

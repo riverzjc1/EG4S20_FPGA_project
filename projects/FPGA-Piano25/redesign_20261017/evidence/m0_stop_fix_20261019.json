@@ -1,0 +1,84 @@
+{
+  "scope": "M0 five-key mechanical test only; not for cross-module black keys",
+  "source_solids": 3,
+  "cleaned_solids": 1,
+  "source_volume_mm3": 7005.305103909514,
+  "cleaned_volume_mm3": 6945.905103909511,
+  "removed_pad_volumes_mm3": [
+    38.70000000000017,
+    20.700000000000124
+  ],
+  "keys": [
+    {
+      "key": "K01",
+      "motion_interference_deg": [],
+      "rest_probe_volume_mm3": 0.2479999999999521,
+      "travel_stop_probe_volume_mm3": 0.02585446791851259
+    },
+    {
+      "key": "K02",
+      "motion_interference_deg": [],
+      "rest_probe_volume_mm3": 0.24799999999995226,
+      "travel_stop_probe_volume_mm3": 0.025854467918511526
+    },
+    {
+      "key": "K03",
+      "motion_interference_deg": [],
+      "rest_probe_volume_mm3": 0.24799999999995231,
+      "travel_stop_probe_volume_mm3": 0.025854467918512595
+    },
+    {
+      "key": "K04",
+      "motion_interference_deg": [],
+      "rest_probe_volume_mm3": 0.2479999999999522,
+      "travel_stop_probe_volume_mm3": 0.025854467918511523
+    },
+    {
+      "key": "K05",
+      "motion_interference_deg": [],
+      "rest_probe_volume_mm3": 0.24799999999995243,
+      "travel_stop_probe_volume_mm3": 0.025854467918512584
+    }
+  ],
+  "installation_path_hits": [],
+  "left_to_right_key_loading_hits": [],
+  "key_loading_order": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05"
+  ],
+  "bearing_screw_stack_mm": {
+    "foot": 13,
+    "base": 3.5,
+    "washer": 0.5,
+    "screw": 20,
+    "protrusion_below_base": 3,
+    "adhesive_foot_height": 8
+  },
+  "loose_wire_path_intersections": [
+    {
+      "offset_mm": 25,
+      "obstacle": "LINK_M0_M1",
+      "volume_mm3": 77.32488101205611
+    },
+    {
+      "offset_mm": 25,
+      "obstacle": "LINK_M0_FPGA",
+      "volume_mm3": 77.32488100228633
+    },
+    {
+      "offset_mm": 35,
+      "obstacle": "LINK_M0_M1",
+      "volume_mm3": 67.06584860275461
+    },
+    {
+      "offset_mm": 35,
+      "obstacle": "LINK_M0_FPGA",
+      "volume_mm3": 70.82438254426019
+    }
+  ],
+  "assembly_action": "Move loose cable loops aside before sliding in the stopper; dress wires after seating.",
+  "physical_test": "NOT_EXECUTED"
+}

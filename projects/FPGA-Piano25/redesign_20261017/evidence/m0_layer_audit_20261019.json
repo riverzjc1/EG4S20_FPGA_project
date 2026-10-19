@@ -1,0 +1,84 @@
+{
+  "old": {
+    "source": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA\u6bd4\u8d5b\\projects\\FPGA-Piano25\\redesign_20261017\\print_packet\\01_Trial_Module_X1C_PETG.3mf",
+    "objects": [
+      {
+        "object": "open_base_v04_1",
+        "model_layers": 58,
+        "support_layers": 0
+      },
+      {
+        "object": "guided_rear_stop_v03_1",
+        "model_layers": 154,
+        "support_layers": 89
+      },
+      {
+        "object": "removable_bearing_v04_1",
+        "model_layers": 133,
+        "support_layers": 73
+      },
+      {
+        "object": "removable_bearing_v04_1",
+        "model_layers": 133,
+        "support_layers": 73
+      }
+    ],
+    "unsupported_new_components": [
+      {
+        "object": "guided_rear_stop_v03_1",
+        "height_mm": 11.0,
+        "area_mm2": 22.269,
+        "bounds_xy": [
+          119.955,
+          162.955,
+          124.345,
+          168.045
+        ]
+      },
+      {
+        "object": "guided_rear_stop_v03_1",
+        "height_mm": 11.0,
+        "area_mm2": 12.089,
+        "bounds_xy": [
+          175.055,
+          162.955,
+          177.445,
+          168.045
+        ]
+      }
+    ],
+    "method": "Extruded line footprints including arcs; prior 0.6mm of model/support, 0.15mm XY tolerance. Bridges attached to existing material are retained.",
+    "limitation": "Digital layer continuity check; does not prove physical bridge quality or support removal.",
+    "source_sha256": "804cf5a02be93db54b0a6ffeddcc3ad9c8e51856a2caaf3b5c6be355f835f587"
+  },
+  "fixed": {
+    "source": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA\u6bd4\u8d5b\\projects\\FPGA-Piano25\\redesign_20261017\\print_packet\\03_Complete_5Key_Module_X1C_PETG.3mf",
+    "plate": 1,
+    "source_sha256": "f1a73e61ee6f0a25f9e633bafa9907dda5dc3153a0317347ac2613f3a107ba2d",
+    "objects": [
+      {
+        "object": "open_base_v04_1",
+        "model_layers": 58,
+        "support_layers": 0
+      },
+      {
+        "object": "guided_rear_stop_M0_v05_1",
+        "model_layers": 154,
+        "support_layers": 89
+      },
+      {
+        "object": "removable_bearing_v04_1",
+        "model_layers": 133,
+        "support_layers": 73
+      },
+      {
+        "object": "removable_bearing_v04_1",
+        "model_layers": 133,
+        "support_layers": 73
+      }
+    ],
+    "unsupported_new_components": [],
+    "method": "Extruded line footprints including arcs; prior 0.6mm of model/support, 0.15mm XY tolerance. Bridges attached to existing material are retained.",
+    "limitation": "Digital layer continuity check; does not prove physical bridge quality or support removal."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "project": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\FPGA-Piano25\\delivery\\Piano25_Complete_Module_20261019\\Piano25_M0_v05_已修复悬空_复用琴键.3mf",
+  "archive": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\FPGA-Piano25\\delivery\\Piano25_Complete_Module_20261019.zip",
+  "plates": [
+    {
+      "plate": 1,
+      "name": "01 M0 v05 黑色 底座1 支架2 后挡1 复用琴键",
+      "objects": 4,
+      "filament": "2",
+      "grams": 40.56,
+      "seconds": 6259
+    }
+  ],
+  "source_sha256": "f1a73e61ee6f0a25f9e633bafa9907dda5dc3153a0317347ac2613f3a107ba2d",
+  "project_sha256": "4dd8f1e61bc72dadd5d1bc9e600f8fe1841e569c8015d1c59e3425df1cdc255a",
+  "archive_sha256": "a29e1f0529ecbb74c6f1046d8fc6e2126e6c02dec0650dbf8ce6def37bd2f2bb",
+  "only_changed_3mf_entry": [
+    "Metadata/model_settings.config"
+  ],
+  "geometry_settings_supports_and_gcode_unchanged": true,
+  "zip_crc": "PASS",
+  "gcode_md5": "PASS",
+  "physical_assembly": "NOT_EXECUTED",
+  "support_exit_check": "PASS, actual PETG release force not measured"
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "part": "open_base_v04",
+    "file": "open_base_v04.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 25772.25726595703,
+    "triangles": 8572,
+    "bounds_mm": [
+      57.400001525878906,
+      178.0,
+      11.5
+    ],
+    "sha256": "d852dc36e1184143ebe29410416abd5ce456bf5d275f1b160ad1723f32a962d8"
+  },
+  {
+    "part": "guided_rear_stop_v03",
+    "file": "guided_rear_stop_M0_v05.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 6945.950307884935,
+    "triangles": 1204,
+    "bounds_mm": [
+      57.400001525878906,
+      30.0,
+      30.799999237060547
+    ],
+    "sha256": "fc404af9f202ec4a45ec2553fc20c1b7e08967e98d7f6dc00e4f79ce2a008c7c"
+  },
+  {
+    "part": "removable_bearing_v04",
+    "file": "removable_bearing_v04.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 1975.795260505936,
+    "triangles": 1052,
+    "bounds_mm": [
+      8.0,
+      39.0,
+      26.600000381469727
+    ],
+    "sha256": "ad62497d4839a8e52070d1b38849d5392bf48e42a6fabd59b35472af71f2356e"
+  },
+  {
+    "part": "module_join_v03",
+    "file": "module_join_v03.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 751.9473446617653,
+    "triangles": 1028,
+    "bounds_mm": [
+      22.399999618530273,
+      12.0,
+      3.0
+    ],
+    "sha256": "908f4cc1c63b964c3666c776f1cd8e131a35ffd4ce73f24538f9936701a92461"
+  },
+  {
+    "part": "black_offset0",
+    "file": "black_offset0.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 6707.198717803117,
+    "triangles": 524,
+    "bounds_mm": [
+      9.199999809265137,
+      95.5,
+      17.200000762939453
+    ],
+    "sha256": "75dc7009feb862ec218e6c73abbae5ddc4187d04a843e78daa4d4f6b54223fd5"
+  },
+  {
+    "part": "black_offset3",
+    "file": "black_offset3.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 6707.201217345878,
+    "triangles": 532,
+    "bounds_mm": [
+      9.799999237060547,
+      95.5,
+      17.200000762939453
+    ],
+    "sha256": "527c0619b86794860dbc691b602bf0dd5c98bc2eb53b17454006ffde980f1751"
+  },
+  {
+    "part": "white_L0_R0",
+    "file": "white_L0_R0.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 11343.119614273515,
+    "triangles": 382,
+    "bounds_mm": [
+      17.600000381469727,
+      142.0,
+      8.600000381469727
+    ],
+    "sha256": "777efebd5c530ff0d1f58e6f07d217eb56c756ed576c60a197ba425eae35830e"
+  },
+  {
+    "part": "white_L0_R1",
+    "file": "white_L0_R1.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 8917.619614273519,
+    "triangles": 390,
+    "bounds_mm": [
+      17.600000381469727,
+      142.0,
+      8.600000381469727
+    ],
+    "sha256": "7c217f8960d3b8c0eff5a95a000f4d68b578cf7e98a2f872c0df7a493484eb45"
+  },
+  {
+    "part": "white_L1_R0",
+    "file": "white_L1_R0.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 8608.919488102403,
+    "triangles": 390,
+    "bounds_mm": [
+      17.600000381469727,
+      142.0,
+      8.600000381469727
+    ],
+    "sha256": "17ab316bda6a62017eab6f8f984f2fa74e8bdb5b31fbf19194f7c11f80219d8d"
+  },
+  {
+    "part": "white_L1_R1",
+    "file": "white_L1_R1.stl",
+    "connected_components": 1,
+    "watertight": true,
+    "volume_mm3": 6183.419488102405,
+    "triangles": 398,
+    "bounds_mm": [
+      17.600000381469727,
+      142.0,
+      8.600000381469727
+    ],
+    "sha256": "ee7b12c60a99ba122865a58cdb28595736029e63af2f590a2aa1670f98c264aa"
+  }
+]

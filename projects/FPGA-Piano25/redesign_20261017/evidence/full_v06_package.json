@@ -1,0 +1,64 @@
+{
+  "project": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\FPGA-Piano25\\delivery\\Piano25_Full_Remaining_v06_20261019\\Piano25_整琴补打_v06_已扣除已有件.3mf",
+  "archive": "E:\\AAA_deepseek_workspace\\mission_2026_8_16\\FPGA比赛\\projects\\FPGA-Piano25\\delivery\\Piano25_Full_Remaining_v06_20261019.zip",
+  "plates": [
+    {
+      "plate": 1,
+      "name": "01 黑色 底座3件",
+      "objects": 3,
+      "filament": "2",
+      "grams": 77.51,
+      "seconds": 9724
+    },
+    {
+      "plate": 2,
+      "name": "02 黑色 底座1件",
+      "objects": 1,
+      "filament": "2",
+      "grams": 26.06,
+      "seconds": 3789
+    },
+    {
+      "plate": 3,
+      "name": "03 黑色 v06后挡4 支架8 连接片8",
+      "objects": 20,
+      "filament": "2",
+      "grams": 67.56,
+      "seconds": 11062
+    },
+    {
+      "plate": 4,
+      "name": "04 白色 补打琴键8件",
+      "objects": 8,
+      "filament": "1",
+      "grams": 74.66,
+      "seconds": 9016
+    },
+    {
+      "plate": 5,
+      "name": "05 白色 补打琴键4件",
+      "objects": 4,
+      "filament": "1",
+      "grams": 29.51,
+      "seconds": 4027
+    },
+    {
+      "plate": 6,
+      "name": "06 黑色 补打琴键8件",
+      "objects": 8,
+      "filament": "2",
+      "grams": 58.78,
+      "seconds": 8393
+    }
+  ],
+  "source_sha256": "27504c24a599baa7703b3225e8254b1d5a7915b311ae324ad63b91d5b4afc425",
+  "project_sha256": "564988b14ac571ca90981f8da6423f765ef78e2bec7412ec97e62adee19b56e6",
+  "archive_sha256": "c206641dfd8acc25168bb5b3a00e1a1ae2bc12a733f18b1d4b62a0004e64892f",
+  "only_changed_3mf_entry": [
+    "Metadata/model_settings.config"
+  ],
+  "geometry_settings_supports_and_gcode_unchanged": true,
+  "zip_crc": "PASS",
+  "gcode_md5": "PASS",
+  "physical_assembly": "NOT_EXECUTED"
+}

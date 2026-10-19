@@ -1,0 +1,1422 @@
+{
+  "plates": [
+    {
+      "plate_name": "A_Bases_3",
+      "need_arrange": false,
+      "objects": [
+        {
+          "path": "open_base_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            25
+          ],
+          "pos_y": [
+            39
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "open_base_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            99.4
+          ],
+          "pos_y": [
+            39
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "open_base_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            173.8
+          ],
+          "pos_y": [
+            39
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        }
+      ],
+      "plate_params": {
+        "print_sequence": "by layer"
+      }
+    },
+    {
+      "plate_name": "B_Bases_1",
+      "need_arrange": false,
+      "objects": [
+        {
+          "path": "open_base_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            90
+          ],
+          "pos_y": [
+            39
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        }
+      ],
+      "plate_params": {
+        "print_sequence": "by layer"
+      }
+    },
+    {
+      "plate_name": "C_Stops4_Bearings8_Joins8",
+      "need_arrange": false,
+      "objects": [
+        {
+          "path": "guided_rear_stop_v06.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            25.0
+          ],
+          "pos_y": [
+            30
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "0",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "guided_rear_stop_v06.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            99.4
+          ],
+          "pos_y": [
+            30
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "0",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "guided_rear_stop_v06.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            173.8
+          ],
+          "pos_y": [
+            30
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "0",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "guided_rear_stop_v06.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            25.0
+          ],
+          "pos_y": [
+            75
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "0",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            20
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            42
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            64
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            86
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            108
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            130
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            152
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "removable_bearing_v04.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            174
+          ],
+          "pos_y": [
+            125
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            35
+          ],
+          "pos_y": [
+            185
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            90
+          ],
+          "pos_y": [
+            185
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            145
+          ],
+          "pos_y": [
+            185
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            200
+          ],
+          "pos_y": [
+            185
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            35
+          ],
+          "pos_y": [
+            213
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            90
+          ],
+          "pos_y": [
+            213
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            145
+          ],
+          "pos_y": [
+            213
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "module_join_v03.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            200
+          ],
+          "pos_y": [
+            213
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        }
+      ],
+      "plate_params": {
+        "print_sequence": "by layer"
+      }
+    },
+    {
+      "plate_name": "D_White_Remaining_1",
+      "need_arrange": false,
+      "objects": [
+        {
+          "path": "white_L0_R0.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            15.599998474121094
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L0_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            45.19999885559082
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L0_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            74.79999923706055
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L0_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            104.39999961853027
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L1_R0.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            134.0
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L1_R0.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            163.60000038146973
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L1_R0.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            193.20000076293945
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L1_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            222.80000114440918
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        }
+      ],
+      "plate_params": {
+        "print_sequence": "by layer"
+      }
+    },
+    {
+      "plate_name": "D_White_Remaining_2",
+      "need_arrange": false,
+      "objects": [
+        {
+          "path": "white_L1_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            74.79999923706055
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L1_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            104.39999961853027
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L1_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            134.0
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "white_L1_R1.stl",
+          "count": 1,
+          "filaments": [
+            1
+          ],
+          "pos_x": [
+            163.60000038146973
+          ],
+          "pos_y": [
+            57
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "0",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        }
+      ],
+      "plate_params": {
+        "print_sequence": "by layer"
+      }
+    },
+    {
+      "plate_name": "E_Black_Remaining_8",
+      "need_arrange": false,
+      "objects": [
+        {
+          "path": "black_offset0.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            80
+          ],
+          "pos_y": [
+            24
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "black_offset0.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            107
+          ],
+          "pos_y": [
+            24
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "black_offset0.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            134
+          ],
+          "pos_y": [
+            24
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "black_offset0.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            161
+          ],
+          "pos_y": [
+            24
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "black_offset0.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            80
+          ],
+          "pos_y": [
+            136
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "black_offset3.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            107
+          ],
+          "pos_y": [
+            136
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "black_offset3.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            134
+          ],
+          "pos_y": [
+            136
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        },
+        {
+          "path": "black_offset3.stl",
+          "count": 1,
+          "filaments": [
+            2
+          ],
+          "pos_x": [
+            161
+          ],
+          "pos_y": [
+            136
+          ],
+          "pos_z": [
+            0
+          ],
+          "print_params": {
+            "enable_support": "1",
+            "support_type": "normal(auto)",
+            "support_on_build_plate_only": "1",
+            "support_style": "snug",
+            "support_threshold_angle": "20",
+            "support_top_z_distance": "0.3",
+            "support_bottom_z_distance": "0.3",
+            "support_object_xy_distance": "0.5",
+            "support_base_pattern_spacing": "3",
+            "support_interface_spacing": "0.7",
+            "support_interface_top_layers": "2",
+            "support_remove_small_overhang": "1",
+            "bridge_no_support": "1"
+          }
+        }
+      ],
+      "plate_params": {
+        "print_sequence": "by layer"
+      }
+    }
+  ]
+}
