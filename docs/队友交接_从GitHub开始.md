@@ -1,5 +1,11 @@
 # 队友与 AI agent：从 GitHub 开始
 
+## 2026-10-25 当前交接
+
+先看[当前交接与下载](交接补全_2026-10-25.md)：23号仍是正式功能基线；10月13日已有单板Piano候选，GUIDE/PRACTICE、25键扫描和判定完成所列仿真及routed STA，尚待实板核收。候选使用2块BRAM32K、18026 LUT（91.97%），setup +0.312ns、hold +0.021ns、TNS0。
+
+[本次附件](https://github.com/riverzjc1/FPGA_mission1/releases/tag/handoff-20261025)补齐钢琴源码/曲包/证据/测试bit和云端素材工具链；队友可读[人话教程](队友入门_人读精简版.md)或[AI指导版](队友入门_AI-Agent指导版.md)。下文10月5日的“Piano尚未实现”属于当日记录。
+
 ## 2026-10-19 钢琴打印与装配
 
 当前使用 **M0五键试装v05＋整琴补打v06**。先看 [Piano25统一入口](../projects/FPGA-Piano25/README.md) 和 [打印、装配与接线](钢琴打印与装配_2026-10-19.md)。[最小包](../projects/FPGA-Piano25/delivery/Piano25_Complete_Module_20261019.zip)一盘4个黑色结构件，复用已有三白两黑；M0通过后使用 [整琴补打包](../projects/FPGA-Piano25/delivery/Piano25_Full_Remaining_v06_20261019.zip)，一个3MF分6盘44件，已扣除已有件。
@@ -25,7 +31,7 @@
 
 已通过：20曲TF目录、CSV/MIDI编谱与曲包工具、CRC双bank提交/回退、Manual/Live Auto、Pause、Result、Replay、独立LISTEN；Song05演出脚本和旧四曲已实板核收。独立CUSTOM与SELECT音符数量已隐藏，底层接口仍保留。
 
-**尚未完成：Piano正式模式；演出美术质量改进；Song05完整100秒HDMI自动长测。** 用户认可功能，但认为特效观感不达预期，暂缓美术修改。不能把Piano接口审查写成实现成果。
+**尚未完成：Piano实板核收；演出美术质量改进；Song05完整100秒HDMI自动长测。** Piano独立候选见上方当前交接。用户认可23号功能，但认为特效观感不达预期，暂缓美术修改。
 
 最终routed：15781 LUT（80.52%）、8805 FF、63/64 BRAM9K、5 DSP；setup +0.411ns、hold +0.030ns、TNS=0。Piano资源余量有限，超过85%先按现有资源审计流程处理，不直接删功能。
 
@@ -83,4 +89,4 @@ TD安装程序放在[队内开发环境 Release](https://github.com/riverzjc1/FP
 
 ## 给 AI agent 的接续提示
 
-> 先读AGENTS.md和docs/队友交接_从GitHub开始.md，当前正式功能基线为23号/da3dac13dab72f09e45a64401171e1aa2ba8349a。历史报告不能覆盖当前核收。先检查依赖，再只实现队员指定任务。Piano尚未实现；Song02视觉候选见上方，完整实板核收未补齐。保留音频、判定窗口、既有视觉、PLAY/LISTEN/Pause/Replay/Result、20曲目录和CRC双bank保护。只对本次改动进行必要验证，未执行的测试不得报通过。不要自行写TF/Flash、改系统安全配置或提交推送；这些操作由当前任务中的明确授权决定。
+> 先读AGENTS.md、docs/队友交接_从GitHub开始.md和docs/交接补全_2026-10-25.md。正式基线为23号/da3dac13dab72f09e45a64401171e1aa2ba8349a；单板Piano已有独立候选附件，尚待实板核收。先选对版本、准备依赖，再做队员指定任务。保留音频、判定窗口、PLAY/LISTEN/Pause/Replay/Result、20曲目录和CRC双bank保护。复用现有工具链，按改动范围验证，TF/Flash和Git同步按当前任务授权执行。
