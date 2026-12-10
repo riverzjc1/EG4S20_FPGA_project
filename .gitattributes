@@ -20,3 +20,5 @@
 *.SLDPRT binary
 *.epro binary
 *.epro2 binary
+# Preserve frozen TD inputs and the hashes in the submitted ROM manifest.
+projects/rhythm_game_m2_virtual/project/** -text -eol
