@@ -1,8 +1,0 @@
-{
-  "Scope": "RTL automatic regression; physical monitor/listening pending",
-  "Result": "PASS",
-  "Cases": [
-    "energy"
-  ],
-  "PreviewMs": 600
-}

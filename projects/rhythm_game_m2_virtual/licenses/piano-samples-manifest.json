@@ -1,0 +1,54 @@
+{
+  "author": "Alexander Holm",
+  "instrument": "Salamander Grand Piano v3",
+  "upstream": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+  "revision": "3382bf9496bba2486f5ab0de55a264d1dfc38404",
+  "license": "CC BY 3.0 Unported",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "modifications": "Mono, 24 kHz, trimmed, high-pass 25 Hz, loop crossfade, normalized, signed16 ROM.",
+  "sample_rate": 24000,
+  "samples_per_root": 8192,
+  "roots": [
+    {
+      "root_midi": 48,
+      "source": "C3v8.flac",
+      "source_sha256": "b9200830cdef54fe0eb92db928dea161cd26d1faf31c7a08a4f51c97549e05bf",
+      "trim_samples_48k": 329,
+      "loop_start": 5618,
+      "loop_end": 8191,
+      "seam_correlation": 0.9482969408585689
+    },
+    {
+      "root_midi": 60,
+      "source": "C4v8.flac",
+      "source_sha256": "36fb0535a1f21fe1dfc367c361dedda73710144e8c4940b40e97e6e5f8a3c694",
+      "trim_samples_48k": 537,
+      "loop_start": 5623,
+      "loop_end": 8191,
+      "seam_correlation": 0.9647959078228892
+    },
+    {
+      "root_midi": 72,
+      "source": "C5v8.flac",
+      "source_sha256": "f663242a552aad54113f186a6dd90c907c81d1f6374887a23179814544f78d79",
+      "trim_samples_48k": 307,
+      "loop_start": 5674,
+      "loop_end": 8191,
+      "seam_correlation": 0.93259023559941
+    }
+  ],
+  "sha256": {
+    "piano_sample_00.hex": "661ed772e9078c95fcfaa3f6c3e9db951142f60fcd123e6274855918b1767f57",
+    "piano_sample_01.hex": "68915b8c0a0e3c653b0a704ce787cee41fa7e8c2a1bd3df3df67bd05a48bfde9",
+    "piano_sample_02.hex": "6b22efeba98647a60edc07e2b64eb17e4c63ff18e9de1658a437dccbc89954f2",
+    "piano_sample_03.hex": "3358fa1d9a3f2309e9ae40fe5fd7be7487a53aaac9750842eb1cd5befb52a848",
+    "piano_sample_04.hex": "783200fc07c1fd23386d20320430b67d17060e7a2f651ca375e502de335e80a5",
+    "piano_sample_05.hex": "0971900c8d44567e9a5e75220a5fdf828ea11f2dad99ba843558ee1196c7a1e8",
+    "piano_sample_06.hex": "261df0782f572b4f8a7e577701c4a8bda01e34ee1d6fb6d771c8d75c08fc178b",
+    "piano_sample_07.hex": "7fc5c322c68ceb877ae496ad78cbfb3be2b21c2bcaf30aab7c37ffcbc85190ef",
+    "piano_sample_08.hex": "26dd5692ef8764a21160fbd386a7ca840d5aa8d7f56b248dc4233cf3a72e1053",
+    "piano_sample_09.hex": "3a3ec0ea64e45360d6c07c869bc9ce1538aa47acdb979e9f123a28857fea92c1",
+    "piano_sample_10.hex": "840a48b66b52a051b7e1cc9fd8ec2a79b1764c88b71e8e5f5ae6efa0690ebddd",
+    "piano_sample_11.hex": "c2240112472402cec8d689695ace62bf7734496c991ddeed7a01c461f8576164"
+  }
+}

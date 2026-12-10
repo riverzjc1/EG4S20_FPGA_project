@@ -1,6 +1,0 @@
-# HX4S20C J1 pins 5, 6, 7. Contract fragment only; no integrated top-level build yet.
-# MCU not required. 74HC165 chain runs at 3.3 V; NEVER use J1 pin 11 (5 V).
-# CLOCK/LOAD outputs, DATA input. Do not also load the historical matrix constraints.
-set_pin_assignment { piano_scan_clk } { LOCATION = H13; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 4; PULLTYPE = NONE; }
-set_pin_assignment { piano_load_n } { LOCATION = H14; IOSTANDARD = LVCMOS33; DRIVESTRENGTH = 4; PULLTYPE = NONE; }
-set_pin_assignment { piano_serial_data } { LOCATION = J14; IOSTANDARD = LVCMOS33; PULLTYPE = NONE; }

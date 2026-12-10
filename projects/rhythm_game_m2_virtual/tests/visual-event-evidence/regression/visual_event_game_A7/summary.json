@@ -1,7 +1,0 @@
-{
-  "Cases": [
-    "game"
-  ],
-  "Result": "PASS",
-  "Scope": "PC compiler + actual UART/BRAM/core lifecycle RTL; physical verification separate"
-}

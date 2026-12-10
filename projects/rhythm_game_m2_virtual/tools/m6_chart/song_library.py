@@ -33,7 +33,7 @@ def parse(raw):
     if len(raw) != RECORD_SIZE:
         return None
     magic, version, flags, length, sequence, sectors = META.unpack_from(raw)
-    if (magic != b'M6TF' or version not in (2, 3) or flags > 1 or raw[16] != 0xa5 or
+    if (magic != b'M6TF' or version not in (2, 3, 4) or flags > 1 or raw[16] != 0xa5 or
             crc16(raw[:14]) != struct.unpack_from('<H', raw, 14)[0]):
         return None
     if flags == 1:
@@ -42,6 +42,10 @@ def parse(raw):
     if not 14401 < samples <= MAX_SAMPLES:
         return None
     try:
+        if version == 4:
+            from piano_data import parse_descriptor
+            extension = parse_descriptor(raw, samples, length)
+            return {'sequence': sequence, 'deleted': False, 'notes': 0, 'samples': samples, **extension}
         extension = visual.parse_descriptor(raw, samples) if version == 3 else {}
         play = extension.get('capabilities', 3) & 1
         if play:
@@ -99,7 +103,26 @@ def prepare(pack, songs):
                 raise ValueError('chart count does not match song metadata')
             packet = compile_chart(notes, 1, spec['audio_samples']) if capabilities & 1 else b''
             extra = {}
-            if spec.get('visual_version') == 1:
+            if spec.get('piano_version') in (1, 2):
+                from piano_data import decode
+                if capabilities != 4 or spec['chart_notes'] != 0:
+                    raise ValueError('first Piano format is Piano-only')
+                data = z.read(prefix+spec['assets']['piano'])
+                piano_groups=decode(data, spec['audio_samples'])
+                practice = z.read(prefix+spec['assets']['practice'])
+                if len(practice) != len(audio):
+                    raise ValueError('GUIDE/PRACTICE sample lengths differ')
+                paged = spec['piano_version'] == 2
+                image = visual.validate_image(z.read(prefix+spec['assets']['score']),
+                                              1280 if paged else 640, 960 if paged else 480)
+                for key in ('piano', 'practice', 'score'):
+                    name = spec['assets'][key]
+                    if hashlib.sha256(z.read(prefix+name)).hexdigest() != manifest['piano_sha256'][name]:
+                        raise ValueError('Piano asset checksum mismatch')
+                extra = {'piano': data, 'practice': practice+bytes((-len(practice))%512), 'images': [image], 'capabilities': 4,
+                         'piano_groups': len(piano_groups), 'piano_notes': sum(mask.bit_count() for _,_,mask,*_ in piano_groups),
+                         'piano_paged': paged}
+            elif spec.get('visual_version') == 1:
                 events = z.read(prefix+spec['assets']['events'])
                 images = [visual.validate_image(z.read(prefix+name)) for name in spec['assets']['images']]
                 visual.decode_events(events, spec['audio_samples'], len(images), capabilities)
@@ -122,7 +145,14 @@ def make_stage(item, sequence):
     packet = item['packet'] if item else b''
     sectors = len(item['audio'])//512 if item else 0
     extended = item is not None and 'events' in item
-    header = META.pack(b'M6TF', 3 if extended else 2, int(item is None), len(packet), sequence, sectors)
+    piano = item is not None and 'piano' in item
+    if piano:
+        from piano_data import decode, descriptor
+        packet = item['piano']
+        decode(packet, sectors*256)
+        if len(item['practice']) != len(item['audio']):
+            raise ValueError('Piano audio lengths differ')
+    header = META.pack(b'M6TF', 4 if piano else 3 if extended else 2, int(item is None), len(packet), sequence, sectors)
     stage = bytearray(b'\xff'*8192)
     stage[:16] = header+struct.pack('<H', crc16(header))
     stage[16] = 0xff
@@ -131,14 +161,17 @@ def make_stage(item, sequence):
         visual.decode_events(item['events'], sectors*256, len(item['images']), item['capabilities'])
         stage[32:64] = visual.descriptor(item['events'], len(item['images']), item['capabilities'])
         stage[visual.EVENT_OFFSET:visual.EVENT_OFFSET+len(item['events'])] = item['events']
-    result = bytes(stage)+(item['audio'] if item else b'')+b''.join(item.get('images', []) if item else [])
+    if piano:
+        stage[32:64] = descriptor(packet, item.get('piano_paged', False))
+    result = bytes(stage)+(item['audio'] if item else b'')+(item['practice'] if piano and not item.get('piano_paged') else b'')+b''.join(item.get('images', []) if item else [])
     if len(result) > BANK_SECTORS*512:
         raise ValueError('song assets exceed one bank')
     return result
 
 
 def image_operation(image, song, item=None, backup=None, status=False):
-    with Path(image).open('r+b') as disk:
+    import os
+    with Path(image).open('rb' if status else 'r+b') as disk:
         base = slot_lba(song)*512
         def read(position, size):
             disk.seek(position)
@@ -158,8 +191,9 @@ def image_operation(image, song, item=None, backup=None, status=False):
         old = read(position, BANK_SECTORS*512)
         with Path(backup).open('xb') as saved:
             saved.write(old)
+            saved.flush()
+            os.fsync(saved.fileno())
         disk.seek(position); disk.write(stage); disk.flush()
-        import os
         os.fsync(disk.fileno())
         if read(position, len(stage)) != stage:
             raise IOError('staging readback mismatch')
@@ -208,10 +242,11 @@ def execute(args):
     songs = getattr(args, 'songs', list(range(3, 21)))
     items = prepare(args.pack, songs) if args.command in ('song-import', 'song-plan') else []
     plan = [{'song': e['song'], 'notes': e['stats']['notes'], 'samples': e['samples'],
+             'piano_groups': e.get('piano_groups',0), 'piano_notes': e.get('piano_notes',0),
              'audio_sha256': e['sha256'], 'bank_a_lba': slot_lba(e['song']),
              'bank_b_lba': slot_lba(e['song'])+BANK_SECTORS} for e in items]
     if args.command == 'song-plan':
-        return {'result': 'VALIDATED_PLAN', 'requires_firmware': 'Visual Event v3 build (not formal 22)' if any('events' in e for e in items) else '22 or later song-library build',
+        return {'result': 'VALIDATED_PLAN', 'requires_firmware': 'M6.5 Piano candidate' if any('piano' in e for e in items) else 'Visual Event v3 build (not formal 22)' if any('events' in e for e in items) else '22 or later song-library build',
                 'legacy_package_lbas': 'ignored; relocated beyond protected media and CUSTOM', 'tracks': plan}
     handler = image_operation if args.image else drive_operation
     if args.command != 'song-status':

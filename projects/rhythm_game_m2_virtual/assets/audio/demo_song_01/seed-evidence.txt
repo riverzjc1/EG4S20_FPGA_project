@@ -1,1 +1,0 @@
-2026-10-03 20:19:00.441 | INFO     | acestep.inference:generate_music:720 - LM chunk 1/1 (infer_type=dit) (size: 1, seeds: [2026100301])

@@ -1,15 +1,55 @@
+# Only maintain the repository's source and documentation roots.
+/*
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/README.md
+!/LICENSE
+!/.github/
+!/docs/
+!/projects/
 
-# Local EDA/simulation outputs. Source RTL, testbenches and run scripts remain tracked.
-projects/**/work/
-projects/**/transcript
-projects/**/artifacts/
-projects/**/modelsim.ini
-projects/**/*.wlf
-projects/**/*.log
-projects/**/build/
+# Generated EDA results. ROM .hex/.vh are required source inputs.
+**/work/
+**/build/
+**/firmware/
+/projects/rhythm_game_m2_virtual/project/td_project/s4_*
+*.bit
+*.db
+*.vcd
+*.wlf
+*.log
+*.jou
+*.rpt
+*.bak
+*.tmp
+transcript
+vsim.wlf
+modelsim.ini
+*.prj.cache
 
-# 例外：测试报告正文引用的证据日志属于交付物，不是构建噪声。
-# 例：projects/rhythm_game_m2_virtual/tests/2026-09-22-s4-timing-audit.md 引用
-#     tests/s4-timing-evidence/td-console.log 为"完整 TD 日志"。
-!projects/**/tests/**/*.log
-!projects/**/tests/**/*.log.*
+# Runtime bundles are distributed in Releases, not source Git.
+/projects/rhythm_game_m2_virtual/tf_card/regions/
+/projects/rhythm_game_m2_virtual/tf_card/*.img
+/projects/rhythm_game_m2_virtual/tf_card/*.sha256
+/projects/rhythm_game_m2_virtual/media/
+/projects/rhythm_game_m2_virtual/python-wheels/
+
+# Python/editor caches and local runs.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# No videos or recording projects in the maintained source tree.
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.prproj

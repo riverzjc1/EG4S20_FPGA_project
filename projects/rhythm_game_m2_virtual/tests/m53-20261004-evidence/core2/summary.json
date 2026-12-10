@@ -1,9 +1,0 @@
-{
-  "Cases": [
-    "core1",
-    "core2",
-    "intro"
-  ],
-  "Result": "PASS",
-  "Scope": "Actual core64 RGB565 payloads and PCM samples; simulation, not physical HDMI acceptance"
-}

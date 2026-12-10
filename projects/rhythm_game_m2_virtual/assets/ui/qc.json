@@ -1,8 +1,0 @@
-{
-  "status": "PASS_FOR_FIRST_ASSET",
-  "observed": "User requested minor ambient detail: sparse side-wall luminous fragments. No labels/person/notes. Center and bottom remain empty/dark; PASS first background. Monitor aspect/readability pending.",
-  "bottomQuarterMeanLuma255": 8.435130346354166,
-  "wholeMeanLuma255": 28.794235721354163,
-  "cornersAvoidBrightDetail": true,
-  "actualMonitor": "PENDING_HUMAN"
-}

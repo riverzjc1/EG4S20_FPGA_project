@@ -105,12 +105,13 @@ def compile_image(path):
     return validate_image(output.getvalue())
 
 
-def validate_image(data):
-    if (len(data) != 921654 or data[:2] != b'BM' or
+def validate_image(data, width=640, height=480):
+    expected_size = 54 + width*height*3
+    if (len(data) != expected_size or data[:2] != b'BM' or
             struct.unpack_from('<I', data, 10)[0] != 54 or
-            struct.unpack_from('<iiHHI', data, 18) != (640, 480, 1, 24, 0)):
-        raise ValueError('image must be uncompressed 640x480 24-bit BMP with 54-byte header')
-    return data + bytes(IMAGE_SECTORS*512-len(data))
+            struct.unpack_from('<iiHHI', data, 18) != (width, height, 1, 24, 0)):
+        raise ValueError(f'image must be uncompressed {width}x{height} 24-bit BMP with 54-byte header')
+    return data + bytes((-len(data)) % 512)
 
 
 def inspect(payload, samples, images, capabilities=3):

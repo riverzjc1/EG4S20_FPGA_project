@@ -1,9 +1,0 @@
-{
-  "Scope": "S4 RTL simulation only",
-  "RunRoot": "E:\\FPGA_Sim\\m5_static_spi_20261004_01",
-  "Cases": {
-    "m1_media": "PASS"
-  },
-  "HardwareTiming": "OPEN",
-  "Synthesis": "NOT_RUN"
-}

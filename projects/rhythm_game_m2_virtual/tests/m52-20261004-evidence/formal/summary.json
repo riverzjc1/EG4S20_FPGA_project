@@ -1,9 +1,0 @@
-{
-  "Scope": "M5.1 actual formal chart, capacity fixture, one-shot PCM intro fixture and actual compositor; not physical board acceptance",
-  "Cases": [
-    "formal",
-    "capacity",
-    "preview"
-  ],
-  "Result": "PASS"
-}

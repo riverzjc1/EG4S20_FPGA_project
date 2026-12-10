@@ -1,9 +1,0 @@
-{
-  "source": "actual RTL compositor + actual PCM Goertzel envelope + decoded production RGB565; preview pixel fixture, not HDMI board recording",
-  "frames": 135,
-  "fps": 30,
-  "timeline": "Intro0..2s / TITLE2..2.5s / Song01 LISTEN2.5..4.5s",
-  "rt_refresh": "Production pixel60Hz; preview30FPS",
-  "checks": 41472000,
-  "simulation": "E:/FPGA_Sim/m51_movie_20261004_01/simulation.log"
-}

@@ -1,0 +1,87 @@
+{
+  "format": "EG4S20_FIXED_LBA_V1",
+  "image_bytes": 848297984,
+  "firmware_sha256": "d5ea546b7323fd6ef6e9c82c9d848d54efdc4a162c37496dcf004c7787421be8",
+  "songs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    20
+  ],
+  "regions": [
+    {
+      "file": "regions/base-first128MiB.bin",
+      "offset": 0,
+      "bytes": 134217728,
+      "sha256": "20e97caa2b4e11e4b6300eb3c31d1e724dfc713e5cd7f5c481a7017c0f621848"
+    },
+    {
+      "file": "regions/song03-active-a.bin",
+      "offset": 134217728,
+      "bytes": 8648192,
+      "sha256": "38498939045ffffcc293b47fde39db3e8a922f0e32ae3b0b648140d3d5075115"
+    },
+    {
+      "file": "regions/song04-active-a.bin",
+      "offset": 167772160,
+      "bytes": 9608192,
+      "sha256": "a0d4bc5f165f3c73b32d47251310cb2499c730d317e642637ba648ab22b5003a"
+    },
+    {
+      "file": "regions/song05-active-a.bin",
+      "offset": 201326592,
+      "bytes": 12374528,
+      "sha256": "424d40d18ce76050d971fb51277ec08382248cd9d2421597b435ea61c8e64190"
+    },
+    {
+      "file": "regions/song20-bank-a.bin",
+      "offset": 704643072,
+      "bytes": 16777216,
+      "sha256": "ef4ae8ac30e58e157a0337b0ca97f02c7f2981dc4fb948367fb54ceba2d56b13"
+    },
+    {
+      "file": "regions/song20-bank-b.bin",
+      "offset": 721420288,
+      "bytes": 16777216,
+      "sha256": "06d8c8856c1d6c9785a6429aebc0184cea6a846519d5226335dda142364461c7"
+    },
+    {
+      "file": "regions/menu-media-5m.bin",
+      "offset": 805306368,
+      "bytes": 5242880,
+      "sha256": "a54d76a4caf4ace9970a24f671706967e5efbc945ee776cac2eb3a40fa522ae4"
+    },
+    {
+      "file": "regions/menu-main-hd-4m.bin",
+      "offset": 817889280,
+      "bytes": 4194304,
+      "sha256": "3c8ee075441f6b4a063c82c29258af9f4e79f5ef444068bf357d11daa390986e"
+    },
+    {
+      "file": "regions/song01-hd-4m.bin",
+      "offset": 831520768,
+      "bytes": 4194304,
+      "sha256": "d94debfb33295bc2bf0e89771219ab855159d896ed00c678ded953094988b2fa"
+    },
+    {
+      "file": "regions/song03-hd-lba1632256-4m.bin",
+      "offset": 835715072,
+      "bytes": 4194304,
+      "sha256": "1a22ddea833c93a50eee4fffe49d5d7da1bcb84b1f4ad22bbdd251e483cf953c"
+    },
+    {
+      "file": "regions/song04-hd-lba1640448-4m.bin",
+      "offset": 839909376,
+      "bytes": 4194304,
+      "sha256": "079df9cd509eb9d4b3751e313d3ba00965872fc7543cc82eb710485fdc87fccc"
+    },
+    {
+      "file": "regions/song05-hd-lba1648640-4m.bin",
+      "offset": 844103680,
+      "bytes": 4194304,
+      "sha256": "be11f6399a625d61c50399f018d43c0a5de34d0c81ab56dc65b20f9f9413c0a1"
+    }
+  ]
+}

@@ -1,8 +1,0 @@
-﻿{
-    "Probe":  "Opened physical and G volume read/write; read512; wrote0",
-    "Serial":  "121220160204",
-    "ExpiresUtc":  "2026-10-04T10:49:14.7098714Z",
-    "Disk":  2,
-    "Allowed":  "Only fixed M51 local/intro sprite and 2s intro PCM windows; no format or shell commands",
-    "Status":  "READY_READ_WRITE"
-}

@@ -1,6 +1,0 @@
-{
-  "InjectBadExpected": false,
-  "FixRefreshMacro": true,
-  "PhaseNs": 4.0,
-  "RunRoot": "E:\\FPGA_Sim\\regression_20260922_153949\\sdram\\macro_only_180"
-}

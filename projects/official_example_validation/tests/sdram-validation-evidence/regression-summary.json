@@ -1,7 +1,0 @@
-{
-  "MediaLayeredTests": "PASS",
-  "SdramCandidateFunctional": "PASS",
-  "ProductionSdram": "KNOWN_FAILURES",
-  "HardwareTiming": "OPEN",
-  "RunRoot": "E:\\FPGA_Sim\\regression_20260922_153949"
-}

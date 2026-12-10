@@ -1,6 +1,0 @@
-{
-  "Scope": "M6 + builtin PCM/Manual/Auto/LISTEN + M3/M4/CDC + menu audio + board adapter + actual UART/SPI/SDRAM",
-  "Timing": "Separate routed acceptance required",
-  "PhysicalBoard": "NOT_MEASURED",
-  "Result": "PASS"
-}

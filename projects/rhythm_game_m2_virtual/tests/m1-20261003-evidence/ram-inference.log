@@ -1,9 +1,0 @@
-Area report : E:\FPGA_Sim\m1_board_20261003_03\td_project\s4_gate.area
-Console log : E:\FPGA_Sim\m1_board_20261003_03\td_project\td-console.log
-Parsed hierarchy rows: 65; leaf BRAM instances: 5; leaf BRAM sum: 20; declared #bram: 20 of 64
-  BRAM   2  formal_media$audio  [m2v_demo_audio]
-  BRAM   2  ram_inst  [ram_infer_rfifo_32_32_512]
-  BRAM   2  ram_inst  [ram_infer_wfifo_32_32_512]
-  BRAM   3  u_w24_d1024_fifo  [w24_d1024_fifo]
-  BRAM  11  u_w96_d1024_fifo  [w96_d1024_fifo]
-PASS: RAM/BRAM mapping check; leaf BRAM instances=5 sum=20 (declared 20 of 64); no SYN-5042; no expanded memory

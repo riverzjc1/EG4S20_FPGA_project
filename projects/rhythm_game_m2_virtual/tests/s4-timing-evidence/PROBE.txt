@@ -1,1 +1,0 @@
-Diagnostic only: SHOW_AHEAD_EN 1 -> 0. Not a functional fix; changes FIFO latency. Synthesis only.

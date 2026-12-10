@@ -1,8 +1,0 @@
-{
-  "Result": "PASS",
-  "Cases": [
-    "song"
-  ],
-  "PreviewMs": 600,
-  "Scope": "RTL automatic regression; physical monitor/listening pending"
-}

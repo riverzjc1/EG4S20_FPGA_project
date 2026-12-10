@@ -1,9 +1,0 @@
-{
-  "Scope": "S4 RTL simulation only",
-  "RunRoot": "E:\\FPGA_Sim\\s4_20260922_174741",
-  "Cases": {
-    "system": "PASS"
-  },
-  "HardwareTiming": "OPEN",
-  "Synthesis": "NOT_RUN"
-}

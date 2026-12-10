@@ -1,7 +1,0 @@
-{
-  "status": "PASS",
-  "final_routed_source_hashes_match_worktree": 42,
-  "m2_bit_preserved": true,
-  "staged_scope": "M3 only",
-  "test_hashes": "Recorded at each run; renderer revisions and runner EOF cleanup are distinguishable from final routed inputs"
-}

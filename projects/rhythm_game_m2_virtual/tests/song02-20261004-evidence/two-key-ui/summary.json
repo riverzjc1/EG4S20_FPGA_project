@@ -1,8 +1,0 @@
-{
-  "PreviewMs": 600,
-  "Cases": [
-    "song02_ui"
-  ],
-  "Scope": "RTL automatic regression; physical monitor/listening pending",
-  "Result": "PASS"
-}

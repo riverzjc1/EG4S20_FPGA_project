@@ -1,4 +1,0 @@
-`define HDV_FRAMES 60
-`define HDV_SAMPLES_PER_FRAME 1600
-`define HDV_LBA 32'd86016
-`define HDV_JUDGE_BOTTOM 1

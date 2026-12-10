@@ -1,1 +1,0 @@
-INTERRUPTED_BY_USER: no full-system PASS marker; excluded from acceptance.

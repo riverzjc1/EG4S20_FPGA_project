@@ -1,8 +1,0 @@
-{
-  "RunRoot": "E:\\FPGA_Sim\\m4_s3_final_20261004_01",
-  "Scope": "RTL simulation only",
-  "Cases": {
-    "scene": "PASS",
-    "spectrum": "PASS"
-  }
-}

@@ -76,7 +76,7 @@ def image_operation(image, packet=None, operation='status', backup=None):
     """Image backend also serves as the executable transaction specification."""
     import os
     image = Path(image)
-    with image.open('r+b') as disk:
+    with image.open('rb' if operation == 'status' else 'r+b') as disk:
         disk.seek(0, 2)
         if disk.tell() < OFFSET + REGION_SIZE:
             raise ValueError('image too small; need at least 64 MiB + 16 KiB')
@@ -86,11 +86,13 @@ def image_operation(image, packet=None, operation='status', backup=None):
             return inspect_region(before)
         if not backup:
             raise ValueError('write requires --backup path')
+        bank, stage = transaction(before, packet)
         backup = Path(backup)
-        # Exclusive create: never replace the user's recovery copy.
+        # Persist the recovery copy before modifying the image.
         with backup.open('xb') as output:
             output.write(before)
-        bank, stage = transaction(before, packet)
+            output.flush()
+            os.fsync(output.fileno())
         position = OFFSET + bank*RECORD_SIZE
         disk.seek(position)
         disk.write(stage)

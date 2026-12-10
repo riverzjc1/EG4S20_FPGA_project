@@ -1,6 +1,0 @@
-PASS: archived A2 evidence files=24 renderer_checks=39033 S2/S3/S4_lifecycle=PASS read_fifo_BRAM=2
-TD: routed pixel_WNS=1.166ns overall_WNS=-6.699ns; overall timing remains open when WNS < 0.
-TD input delta against FIFO baseline: added=1 removed=0
-  ADDED E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\scripts\check_ram_inference.ps1
-MATCH: current worktree matches all 57 archived A2 run input paths.
-The S4 full-system long test was interrupted by request and is not part of this acceptance.

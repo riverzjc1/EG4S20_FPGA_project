@@ -1,17 +1,17 @@
-# Piano25：当前打印与装配入口
+# 25 键模块钢琴
 
-更新：2026-10-19。当前为 **M0 五键试装 v05 ＋整琴补打 v06**，已完成数字检查，实物试装待确认。
+作品使用的五模块级联钢琴外设，按 M0→M4 装配。
 
-| 现在要做什么 | 下载包 | 内容 |
-| --- | --- | --- |
-| 先装一个完整五键模块 | [M0 最小试装包 v05](delivery/Piano25_Complete_Module_20261019.zip) | 一盘黑色，底座1、承轴支架2、后挡1；复用已有三白两黑 |
-| M0 合格后补齐25键 | [整琴补打包 v06](delivery/Piano25_Full_Remaining_v06_20261019.zip) | 一个3MF分6盘、44件；已扣除M0四个结构件和已有五键 |
+| 路径 | 用途 |
+| --- | --- |
+| `pcb/Piano_Schematic_R2.epro2` | 嘉立创 EDA 专业版原理图 |
+| `pcb/Piano_PCB_v006_1.epro2` | 可编辑 PCB |
+| `pcb/Piano_Gerber_v007.zip` | PCB 生产 Gerber |
+| `mechanical/Piano_v10_ThreePlates.3mf` | 三盘打印文件 |
+| `mechanical/native/` | 五个 v10 底座及 v09 运动装配 FreeCAD 源文件 |
+| `mechanical/step/` | 对应 STEP 与整机装配 |
+| `mechanical/keys/` | 黑白键的 STEP 与 SolidWorks 源文件 |
 
-每包包含一个拓竹3MF、打印与装配要点和两张装配图。打开3MF时选择“打开为工程”，保留摆向及局部支撑，核对实际机器、材料和料槽。当前预设：X1 Carbon / 0.4mm / PETG / 纹理PEI。
+![PCB](pcb/PCB_preview.png)
 
-把本目录交给AI时，附上 [给接手AI的文本](redesign_20261017/01_给接手AI.txt)。它应先检查工具和资料，再按 [打印、装配与接线说明](../../docs/钢琴打印与装配_2026-10-19.md) 协助队友试装。
-
-- [模型、脚本和检查记录](redesign_20261017/README.md)：当前总装STEP为 `piano25_full_v06.step`，v06后挡有可编辑FreeCAD源。
-- [打印包目录](delivery/README.md)：只认上表两份当前包；旧任务包及旧打印包保留为历史，不用来打印本轮机构。
-
-已检查单体连通、25键行程和限位、30只微动壳体避让、装入及工具路径、切片悬空与支撑出口。PETG支撑拆除、回弹和电气触发仍需实物确认；本次不改变正式FPGA功能基线。
+v10 底座与 v09 琴键/运动装配是提交时的配套组合，保留其原版本名。XH6 接口定义与主板 J1 接线见 [硬件说明](../../docs/hardware.md)，元件按原理图选择。打印前先检查单位、孔位和自己的切片参数。

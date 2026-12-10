@@ -1,9 +1,0 @@
-{
-  "Scope": "S4 RTL simulation only",
-  "RunRoot": "E:\\FPGA_Sim\\m53_s4_08",
-  "Cases": {
-    "m53_media": "PASS"
-  },
-  "HardwareTiming": "OPEN",
-  "Synthesis": "NOT_RUN"
-}

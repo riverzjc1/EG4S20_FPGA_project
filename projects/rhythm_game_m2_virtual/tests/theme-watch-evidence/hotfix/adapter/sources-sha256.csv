@@ -1,8 +1,0 @@
-"Path","Hash"
-"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\scripts\run_theme_board_adapter.ps1","1DD2FC930711B3CF3CAE07C3E26A9584E0A8E3ED39D67D38A0079D5527E4EA35"
-"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\hdl\m2v_system_top.v","99C12E9107F10F8C565BE2BF17349BFAFB5C8E2549DEE9C0B339C546FCDE5A82"
-"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\board\m2v_board_smoke_top.v","310441DB36FC254563037FB657391C756D46287744A49ADD3695F0CBCBA6C403"
-"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\board\m2v_board_status.v","970E5CF709638CCE91C2D4C709DC9802C7907DDD3EF35C2C56E02B8006E4E5E5"
-"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\board\m2v_song_package.vh","BC14FEC40C07CB308A1C5A1DC3A2A431AB06F8AC9AA2F9BEF8FFE8E910729F5B"
-"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\board\m2v_song02_package.vh","1C3C8785FD8DD91712A134B3A87314B38C7F90CA9C6DD7C096776E8E90A7ACFC"
-"E:\AAA_deepseek_workspace\mission_2026_8_16\FPGA比赛\projects\rhythm_game_m2_virtual\src\sim\tb_m2v_theme_board_adapter.sv","3C21FC5AD9BE0A0D7E49324EFFCB0F85BD92E64C040D865E3128976EF1B6857C"

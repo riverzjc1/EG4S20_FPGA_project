@@ -1,0 +1,22 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.v text eol=lf
+*.sv text eol=lf
+*.vh text eol=lf
+*.hex text eol=lf
+*.tcl text eol=lf
+*.do text eol=lf
+*.prj text eol=lf
+*.adc text eol=lf
+*.sdc text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.3mf binary
+*.FCStd binary
+*.SLDPRT binary
+*.epro binary
+*.epro2 binary

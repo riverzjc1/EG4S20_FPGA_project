@@ -1,4 +1,0 @@
-{
-  "Result": "PASS",
-  "Scope": "PC + byte-memory events + actual TF FIFO/parser; system and physical verification separate"
-}

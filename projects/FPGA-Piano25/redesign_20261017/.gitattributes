@@ -1,7 +1,0 @@
-# Preserve exported CAD/print bytes and avoid line-based model diffs.
-*.step binary
-*.stl binary
-*.FCStd binary
-*.3mf binary
-*.png binary
-*.zip binary
